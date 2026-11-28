@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>물듦 컬러살롱 · 염색 전문 미용실</title>
+<meta name="description" content="뿌리 염색, 새치 커버, 탈색 후 톤다운만 하는 1:1 염색 전문 미용실. 고객마다 배합 카드를 적어 두고 다음 뿌리 염색을 같은 색으로 맞춥니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#F4F3EF;--paper2:#ECEBE6;--foil:#DDE0E1;--foil2:#C9CED0;--ink:#1E2124;--ink2:#41474D;--mute:#5E646A;--line:rgba(30,33,36,.16);--mh:#7B2A23;--mh2:#64211B}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;background:var(--paper)}
+body{font-family:'IBM Plex Sans KR',sans-serif;font-size:16px;line-height:1.65;color:var(--ink);background:var(--paper);word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit}
+img,svg{display:block;max-width:100%}
+.mono{font-family:'IBM Plex Mono',monospace;font-variant-numeric:tabular-nums}
+.wrap{max-width:1240px;margin:0 auto;padding:0 40px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 24px;border-radius:8px;font:500 16px/1 'IBM Plex Sans KR',sans-serif;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:background-color .2s,border-color .2s}
+.btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.btn-mh{background:var(--mh);color:#F7F1EE}
+.btn-mh:hover{background:var(--mh2)}
+.btn-line{border-color:var(--ink);color:var(--ink);background:transparent}
+.btn-line:hover{background:var(--paper2)}
+/* header */
+header{position:sticky;top:0;z-index:20;background:rgba(244,243,239,.96);border-bottom:1px solid var(--line)}
+.hd{display:flex;align-items:center;justify-content:space-between;height:72px;gap:24px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+.logo svg{width:32px;height:32px}
+.logo b{font-size:20px;font-weight:600;letter-spacing:-.2px}
+.logo span{font-size:13px;color:var(--mute);border-left:1px solid var(--line);padding-left:12px}
+nav ul{display:flex;gap:28px;list-style:none}
+nav a{font-size:15px;text-decoration:none;color:var(--ink2);padding:8px 0}
+nav a:hover{color:var(--ink)}
+.hd .btn{height:40px;padding:0 20px;font-size:15px}
+/* hero */
+.hero{position:relative;background:var(--foil);min-height:max(720px,calc(100vh - 72px));overflow:hidden;border-bottom:1px solid var(--line)}
+.hero:before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(30,33,36,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(30,33,36,.055) 1px,transparent 1px);background-size:40px 40px}
+.hero-fig{position:absolute;inset:0;pointer-events:none}
+.ring{position:absolute;top:8px;left:41%;height:132%;width:auto;max-width:none}
+.hero-in{position:relative;min-height:inherit;display:flex;flex-direction:column;justify-content:center;padding-top:64px;padding-bottom:96px}
+.hero-txt{max-width:600px}
+h1{font-size:clamp(38px,4.6vw,66px);line-height:1.2;font-weight:600;letter-spacing:-1.4px}
+.hero p.lead{font-size:18px;color:var(--ink2);margin-top:28px;max-width:500px}
+.hero .acts{display:flex;flex-wrap:wrap;align-items:center;gap:12px 32px;margin-top:40px}
+.tlink{font-size:16px;font-weight:500;color:var(--ink);text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px;min-height:44px;display:inline-flex;align-items:center}
+.tlink:hover{text-decoration-thickness:2px}
+.fig-note{margin-top:32px;padding-top:16px;border-top:1px solid rgba(30,33,36,.18);max-width:420px;font-size:14px;color:var(--ink2)}
+/* section */
+section{padding:96px 0;border-bottom:1px solid var(--line)}
+.sh{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px;align-items:end;margin-bottom:48px}
+.sh .no{font-size:14px;color:var(--mute);margin-bottom:12px;display:block}
+h2{font-size:clamp(28px,3vw,38px);line-height:1.3;font-weight:600;letter-spacing:-.6px}
+.sh p{font-size:17px;color:var(--ink2);max-width:600px}
+/* price */
+.price{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px;align-items:start}
+.feat{background:var(--ink);color:#E9EAE8;border-radius:16px;padding:40px}
+.feat .t{font-size:14px;color:#AEB4B8}
+.feat h3{font-size:30px;font-weight:600;margin-top:8px;color:#F4F3EF}
+.feat .pr{font-size:44px;font-weight:600;color:#F4F3EF;margin-top:24px;line-height:1}
+.feat .pr small{font-size:16px;font-weight:400;color:#AEB4B8;margin-left:8px;font-family:'IBM Plex Sans KR'}
+.feat ul{list-style:none;margin-top:32px;border-top:1px solid rgba(244,243,239,.18)}
+.feat li{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid rgba(244,243,239,.18);font-size:15px}
+.feat li span:last-child{color:#F4F3EF}
+.plist{list-style:none;border-top:2px solid var(--ink)}
+.plist li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 24px;padding:20px 0;border-bottom:1px solid var(--line)}
+.plist b{font-size:18px;font-weight:600}
+.plist .v{font-size:18px;font-weight:600;text-align:right;white-space:nowrap}
+.plist p{grid-column:1/-1;font-size:15px;color:var(--mute)}
+.pfoot{font-size:14px;color:var(--mute);margin-top:16px}
+/* root */
+.root{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:48px;align-items:center}
+.rootfig{background:#fff;border:1px solid var(--line);border-radius:16px;padding:32px 32px 24px}
+.rg{display:flex;flex-direction:column;gap:20px}
+.rgrow{display:grid;grid-template-columns:88px minmax(0,1fr);align-items:center;gap:16px}
+.rl{font-size:15px;color:var(--ink2)}
+.rhead{margin-bottom:-12px}.scalp{font-size:13px;color:var(--mute)}
+.rbar{position:relative;height:28px;border-radius:2px 4px 4px 2px;background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,0) 50%,rgba(0,0,0,.2)),#4B3A30;border-left:8px solid #C9B9A6;}
+.rbar i{position:absolute;left:0;top:0;bottom:0;background:#A9ADB0}
+.rticks{position:relative;height:20px;margin-left:8px;font-size:13px;color:var(--mute)}
+.rticks span{position:absolute;top:0;transform:translateX(-50%)}
+.rticks span:first-child{transform:none}.rticks span:last-child{transform:translateX(-100%)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 24px;font-size:14px;color:var(--ink2);margin-top:16px}
+.legend span{display:flex;align-items:center;gap:8px}
+.legend i{width:24px;height:12px;border-radius:2px;background:#A9ADB0}
+.legend i.c{background:#4B3A30}
+.cycle{list-style:none}
+.cycle li{padding:20px 0;border-top:1px solid var(--line)}
+.cycle li:last-child{border-bottom:1px solid var(--line)}
+.cycle .w{font-size:28px;font-weight:600;line-height:1.2}
+.cycle .w small{font-size:15px;font-weight:400;color:var(--mute);margin-left:4px;font-family:'IBM Plex Sans KR'}
+.cycle p{font-size:15px;color:var(--ink2);margin-top:4px}
+/* levels */
+.levels{list-style:none;display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px}
+.levels li{display:flex;flex-direction:column}
+.levels .sw{display:block;height:120px;background:var(--c);border-radius:4px;box-shadow:inset 0 -24px 32px -16px rgba(0,0,0,.25),inset 0 16px 24px -16px rgba(255,255,255,.25)}
+.levels li:first-child .sw{border-radius:12px 4px 4px 12px}
+.levels li:last-child .sw{border-radius:4px 12px 12px 4px}
+.levels b{font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:16px;margin-top:12px;text-align:center}
+.lbands{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px;margin-top:20px}
+.lband{border-top:2px solid var(--ink);padding-top:12px;font-size:14px;color:var(--ink2)}
+.lband b{display:block;font-size:15px;color:var(--ink);font-weight:600}
+.lb1{grid-column:1/8}.lb2{grid-column:8/10}.lb3{grid-column:10/11;border-top-style:dashed}
+.lnote{margin-top:32px;font-size:15px;color:var(--mute);max-width:760px}
+/* card */
+.cardsec{background:var(--foil)}
+.cardgrid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:64px;align-items:center}
+.rcard{background:#FBFAF7;border-radius:12px;padding:32px;box-shadow:0 1px 0 rgba(30,33,36,.08),0 12px 24px -12px rgba(30,33,36,.25);transform:rotate(-1.2deg)}
+.rcard .top{display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px solid var(--ink);padding-bottom:12px;margin-bottom:8px;background:#FBFAF7}
+.rcard .top b{font-size:18px;font-weight:600}
+.rcard .top span{font-size:14px;color:var(--mute)}
+.rcard dl{display:grid;grid-template-columns:96px minmax(0,1fr);font-size:15px}
+.rcard dt,.rcard dd{padding:8px 0;border-bottom:1px solid rgba(65,110,150,.22)}
+.rcard dt{color:var(--mute)}
+.rcard dd{font-family:'IBM Plex Mono',monospace;font-size:15px}
+.rcard dd.hand{font-family:'IBM Plex Sans KR';color:#2B4A66}
+.rcard .chip{display:inline-block;width:14px;height:14px;border-radius:3px;background:#6c2620;vertical-align:-2px;margin-right:8px}
+.cardtxt h2{margin-bottom:20px}
+.cardtxt p{font-size:17px;color:var(--ink2)}
+.cardtxt ul{list-style:none;margin-top:28px}
+.cardtxt li{display:flex;gap:16px;padding:16px 0;border-top:1px solid rgba(30,33,36,.18);font-size:16px}
+.cardtxt li .mono{color:var(--mute);font-size:14px;padding-top:2px}
+/* steps */
+.steps{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:2px solid var(--ink)}
+.steps li{padding:28px 28px 8px 0}
+.steps li+li{padding-left:28px;border-left:1px solid var(--line)}
+.steps .n{font-family:'IBM Plex Mono',monospace;font-size:14px;color:var(--mute)}
+.steps svg{width:32px;height:32px;margin:20px 0 16px;fill:none;stroke:var(--ink);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.steps h3{font-size:19px;font-weight:600}
+.steps p{font-size:15px;color:var(--ink2);margin-top:8px}
+.steps .tm{font-size:14px;color:var(--mute);margin-top:12px}
+/* designers */
+.ds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.dcard{border:1px solid var(--line);border-radius:16px;padding:32px;display:grid;grid-template-columns:112px minmax(0,1fr);gap:28px;background:#FBFAF7}
+.dcard svg{width:112px;height:150px}
+.dcard .role{font-size:14px;color:var(--mute)}
+.dcard h3{font-size:22px;font-weight:600;margin-top:4px}
+.dcard p{font-size:15px;color:var(--ink2);margin-top:12px}
+.dcard dl{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;margin-top:16px;font-size:14px}
+.dcard dt{color:var(--mute)}
+/* booking */
+.book{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:64px;align-items:start}
+.book aside p{font-size:17px;color:var(--ink2);margin-top:20px}
+.book aside ul{list-style:none;margin-top:28px;font-size:15px;color:var(--ink2)}
+.book aside li{padding:12px 0;border-top:1px solid var(--line)}
+form{background:#FBFAF7;border:1px solid var(--line);border-radius:16px;padding:40px}
+fieldset{border:0;margin-bottom:28px}
+legend,label.lb{display:block;font-size:15px;font-weight:500;margin-bottom:12px}
+.opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.opts label{position:relative;cursor:pointer}
+.opts input{position:absolute;opacity:0;pointer-events:none}
+.opts span{display:flex;flex-direction:column;justify-content:center;min-height:64px;padding:12px 16px;border:1px solid var(--foil2);border-radius:8px;font-size:15px;background:var(--paper);transition:border-color .2s,background-color .2s}
+.opts span small{font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--mute)}
+.opts input:checked+span{border-color:var(--mh);background:#F6ECEA;box-shadow:inset 0 0 0 1px var(--mh)}
+.opts input:focus-visible+span{outline:2px solid var(--ink);outline-offset:2px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:28px}
+input[type=text],input[type=tel],input[type=date],select{width:100%;height:48px;border:1px solid var(--foil2);border-radius:8px;background:var(--paper);padding:0 16px;font:400 16px 'IBM Plex Sans KR',sans-serif;color:var(--ink)}
+input:focus,select:focus{outline:2px solid var(--ink);outline-offset:1px}
+.checks{display:flex;flex-wrap:wrap;gap:8px 24px}
+.checks label{display:flex;align-items:center;gap:8px;font-size:15px;min-height:44px;cursor:pointer}
+.checks input{width:18px;height:18px;accent-color:var(--ink)}
+.fsub{display:flex;align-items:center;gap:20px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:24px}
+.fsub p{font-size:14px;color:var(--mute)}
+.done{display:none;margin-top:20px;padding:16px 20px;border-radius:8px;background:var(--foil);font-size:15px}
+.done.on{display:block}
+/* visit */
+.visit{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:48px;align-items:start}
+.map{border-radius:16px;width:100%;height:auto}
+.hours{width:100%;border-collapse:collapse;font-size:16px}
+.hours th,.hours td{text-align:left;padding:16px 0;border-bottom:1px solid var(--line);font-weight:400}
+.hours th{color:var(--mute);width:96px}
+.hours td{font-variant-numeric:tabular-nums}
+.hours tr.off td{color:var(--mute);font-family:'IBM Plex Sans KR'}
+.addr{margin-top:28px;font-size:16px;color:var(--ink2)}
+.addr p+p{margin-top:8px}
+footer{padding:48px 0 56px;background:var(--ink);color:#B8BDC1;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px 40px}
+footer b{color:#F4F3EF;font-size:16px;font-weight:600}
+.reveal{opacity:0;transform:translateY(12px);transition:opacity .5s ease,transform .5s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}*{transition:none!important}}
+@media (max-width:1100px){nav{display:none}.hero{display:flex;flex-direction:column;min-height:0}.hero-fig{position:relative;order:2;height:min(88vw,640px)}.ring{left:50%;transform:translateX(-50%);height:auto;width:min(130%,820px);top:-8px}.hero-in{padding-top:56px;padding-bottom:16px}.fig-note{position:static;margin-top:32px}.sh,.price,.root,.cardgrid,.book,.visit{grid-template-columns:1fr}.sh{gap:16px}.steps{grid-template-columns:1fr 1fr}.steps li:nth-child(3){padding-left:0;border-left:0}.steps li:nth-child(n+3){border-top:1px solid var(--line)}.ds{grid-template-columns:1fr}.cardgrid{gap:40px}.book{gap:40px}}
+@media (max-width:640px){.wrap{padding:0 16px}.hd{height:64px}.logo span{display:none}header .btn{height:44px}.hero-in{padding-top:40px}.hero-fig{height:118vw}.ring{width:150%}.hero p.lead{font-size:17px}.hero .acts .btn{flex:1 1 100%}.fig-note{font-size:13px}.rticks span:nth-child(2n){display:none}section{padding:64px 0}.sh{margin-bottom:32px}.feat{padding:28px 24px}.feat .pr{font-size:36px}.rootfig{padding:16px 12px 16px}.levels{grid-template-columns:repeat(5,minmax(0,1fr));row-gap:16px}.levels .sw{height:72px}.levels li .sw{border-radius:4px!important}.lbands{grid-template-columns:1fr;gap:16px}.lb1,.lb2,.lb3{grid-column:auto}.rcard{padding:20px;transform:none}.rcard dl{grid-template-columns:80px minmax(0,1fr)}.rcard dd{font-size:14px}.steps{grid-template-columns:1fr}.steps li,.steps li+li{padding:24px 0 8px;border-left:0}.steps li+li{border-top:1px solid var(--line)}.dcard{grid-template-columns:1fr;padding:24px;gap:16px}.dcard svg{width:84px;height:112px}form{padding:24px 16px}.opts{grid-template-columns:1fr 1fr}.row2{grid-template-columns:1fr}.fsub .btn{width:100%}}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap hd">
+  <a class="logo" href="#top" aria-label="물듦 컬러살롱 처음으로">
+   <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="11" r="7" fill="none" stroke="#1E2124" stroke-width="2"/><path d="M11 16v11M16 18v12M21 16v10" stroke="#1E2124" stroke-width="2.4" stroke-linecap="round"/></svg>
+   <b>물듦</b><span>염색 전문 미용실</span>
+  </a>
+  <nav aria-label="주요 메뉴"><ul><li><a href="#price">시술·가격</a></li><li><a href="#root">뿌리 주기</a></li><li><a href="#level">밝기 단계</a></li><li><a href="#card">배합 카드</a></li><li><a href="#designer">디자이너</a></li><li><a href="#visit">오시는 길</a></li></ul></nav>
+  <a class="btn btn-mh" href="#book">예약하기</a>
+ </div>
+</header>
+
+<main id="top">
+ <div class="hero">
+  <div class="hero-fig" aria-hidden="false">
+   <svg class="ring" viewBox="0 0 640 800" role="img" aria-label="천장 고리에 걸린 금속 링에 열 가닥의 모발 스와치가 부채꼴로 매달려 있습니다. 왼쪽부터 자연 흑색 1N, 짙은 갈색 3N, 애쉬 브라운 5A, 모카 6M, 구리빛 7C, 마호가니 5.6, 애쉬 베이지 7B, 밀크티 8MT, 애쉬 그레이 9A, 밝은 블론드 10. 가운데 마호가니 가닥에만 붉은 테 꼬리표가 달려 있습니다.">
+<defs>
+<linearGradient id="metal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4f5f6"/><stop offset=".45" stop-color="#b9bec2"/><stop offset=".7" stop-color="#e2e5e7"/><stop offset="1" stop-color="#8f969b"/></linearGradient>
+<linearGradient id="ringg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#eef0f1"/><stop offset=".5" stop-color="#9aa1a6"/><stop offset="1" stop-color="#d4d8db"/></linearGradient>
+<linearGradient id="cyl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000" stop-opacity=".34"/><stop offset=".38" stop-color="#fff" stop-opacity=".1"/><stop offset=".52" stop-color="#fff" stop-opacity=".2"/><stop offset="1" stop-color="#000" stop-opacity=".38"/></linearGradient>
+<filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="9"/></filter>
+<linearGradient id="tg0" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14120f"/><stop offset=".18" stop-color="#1d1916"/><stop offset=".46" stop-color="#413d3b"/><stop offset=".62" stop-color="#1d1916"/><stop offset="1" stop-color="#2a2623"/></linearGradient><linearGradient id="tg1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a1e17"/><stop offset=".18" stop-color="#3b2b21"/><stop offset=".46" stop-color="#5a4c44"/><stop offset=".62" stop-color="#3b2b21"/><stop offset="1" stop-color="#46372e"/></linearGradient><linearGradient id="tg2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3f352f"/><stop offset=".18" stop-color="#584a42"/><stop offset=".46" stop-color="#726660"/><stop offset=".62" stop-color="#584a42"/><stop offset="1" stop-color="#62544d"/></linearGradient><linearGradient id="tg3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4e3525"/><stop offset=".18" stop-color="#6d4a34"/><stop offset=".46" stop-color="#846654"/><stop offset=".62" stop-color="#6d4a34"/><stop offset="1" stop-color="#755440"/></linearGradient><linearGradient id="tg4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6f4022"/><stop offset=".18" stop-color="#9b5a30"/><stop offset=".46" stop-color="#ab7451"/><stop offset=".62" stop-color="#9b5a30"/><stop offset="1" stop-color="#a1633c"/></linearGradient><linearGradient id="tg5" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4d1b17"/><stop offset=".18" stop-color="#6c2620"/><stop offset=".46" stop-color="#834843"/><stop offset=".62" stop-color="#6c2620"/><stop offset="1" stop-color="#74332d"/></linearGradient><linearGradient id="tg6" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#66594d"/><stop offset=".18" stop-color="#8e7c6b"/><stop offset=".46" stop-color="#a09082"/><stop offset=".62" stop-color="#8e7c6b"/><stop offset="1" stop-color="#948373"/></linearGradient><linearGradient id="tg7" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#806e5b"/><stop offset=".18" stop-color="#b39a7f"/><stop offset=".46" stop-color="#bfaa93"/><stop offset=".62" stop-color="#b39a7f"/><stop offset="1" stop-color="#b7a086"/></linearGradient><linearGradient id="tg8" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a7873"/><stop offset=".18" stop-color="#aaa7a1"/><stop offset=".46" stop-color="#b7b5b0"/><stop offset=".62" stop-color="#aaa7a1"/><stop offset="1" stop-color="#afaca6"/></linearGradient><linearGradient id="tg9" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9d9177"/><stop offset=".18" stop-color="#dbcaa6"/><stop offset=".46" stop-color="#e0d2b4"/><stop offset=".62" stop-color="#dbcaa6"/><stop offset="1" stop-color="#ddcdab"/></linearGradient>
+</defs>
+<line x1="320" y1="0" x2="320" y2="52" stroke="#7d848a" stroke-width="3"/>
+<rect x="311" y="44" width="18" height="14" rx="3" fill="url(#metal)" stroke="#8a9095"/>
+<g opacity=".16" filter="url(#soft)"><g transform="translate(401.2,208.5) rotate(-17.40)"><path d="M-20,18 C-22,193 -16,359 -7.0,460 L-2.0,455 L3.0,462 L9.0,456 L14.0,461 L17.8,457 C22,359 22,193 20,18 Z" fill="#2a3036"/></g><g transform="translate(389.5,223.3) rotate(-13.53)"><path d="M-20,18 C-22,197 -20,365 -14.7,468 L-9.7,463 L-4.7,470 L1.3,464 L6.3,469 L10.1,465 C18,365 22,197 20,18 Z" fill="#2a3036"/></g><g transform="translate(374.8,235.1) rotate(-9.67)"><path d="M-20,18 C-22,190 -19,353 -12.3,453 L-7.3,448 L-2.3,455 L3.7,449 L8.7,454 L12.5,450 C19,353 22,190 20,18 Z" fill="#2a3036"/></g><g transform="translate(357.8,243.3) rotate(-5.80)"><path d="M-20,18 C-22,201 -18,373 -10.4,478 L-5.4,473 L-0.4,480 L5.6,474 L10.6,479 L14.4,475 C20,373 22,201 20,18 Z" fill="#2a3036"/></g><g transform="translate(339.4,247.5) rotate(-1.93)"><path d="M-20,18 C-22,192 -22,356 -18.3,457 L-13.3,452 L-8.3,459 L-2.3,453 L2.7,458 L6.5,454 C16,356 22,192 20,18 Z" fill="#2a3036"/></g><g transform="translate(320.6,247.5) rotate(1.93)"><path d="M-20,18 C-22,207 -21,385 -17.1,494 L-12.1,489 L-7.1,496 L-1.1,490 L3.9,495 L7.7,491 C17,385 22,207 20,18 Z" fill="#2a3036"/></g><g transform="translate(302.2,243.3) rotate(5.80)"><path d="M-20,18 C-22,192 -16,356 -7.0,456 L-2.0,451 L3.0,458 L9.0,452 L14.0,457 L17.8,453 C22,356 22,192 20,18 Z" fill="#2a3036"/></g><g transform="translate(285.2,235.1) rotate(9.67)"><path d="M-20,18 C-22,194 -18,360 -9.6,461 L-4.6,456 L0.4,463 L6.4,457 L11.4,462 L15.2,458 C20,360 22,194 20,18 Z" fill="#2a3036"/></g><g transform="translate(270.5,223.3) rotate(13.53)"><path d="M-20,18 C-22,198 -17,368 -9.4,472 L-4.4,467 L0.6,474 L6.6,468 L11.6,473 L15.4,469 C21,368 22,198 20,18 Z" fill="#2a3036"/></g><g transform="translate(258.8,208.5) rotate(17.40)"><path d="M-20,18 C-22,197 -21,367 -17.2,470 L-12.2,465 L-7.2,472 L-1.2,466 L3.8,471 L7.6,467 C17,367 22,197 20,18 Z" fill="#2a3036"/></g></g>
+<circle cx="320" cy="150" r="84" fill="none" stroke="#6f767c" stroke-width="10" opacity=".25" transform="translate(6 8)"/>
+<circle cx="320" cy="150" r="84" fill="none" stroke="url(#ringg)" stroke-width="9"/>
+<g transform="translate(391.2,194.5) rotate(-17.40)"><path d="M-20,18 C-22,193 -16,359 -7.0,460 L-2.0,455 L3.0,462 L9.0,456 L14.0,461 L17.8,457 C22,359 22,193 20,18 Z" fill="url(#tg0)"/><path d="M-18.0,22 Q-17.8,253 -5.4,430" stroke="#696765" stroke-width="1.1" fill="none" opacity="0.55"/><path d="M-15.9,22 Q-15.5,253 -4.2,416" stroke="#161311" stroke-width="0.9" fill="none" opacity="0.5"/><path d="M-13.8,22 Q-13.3,253 -2.9,448" stroke="#161311" stroke-width="0.9" fill="none" opacity="0.5"/><path d="M-11.6,22 Q-11.0,253 -1.6,418" stroke="#696765" stroke-width="1.1" fill="none" opacity="0.55"/><path d="M-9.5,22 Q-8.7,253 -0.3,438" stroke="#161311" stroke-width="0.9" fill="none" opacity="0.5"/><path d="M-7.4,22 Q-6.4,253 0.9,452" stroke="#161311" stroke-width="0.9" fill="none" opacity="0.5"/><path d="M-5.3,22 Q-4.1,253 2.2,423" stroke="#696765" stroke-width="1.1" fill="none" opacity="0.55"/><path d="M-3.2,22 Q-1.8,253 3.5,418" stroke="#161311" stroke-width="0.9" fill="none" opacity="0.5"/><path d="M-1.1,22 Q0.5,253 4.7,431" stroke="#161311" stroke-width="0.9" fill="none" opacity="0.5"/><path d="M1.1,22 Q2.8,253 6.0,424" stroke="#696765" stroke-width="1.1" fill="none" opacity="0.55"/><path d="M3.2,22 Q5.0,253 7.3,437" stroke="#161311" stroke-width="0.9" fill="none" opacity="0.5"/><path d="M5.3,22 Q7.3,253 8.6,416" stroke="#161311" stroke-width="0.9" fill="none" opacity="0.5"/><path d="M7.4,22 Q9.6,253 9.8,437" stroke="#696765" stroke-width="1.1" fill="none" opacity="0.55"/><path d="M9.5,22 Q11.9,253 11.1,453" stroke="#161311" stroke-width="0.9" fill="none" opacity="0.5"/><path d="M11.6,22 Q14.2,253 12.4,440" stroke="#161311" stroke-width="0.9" fill="none" opacity="0.5"/><path d="M13.8,22 Q16.5,253 13.6,438" stroke="#696765" stroke-width="1.1" fill="none" opacity="0.55"/><path d="M15.9,22 Q18.8,253 14.9,417" stroke="#161311" stroke-width="0.9" fill="none" opacity="0.5"/><path d="M18.0,22 Q21.1,253 16.2,438" stroke="#161311" stroke-width="0.9" fill="none" opacity="0.5"/><path d="M-18.0,184 q-8,115 2,207" stroke="#4a4744" stroke-width=".8" fill="none" opacity=".45"/><path d="M-14.7,184 q-2,115 1,207" stroke="#4a4744" stroke-width=".8" fill="none" opacity=".45"/><path d="M-20,18 C-22,193 -16,359 -7.0,460 L-2.0,455 L3.0,462 L9.0,456 L14.0,461 L17.8,457 C22,359 22,193 20,18 Z" fill="url(#cyl)"/><rect x="-19" y="-6" width="38" height="28" rx="4" fill="url(#metal)" stroke="#8a9095" stroke-width="1"/><line x1="-15" y1="6" x2="15" y2="6" stroke="#9aa0a5" stroke-width="1"/><line x1="-15" y1="12" x2="15" y2="12" stroke="#9aa0a5" stroke-width="1"/></g><g transform="translate(379.5,209.3) rotate(-13.53)"><path d="M-20,18 C-22,197 -20,365 -14.7,468 L-9.7,463 L-4.7,470 L1.3,464 L6.3,469 L10.1,465 C18,365 22,197 20,18 Z" fill="url(#tg1)"/><path d="M-18.0,22 Q-20.1,257 -13.1,456" stroke="#7d736c" stroke-width="1.1" fill="none" opacity="0.55"/><path d="M-15.9,22 Q-17.8,257 -11.8,429" stroke="#2e2119" stroke-width="0.9" fill="none" opacity="0.5"/><path d="M-13.8,22 Q-15.6,257 -10.6,446" stroke="#2e2119" stroke-width="0.9" fill="none" opacity="0.5"/><path d="M-11.6,22 Q-13.3,257 -9.3,448" stroke="#7d736c" stroke-width="1.1" fill="none" opacity="0.55"/><path d="M-9.5,22 Q-11.0,257 -8.0,437" stroke="#2e2119" stroke-width="0.9" fill="none" opacity="0.5"/><path d="M-7.4,22 Q-8.7,257 -6.7,444" stroke="#2e2119" stroke-width="0.9" fill="none" opacity="0.5"/><path d="M-5.3,22 Q-6.4,257 -5.5,424" stroke="#7d736c" stroke-width="1.1" fill="none" opacity="0.55"/><path d="M-3.2,22 Q-4.1,257 -4.2,424" stroke="#2e2119" stroke-width="0.9" fill="none" opacity="0.5"/><path d="M-1.1,22 Q-1.8,257 -2.9,430" stroke="#2e2119" stroke-width="0.9" fill="none" opacity="0.5"/><path d="M1.1,22 Q0.5,257 -1.7,450" stroke="#7d736c" stroke-width="1.1" fill="none" opacity="0.55"/><path d="M3.2,22 Q2.7,257 -0.4,439" stroke="#2e2119" stroke-width="0.9" fill="none" opacity="0.5"/><path d="M5.3,22 Q5.0,257 0.9,434" stroke="#2e2119" stroke-width="0.9" fill="none" opacity="0.5"/><path d="M7.4,22 Q7.3,257 2.1,446" stroke="#7d736c" stroke-width="1.1" fill="none" opacity="0.55"/><path d="M9.5,22 Q9.6,257 3.4,440" stroke="#2e2119" stroke-width="0.9" fill="none" opacity="0.5"/><path d="M11.6,22 Q11.9,257 4.7,434" stroke="#2e2119" stroke-width="0.9" fill="none" opacity="0.5"/><path d="M13.8,22 Q14.2,257 6.0,455" stroke="#7d736c" stroke-width="1.1" fill="none" opacity="0.55"/><path d="M15.9,22 Q16.5,257 7.2,451" stroke="#2e2119" stroke-width="0.9" fill="none" opacity="0.5"/><path d="M18.0,22 Q18.8,257 8.5,431" stroke="#2e2119" stroke-width="0.9" fill="none" opacity="0.5"/><path d="M3.0,187 q1,117 14,211" stroke="#62554d" stroke-width=".8" fill="none" opacity=".45"/><path d="M9.2,187 q-6,117 17,211" stroke="#62554d" stroke-width=".8" fill="none" opacity=".45"/><path d="M-20,18 C-22,197 -20,365 -14.7,468 L-9.7,463 L-4.7,470 L1.3,464 L6.3,469 L10.1,465 C18,365 22,197 20,18 Z" fill="url(#cyl)"/><rect x="-19" y="-6" width="38" height="28" rx="4" fill="url(#metal)" stroke="#8a9095" stroke-width="1"/><line x1="-15" y1="6" x2="15" y2="6" stroke="#9aa0a5" stroke-width="1"/><line x1="-15" y1="12" x2="15" y2="12" stroke="#9aa0a5" stroke-width="1"/></g><g transform="translate(364.8,221.1) rotate(-9.67)"><path d="M-20,18 C-22,190 -19,353 -12.3,453 L-7.3,448 L-2.3,455 L3.7,449 L8.7,454 L12.5,450 C19,353 22,190 20,18 Z" fill="url(#tg2)"/><path d="M-18.0,22 Q-19.4,249 -10.7,414" stroke="#908782" stroke-width="1.1" fill="none" opacity="0.55"/><path d="M-15.9,22 Q-17.1,249 -9.4,422" stroke="#443933" stroke-width="0.9" fill="none" opacity="0.5"/><path d="M-13.8,22 Q-14.8,249 -8.1,446" stroke="#443933" stroke-width="0.9" fill="none" opacity="0.5"/><path d="M-11.6,22 Q-12.5,249 -6.8,425" stroke="#908782" stroke-width="1.1" fill="none" opacity="0.55"/><path d="M-9.5,22 Q-10.2,249 -5.6,447" stroke="#443933" stroke-width="0.9" fill="none" opacity="0.5"/><path d="M-7.4,22 Q-8.0,249 -4.3,411" stroke="#443933" stroke-width="0.9" fill="none" opacity="0.5"/><path d="M-5.3,22 Q-5.7,249 -3.0,430" stroke="#908782" stroke-width="1.1" fill="none" opacity="0.55"/><path d="M-3.2,22 Q-3.4,249 -1.8,440" stroke="#443933" stroke-width="0.9" fill="none" opacity="0.5"/><path d="M-1.1,22 Q-1.1,249 -0.5,441" stroke="#443933" stroke-width="0.9" fill="none" opacity="0.5"/><path d="M1.1,22 Q1.2,249 0.8,422" stroke="#908782" stroke-width="1.1" fill="none" opacity="0.55"/><path d="M3.2,22 Q3.5,249 2.0,422" stroke="#443933" stroke-width="0.9" fill="none" opacity="0.5"/><path d="M5.3,22 Q5.8,249 3.3,428" stroke="#443933" stroke-width="0.9" fill="none" opacity="0.5"/><path d="M7.4,22 Q8.0,249 4.6,440" stroke="#908782" stroke-width="1.1" fill="none" opacity="0.55"/><path d="M9.5,22 Q10.3,249 5.9,411" stroke="#443933" stroke-width="0.9" fill="none" opacity="0.5"/><path d="M11.6,22 Q12.6,249 7.1,412" stroke="#443933" stroke-width="0.9" fill="none" opacity="0.5"/><path d="M13.8,22 Q14.9,249 8.4,419" stroke="#908782" stroke-width="1.1" fill="none" opacity="0.55"/><path d="M15.9,22 Q17.2,249 9.7,436" stroke="#443933" stroke-width="0.9" fill="none" opacity="0.5"/><path d="M18.0,22 Q19.5,249 10.9,410" stroke="#443933" stroke-width="0.9" fill="none" opacity="0.5"/><path d="M9.2,181 q-5,113 3,204" stroke="#796e67" stroke-width=".8" fill="none" opacity=".45"/><path d="M7.2,181 q-2,113 8,204" stroke="#796e67" stroke-width=".8" fill="none" opacity=".45"/><path d="M-20,18 C-22,190 -19,353 -12.3,453 L-7.3,448 L-2.3,455 L3.7,449 L8.7,454 L12.5,450 C19,353 22,190 20,18 Z" fill="url(#cyl)"/><rect x="-19" y="-6" width="38" height="28" rx="4" fill="url(#metal)" stroke="#8a9095" stroke-width="1"/><line x1="-15" y1="6" x2="15" y2="6" stroke="#9aa0a5" stroke-width="1"/><line x1="-15" y1="12" x2="15" y2="12" stroke="#9aa0a5" stroke-width="1"/></g><g transform="translate(347.8,229.3) rotate(-5.80)"><path d="M-20,18 C-22,201 -18,373 -10.4,478 L-5.4,473 L-0.4,480 L5.6,474 L10.6,479 L14.4,475 C20,373 22,201 20,18 Z" fill="url(#tg3)"/><path d="M-18.0,22 Q-18.8,263 -8.8,431" stroke="#9e8779" stroke-width="1.1" fill="none" opacity="0.55"/><path d="M-15.9,22 Q-16.5,263 -7.5,450" stroke="#553928" stroke-width="0.9" fill="none" opacity="0.5"/><path d="M-13.8,22 Q-14.3,263 -6.2,437" stroke="#553928" stroke-width="0.9" fill="none" opacity="0.5"/><path d="M-11.6,22 Q-12.0,263 -5.0,435" stroke="#9e8779" stroke-width="1.1" fill="none" opacity="0.55"/><path d="M-9.5,22 Q-9.7,263 -3.7,433" stroke="#553928" stroke-width="0.9" fill="none" opacity="0.5"/><path d="M-7.4,22 Q-7.4,263 -2.4,463" stroke="#553928" stroke-width="0.9" fill="none" opacity="0.5"/><path d="M-5.3,22 Q-5.1,263 -1.2,436" stroke="#9e8779" stroke-width="1.1" fill="none" opacity="0.55"/><path d="M-3.2,22 Q-2.8,263 0.1,441" stroke="#553928" stroke-width="0.9" fill="none" opacity="0.5"/><path d="M-1.1,22 Q-0.5,263 1.4,447" stroke="#553928" stroke-width="0.9" fill="none" opacity="0.5"/><path d="M1.1,22 Q1.8,263 2.7,468" stroke="#9e8779" stroke-width="1.1" fill="none" opacity="0.55"/><path d="M3.2,22 Q4.0,263 3.9,434" stroke="#553928" stroke-width="0.9" fill="none" opacity="0.5"/><path d="M5.3,22 Q6.3,263 5.2,450" stroke="#553928" stroke-width="0.9" fill="none" opacity="0.5"/><path d="M7.4,22 Q8.6,263 6.5,454" stroke="#9e8779" stroke-width="1.1" fill="none" opacity="0.55"/><path d="M9.5,22 Q10.9,263 7.7,468" stroke="#553928" stroke-width="0.9" fill="none" opacity="0.5"/><path d="M11.6,22 Q13.2,263 9.0,465" stroke="#553928" stroke-width="0.9" fill="none" opacity="0.5"/><path d="M13.8,22 Q15.5,263 10.3,467" stroke="#9e8779" stroke-width="1.1" fill="none" opacity="0.55"/><path d="M15.9,22 Q17.8,263 11.6,442" stroke="#553928" stroke-width="0.9" fill="none" opacity="0.5"/><path d="M18.0,22 Q20.0,263 12.8,448" stroke="#553928" stroke-width="0.9" fill="none" opacity="0.5"/><path d="M-5.6,191 q11,120 16,215" stroke="#8a6e5c" stroke-width=".8" fill="none" opacity=".45"/><path d="M-14.0,191 q-9,120 -10,215" stroke="#8a6e5c" stroke-width=".8" fill="none" opacity=".45"/><path d="M-20,18 C-22,201 -18,373 -10.4,478 L-5.4,473 L-0.4,480 L5.6,474 L10.6,479 L14.4,475 C20,373 22,201 20,18 Z" fill="url(#cyl)"/><rect x="-19" y="-6" width="38" height="28" rx="4" fill="url(#metal)" stroke="#8a9095" stroke-width="1"/><line x1="-15" y1="6" x2="15" y2="6" stroke="#9aa0a5" stroke-width="1"/><line x1="-15" y1="12" x2="15" y2="12" stroke="#9aa0a5" stroke-width="1"/></g><g transform="translate(329.4,233.5) rotate(-1.93)"><path d="M-20,18 C-22,192 -22,356 -18.3,457 L-13.3,452 L-8.3,459 L-2.3,453 L2.7,458 L6.5,454 C16,356 22,192 20,18 Z" fill="url(#tg4)"/><path d="M-18.0,22 Q-21.2,251 -16.7,445" stroke="#bd9276" stroke-width="1.1" fill="none" opacity="0.55"/><path d="M-15.9,22 Q-18.9,251 -15.4,419" stroke="#784625" stroke-width="0.9" fill="none" opacity="0.5"/><path d="M-13.8,22 Q-16.6,251 -14.1,423" stroke="#784625" stroke-width="0.9" fill="none" opacity="0.5"/><path d="M-11.6,22 Q-14.3,251 -12.8,417" stroke="#bd9276" stroke-width="1.1" fill="none" opacity="0.55"/><path d="M-9.5,22 Q-12.0,251 -11.6,433" stroke="#784625" stroke-width="0.9" fill="none" opacity="0.5"/><path d="M-7.4,22 Q-9.8,251 -10.3,436" stroke="#784625" stroke-width="0.9" fill="none" opacity="0.5"/><path d="M-5.3,22 Q-7.5,251 -9.0,424" stroke="#bd9276" stroke-width="1.1" fill="none" opacity="0.55"/><path d="M-3.2,22 Q-5.2,251 -7.8,416" stroke="#784625" stroke-width="0.9" fill="none" opacity="0.5"/><path d="M-1.1,22 Q-2.9,251 -6.5,447" stroke="#784625" stroke-width="0.9" fill="none" opacity="0.5"/><path d="M1.1,22 Q-0.6,251 -5.2,450" stroke="#bd9276" stroke-width="1.1" fill="none" opacity="0.55"/><path d="M3.2,22 Q1.7,251 -3.9,438" stroke="#784625" stroke-width="0.9" fill="none" opacity="0.5"/><path d="M5.3,22 Q4.0,251 -2.7,442" stroke="#784625" stroke-width="0.9" fill="none" opacity="0.5"/><path d="M7.4,22 Q6.2,251 -1.4,430" stroke="#bd9276" stroke-width="1.1" fill="none" opacity="0.55"/><path d="M9.5,22 Q8.5,251 -0.1,447" stroke="#784625" stroke-width="0.9" fill="none" opacity="0.5"/><path d="M11.6,22 Q10.8,251 1.1,450" stroke="#784625" stroke-width="0.9" fill="none" opacity="0.5"/><path d="M13.8,22 Q13.1,251 2.4,439" stroke="#bd9276" stroke-width="1.1" fill="none" opacity="0.55"/><path d="M15.9,22 Q15.4,251 3.7,434" stroke="#784625" stroke-width="0.9" fill="none" opacity="0.5"/><path d="M18.0,22 Q17.7,251 4.9,428" stroke="#784625" stroke-width="0.9" fill="none" opacity="0.5"/><path d="M-4.2,183 q-1,114 -4,206" stroke="#af7b59" stroke-width=".8" fill="none" opacity=".45"/><path d="M-12.4,183 q14,114 -2,206" stroke="#af7b59" stroke-width=".8" fill="none" opacity=".45"/><path d="M-20,18 C-22,192 -22,356 -18.3,457 L-13.3,452 L-8.3,459 L-2.3,453 L2.7,458 L6.5,454 C16,356 22,192 20,18 Z" fill="url(#cyl)"/><rect x="-19" y="-6" width="38" height="28" rx="4" fill="url(#metal)" stroke="#8a9095" stroke-width="1"/><line x1="-15" y1="6" x2="15" y2="6" stroke="#9aa0a5" stroke-width="1"/><line x1="-15" y1="12" x2="15" y2="12" stroke="#9aa0a5" stroke-width="1"/></g><g transform="translate(292.2,229.3) rotate(5.80)"><path d="M-20,18 C-22,192 -16,356 -7.0,456 L-2.0,451 L3.0,458 L9.0,452 L14.0,457 L17.8,453 C22,356 22,192 20,18 Z" fill="url(#tg6)"/><path d="M-18.0,22 Q-17.8,251 -5.4,432" stroke="#b4a89d" stroke-width="1.1" fill="none" opacity="0.55"/><path d="M-15.9,22 Q-15.5,251 -4.1,416" stroke="#6e6053" stroke-width="0.9" fill="none" opacity="0.5"/><path d="M-13.8,22 Q-13.2,251 -2.8,433" stroke="#6e6053" stroke-width="0.9" fill="none" opacity="0.5"/><path d="M-11.6,22 Q-11.0,251 -1.6,412" stroke="#b4a89d" stroke-width="1.1" fill="none" opacity="0.55"/><path d="M-9.5,22 Q-8.7,251 -0.3,432" stroke="#6e6053" stroke-width="0.9" fill="none" opacity="0.5"/><path d="M-7.4,22 Q-6.4,251 1.0,451" stroke="#6e6053" stroke-width="0.9" fill="none" opacity="0.5"/><path d="M-5.3,22 Q-4.1,251 2.2,446" stroke="#b4a89d" stroke-width="1.1" fill="none" opacity="0.55"/><path d="M-3.2,22 Q-1.8,251 3.5,439" stroke="#6e6053" stroke-width="0.9" fill="none" opacity="0.5"/><path d="M-1.1,22 Q0.5,251 4.8,421" stroke="#6e6053" stroke-width="0.9" fill="none" opacity="0.5"/><path d="M1.1,22 Q2.8,251 6.0,425" stroke="#b4a89d" stroke-width="1.1" fill="none" opacity="0.55"/><path d="M3.2,22 Q5.1,251 7.3,417" stroke="#6e6053" stroke-width="0.9" fill="none" opacity="0.5"/><path d="M5.3,22 Q7.3,251 8.6,442" stroke="#6e6053" stroke-width="0.9" fill="none" opacity="0.5"/><path d="M7.4,22 Q9.6,251 9.9,432" stroke="#b4a89d" stroke-width="1.1" fill="none" opacity="0.55"/><path d="M9.5,22 Q11.9,251 11.1,442" stroke="#6e6053" stroke-width="0.9" fill="none" opacity="0.5"/><path d="M11.6,22 Q14.2,251 12.4,424" stroke="#6e6053" stroke-width="0.9" fill="none" opacity="0.5"/><path d="M13.8,22 Q16.5,251 13.7,420" stroke="#b4a89d" stroke-width="1.1" fill="none" opacity="0.55"/><path d="M15.9,22 Q18.8,251 14.9,444" stroke="#6e6053" stroke-width="0.9" fill="none" opacity="0.5"/><path d="M18.0,22 Q21.1,251 16.2,451" stroke="#6e6053" stroke-width="0.9" fill="none" opacity="0.5"/><path d="M14.1,182 q9,114 11,205" stroke="#a49688" stroke-width=".8" fill="none" opacity=".45"/><path d="M9.6,182 q-8,114 1,205" stroke="#a49688" stroke-width=".8" fill="none" opacity=".45"/><path d="M-20,18 C-22,192 -16,356 -7.0,456 L-2.0,451 L3.0,458 L9.0,452 L14.0,457 L17.8,453 C22,356 22,192 20,18 Z" fill="url(#cyl)"/><rect x="-19" y="-6" width="38" height="28" rx="4" fill="url(#metal)" stroke="#8a9095" stroke-width="1"/><line x1="-15" y1="6" x2="15" y2="6" stroke="#9aa0a5" stroke-width="1"/><line x1="-15" y1="12" x2="15" y2="12" stroke="#9aa0a5" stroke-width="1"/></g><g transform="translate(275.2,221.1) rotate(9.67)"><path d="M-20,18 C-22,194 -18,360 -9.6,461 L-4.6,456 L0.4,463 L6.4,457 L11.4,462 L15.2,458 C20,360 22,194 20,18 Z" fill="url(#tg7)"/><path d="M-18.0,22 Q-18.6,254 -8.0,456" stroke="#ccbcaa" stroke-width="1.1" fill="none" opacity="0.55"/><path d="M-15.9,22 Q-16.3,254 -6.8,448" stroke="#8b7863" stroke-width="0.9" fill="none" opacity="0.5"/><path d="M-13.8,22 Q-14.0,254 -5.5,434" stroke="#8b7863" stroke-width="0.9" fill="none" opacity="0.5"/><path d="M-11.6,22 Q-11.7,254 -4.2,423" stroke="#ccbcaa" stroke-width="1.1" fill="none" opacity="0.55"/><path d="M-9.5,22 Q-9.5,254 -2.9,440" stroke="#8b7863" stroke-width="0.9" fill="none" opacity="0.5"/><path d="M-7.4,22 Q-7.2,254 -1.7,429" stroke="#8b7863" stroke-width="0.9" fill="none" opacity="0.5"/><path d="M-5.3,22 Q-4.9,254 -0.4,448" stroke="#ccbcaa" stroke-width="1.1" fill="none" opacity="0.55"/><path d="M-3.2,22 Q-2.6,254 0.9,445" stroke="#8b7863" stroke-width="0.9" fill="none" opacity="0.5"/><path d="M-1.1,22 Q-0.3,254 2.1,429" stroke="#8b7863" stroke-width="0.9" fill="none" opacity="0.5"/><path d="M1.1,22 Q2.0,254 3.4,455" stroke="#ccbcaa" stroke-width="1.1" fill="none" opacity="0.55"/><path d="M3.2,22 Q4.3,254 4.7,418" stroke="#8b7863" stroke-width="0.9" fill="none" opacity="0.5"/><path d="M5.3,22 Q6.5,254 5.9,419" stroke="#8b7863" stroke-width="0.9" fill="none" opacity="0.5"/><path d="M7.4,22 Q8.8,254 7.2,434" stroke="#ccbcaa" stroke-width="1.1" fill="none" opacity="0.55"/><path d="M9.5,22 Q11.1,254 8.5,429" stroke="#8b7863" stroke-width="0.9" fill="none" opacity="0.5"/><path d="M11.6,22 Q13.4,254 9.8,435" stroke="#8b7863" stroke-width="0.9" fill="none" opacity="0.5"/><path d="M13.8,22 Q15.7,254 11.0,456" stroke="#ccbcaa" stroke-width="1.1" fill="none" opacity="0.55"/><path d="M15.9,22 Q18.0,254 12.3,440" stroke="#8b7863" stroke-width="0.9" fill="none" opacity="0.5"/><path d="M18.0,22 Q20.3,254 13.6,415" stroke="#8b7863" stroke-width="0.9" fill="none" opacity="0.5"/><path d="M16.4,184 q-4,115 5,207" stroke="#c2ae98" stroke-width=".8" fill="none" opacity=".45"/><path d="M13.4,184 q-11,115 -4,207" stroke="#c2ae98" stroke-width=".8" fill="none" opacity=".45"/><path d="M-20,18 C-22,194 -18,360 -9.6,461 L-4.6,456 L0.4,463 L6.4,457 L11.4,462 L15.2,458 C20,360 22,194 20,18 Z" fill="url(#cyl)"/><rect x="-19" y="-6" width="38" height="28" rx="4" fill="url(#metal)" stroke="#8a9095" stroke-width="1"/><line x1="-15" y1="6" x2="15" y2="6" stroke="#9aa0a5" stroke-width="1"/><line x1="-15" y1="12" x2="15" y2="12" stroke="#9aa0a5" stroke-width="1"/></g><g transform="translate(260.5,209.3) rotate(13.53)"><path d="M-20,18 C-22,198 -17,368 -9.4,472 L-4.4,467 L0.6,474 L6.6,468 L11.6,473 L15.4,469 C21,368 22,198 20,18 Z" fill="url(#tg8)"/><path d="M-18.0,22 Q-18.5,260 -7.8,445" stroke="#c6c4c0" stroke-width="1.1" fill="none" opacity="0.55"/><path d="M-15.9,22 Q-16.3,260 -6.5,432" stroke="#84827d" stroke-width="0.9" fill="none" opacity="0.5"/><path d="M-13.8,22 Q-14.0,260 -5.3,458" stroke="#84827d" stroke-width="0.9" fill="none" opacity="0.5"/><path d="M-11.6,22 Q-11.7,260 -4.0,439" stroke="#c6c4c0" stroke-width="1.1" fill="none" opacity="0.55"/><path d="M-9.5,22 Q-9.4,260 -2.7,459" stroke="#84827d" stroke-width="0.9" fill="none" opacity="0.5"/><path d="M-7.4,22 Q-7.1,260 -1.4,466" stroke="#84827d" stroke-width="0.9" fill="none" opacity="0.5"/><path d="M-5.3,22 Q-4.8,260 -0.2,442" stroke="#c6c4c0" stroke-width="1.1" fill="none" opacity="0.55"/><path d="M-3.2,22 Q-2.5,260 1.1,442" stroke="#84827d" stroke-width="0.9" fill="none" opacity="0.5"/><path d="M-1.1,22 Q-0.2,260 2.4,465" stroke="#84827d" stroke-width="0.9" fill="none" opacity="0.5"/><path d="M1.1,22 Q2.0,260 3.6,456" stroke="#c6c4c0" stroke-width="1.1" fill="none" opacity="0.55"/><path d="M3.2,22 Q4.3,260 4.9,432" stroke="#84827d" stroke-width="0.9" fill="none" opacity="0.5"/><path d="M5.3,22 Q6.6,260 6.2,430" stroke="#84827d" stroke-width="0.9" fill="none" opacity="0.5"/><path d="M7.4,22 Q8.9,260 7.4,431" stroke="#c6c4c0" stroke-width="1.1" fill="none" opacity="0.55"/><path d="M9.5,22 Q11.2,260 8.7,463" stroke="#84827d" stroke-width="0.9" fill="none" opacity="0.5"/><path d="M11.6,22 Q13.5,260 10.0,459" stroke="#84827d" stroke-width="0.9" fill="none" opacity="0.5"/><path d="M13.8,22 Q15.8,260 11.3,431" stroke="#c6c4c0" stroke-width="1.1" fill="none" opacity="0.55"/><path d="M15.9,22 Q18.1,260 12.5,460" stroke="#84827d" stroke-width="0.9" fill="none" opacity="0.5"/><path d="M18.0,22 Q20.3,260 13.8,466" stroke="#84827d" stroke-width="0.9" fill="none" opacity="0.5"/><path d="M6.3,189 q-4,118 2,212" stroke="#bbb8b3" stroke-width=".8" fill="none" opacity=".45"/><path d="M-14.8,189 q-14,118 17,212" stroke="#bbb8b3" stroke-width=".8" fill="none" opacity=".45"/><path d="M-20,18 C-22,198 -17,368 -9.4,472 L-4.4,467 L0.6,474 L6.6,468 L11.6,473 L15.4,469 C21,368 22,198 20,18 Z" fill="url(#cyl)"/><rect x="-19" y="-6" width="38" height="28" rx="4" fill="url(#metal)" stroke="#8a9095" stroke-width="1"/><line x1="-15" y1="6" x2="15" y2="6" stroke="#9aa0a5" stroke-width="1"/><line x1="-15" y1="12" x2="15" y2="12" stroke="#9aa0a5" stroke-width="1"/></g><g transform="translate(248.8,194.5) rotate(17.40)"><path d="M-20,18 C-22,197 -21,367 -17.2,470 L-12.2,465 L-7.2,472 L-1.2,466 L3.8,471 L7.6,467 C17,367 22,197 20,18 Z" fill="url(#tg9)"/><path d="M-18.0,22 Q-20.9,258 -15.6,455" stroke="#e7dcc4" stroke-width="1.1" fill="none" opacity="0.55"/><path d="M-15.9,22 Q-18.6,258 -14.3,429" stroke="#aa9d81" stroke-width="0.9" fill="none" opacity="0.5"/><path d="M-13.8,22 Q-16.3,258 -13.0,465" stroke="#aa9d81" stroke-width="0.9" fill="none" opacity="0.5"/><path d="M-11.6,22 Q-14.0,258 -11.8,431" stroke="#e7dcc4" stroke-width="1.1" fill="none" opacity="0.55"/><path d="M-9.5,22 Q-11.7,258 -10.5,460" stroke="#aa9d81" stroke-width="0.9" fill="none" opacity="0.5"/><path d="M-7.4,22 Q-9.4,258 -9.2,424" stroke="#aa9d81" stroke-width="0.9" fill="none" opacity="0.5"/><path d="M-5.3,22 Q-7.1,258 -7.9,432" stroke="#e7dcc4" stroke-width="1.1" fill="none" opacity="0.55"/><path d="M-3.2,22 Q-4.9,258 -6.7,444" stroke="#aa9d81" stroke-width="0.9" fill="none" opacity="0.5"/><path d="M-1.1,22 Q-2.6,258 -5.4,455" stroke="#aa9d81" stroke-width="0.9" fill="none" opacity="0.5"/><path d="M1.1,22 Q-0.3,258 -4.1,437" stroke="#e7dcc4" stroke-width="1.1" fill="none" opacity="0.55"/><path d="M3.2,22 Q2.0,258 -2.9,446" stroke="#aa9d81" stroke-width="0.9" fill="none" opacity="0.5"/><path d="M5.3,22 Q4.3,258 -1.6,458" stroke="#aa9d81" stroke-width="0.9" fill="none" opacity="0.5"/><path d="M7.4,22 Q6.6,258 -0.3,426" stroke="#e7dcc4" stroke-width="1.1" fill="none" opacity="0.55"/><path d="M9.5,22 Q8.9,258 1.0,454" stroke="#aa9d81" stroke-width="0.9" fill="none" opacity="0.5"/><path d="M11.6,22 Q11.1,258 2.2,461" stroke="#aa9d81" stroke-width="0.9" fill="none" opacity="0.5"/><path d="M13.8,22 Q13.4,258 3.5,451" stroke="#e7dcc4" stroke-width="1.1" fill="none" opacity="0.55"/><path d="M15.9,22 Q15.7,258 4.8,457" stroke="#aa9d81" stroke-width="0.9" fill="none" opacity="0.5"/><path d="M18.0,22 Q18.0,258 6.0,445" stroke="#aa9d81" stroke-width="0.9" fill="none" opacity="0.5"/><path d="M13.1,188 q11,118 -13,212" stroke="#e2d4b7" stroke-width=".8" fill="none" opacity=".45"/><path d="M-13.9,188 q0,118 13,212" stroke="#e2d4b7" stroke-width=".8" fill="none" opacity=".45"/><path d="M-20,18 C-22,197 -21,367 -17.2,470 L-12.2,465 L-7.2,472 L-1.2,466 L3.8,471 L7.6,467 C17,367 22,197 20,18 Z" fill="url(#cyl)"/><rect x="-19" y="-6" width="38" height="28" rx="4" fill="url(#metal)" stroke="#8a9095" stroke-width="1"/><line x1="-15" y1="6" x2="15" y2="6" stroke="#9aa0a5" stroke-width="1"/><line x1="-15" y1="12" x2="15" y2="12" stroke="#9aa0a5" stroke-width="1"/></g><g transform="translate(310.6,233.5) rotate(1.93)"><path d="M-20,18 C-22,207 -21,385 -17.1,494 L-12.1,489 L-7.1,496 L-1.1,490 L3.9,495 L7.7,491 C17,385 22,207 20,18 Z" fill="url(#tg5)"/><path d="M-18.0,22 Q-20.8,272 -15.5,471" stroke="#9d6f6b" stroke-width="1.1" fill="none" opacity="0.55"/><path d="M-15.9,22 Q-18.6,272 -14.2,449" stroke="#541d18" stroke-width="0.9" fill="none" opacity="0.5"/><path d="M-13.8,22 Q-16.3,272 -12.9,470" stroke="#541d18" stroke-width="0.9" fill="none" opacity="0.5"/><path d="M-11.6,22 Q-14.0,272 -11.7,468" stroke="#9d6f6b" stroke-width="1.1" fill="none" opacity="0.55"/><path d="M-9.5,22 Q-11.7,272 -10.4,487" stroke="#541d18" stroke-width="0.9" fill="none" opacity="0.5"/><path d="M-7.4,22 Q-9.4,272 -9.1,472" stroke="#541d18" stroke-width="0.9" fill="none" opacity="0.5"/><path d="M-5.3,22 Q-7.1,272 -7.9,448" stroke="#9d6f6b" stroke-width="1.1" fill="none" opacity="0.55"/><path d="M-3.2,22 Q-4.8,272 -6.6,454" stroke="#541d18" stroke-width="0.9" fill="none" opacity="0.5"/><path d="M-1.1,22 Q-2.5,272 -5.3,461" stroke="#541d18" stroke-width="0.9" fill="none" opacity="0.5"/><path d="M1.1,22 Q-0.3,272 -4.0,473" stroke="#9d6f6b" stroke-width="1.1" fill="none" opacity="0.55"/><path d="M3.2,22 Q2.0,272 -2.8,487" stroke="#541d18" stroke-width="0.9" fill="none" opacity="0.5"/><path d="M5.3,22 Q4.3,272 -1.5,471" stroke="#541d18" stroke-width="0.9" fill="none" opacity="0.5"/><path d="M7.4,22 Q6.6,272 -0.2,466" stroke="#9d6f6b" stroke-width="1.1" fill="none" opacity="0.55"/><path d="M9.5,22 Q8.9,272 1.0,450" stroke="#541d18" stroke-width="0.9" fill="none" opacity="0.5"/><path d="M11.6,22 Q11.2,272 2.3,466" stroke="#541d18" stroke-width="0.9" fill="none" opacity="0.5"/><path d="M13.8,22 Q13.5,272 3.6,488" stroke="#9d6f6b" stroke-width="1.1" fill="none" opacity="0.55"/><path d="M15.9,22 Q15.7,272 4.8,466" stroke="#541d18" stroke-width="0.9" fill="none" opacity="0.5"/><path d="M18.0,22 Q18.0,272 6.1,458" stroke="#541d18" stroke-width="0.9" fill="none" opacity="0.5"/><path d="M-14.2,198 q7,124 9,222" stroke="#89514c" stroke-width=".8" fill="none" opacity=".45"/><path d="M-0.9,198 q5,124 1,222" stroke="#89514c" stroke-width=".8" fill="none" opacity=".45"/><path d="M-20,18 C-22,207 -21,385 -17.1,494 L-12.1,489 L-7.1,496 L-1.1,490 L3.9,495 L7.7,491 C17,385 22,207 20,18 Z" fill="url(#cyl)"/><rect x="-19" y="-6" width="38" height="28" rx="4" fill="url(#metal)" stroke="#8a9095" stroke-width="1"/><line x1="-15" y1="6" x2="15" y2="6" stroke="#9aa0a5" stroke-width="1"/><line x1="-15" y1="12" x2="15" y2="12" stroke="#9aa0a5" stroke-width="1"/></g>
+<path d="M241.1,178.7 A84,84 0 0 0 398.9,178.7" fill="none" stroke="url(#ringg)" stroke-width="9" stroke-linecap="round"/>
+<path d="M241.1,178.7 A84,84 0 0 0 398.9,178.7" fill="none" stroke="#fff" stroke-width="2" opacity=".55" transform="translate(-1 -2)"/>
+<text x="541" y="684" text-anchor="middle" font-family="IBM Plex Mono" font-size="21" fill="#3d4247">1N</text><text x="498" y="715" text-anchor="middle" font-family="IBM Plex Mono" font-size="21" fill="#3d4247">3N</text><text x="448" y="719" text-anchor="middle" font-family="IBM Plex Mono" font-size="21" fill="#3d4247">5A</text><text x="400" y="757" text-anchor="middle" font-family="IBM Plex Mono" font-size="21" fill="#3d4247">6M</text><text x="346" y="742" text-anchor="middle" font-family="IBM Plex Mono" font-size="21" fill="#3d4247">7C</text><g transform="translate(293,775)"><rect x="-38" y="-24" width="76" height="40" rx="6" fill="#F6F5F1" stroke="#7B2A23" stroke-width="2"/><text x="0" y="4" text-anchor="middle" font-family="IBM Plex Mono" font-size="22" font-weight="600" fill="#7B2A23">5.6</text></g><text x="242" y="735" text-anchor="middle" font-family="IBM Plex Mono" font-size="21" fill="#3d4247">7B</text><text x="191" y="727" text-anchor="middle" font-family="IBM Plex Mono" font-size="21" fill="#3d4247">8MT</text><text x="141" y="719" text-anchor="middle" font-family="IBM Plex Mono" font-size="21" fill="#3d4247">9A</text><text x="96" y="693" text-anchor="middle" font-family="IBM Plex Mono" font-size="21" fill="#3d4247">10</text>
+</svg>
+  </div>
+  <div class="wrap hero-in">
+   <div class="hero-txt">
+    <h1>지난번 그 색을,<br>배합 카드대로<br>다시 맞춥니다</h1>
+    <p class="lead">커트·펌 없이 염색만 하는 1:1 미용실입니다. 약제와 산화제 농도, 바른 양과 시간을 고객마다 카드 한 장에 적어 두고, 뿌리가 자라면 그 카드대로 자란 만큼만 같은 색으로 채웁니다.</p>
+    <div class="acts">
+     <a class="btn btn-mh" href="#book">염색 예약하기 <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+     <a class="tlink" href="#price">가격표 보기 →</a>
+    </div>
+   </div>
+   <p class="fig-note">상담 때는 실제 모발 스와치 40가지를 손에 들고 고릅니다</p>
+  </div>
+ </div>
+
+ <section id="price">
+  <div class="wrap">
+   <div class="sh reveal">
+    <div><span class="no mono">01</span><h2>시술과 가격</h2></div>
+    <p>가격은 기장과 모발 양으로만 달라지고, 상담 후 시작 전에 최종 금액을 먼저 말씀드립니다. 약제를 바꾸거나 단계를 더해도 미리 동의를 받은 뒤에만 진행합니다.</p>
+   </div>
+   <div class="price">
+    <div class="feat reveal">
+     <p class="t">찾는 분이 가장 많은 시술</p>
+     <h3>뿌리 염색</h3>
+     <p class="pr mono">55,000<small>원부터</small></p>
+     <ul>
+      <li><span>자란 길이 2cm 이내</span><span class="mono">55,000원</span></li>
+      <li><span>2cm 넘게 자랐을 때</span><span class="mono">65,000원</span></li>
+      <li><span>새치 커버 배합</span><span class="mono">+5,000원</span></li>
+      <li><span>소요 시간</span><span>약 90분</span></li>
+     </ul>
+    </div>
+    <ul class="plist reveal">
+     <li><b>전체 염색 · 어깨 위</b><span class="v mono">85,000원</span><p>어깨 아래 기장은 +20,000원, 허리 기장은 상담 후 안내</p></li>
+     <li><b>탈색 1회 + 톤다운</b><span class="v mono">160,000원</span><p>애쉬·베이지 계열로 갈 때. 탈색 2회가 필요하면 상담에서 먼저 말씀드립니다</p></li>
+     <li><b>얼굴 주변 하이라이트</b><span class="v mono">120,000원</span><p>호일 12장 기준, 앞머리와 귀 옆 가닥만</p></li>
+     <li><b>셀프 염색 후 색 정리</b><span class="v mono">110,000원~</span><p>얼룩이나 층이 진 곳을 한 색으로 고르게</p></li>
+     <li><b>두피 보호제 추가</b><span class="v mono">10,000원</span><p>두피가 쉽게 따가운 분께 시술 전에 발라 드립니다</p></li>
+     <li><b>색 상담만</b><span class="v mono">0원</span><p>15분, 스와치 비교와 견적만 받고 가셔도 됩니다</p></li>
+    </ul>
+   </div>
+  </div>
+ </section>
+
+ <section id="root">
+  <div class="wrap">
+   <div class="sh reveal">
+    <div><span class="no mono">02</span><h2>머리는 한 달에<br>약 1cm 자랍니다</h2></div>
+    <p>뿌리 염색 주기는 자란 길이로 정합니다. 새치가 많을수록 짧은 길이에도 눈에 띄고, 밝게 탈색한 머리는 어두운 뿌리와의 차이가 크게 보입니다.</p>
+   </div>
+   <div class="root">
+    <figure class="rootfig reveal">
+     <div class="rg" role="img" aria-label="두피에서 자라 나온 머리카락 한 가닥을 시술 당일, 4주 뒤, 8주 뒤, 12주 뒤로 나란히 그린 그림. 한 달에 약 1센티미터씩 염색되지 않은 회색 뿌리 구간이 늘어납니다."><div class="rgrow rhead"><span class="rl"></span><span class="scalp">두피</span></div><div class="rgrow"><span class="rl">시술 당일</span><div class="rbar"><i style="width:0%"></i></div></div><div class="rgrow"><span class="rl">4주 뒤</span><div class="rbar"><i style="width:20%"></i></div></div><div class="rgrow"><span class="rl">8주 뒤</span><div class="rbar"><i style="width:40%"></i></div></div><div class="rgrow"><span class="rl">12주 뒤</span><div class="rbar"><i style="width:60%"></i></div></div><div class="rgrow"><span class="rl"></span><div class="rticks mono"><span style="left:0%">0</span><span style="left:20%">1cm</span><span style="left:40%">2cm</span><span style="left:60%">3cm</span><span style="left:80%">4cm</span><span style="left:100%">5cm</span></div></div></div>
+     <figcaption class="legend"><span><i></i>새로 자란 뿌리</span><span><i class="c"></i>염색한 부분</span></figcaption>
+    </figure>
+    <ul class="cycle reveal">
+     <li><p class="w mono">4–5<small>주마다</small></p><p>새치 커버. 흰 뿌리가 1cm만 보여도 가르마에서 먼저 보입니다</p></li>
+     <li><p class="w mono">6–8<small>주마다</small></p><p>자연 갈색 계열 뿌리 염색. 원래 머리색과 차이가 적을 때</p></li>
+     <li><p class="w mono">8–10<small>주마다</small></p><p>탈색 후 톤다운. 뿌리만 다시 밝혀 경계가 생기지 않게</p></li>
+    </ul>
+   </div>
+  </div>
+ </section>
+
+ <section id="level">
+  <div class="wrap">
+   <div class="sh reveal">
+    <div><span class="no mono">03</span><h2>밝기는 1에서 10까지<br>숫자로 말씀드립니다</h2></div>
+    <p>“조금 밝게” 대신 숫자로 정합니다. 지금 머리가 몇 단계인지 먼저 재고, 원하는 색까지 몇 단계를 올려야 하는지 함께 봅니다.</p>
+   </div>
+   <ul class="levels reveal" aria-label="모발 밝기 1단계 흑색부터 10단계 밝은 블론드까지">
+    <li style="--c:#17130f"><span class="sw"></span><b>1</b></li><li style="--c:#241b15"><span class="sw"></span><b>2</b></li><li style="--c:#33251c"><span class="sw"></span><b>3</b></li><li style="--c:#433026"><span class="sw"></span><b>4</b></li><li style="--c:#584032"><span class="sw"></span><b>5</b></li><li style="--c:#735441"><span class="sw"></span><b>6</b></li><li style="--c:#8f6c51"><span class="sw"></span><b>7</b></li><li style="--c:#ae8c6a"><span class="sw"></span><b>8</b></li><li style="--c:#cbb08b"><span class="sw"></span><b>9</b></li><li style="--c:#e3d2ae"><span class="sw"></span><b>10</b></li>
+   </ul>
+   <div class="lbands reveal">
+    <div class="lband lb1"><b>1–7 · 탈색 없이</b>염색약만으로 올리고 내릴 수 있는 범위</div>
+    <div class="lband lb2"><b>8–9 · 탈색 1회</b>밀크티, 애쉬 베이지</div>
+    <div class="lband lb3"><b>10</b>탈색 2회 이상</div>
+   </div>
+   <p class="lnote">한국인 자연모는 보통 2–4단계입니다. 이전에 어두운 색으로 염색한 머리는 같은 숫자라도 밝아지는 속도가 느려 상담에서 끝부분을 먼저 확인합니다.</p>
+  </div>
+ </section>
+
+ <section id="card" class="cardsec">
+  <div class="wrap cardgrid">
+   <div class="rcard reveal" aria-label="배합 카드 예시">
+    <div class="top"><b>배합 카드</b><span class="mono">No. 0412</span></div>
+    <dl>
+     <dt>날짜</dt><dd>2026.11.14</dd>
+     <dt>시술</dt><dd class="hand">뿌리 염색 · 새치 커버</dd>
+     <dt>색</dt><dd><span class="chip"></span>5.6 마호가니</dd>
+     <dt>배합</dt><dd>5/6 30g + 5/0 10g</dd>
+     <dt>산화제</dt><dd>6% · 60g (1:1.5)</dd>
+     <dt>방치</dt><dd>35분 · 열 없음</dd>
+     <dt>자란 길이</dt><dd>1.6cm</dd>
+     <dt>메모</dt><dd class="hand">가르마 왼쪽, 정수리 새치 많음</dd>
+    </dl>
+   </div>
+   <div class="cardtxt reveal">
+    <span class="no mono" style="font-size:14px;color:var(--mute);display:block;margin-bottom:12px">04</span>
+    <h2>저울로 달고,<br>카드에 남깁니다</h2>
+    <p>약제는 눈대중으로 짜지 않고 0.1g 단위 저울에 달아 섞습니다. 같은 사람이 같은 카드대로 바르니 다음 달에도 경계선 없이 이어집니다.</p>
+    <ul>
+     <li><span class="mono">g</span><span>약제와 산화제를 무게로 계량</span></li>
+     <li><span class="mono">%</span><span>뿌리와 끝에 산화제 농도를 나눠 사용</span></li>
+     <li><span class="mono">min</span><span>바른 순서대로 타이머를 따로 맞춤</span></li>
+    </ul>
+   </div>
+  </div>
+ </section>
+
+ <section id="process">
+  <div class="wrap">
+   <div class="sh reveal">
+    <div><span class="no mono">05</span><h2>처음 오시는 날의 순서</h2></div>
+    <p>첫 방문은 상담에 시간을 조금 더 씁니다. 예약하실 때 최근 6개월 안에 받은 시술을 알려 주시면 준비가 빨라집니다.</p>
+   </div>
+   <ol class="steps reveal">
+    <li><span class="n">01</span><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="14" cy="14" r="8"/><path d="M20 20l7 7"/></svg><h3>모발 상태 보기</h3><p>창가 자연광 아래에서 지금 밝기와 끝 손상, 이전 염색 흔적을 봅니다</p><p class="tm mono">10분</p></li>
+    <li><span class="n">02</span><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="8" r="4"/><path d="M12 11l-4 17M16 12v16M20 11l4 17"/></svg><h3>스와치로 고르기</h3><p>실제 모발 스와치 40가지를 얼굴 옆에 대 보며 색과 밝기를 정합니다</p><p class="tm mono">10분</p></li>
+    <li><span class="n">03</span><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 24h20M9 24l2-8h10l2 8M13 16V9h6v7"/></svg><h3>계량하고 바르기</h3><p>카드에 적은 배합을 저울에 달아 섞고, 뿌리부터 순서대로 바릅니다</p><p class="tm mono">60–120분</p></li>
+    <li><span class="n">04</span><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="7" y="5" width="18" height="22" rx="2"/><path d="M11 11h10M11 16h10M11 21h6"/></svg><h3>배합 카드 남기기</h3><p>사용한 약제와 시간을 카드에 적고, 다음 뿌리 염색 날짜를 함께 정합니다</p><p class="tm mono">5분</p></li>
+   </ol>
+  </div>
+ </section>
+
+ <section id="designer">
+  <div class="wrap">
+   <div class="sh reveal">
+    <div><span class="no mono">06</span><h2>두 사람이<br>처음부터 끝까지</h2></div>
+    <p>샴푸와 바르기를 다른 사람에게 넘기지 않습니다. 예약하실 때 디자이너를 고르시면 다음 방문도 같은 사람이 맡습니다.</p>
+   </div>
+   <div class="ds">
+    <article class="dcard reveal">
+     <svg viewBox="0 0 112 150" aria-hidden="true"><circle cx="56" cy="30" r="20" fill="none" stroke="#1E2124" stroke-width="4"/><path d="M40 44 C36 80 38 110 34 146" stroke="#ECE7DF" stroke-width="14" stroke-linecap="round"/><path d="M56 50 C56 90 58 118 56 150" stroke="#A9A6A0" stroke-width="14" stroke-linecap="round"/><path d="M72 44 C76 80 74 110 78 146" stroke="#3B2B21" stroke-width="14" stroke-linecap="round"/></svg>
+     <div>
+      <p class="role">원장 · 새치 커버</p>
+      <h3>윤하진</h3>
+      <p>흰머리가 섞인 머리를 어둡지 않게 덮는 배합을 주로 맡습니다. 새치 비율을 가르마·정수리·옆머리로 나눠 따로 적어 둡니다.</p>
+      <dl><dt>맡는 시술</dt><dd>뿌리 염색, 새치 커버, 전체 염색</dd><dt>쉬는 날</dt><dd>일·월요일</dd></dl>
+     </div>
+    </article>
+    <article class="dcard reveal">
+     <svg viewBox="0 0 112 150" aria-hidden="true"><circle cx="56" cy="30" r="20" fill="none" stroke="#1E2124" stroke-width="4"/><path d="M40 44 C36 80 38 110 34 146" stroke="#DBCAA6" stroke-width="14" stroke-linecap="round"/><path d="M56 50 C56 90 58 118 56 150" stroke="#B39A7F" stroke-width="14" stroke-linecap="round"/><path d="M72 44 C76 80 74 110 78 146" stroke="#9B5A30" stroke-width="14" stroke-linecap="round"/></svg>
+     <div>
+      <p class="role">디자이너 · 탈색과 톤다운</p>
+      <h3>서도윤</h3>
+      <p>밝은 색으로 가는 시술을 맡습니다. 탈색 전에 끝부분 한 가닥으로 먼저 테스트하고, 원하는 밝기까지 몇 회가 필요한지 말씀드립니다.</p>
+      <dl><dt>맡는 시술</dt><dd>탈색, 톤다운, 하이라이트</dd><dt>쉬는 날</dt><dd>월·화요일</dd></dl>
+     </div>
+    </article>
+   </div>
+  </div>
+ </section>
+
+ <section id="book">
+  <div class="wrap book">
+   <aside class="reveal">
+    <span class="no mono" style="font-size:14px;color:var(--mute);display:block;margin-bottom:12px">07</span>
+    <h2>예약 요청</h2>
+    <p>요청을 보내 주시면 영업시간 안에 문자로 시간을 확정해 드립니다. 확정 전에는 예약금이 없습니다.</p>
+    <ul>
+     <li>처음 염색하시거나 두피가 예민하시면 귀 뒤에 약제를 조금 발라 보는 테스트를 하고 이틀 뒤 시술합니다</li>
+     <li>예약 변경은 전날 18시까지 문자로 알려 주세요</li>
+     <li>문자 000-0000-0000 · 카카오톡 ID: example</li>
+    </ul>
+   </aside>
+   <form id="bf" class="reveal" novalidate>
+    <fieldset>
+     <legend>원하는 시술</legend>
+     <div class="opts">
+      <label><input type="radio" name="svc" value="뿌리 염색" checked><span>뿌리 염색<small>55,000~</small></span></label>
+      <label><input type="radio" name="svc" value="새치 커버"><span>새치 커버<small>60,000~</small></span></label>
+      <label><input type="radio" name="svc" value="전체 염색"><span>전체 염색<small>85,000~</small></span></label>
+      <label><input type="radio" name="svc" value="탈색 + 톤다운"><span>탈색 + 톤다운<small>160,000~</small></span></label>
+      <label><input type="radio" name="svc" value="하이라이트"><span>하이라이트<small>120,000~</small></span></label>
+      <label><input type="radio" name="svc" value="색 상담만"><span>색 상담만<small>0원 · 15분</small></span></label>
+     </div>
+    </fieldset>
+    <div class="row2">
+     <div><label class="lb" for="d">희망 날짜</label><input id="d" type="date" required></div>
+     <div><label class="lb" for="t">희망 시간</label><select id="t"><option>10:00</option><option>11:30</option><option>13:30</option><option>15:00</option><option>16:30</option></select></div>
+    </div>
+    <div class="row2">
+     <div><label class="lb" for="n">이름</label><input id="n" type="text" autocomplete="name" placeholder="홍길동" required></div>
+     <div><label class="lb" for="p">연락처</label><input id="p" type="tel" autocomplete="tel" placeholder="000-0000-0000" required></div>
+    </div>
+    <fieldset>
+     <legend>최근 6개월 안에 받은 시술</legend>
+     <div class="checks">
+      <label><input type="checkbox" name="h" value="탈색">탈색</label>
+      <label><input type="checkbox" name="h" value="펌·매직">펌·매직</label>
+      <label><input type="checkbox" name="h" value="셀프 염색">셀프 염색</label>
+      <label><input type="checkbox" name="h" value="없음">없음</label>
+     </div>
+    </fieldset>
+    <div class="fsub">
+     <button class="btn btn-mh" type="submit">예약 요청 보내기</button>
+     <p>디자이너는 시술 종류에 맞춰 배정됩니다</p>
+    </div>
+    <p class="done" id="done" role="status" aria-live="polite"></p>
+   </form>
+  </div>
+ </section>
+
+ <section id="visit">
+  <div class="wrap">
+   <div class="sh reveal">
+    <div><span class="no mono">08</span><h2>오시는 길과 시간</h2></div>
+    <p>역 2번 출구에서 걸어서 4분, 두 번째 골목 오른쪽 세 번째 건물 2층입니다. 창이 넓은 쪽 자리에서 색을 봅니다.</p>
+   </div>
+   <div class="visit">
+    <div class="reveal"><svg class="map" viewBox="0 0 560 360" role="img" aria-label="역 2번 출구에서 큰길을 따라 걸어 두 번째 골목으로 들어가면 오른쪽 세 번째 건물 2층에 가게가 있는 약도">
+<rect width="560" height="360" fill="#E3E5E4"/>
+<g fill="#F4F3EF"><rect x="0" y="150" width="560" height="44"/><rect x="250" y="0" width="34" height="360"/><rect x="400" y="194" width="26" height="166"/><rect x="60" y="0" width="22" height="150"/></g>
+<g fill="#D3D6D6"><rect x="296" y="210" width="92" height="56" rx="4"/><rect x="296" y="278" width="92" height="64" rx="4"/><rect x="440" y="210" width="100" height="132" rx="4"/><rect x="96" y="16" width="140" height="120" rx="4"/><rect x="296" y="16" width="244" height="120" rx="4"/><rect x="16" y="210" width="220" height="132" rx="4"/></g>
+<rect x="424" y="206" width="128" height="66" rx="4" fill="#1E2124"/>
+<text x="488" y="248" text-anchor="middle" font-family="IBM Plex Sans KR" font-size="24" font-weight="600" fill="#F4F3EF">물듦 2층</text>
+<circle cx="267" cy="172" r="19" fill="#F4F3EF" stroke="#1E2124" stroke-width="3"/><text x="267" y="180" text-anchor="middle" font-family="IBM Plex Mono" font-size="22" font-weight="600" fill="#1E2124">2</text>
+<path d="M286,172 H413 V214" fill="none" stroke="#1E2124" stroke-width="3" stroke-dasharray="2 8" stroke-linecap="round"/>
+<text x="140" y="178" text-anchor="middle" font-family="IBM Plex Sans KR" font-size="22" fill="#4a5056">큰길</text>
+<rect x="192" y="106" width="150" height="40" rx="4" fill="#F4F3EF"/><text x="267" y="134" text-anchor="middle" font-family="IBM Plex Sans KR" font-size="22" fill="#1E2124">역 2번 출구</text>
+<text x="160" y="80" text-anchor="middle" font-family="IBM Plex Sans KR" font-size="20" fill="#5a6066">공영주차장</text>
+</svg></div>
+    <div class="reveal">
+     <table class="hours">
+      <tr><th>화–금</th><td>10:00 – 19:00</td></tr>
+      <tr><th>토</th><td>10:00 – 18:00</td></tr>
+      <tr><th>마지막 접수</th><td>탈색 15:00 · 그 외 17:00</td></tr>
+      <tr class="off"><th>일·월</th><td>쉽니다</td></tr>
+     </table>
+     <div class="addr">
+      <p>서울시 ○○구 ○○로 00, 2층</p>
+      <p>문자 <span class="mono">000-0000-0000</span> · 카카오톡 ID: example</p>
+      <p>건물 주차 없음, 길 건너 공영주차장 이용</p>
+     </div>
+    </div>
+   </div>
+  </div>
+ </section>
+</main>
+
+<footer>
+ <div class="wrap">
+  <div><b>물듦 컬러살롱</b><p style="margin-top:8px">뿌리 염색 · 새치 커버 · 탈색 톤다운</p></div>
+  <div><p>서울시 ○○구 ○○로 00, 2층 · 000-0000-0000</p><p style="margin-top:8px">사업자 정보 000-00-00000</p></div>
+ </div>
+</footer>
+
+<script>
+(function(){
+ var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12}):null;
+ document.querySelectorAll('.reveal').forEach(function(el){io?io.observe(el):el.classList.add('in')});
+ var d=document.getElementById('d');var t=new Date();t.setDate(t.getDate()+3);d.value=t.toISOString().slice(0,10);
+ document.getElementById('bf').addEventListener('submit',function(ev){ev.preventDefault();
+  var n=document.getElementById('n'),p=document.getElementById('p'),o=document.getElementById('done');
+  if(!n.value.trim()||!p.value.trim()){o.textContent='이름과 연락처를 적어 주세요.';o.classList.add('on');(n.value.trim()?p:n).focus();return}
+  var s=document.querySelector('input[name=svc]:checked').value;
+  o.textContent=n.value.trim()+' 님, '+d.value.replace(/-/g,'.')+' '+document.getElementById('t').value+' '+s+' 요청을 받았습니다. 영업시간 안에 문자로 확정해 드립니다.';o.classList.add('on');
+ });
+})();
+</script>
+</body>
+</html>

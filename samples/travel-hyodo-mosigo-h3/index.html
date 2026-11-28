@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>모시고 여행사 · 부모님 걸음에 맞춘 열두 명 국내 여행</title>
+<meta name="description" content="60~80대 부모님과 자녀가 함께 가는 12명 소규모 국내 여행. 하루 걷는 거리, 쉬는 간격, 계단 수까지 미리 알려 드립니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Nanum+Pen+Script&display=swap" rel="stylesheet">
+<style>
+:root{
+ --paper:#F4EFE3;--paper2:#FBF8F1;--line:#D8CFBE;--ink:#1E2A3A;--ink2:#46505F;--mute:#5B6472;
+ --teal:#2C6662;--teal-d:#1F4C49;--teal-l:#DCE7E3;--red:#B3303A;--red-d:#952631;--sand:#E9E1CF;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--paper);scroll-behavior:smooth}
+body{font-family:'Noto Sans KR',sans-serif;font-size:18px;line-height:1.7;color:var(--ink);background:var(--paper);word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit}
+img,svg{display:block}
+.in{max-width:1200px;margin:0 auto;padding:0 40px}
+.pen{font-family:'Nanum Pen Script',cursive;font-weight:400}
+.num{font-variant-numeric:tabular-nums}
+h1,h2,h3{font-weight:700;line-height:1.3;letter-spacing:-.5px}
+h2{font-size:clamp(32px,3.6vw,44px)}
+.eyebrow{font-size:16px;font-weight:500;color:var(--teal);margin-bottom:12px;display:flex;align-items:center;gap:12px}
+.eyebrow:before{content:"";width:24px;height:2px;background:var(--teal)}
+.sec{padding:96px 0}
+.sec-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:end;margin-bottom:48px}
+.sec-head p{color:var(--ink2)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:56px;padding:0 28px;border-radius:12px;font-size:18px;font-weight:700;text-decoration:none;border:2px solid transparent;cursor:pointer;font-family:inherit;transition:background-color .2s,border-color .2s,color .2s}
+.btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.btn-main{background:#2A5F55;color:#F7F4EC}
+.btn-main:hover{background:#1F4A42}
+.btn-sub{background:transparent;border-color:var(--ink);color:var(--ink)}
+.btn-sub:hover{background:var(--ink);color:var(--paper2)}
+
+/* header */
+.top{position:sticky;top:0;z-index:20;background:rgba(244,239,227,.96);border-bottom:1px solid var(--line)}
+.top .in{display:flex;align-items:center;justify-content:space-between;gap:24px;height:80px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+.logo svg{width:40px;height:40px}
+.logo b{font-size:22px;font-weight:700;letter-spacing:-.5px;display:block;line-height:1.2}
+.logo small{font-size:13px;color:var(--mute);display:block;line-height:1.3}
+.nav{display:flex;align-items:center;gap:32px}
+.nav a{font-size:17px;font-weight:500;text-decoration:none;padding:8px 0;border-bottom:2px solid transparent;transition:border-color .2s}
+.nav a:hover{border-color:var(--ink)}
+.tel{display:flex;align-items:center;gap:8px;font-size:18px;font-weight:700;text-decoration:none;padding:8px 16px;border:2px solid var(--ink);border-radius:10px;min-height:48px}
+.tel .tl{display:none}
+.logo b{white-space:nowrap}
+.tel svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* hero */
+.hero{padding:56px 0 0}
+.hero .in{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:56px;align-items:center}
+.hero-art{position:relative;border-radius:24px;overflow:hidden;background:#EDE6D6;aspect-ratio:800/640;box-shadow:0 1px 0 rgba(30,42,58,.08)}
+.hero-art svg{width:100%;height:100%}
+.hero-note{position:absolute;left:24px;bottom:24px;background:var(--paper2);border:1px solid var(--line);border-radius:12px;padding:12px 16px;max-width:260px;transform:rotate(-2deg)}
+.hero-note .pen{font-size:26px;line-height:1.15;color:var(--ink)}
+.hero h1{font-size:clamp(38px,4.4vw,58px);line-height:1.25;letter-spacing:-1.5px}
+.hero h1 em{font-style:normal;color:var(--teal)}
+.hero .lead{font-size:19px;color:var(--ink2);margin-top:24px}
+.hero .acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.hero-facts{list-style:none;display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:28px;font-size:17px;color:var(--ink2)}
+.hero-facts li{display:flex;align-items:center;gap:8px}
+.hero-facts li:before{content:"";flex:none;width:8px;height:8px;border-radius:2px;background:var(--teal)}
+.hero-facts b{font-weight:700;color:var(--ink)}
+
+/* ways */
+.ways{background:var(--paper2);border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:96px}
+.ways-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:2px solid var(--ink)}
+.way{padding:32px 24px 8px 0}
+.way+.way{padding-left:24px;border-left:1px solid var(--line)}
+.way .big{font-size:56px;font-weight:700;line-height:1;letter-spacing:-2px;display:flex;align-items:baseline;gap:4px}
+.way .big span{font-size:22px;font-weight:500;letter-spacing:0}
+.way .big.key{color:var(--red)}
+.way h3{font-size:21px;margin-top:20px}
+.way p{font-size:17px;color:var(--ink2);margin-top:8px}
+.way svg{width:32px;height:32px;fill:none;stroke:var(--teal);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;margin-bottom:20px}
+
+/* trips */
+.trips{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px}
+.trip{background:var(--paper2);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
+.trip-art{aspect-ratio:9/8;background:var(--sand)}
+.trip-art svg{width:100%;height:100%}
+.trip-body{padding:28px 28px 32px;display:flex;flex-direction:column;gap:16px;flex:1}
+.trip-meta{font-size:15px;color:var(--mute);display:flex;flex-wrap:wrap;gap:4px 16px}
+.trip h3{font-size:28px}
+.trip p{font-size:17px;color:var(--ink2)}
+.walk{display:grid;grid-template-columns:auto 1fr;gap:8px 16px;align-items:center;font-size:16px;padding:16px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.walk dt{color:var(--mute)}
+.walk dd{font-weight:500;display:flex;align-items:center;gap:12px}
+.steps{display:inline-flex;gap:4px}
+.steps i{width:28px;height:8px;border-radius:2px;background:var(--line)}
+.steps i.on{background:var(--teal)}
+.price{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:auto}
+.price b{font-size:32px;font-weight:700;letter-spacing:-1px}
+.price small{font-size:15px;color:var(--mute)}
+.price a{font-size:17px;font-weight:700;text-decoration:none;border-bottom:2px solid var(--ink);padding:8px 0}
+.trip-side{display:flex;flex-direction:column;gap:24px}
+.trip-side .trip-art{aspect-ratio:21/8}
+.trip-side .trip-body{padding:24px}
+.trip-side h3{font-size:24px}
+
+/* timetable */
+.tt{background:var(--teal-d);color:#EEF2EC}
+.tt .eyebrow{color:#A9CBC3}
+.tt .eyebrow:before{background:#A9CBC3}
+.tt .sec-head p{color:#CBD8D2}
+.tt-board{background:#F7F2E6;color:var(--ink);border-radius:20px;padding:40px 48px;position:relative}
+.tt-board:before{content:"";position:absolute;left:50%;top:-12px;width:96px;height:24px;margin-left:-48px;background:rgba(214,203,180,.85);border-radius:2px;transform:rotate(-1.5deg)}
+.tt-title{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px 24px;padding-bottom:20px;border-bottom:2px solid var(--ink)}
+.tt-title h3{font-size:26px}
+.tt-title .pen{font-size:28px;color:var(--teal)}
+.tt-head,.tt-row{display:grid;grid-template-columns:120px minmax(0,1fr) 120px 96px;gap:24px;align-items:baseline}
+.tt-head{font-size:14px;color:var(--mute);padding:16px 0 8px;border-bottom:1px solid var(--line)}
+.tt-row{padding:20px 0;border-bottom:1px dashed #CFC4AE}
+.tt-row:last-child{border-bottom:0}
+.tt-row time{font-size:34px;font-weight:700;letter-spacing:-1px;line-height:1.1}
+.tt-row h4{font-size:21px;font-weight:700;line-height:1.4}
+.tt-row p{font-size:16px;color:var(--ink2);margin-top:4px}
+.tt-row .pen{display:block;font-size:24px;line-height:1.2;color:var(--teal);margin-top:4px}
+.tt-row .m{font-size:18px;font-weight:500}
+.tt-row .s{font-size:18px;font-weight:500}
+.tt-row.rest{background:rgba(44,102,98,.07);margin:0 -24px;padding-left:24px;padding-right:24px;border-radius:8px}
+.tt-sum{display:flex;flex-wrap:wrap;gap:8px 40px;margin-top:24px;padding-top:20px;border-top:2px solid var(--ink);font-size:17px}
+.tt-sum b{font-weight:700}
+
+/* guides */
+.guides{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+.guide{display:grid;grid-template-columns:96px minmax(0,1fr);gap:24px;padding:32px;background:var(--paper2);border:1px solid var(--line);border-radius:20px}
+.mono{width:96px;height:96px;border-radius:50%;background:var(--teal-l);display:flex;align-items:center;justify-content:center;font-size:36px;font-weight:700;color:var(--teal-d)}
+.guide h3{font-size:24px}
+.guide .role{font-size:15px;color:var(--mute);margin-top:4px}
+.guide p{font-size:17px;color:var(--ink2);margin-top:12px}
+.guide ul{list-style:none;margin-top:16px;display:flex;flex-direction:column;gap:8px}
+.guide li{font-size:16px;padding-left:20px;position:relative}
+.guide li:before{content:"";position:absolute;left:0;top:11px;width:8px;height:8px;border-radius:2px;background:var(--teal)}
+
+/* checklist */
+.pack{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:56px;align-items:start}
+.pack-intro p{color:var(--ink2);margin-top:16px}
+.pack-intro .pen{font-size:30px;line-height:1.2;color:var(--teal);margin-top:24px;display:block}
+.pack-card{background:#FFFDF8;border:1px solid var(--line);border-radius:20px;padding:12px 32px}
+.chk+.chk{border-top:1px solid #E4DCCB}
+.chk{display:flex;align-items:center;gap:20px;width:100%;min-height:64px;background:none;border:0;font:inherit;color:inherit;text-align:left;cursor:pointer;padding:0}
+.chk .box{flex:none;width:32px;height:32px;border:2px solid var(--ink);border-radius:6px;display:flex;align-items:center;justify-content:center;background:#FFFDF8;transition:background-color .2s}
+.chk .box svg{width:20px;height:20px;fill:none;stroke:#FFFDF8;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;opacity:0;transition:opacity .2s}
+.chk[aria-pressed="true"] .box{background:var(--teal);border-color:var(--teal)}
+.chk[aria-pressed="true"] .box svg{opacity:1}
+.chk[aria-pressed="true"] .t{text-decoration:line-through;text-decoration-color:rgba(30,42,58,.4);color:var(--mute)}
+.chk .t{font-size:19px;font-weight:500;flex:1}
+.chk .t small{font-size:15px;font-weight:400;color:var(--mute);margin-left:8px}
+.pack-count{font-size:16px;color:var(--mute);margin-top:16px}
+
+/* dates */
+.dates{width:100%;border-collapse:collapse;font-size:18px}
+.dates th{font-size:14px;font-weight:500;color:var(--mute);text-align:left;padding:12px 16px;border-bottom:2px solid var(--ink)}
+.dates td{padding:20px 16px;border-bottom:1px solid var(--line);vertical-align:middle}
+.dates td.d{font-size:22px;font-weight:700}
+.dates td.d small{display:block;font-size:14px;font-weight:400;color:var(--mute)}
+.seats{display:inline-flex;gap:4px;vertical-align:middle;margin-right:12px}
+.seats i{width:12px;height:16px;border-radius:3px 3px 2px 2px;background:var(--teal)}
+.seats i.f{background:var(--line)}
+.dates a{font-weight:700;text-decoration:none;border-bottom:2px solid var(--ink);padding:8px 0;white-space:nowrap}
+
+/* faq */
+.faq{max-width:880px}
+.faq details{border-bottom:1px solid var(--line)}
+.faq details:first-child{border-top:2px solid var(--ink)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:24px;padding:24px 0;font-size:21px;font-weight:700;min-height:72px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary svg{flex:none;width:24px;height:24px;fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round;transition:transform .2s}
+.faq details[open] summary svg{transform:rotate(45deg)}
+.faq details p{padding:0 48px 28px 0;color:var(--ink2)}
+
+/* form */
+.ask{background:var(--paper2);border-top:1px solid var(--line)}
+.ask .in{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:64px;align-items:start}
+.ask-info p{color:var(--ink2);margin-top:16px}
+.ask-tel{margin-top:32px;padding:24px;border:2px solid var(--ink);border-radius:16px}
+.ask-tel small{font-size:15px;color:var(--mute);display:block}
+.ask-tel b{font-size:34px;font-weight:700;letter-spacing:-1px;display:block;line-height:1.3;margin-top:4px}
+.ask-tel span{font-size:16px;color:var(--ink2);display:block;margin-top:4px}
+form{display:grid;grid-template-columns:1fr 1fr;gap:20px 24px}
+.f{display:flex;flex-direction:column;gap:8px}
+.f.full{grid-column:1/-1}
+.f label{font-size:17px;font-weight:700}
+.f input,.f select,.f textarea{font:inherit;font-size:18px;color:var(--ink);background:#FFFDF8;border:2px solid #BDB29D;border-radius:10px;padding:12px 16px;min-height:56px;width:100%}
+.f textarea{min-height:120px;resize:vertical}
+.f input:focus,.f select:focus,.f textarea:focus{outline:none;border-color:var(--teal)}
+.radios{display:flex;flex-wrap:wrap;gap:8px}
+.radios label{font-weight:500;display:flex;align-items:center;gap:8px;padding:0 16px;min-height:52px;border:2px solid #BDB29D;border-radius:10px;cursor:pointer;background:#FFFDF8}
+.radios input{width:20px;height:20px;min-height:0;accent-color:var(--teal)}
+.form-foot{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:16px 24px}
+.form-foot p{font-size:15px;color:var(--mute)}
+.done{grid-column:1/-1;display:none;padding:24px;border-radius:12px;background:var(--teal-l);color:var(--teal-d);font-size:18px}
+.done b{display:block;font-size:22px;margin-bottom:4px}
+form.sent .done{display:block}
+
+/* footer */
+footer{background:var(--ink);color:#C9D0D8;padding:56px 0 48px;font-size:16px}
+footer .in{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,1fr);gap:40px}
+footer b{color:#F4EFE3;font-size:20px;display:block;margin-bottom:8px}
+footer h4{color:#F4EFE3;font-size:16px;font-weight:700;margin-bottom:8px}
+footer p{line-height:1.8}
+.copy{grid-column:1/-1;border-top:1px solid rgba(201,208,216,.2);padding-top:24px;font-size:14px;color:#9AA4AF}
+
+.rv{opacity:0;transform:translateY(12px);transition:opacity .5s ease,transform .5s ease}
+.rv.on{opacity:1;transform:none}
+
+@media(max-width:1080px){
+ .nav{display:none}
+ .hero .in{grid-template-columns:1fr;gap:40px}
+ .hero-art{order:2}
+ .ways-grid{grid-template-columns:1fr 1fr}
+ .way:nth-child(3){padding-left:0;border-left:0}
+ .way:nth-child(n+3){border-top:1px solid var(--line);margin-top:24px}
+ .trips{grid-template-columns:1fr}
+ .pack,.ask .in{grid-template-columns:1fr;gap:40px}
+ .guides{grid-template-columns:1fr}
+}
+@media(max-width:720px){
+ body{font-size:17px}
+ .in{padding:0 20px}
+ .sec{padding:72px 0}
+ .top .in{height:68px}
+ .logo small{display:none}
+ .tel{font-size:16px;padding:8px 12px}
+ .tel .tn{display:none}
+ .tel .tl{display:inline}
+ .hero{padding-top:32px}
+ .hero h1{font-size:34px;letter-spacing:-1px}
+ .hero .lead{font-size:17px}
+ .hero .acts .btn{width:100%}
+ .hero-facts{font-size:16px;gap:8px 16px}
+ .hero-note{left:12px;bottom:12px;padding:8px 12px;max-width:200px}
+ .hero-note .pen{font-size:21px}
+ .sec-head{grid-template-columns:1fr;gap:16px;margin-bottom:32px}
+ .ways{margin-top:72px}
+ .ways-grid{grid-template-columns:1fr}
+ .way,.way+.way{padding:24px 0 8px;border-left:0}
+ .way+.way{border-top:1px solid var(--line);margin-top:16px}
+ .way .big{font-size:48px}
+ .trip-body{padding:24px 20px 28px}
+ .trip h3{font-size:24px}
+ .tt-board{padding:28px 20px}
+ .tt-head{display:none}
+ .tt-row{grid-template-columns:72px minmax(0,1fr);gap:4px 16px}
+ .tt-row time{font-size:24px;grid-row:span 2}
+ .tt-row .m,.tt-row .s{font-size:15px;color:var(--mute);grid-column:2;display:inline}
+ .tt-row .m:before{content:"걷기 "}
+ .tt-row .s:before{content:"계단 "}
+ .tt-row.rest{margin:0 -12px;padding-left:12px;padding-right:12px}
+ .guide{grid-template-columns:1fr;padding:24px;gap:16px}
+ .mono{width:72px;height:72px;font-size:28px}
+ .pack-card{padding:8px 20px}
+ .chk .t small{display:block;margin-left:0}
+ .dates thead{display:none}
+ .dates,.dates tbody,.dates tr,.dates td{display:block}
+ .dates tr{padding:16px 0;border-bottom:1px solid var(--line)}
+ .dates td{border:0;padding:4px 0}
+ .faq summary{font-size:19px}
+ .faq details p{padding-right:0}
+ form{grid-template-columns:1fr}
+ .form-foot .btn{width:100%}
+ footer .in{grid-template-columns:1fr;gap:28px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<header class="top">
+ <div class="in">
+  <a class="logo" href="#">
+   <svg viewBox="0 0 40 40" aria-hidden="true"><rect x="6" y="8" width="12" height="26" rx="5" fill="#2C6662"/><rect x="22" y="8" width="12" height="26" rx="5" fill="#2C6662"/><path d="M6 13a5 5 0 0 1 5-5h2a5 5 0 0 1 5 5v5H6zM22 13a5 5 0 0 1 5-5h2a5 5 0 0 1 5 5v5H22z" fill="#FBF8F1" stroke="#1E2A3A" stroke-width="1.2"/></svg>
+   <span><b>모시고 여행사</b><small>부모님과 함께 가는 국내 여행</small></span>
+  </a>
+  <nav class="nav" aria-label="주요 메뉴">
+   <a href="#ways">다니는 방식</a><a href="#trips">여행 상품</a><a href="#day">하루 일정</a><a href="#dates">출발일</a><a href="#faq">자주 묻는 질문</a>
+  </nav>
+  <a class="tel" href="#ask"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span class="tn">000-0000-0000&nbsp; 전화 상담</span><span class="tl">전화 상담</span></a>
+ </div>
+</header>
+
+<main>
+<section class="hero">
+ <div class="in">
+  <div class="hero-art">
+   <svg viewBox="0 0 800 640" preserveAspectRatio="xMidYMid slice" role="img" aria-label="관광버스 창가 두 좌석. 흰 레이스 머리 덮개를 씌운 청록 좌석 너머 큰 창으로 남해 다랭이논과 바다가 보이고, 창턱에 보온병과 귤 두 개가 놓여 있습니다.">
+    <defs>
+     <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C9DCE3"/><stop offset=".7" stop-color="#EEE8DA"/><stop offset="1" stop-color="#F6E9D2"/></linearGradient>
+     <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5B8798"/><stop offset="1" stop-color="#2F5C70"/></linearGradient>
+     <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EFE8D9"/><stop offset="1" stop-color="#E2D9C6"/></linearGradient>
+     <linearGradient id="frame" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D9D5CC"/><stop offset=".5" stop-color="#C5C0B5"/><stop offset="1" stop-color="#ABA597"/></linearGradient>
+     <linearGradient id="ledge" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D6CCB8"/><stop offset="1" stop-color="#BBAF97"/></linearGradient>
+     <linearGradient id="seat" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1F4C49"/><stop offset=".35" stop-color="#2E6B66"/><stop offset=".75" stop-color="#2A625E"/><stop offset="1" stop-color="#1B4441"/></linearGradient>
+     <linearGradient id="seatTop" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".22"/></linearGradient>
+     <pattern id="moq" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="14" height="14" fill="none"/><path d="M0 7h14M7 0v14" stroke="#7FB0A6" stroke-width=".8" stroke-opacity=".28"/><circle cx="7" cy="7" r="1.6" fill="#C8A86A" fill-opacity=".35"/></pattern>
+     <pattern id="lace" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="9" cy="9" r="5" fill="none" stroke="#CFC8BA" stroke-width="1"/><circle cx="9" cy="9" r="1.6" fill="#D8D1C3"/><circle cx="0" cy="0" r="2" fill="none" stroke="#D8D1C3" stroke-width=".8"/><circle cx="18" cy="0" r="2" fill="none" stroke="#D8D1C3" stroke-width=".8"/><circle cx="0" cy="18" r="2" fill="none" stroke="#D8D1C3" stroke-width=".8"/><circle cx="18" cy="18" r="2" fill="none" stroke="#D8D1C3" stroke-width=".8"/></pattern>
+     <linearGradient id="laceShade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#ECE6DA"/></linearGradient>
+     <radialGradient id="tang" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#F6B25A"/><stop offset=".55" stop-color="#E7862A"/><stop offset="1" stop-color="#B85F17"/></radialGradient>
+     <linearGradient id="therm" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#B9B2A3"/><stop offset=".3" stop-color="#F3EEE3"/><stop offset=".6" stop-color="#E3DCCD"/><stop offset="1" stop-color="#A9A291"/></linearGradient>
+     <linearGradient id="steel" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6F777C"/><stop offset=".35" stop-color="#D3D8DA"/><stop offset=".65" stop-color="#9AA2A7"/><stop offset="1" stop-color="#5E666B"/></linearGradient>
+     <linearGradient id="curt" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8E6C3C"/><stop offset=".25" stop-color="#C29A58"/><stop offset=".5" stop-color="#9C7742"/><stop offset=".75" stop-color="#C9A262"/><stop offset="1" stop-color="#8A6838"/></linearGradient>
+     <linearGradient id="glare" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".0"/><stop offset=".5" stop-color="#fff" stop-opacity=".18"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+     <clipPath id="win"><rect x="40" y="48" width="640" height="300" rx="28"/></clipPath>
+    </defs>
+    <!-- wall -->
+    <rect width="800" height="640" fill="url(#wall)"/>
+    <rect y="0" width="800" height="28" fill="#D8CFBC"/>
+    <path d="M0 28h800" stroke="#C3B89F" stroke-width="2"/>
+    <!-- window view -->
+    <g clip-path="url(#win)">
+     <rect x="40" y="48" width="640" height="300" fill="url(#sky)"/>
+     <ellipse cx="560" cy="120" rx="34" ry="34" fill="#FBF3E2" opacity=".75"/>
+     <path d="M40 176c60-14 110-22 170-18 40 3 70 12 110 10l0 30H40z" fill="#9FB2BA"/>
+     <path d="M380 186c40-20 90-26 140-20 40 5 70 14 100 12 30-2 50-8 60-10v40H380z" fill="#8EA3AD"/>
+     <path d="M520 190c30-10 60-12 90-6v20h-90z" fill="#7F96A1"/>
+     <rect x="40" y="186" width="640" height="90" fill="url(#sea)"/>
+     <g stroke="#DCEAEE" stroke-linecap="round" opacity=".55"><path d="M120 200h40M300 210h60M470 204h30M560 222h70M200 232h50M400 240h40M90 250h30" stroke-width="2"/><path d="M520 212h18M260 222h24M620 244h22" stroke-width="1.4"/></g>
+     <path d="M560 196c8-6 18-6 26 0z" fill="#E9E4D6"/>
+     <!-- terraced fields -->
+     <path d="M40 252c90-18 190-14 290 6s200 26 350 4v96H40z" fill="#8C9A62"/>
+     <path d="M40 252c90-18 190-14 290 6s200 26 350 4" fill="none" stroke="#D9CBA8" stroke-width="3"/>
+     <path d="M40 272c100-16 200-8 300 10s210 24 340 6v80H40z" fill="#A9B57A"/>
+     <path d="M40 272c100-16 200-8 300 10s210 24 340 6" fill="none" stroke="#DCCFAE" stroke-width="3"/>
+     <path d="M40 294c110-12 210-2 310 14s200 18 330 4v60H40z" fill="#93A468"/>
+     <path d="M40 294c110-12 210-2 310 14s200 18 330 4" fill="none" stroke="#D5C7A2" stroke-width="3"/>
+     <path d="M40 318c120-8 220 2 320 14s210 12 320 0v40H40z" fill="#B7BB84"/>
+     <path d="M40 318c120-8 220 2 320 14s210 12 320 0" fill="none" stroke="#D9CCAA" stroke-width="3"/>
+     <g stroke="#7A8A54" stroke-width="1.2" opacity=".6"><path d="M70 282c80-10 160-6 240 6M380 292c80 10 180 12 280 2M90 306c80-6 160 0 240 10M420 316c80 6 160 6 240-2"/></g>
+     <!-- camellia trees -->
+     <g>
+      <path d="M150 262c-14-2-24-14-20-28 2-10 12-18 22-16 4-12 18-18 30-12 12-6 26 2 28 14 10 4 14 18 6 28-6 10-18 14-30 12-10 6-26 6-36 2z" fill="#2F4A36"/>
+      <path d="M176 264v14" stroke="#4A3A2A" stroke-width="4"/>
+      <g fill="#B3303A"><circle cx="152" cy="238" r="3.4"/><circle cx="176" cy="228" r="3.4"/><circle cx="198" cy="244" r="3.4"/><circle cx="168" cy="252" r="3"/><circle cx="190" cy="258" r="3"/><circle cx="140" cy="252" r="3"/></g>
+      <path d="M560 270c-12-2-20-12-16-24 4-10 14-14 22-12 6-10 20-12 28-4 10-2 20 6 20 16 6 8 2 20-8 24-8 6-22 6-30 2-6 2-12 0-16-2z" fill="#34503A"/>
+      <path d="M582 272v12" stroke="#4A3A2A" stroke-width="4"/>
+      <g fill="#B3303A"><circle cx="562" cy="250" r="3"/><circle cx="584" cy="242" r="3"/><circle cx="602" cy="258" r="3"/><circle cx="574" cy="262" r="2.6"/></g>
+     </g>
+     <!-- little house -->
+     <g transform="translate(380 252)"><rect x="0" y="10" width="44" height="22" fill="#EFE7D6"/><path d="M-6 12 22-6 50 12z" fill="#4E6C80"/><rect x="18" y="18" width="9" height="14" fill="#7E6A52"/><rect x="5" y="16" width="8" height="7" fill="#9AB3BF"/></g>
+     <rect x="40" y="48" width="640" height="300" fill="url(#glare)"/>
+     <path d="M80 48 220 348" stroke="#fff" stroke-opacity=".12" stroke-width="40"/>
+    </g>
+    <!-- window frame -->
+    <rect x="40" y="48" width="640" height="300" rx="28" fill="none" stroke="url(#frame)" stroke-width="14"/>
+    <rect x="30" y="38" width="660" height="320" rx="36" fill="none" stroke="#CFC6B2" stroke-width="4"/>
+    <rect x="404" y="48" width="10" height="300" fill="url(#frame)"/>
+    <path d="M409 48v300" stroke="#8F897C" stroke-width="1"/>
+    <rect x="388" y="186" width="6" height="34" rx="3" fill="#8F897C"/>
+    <!-- curtain -->
+    <g>
+     <rect x="672" y="30" width="128" height="10" rx="4" fill="#9C968A"/>
+     <path d="M688 38h112v340H700c-6-60-10-140-6-220 2-50 0-90-6-120z" fill="url(#curt)"/>
+     <g stroke="#7A5A30" stroke-opacity=".35" stroke-width="2"><path d="M712 40c4 90 2 200 4 336M736 40c2 100 0 220 2 336M762 40c2 110 0 230 2 336M786 40v336"/></g>
+     <path d="M690 222c30 8 70 8 110 0" stroke="#5E4526" stroke-width="5" fill="none"/>
+    </g>
+    <!-- ledge -->
+    <path d="M0 360h800v26H0z" fill="url(#ledge)"/>
+    <path d="M0 360h800" stroke="#EEE6D4" stroke-width="2"/>
+    <path d="M0 386h800v8H0z" fill="#A99D85" opacity=".6"/>
+    <!-- thermos -->
+    <g transform="translate(92 236)">
+     <ellipse cx="34" cy="126" rx="42" ry="7" fill="#7E735E" opacity=".35"/>
+     <rect x="4" y="34" width="60" height="92" rx="8" fill="url(#therm)"/>
+     <rect x="4" y="52" width="60" height="12" fill="#2C6662" opacity=".9"/>
+     <rect x="4" y="108" width="60" height="6" fill="#B9B2A3" opacity=".7"/>
+     <rect x="8" y="0" width="52" height="36" rx="6" fill="url(#steel)"/>
+     <rect x="8" y="30" width="52" height="6" fill="#4F575C" opacity=".6"/>
+     <rect x="14" y="4" width="6" height="26" rx="3" fill="#fff" opacity=".35"/>
+    </g>
+    <!-- tangerines -->
+    <g>
+     <ellipse cx="208" cy="362" rx="56" ry="6" fill="#7E735E" opacity=".35"/>
+     <circle cx="186" cy="338" r="24" fill="url(#tang)"/>
+     <circle cx="226" cy="342" r="21" fill="url(#tang)"/>
+     <g fill="#9A4E12" opacity=".25"><circle cx="178" cy="346" r="1.2"/><circle cx="194" cy="350" r="1.2"/><circle cx="198" cy="332" r="1.2"/><circle cx="230" cy="352" r="1.1"/><circle cx="238" cy="338" r="1.1"/></g>
+     <path d="M186 314c-2-4-2-6 0-8" stroke="#4E5A2A" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+     <path d="M188 310c8-8 20-8 26-2-8 8-18 8-26 2z" fill="#4D7A3A"/>
+     <path d="M188 310c8-4 16-4 24-2" stroke="#2F5427" stroke-width="1" fill="none"/>
+     <circle cx="226" cy="322" r="2.6" fill="#5B6A2E"/>
+    </g>
+    <!-- grab rail on aisle seat -->
+    <!-- window seat -->
+    <g transform="translate(0 44)">
+     <path d="M262 640V330c0-44 30-70 74-70h104c44 0 74 26 74 70v310z" fill="url(#seat)"/>
+     <path d="M262 640V330c0-44 30-70 74-70h104c44 0 74 26 74 70v310z" fill="url(#moq)"/>
+     <path d="M262 470h252" stroke="#163A38" stroke-width="3" opacity=".5"/>
+     <path d="M286 500h204v90a12 12 0 0 1-12 12H298a12 12 0 0 1-12-12z" fill="#1A4240" opacity=".55"/>
+     <path d="M286 500h204" stroke="#0F2E2C" stroke-width="2"/>
+     <!-- lace cover -->
+     <path d="M276 326c0-36 26-56 62-56h100c36 0 62 20 62 56v62 q-8 12 -16 0 q-8 12 -16 0 q-8 12 -16 0 q-8 12 -16 0 q-8 12 -16 0 q-8 12 -16 0 q-8 12 -16 0 q-8 12 -16 0 q-8 12 -16 0 q-8 12 -16 0 q-8 12 -16 0 q-8 12 -16 0 q-8 12 -16 0 q-8 12 -16 0z" fill="url(#laceShade)"/>
+     <path d="M276 326c0-36 26-56 62-56h100c36 0 62 20 62 56v62 q-8 12 -16 0 q-8 12 -16 0 q-8 12 -16 0 q-8 12 -16 0 q-8 12 -16 0 q-8 12 -16 0 q-8 12 -16 0 q-8 12 -16 0 q-8 12 -16 0 q-8 12 -16 0 q-8 12 -16 0 q-8 12 -16 0 q-8 12 -16 0 q-8 12 -16 0z" fill="url(#lace)"/>
+     <path d="M286 376h204" stroke="#D4CCBD" stroke-width="1.4" stroke-dasharray="3 4"/>
+     <path d="M276 326c0-36 26-56 62-56h100c36 0 62 20 62 56" fill="none" stroke="#fff" stroke-width="3" opacity=".8"/>
+    </g>
+    <!-- aisle seat -->
+    <g transform="translate(0 44)">
+     <path d="M534 640V330c0-44 30-70 74-70h104c44 0 74 26 74 70v310z" fill="url(#seat)"/>
+     <path d="M534 640V330c0-44 30-70 74-70h104c44 0 74 26 74 70v310z" fill="url(#moq)"/>
+     <path d="M534 470h252" stroke="#163A38" stroke-width="3" opacity=".5"/>
+     <path d="M558 500h204v90a12 12 0 0 1-12 12H570a12 12 0 0 1-12-12z" fill="#1A4240" opacity=".55"/>
+     <path d="M558 500h204" stroke="#0F2E2C" stroke-width="2"/>
+     <path d="M548 326c0-36 26-56 62-56h100c36 0 62 20 62 56v62 q-8 12 -16 0 q-8 12 -16 0 q-8 12 -16 0 q-8 12 -16 0 q-8 12 -16 0 q-8 12 -16 0 q-8 12 -16 0 q-8 12 -16 0 q-8 12 -16 0 q-8 12 -16 0 q-8 12 -16 0 q-8 12 -16 0 q-8 12 -16 0 q-8 12 -16 0z" fill="url(#laceShade)"/>
+     <path d="M548 326c0-36 26-56 62-56h100c36 0 62 20 62 56v62 q-8 12 -16 0 q-8 12 -16 0 q-8 12 -16 0 q-8 12 -16 0 q-8 12 -16 0 q-8 12 -16 0 q-8 12 -16 0 q-8 12 -16 0 q-8 12 -16 0 q-8 12 -16 0 q-8 12 -16 0 q-8 12 -16 0 q-8 12 -16 0 q-8 12 -16 0z" fill="url(#lace)"/>
+     <path d="M558 376h204" stroke="#D4CCBD" stroke-width="1.4" stroke-dasharray="3 4"/>
+     <path d="M548 326c0-36 26-56 62-56h100c36 0 62 20 62 56" fill="none" stroke="#fff" stroke-width="3" opacity=".8"/>
+     <!-- grab handle -->
+     <path d="M770 300v-26c0-14-10-22-24-22h-20" fill="none" stroke="url(#steel)" stroke-width="10" stroke-linecap="round"/>
+     <path d="M770 300v-26c0-14-10-22-24-22h-20" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="2" stroke-linecap="round"/>
+    </g>
+    <!-- shadow between seats -->
+    <rect x="514" y="344" width="20" height="340" fill="#3B3427" opacity=".18"/>
+    <rect x="0" y="600" width="800" height="40" fill="url(#seatTop)"/>
+   </svg>
+   <div class="hero-note"><span class="pen">10:40 휴게소 20분<br>귤은 첫날 버스에서</span></div>
+  </div>
+  <div class="hero-text">
+   <h1>부모님 걸음에<br>맞춰 짠 <em>열두 명</em><br>국내 여행</h1>
+   <p class="lead">한 팀은 부모님과 자녀를 합쳐 열두 명까지. 하루에 걷는 거리와 계단 수를 일정표에 미리 적어 두고, 버스는 90분마다 쉬어 갑니다. 인솔자 두 명이 처음부터 끝까지 함께 다닙니다.</p>
+   <div class="acts">
+    <a class="btn btn-main" href="#dates">12월·1월 출발일 보기 <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <a class="btn btn-sub" href="#ask">전화 상담 신청</a>
+   </div>
+   <ul class="hero-facts">
+    <li>한 팀 <b class="num">12명까지</b></li>
+    <li>인솔자 <b>2명 동행</b></li>
+    <li>하루 걷기 <b class="num">3km 안쪽</b></li>
+   </ul>
+  </div>
+ </div>
+</section>
+
+<section class="sec ways" id="ways">
+ <div class="in">
+  <div class="sec-head rv">
+   <div><p class="eyebrow">다니는 방식</p><h2>출발 전에 숫자로<br>먼저 알려 드립니다</h2></div>
+   <p>"많이 걸어요?"라는 질문에 "조금이요" 대신 미터와 계단 수로 답합니다. 모든 상품의 일정표에 아래 네 가지가 들어갑니다.</p>
+  </div>
+  <div class="ways-grid">
+   <div class="way rv">
+    <svg viewBox="0 0 32 32"><circle cx="6" cy="26" r="2.5"/><path d="M8.5 26H16c4 0 4-6 0-6h-4c-4 0-4-6 0-6h8"/><path d="M24 14V4l5 2.5L24 9"/></svg>
+    <div class="big num">3<span>km 안쪽</span></div>
+    <h3>하루 걷는 거리</h3>
+    <p>관광지 안 걷기를 모두 더해도 하루 3km를 넘기지 않게 짭니다. 구간마다 미터로 적어 둡니다.</p>
+   </div>
+   <div class="way rv">
+    <svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="11"/><path d="M16 9v7l5 3"/></svg>
+    <div class="big key num">90<span>분마다</span></div>
+    <h3>쉬어 가는 간격</h3>
+    <p>버스는 90분 넘게 달리지 않습니다. 휴게소에서는 20분, 화장실 위치를 내리기 전에 안내합니다.</p>
+   </div>
+   <div class="way rv">
+    <svg viewBox="0 0 32 32"><path d="M5 27h6v-6h6v-6h6V9h4"/></svg>
+    <div class="big num">0<span>계단부터</span></div>
+    <h3>계단 수 표시</h3>
+    <p>계단이 있는 곳은 몇 칸인지, 난간이 있는지, 돌아가는 평지 길이 있는지 함께 적습니다.</p>
+   </div>
+   <div class="way rv">
+    <svg viewBox="0 0 32 32"><rect x="8" y="4" width="16" height="24" rx="2"/><path d="M13 12l3-3 3 3M13 20l3 3 3-3"/></svg>
+    <div class="big num">1<span>층 또는 승강기</span></div>
+    <h3>숙소 고르는 기준</h3>
+    <p>승강기가 있거나 1층 객실, 침대 방이 기본입니다. 온돌방을 원하시면 상담 때 말씀해 주세요.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="sec" id="trips">
+ <div class="in">
+  <div class="sec-head rv">
+   <div><p class="eyebrow">겨울 여행 상품</p><h2>이번 겨울, 세 곳</h2></div>
+   <p>가격은 1인 기준이며 버스, 숙소, 식사, 입장료, 인솔이 모두 들어 있습니다. 걷기 정도는 막대 세 칸으로 표시했습니다.</p>
+  </div>
+  <div class="trips">
+   <article class="trip rv">
+    <div class="trip-art">
+     <svg viewBox="200 60 440 300" preserveAspectRatio="xMidYMax slice" role="img" aria-label="남해 바다를 내려다보는 동백나무 숲길과 낮은 돌담">
+      <defs><linearGradient id="t1s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D6E2E4"/><stop offset="1" stop-color="#F1E9D8"/></linearGradient><linearGradient id="t1w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5E8D9C"/><stop offset="1" stop-color="#36657A"/></linearGradient></defs>
+      <rect width="640" height="360" fill="url(#t1s)"/>
+      <path d="M0 150c80-16 160-20 230-12 50 6 90 4 130-6v40H0z" fill="#9BAFB8"/>
+      <path d="M380 146c60-20 140-22 260-6v40H380z" fill="#8AA0AA"/>
+      <rect y="168" width="640" height="80" fill="url(#t1w)"/>
+      <g stroke="#E2EEF0" stroke-width="2" stroke-linecap="round" opacity=".5"><path d="M60 186h50M240 200h70M430 190h40M520 214h60M140 222h40"/></g>
+      <path d="M0 240c120-30 260-26 380-6s180 10 260-6v132H0z" fill="#6F7F4E"/>
+      <path d="M0 270c140-22 280-10 400 6s170 4 240-8v92H0z" fill="#8E9A62"/>
+      <path d="M210 360c30-50 70-84 130-100 40-10 80-10 110 0-40 18-70 50-90 100z" fill="#D9CBA8"/>
+      <path d="M0 300c40-6 80-4 120 4l0 56H0z" fill="#B9AE92"/>
+      <g fill="#A69B80"><rect x="6" y="300" width="22" height="14" rx="4"/><rect x="30" y="302" width="26" height="14" rx="4"/><rect x="58" y="304" width="22" height="14" rx="4"/><rect x="82" y="306" width="28" height="14" rx="4"/><rect x="16" y="316" width="28" height="14" rx="4"/><rect x="46" y="318" width="24" height="14" rx="4"/><rect x="72" y="320" width="30" height="14" rx="4"/></g>
+      <g><path d="M460 280c-30-4-50-30-42-58 6-22 28-34 48-30 10-26 42-36 64-22 26-10 54 6 58 32 22 8 30 36 16 56-12 22-40 30-64 24-20 12-56 10-80-2z" fill="#26402E"/><path d="M520 282v60" stroke="#4A382A" stroke-width="8"/><g fill="#B3303A"><circle cx="458" cy="232" r="6"/><circle cx="500" cy="214" r="6"/><circle cx="548" cy="206" r="6"/><circle cx="586" cy="240" r="6"/><circle cx="522" cy="250" r="5"/><circle cx="476" cy="262" r="5"/><circle cx="562" cy="270" r="5"/></g><g fill="#F2C7C4" opacity=".6"><circle cx="458" cy="230" r="2"/><circle cx="500" cy="212" r="2"/><circle cx="548" cy="204" r="2"/></g></g>
+      <g fill="#B3303A" opacity=".85"><circle cx="400" cy="320" r="4"/><circle cx="430" cy="336" r="4"/><circle cx="380" cy="344" r="3.4"/></g>
+     </svg>
+    </div>
+    <div class="trip-body">
+     <div class="trip-meta"><span>경남 남해</span><span>2박 3일</span><span>바다 보이는 숙소 2박</span></div>
+     <h3>남해 동백길과 다랭이마을</h3>
+     <p>동백나무 길은 평지 구간만 600m 걷고, 다랭이마을은 버스가 위쪽 전망대까지 올라가 내려다봅니다. 둘째 날 오후에는 숙소에서 한 시간 반 쉬는 시간을 둡니다.</p>
+     <dl class="walk">
+      <dt>걷기</dt><dd><span class="steps" aria-label="세 칸 중 두 칸"><i class="on"></i><i class="on"></i><i></i></span>하루 평균 2.1km</dd>
+      <dt>계단</dt><dd>한 곳, 18칸 · 난간 있음</dd>
+     </dl>
+     <div class="price"><div><b class="num">489,000원</b> <small>1인 · 2인 1실</small></div><a href="#dates">출발일 보기</a></div>
+    </div>
+   </article>
+   <div class="trip-side">
+    <article class="trip rv">
+     <div class="trip-art">
+      <svg viewBox="0 0 640 244" preserveAspectRatio="xMidYMid slice" role="img" aria-label="겨울 경주 보문호 둘레 낮은 기와 지붕과 호수">
+       <defs><linearGradient id="t2s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E5DFD3"/><stop offset="1" stop-color="#F1E6D2"/></linearGradient></defs>
+       <rect width="640" height="244" fill="url(#t2s)"/>
+       <path d="M0 120c80-30 160-40 240-24 60 12 100 8 160-10 80-22 160-16 240 8v60H0z" fill="#A9A79B"/>
+       <path d="M0 128c120-8 260-10 400-4 90 4 170 4 240 0v46H0z" fill="#8F8E6E"/><path d="M0 162h640v8H0z" fill="#6E7458" opacity=".5"/>
+       <rect y="166" width="640" height="78" fill="#7E9AA0"/>
+       <g stroke="#D8E3E2" stroke-width="2" opacity=".55" stroke-linecap="round"><path d="M80 176h60M300 190h80M480 172h50M200 214h40"/></g>
+       <g transform="translate(250 114)"><rect x="10" y="22" width="120" height="30" fill="#E8DFCC"/><path d="M-12 26c40-10 124-10 164 0-8-14-20-22-34-26H22C8 4-4 12-12 26z" fill="#3E4A52"/><path d="M-12 26c40-6 124-6 164 0" stroke="#2A343A" stroke-width="3" fill="none"/><g fill="#7B4C3A"><rect x="22" y="30" width="6" height="22"/><rect x="66" y="30" width="6" height="22"/><rect x="110" y="30" width="6" height="22"/></g></g>
+       <path d="M244 166h176v10H244z" fill="#4F6A70" opacity=".3"/><path d="M262 176h140" stroke="#3E4A52" stroke-opacity=".25" stroke-width="3"/>
+       <g stroke="#6B5B48" stroke-width="2.4" fill="none"><path d="M520 166c0-30 4-60 14-80M534 70c10-6 16-14 18-24M534 90c-12-6-20-14-22-22M528 110c14-4 24-10 30-18"/></g>
+      </svg>
+     </div>
+     <div class="trip-body">
+      <div class="trip-meta"><span>경북 경주</span><span>1박 2일</span></div>
+      <h3>경주 보문호 둘레와 한옥 점심</h3>
+      <dl class="walk"><dt>걷기</dt><dd><span class="steps" aria-label="세 칸 중 한 칸"><i class="on"></i><i></i><i></i></span>하루 평균 1.4km</dd><dt>계단</dt><dd>없음</dd></dl>
+      <div class="price"><div><b class="num">279,000원</b> <small>1인 · 2인 1실</small></div><a href="#dates">출발일 보기</a></div>
+     </div>
+    </article>
+    <article class="trip rv">
+     <div class="trip-art">
+      <svg viewBox="0 0 640 244" preserveAspectRatio="xMidYMid slice" role="img" aria-label="제주 동쪽 바다와 낮은 오름, 검은 돌담 사이 겨울 무밭">
+       <defs><linearGradient id="t3s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CFDDE0"/><stop offset="1" stop-color="#EDE7D9"/></linearGradient></defs>
+       <rect width="640" height="244" fill="url(#t3s)"/>
+       <path d="M300 120c40-50 110-60 170-20 30 20 60 24 90 20v20H300z" fill="#7F8F6A"/>
+       <rect y="118" width="640" height="40" fill="#4C7F92"/>
+       <path d="M0 150c120-14 260-10 380 4s180 4 260-6v96H0z" fill="#8A9A5E"/>
+       <g fill="none" stroke="#3E4144" stroke-width="10" stroke-linecap="round" stroke-dasharray="14 6"><path d="M0 182c160-10 320-6 640 6"/><path d="M0 222c160-8 320-4 640 4"/></g>
+       <g fill="#B9C78E"><ellipse cx="80" cy="200" rx="10" ry="5"/><ellipse cx="130" cy="202" rx="10" ry="5"/><ellipse cx="180" cy="203" rx="10" ry="5"/><ellipse cx="230" cy="204" rx="10" ry="5"/><ellipse cx="280" cy="205" rx="10" ry="5"/><ellipse cx="330" cy="206" rx="10" ry="5"/><ellipse cx="380" cy="206" rx="10" ry="5"/><ellipse cx="430" cy="207" rx="10" ry="5"/><ellipse cx="480" cy="208" rx="10" ry="5"/></g>
+      </svg>
+     </div>
+     <div class="trip-body">
+      <div class="trip-meta"><span>제주 동쪽</span><span>3박 4일</span><span>항공 포함</span></div>
+      <h3>제주 동쪽 해안과 오름 아래 마을</h3>
+      <dl class="walk"><dt>걷기</dt><dd><span class="steps" aria-label="세 칸 중 세 칸"><i class="on"></i><i class="on"></i><i class="on"></i></span>하루 평균 2.8km</dd><dt>계단</dt><dd>두 곳 · 평지 길로 돌아가기 가능</dd></dl>
+      <div class="price"><div><b class="num">790,000원</b> <small>1인 · 김포 출발</small></div><a href="#dates">출발일 보기</a></div>
+     </div>
+    </article>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="sec tt" id="day">
+ <div class="in">
+  <div class="sec-head rv">
+   <div><p class="eyebrow">하루 일정표</p><h2>남해 둘째 날은<br>이렇게 흘러갑니다</h2></div>
+   <p>출발 일주일 전, 이 일정표를 큰 글씨로 인쇄해 댁으로 보내 드립니다. 휴대폰 문자로도 같은 내용을 받으실 수 있습니다.</p>
+  </div>
+  <div class="tt-board rv">
+   <div class="tt-title"><h3>2일차 · 남해 동백길과 다랭이마을</h3><span class="pen">오늘 걷는 거리 모두 2.2km</span></div>
+   <div class="tt-head"><span>시각</span><span>무엇을 하나요</span><span>걷는 거리</span><span>계단</span></div>
+   <div class="tt-row"><time class="num">08:30</time><div><h4>숙소 1층 식당에서 아침</h4><p>죽과 백반 중에 고르실 수 있습니다</p></div><span class="m num">0m</span><span class="s">없음</span></div>
+   <div class="tt-row"><time class="num">10:00</time><div><h4>버스 출발, 해안도로로</h4><span class="pen">창가 자리는 날마다 바꿔 앉아요</span></div><span class="m num">0m</span><span class="s">없음</span></div>
+   <div class="tt-row"><time class="num">10:40</time><div><h4>다랭이마을 위쪽 전망대</h4><p>버스에서 내려 평지로 200m, 벤치에 앉아 바다를 내려다봅니다</p></div><span class="m num">400m</span><span class="s">없음</span></div>
+   <div class="tt-row"><time class="num">12:00</time><div><h4>점심 · 멸치쌈밥과 생선구이</h4><p>입식 테이블 식당, 입구 문턱 없음</p></div><span class="m num">100m</span><span class="s">없음</span></div>
+   <div class="tt-row rest"><time class="num">13:30</time><div><h4>숙소에서 쉬는 시간 1시간 30분</h4><span class="pen">낮잠 주무셔도 되는 시간입니다</span></div><span class="m num">0m</span><span class="s">없음</span></div>
+   <div class="tt-row"><time class="num">15:30</time><div><h4>동백나무 숲길 산책</h4><p>바닷가 평지 구간만, 중간에 쉼터 두 곳</p></div><span class="m num">1,200m</span><span class="s">18칸</span></div>
+   <div class="tt-row"><time class="num">18:00</time><div><h4>저녁 · 바다 앞 횟집 좌식 대신 의자석</h4><span class="pen">돌아오는 길 휴게소 20분</span></div><span class="m num">500m</span><span class="s">없음</span></div>
+   <div class="tt-sum"><span>버스 타는 시간 <b class="num">1시간 50분</b></span><span>가장 긴 연속 이동 <b class="num">40분</b></span><span>쉬는 시간 <b class="num">1시간 30분</b></span></div>
+  </div>
+ </div>
+</section>
+
+<section class="sec" id="guide">
+ <div class="in">
+  <div class="sec-head rv">
+   <div><p class="eyebrow">함께 가는 사람</p><h2>버스 맨 앞자리에<br>앉는 두 사람</h2></div>
+   <p>한 팀에 인솔자 두 명이 붙습니다. 한 명이 앞에서 길을 안내하면 다른 한 명은 맨 뒤에서 천천히 오시는 분과 함께 걷습니다.</p>
+  </div>
+  <div class="guides">
+   <div class="guide rv"><div class="mono">한</div><div><h3>한도윤 인솔자</h3><p class="role">앞에서 안내 · 일정과 식당 담당</p><p>식당에 미리 전화해 의자석을 잡고, 메뉴에서 맵거나 딱딱한 것이 있으면 출발 전에 알려 드립니다.</p><ul><li>버스 안 자리 배치와 창가 순번</li><li>식당 예약, 대체 메뉴 요청</li></ul></div></div>
+   <div class="guide rv"><div class="mono">서</div><div><h3>서은재 인솔자</h3><p class="role">뒤에서 동행 · 짐과 숙소 담당</p><p>캐리어는 숙소 방 앞까지 옮겨 드리고, 걷는 구간에서는 가장 뒤에서 같은 속도로 따라갑니다.</p><ul><li>짐 운반, 객실 배정</li><li>접이식 의자와 우산 챙기기</li></ul></div></div>
+  </div>
+ </div>
+</section>
+
+<section class="sec" id="pack" style="padding-top:0">
+ <div class="in pack">
+  <div class="pack-intro rv">
+   <p class="eyebrow">준비물</p>
+   <h2>가방 싸실 때<br>하나씩 눌러 보세요</h2>
+   <p>자녀분이 부모님 댁에서 같이 보면서 챙기시도록 만든 목록입니다. 누른 항목은 줄이 그어집니다.</p>
+   <span class="pen">돋보기는 꼭이요, 일정표 글씨 보실 때 필요해요</span>
+  </div>
+  <div class="rv">
+   <div class="pack-card" id="packList">
+    <button type="button" class="chk" aria-pressed="false"><span class="box"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span><span class="t">신분증<small>항공 포함 상품은 꼭</small></span></button>
+    <button type="button" class="chk" aria-pressed="false"><span class="box"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span><span class="t">발에 익은 운동화<small>새 신발은 피해 주세요</small></span></button>
+    <button type="button" class="chk" aria-pressed="false"><span class="box"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span><span class="t">얇은 겉옷 두 벌<small>버스 안은 따뜻합니다</small></span></button>
+    <button type="button" class="chk" aria-pressed="false"><span class="box"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span><span class="t">돋보기 안경</span></button>
+    <button type="button" class="chk" aria-pressed="false"><span class="box"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span><span class="t">평소 챙기시는 약<small>날짜보다 하루치 더</small></span></button>
+    <button type="button" class="chk" aria-pressed="false"><span class="box"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span><span class="t">휴대폰 충전기</span></button>
+    <button type="button" class="chk" aria-pressed="false"><span class="box"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span><span class="t">여벌 양말과 모자</span></button>
+   </div>
+   <p class="pack-count" id="packCount" aria-live="polite">7개 중 0개 챙김</p>
+  </div>
+ </div>
+</section>
+
+<section class="sec" id="dates" style="background:var(--paper2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+ <div class="in">
+  <div class="sec-head rv">
+   <div><p class="eyebrow">출발일</p><h2>12월·1월 출발 일정</h2></div>
+   <p>모든 출발은 서울 양재역, 수원역 두 곳에서 탑승합니다. 남은 자리는 한 칸이 한 사람입니다.</p>
+  </div>
+  <div class="rv" style="overflow-x:auto">
+  <table class="dates">
+   <thead><tr><th>출발</th><th>상품</th><th>남은 자리</th><th></th></tr></thead>
+   <tbody>
+    <tr><td class="d num">12월 9일<small>수요일 출발</small></td><td>경주 보문호 둘레와 한옥 점심 · 1박 2일</td><td><span class="seats"><i></i><i></i><i></i><i></i><i></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i></span>5자리</td><td><a href="#ask">이 날짜로 상담</a></td></tr>
+    <tr><td class="d num">12월 15일<small>화요일 출발</small></td><td>남해 동백길과 다랭이마을 · 2박 3일</td><td><span class="seats"><i></i><i></i><i></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i></span>3자리</td><td><a href="#ask">이 날짜로 상담</a></td></tr>
+    <tr><td class="d num">1월 12일<small>화요일 출발</small></td><td>제주 동쪽 해안과 오름 아래 마을 · 3박 4일</td><td><span class="seats"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i></span>8자리</td><td><a href="#ask">이 날짜로 상담</a></td></tr>
+    <tr><td class="d num">1월 20일<small>수요일 출발</small></td><td>남해 동백길과 다랭이마을 · 2박 3일</td><td><span class="seats"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="f"></i><i class="f"></i></span>10자리</td><td><a href="#ask">이 날짜로 상담</a></td></tr>
+   </tbody>
+  </table>
+  </div>
+ </div>
+</section>
+
+<section class="sec" id="faq">
+ <div class="in">
+  <div class="sec-head rv"><div><p class="eyebrow">자주 묻는 질문</p><h2>상담 전화에서<br>자주 나오는 이야기</h2></div><p>여기 없는 내용은 전화로 편하게 물어보세요. 평일 오전 9시부터 오후 6시까지 받습니다.</p></div>
+  <div class="faq rv">
+   <details open><summary>부모님 두 분만 보내 드려도 되나요?<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></summary><p>네, 됩니다. 자녀분이 함께 못 가시는 경우 출발 전날 인솔자가 부모님께 직접 전화를 드리고, 여행 중에는 하루 두 번 자녀분께 사진과 함께 소식을 문자로 보내 드립니다.</p></details>
+   <details><summary>접이식 휠체어를 가져가도 되나요?<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></summary><p>버스 짐칸에 실을 수 있습니다. 상담 때 말씀해 주시면 휠체어로 들어갈 수 없는 구간을 일정표에 따로 표시하고, 그 시간에 쉬실 곳을 잡아 둡니다.</p></details>
+   <details><summary>혼자 쓰는 방으로 바꿀 수 있나요?<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></summary><p>1인실은 상품마다 추가 요금이 있습니다. 남해 2박 기준 1인 120,000원이 더해집니다.</p></details>
+   <details><summary>취소는 언제까지 되나요?<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></summary><p>출발 10일 전까지는 계약금 전액을 돌려 드립니다. 그 뒤로는 날짜별 기준표를 계약할 때 함께 드립니다.</p></details>
+  </div>
+ </div>
+</section>
+
+<section class="sec ask" id="ask">
+ <div class="in">
+  <div class="ask-info rv">
+   <p class="eyebrow">전화 상담 신청</p>
+   <h2>남겨 주시면<br>저희가 먼저 전화드립니다</h2>
+   <p>부모님 연세, 함께 가실 인원, 걷기 편한 정도를 여쭤보고 맞는 상품과 날짜를 골라 드립니다. 통화는 보통 10분 정도 걸립니다.</p>
+   <div class="ask-tel"><small>바로 전화하실 때</small><b class="num">000-0000-0000</b><span>평일 09:00–18:00 · 카카오톡 ID: example</span></div>
+  </div>
+  <form class="rv" id="askForm" novalidate>
+   <div class="f"><label for="nm">신청하시는 분 성함</label><input id="nm" name="nm" autocomplete="name" placeholder="홍길동"></div>
+   <div class="f"><label for="ph">연락받을 번호</label><input id="ph" name="ph" inputmode="tel" placeholder="010-0000-0000"></div>
+   <div class="f"><label for="tr">관심 있는 여행</label><select id="tr" name="tr"><option>남해 동백길 · 2박 3일</option><option>경주 보문호 · 1박 2일</option><option>제주 동쪽 · 3박 4일</option><option>아직 정하지 않았어요</option></select></div>
+   <div class="f"><label for="pp">함께 가실 인원</label><select id="pp" name="pp"><option>2명</option><option>3명</option><option>4명</option><option>5명 이상</option></select></div>
+   <div class="f full"><label>부모님 걷기 정도</label><div class="radios"><label><input type="radio" name="wk" checked>평지는 편하게</label><label><input type="radio" name="wk">자주 쉬어야 해요</label><label><input type="radio" name="wk">휠체어를 써요</label></div></div>
+   <div class="f full"><label for="ms">전화드릴 때 참고할 내용</label><textarea id="ms" name="ms" placeholder="예: 오후 2시 이후에 전화 주세요"></textarea></div>
+   <div class="form-foot"><button class="btn btn-sub" type="submit" style="background:var(--ink);color:var(--paper2)">상담 전화 신청</button><p>남긴 번호는 상담 연락에만 씁니다</p></div>
+   <div class="done" role="status"><b>신청을 받았습니다</b>평일 기준 하루 안에 남겨 주신 번호로 전화드리겠습니다.</div>
+  </form>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="in">
+  <div><b>모시고 여행사</b><p>부모님과 자녀가 함께 가는 12명 소규모 국내 여행</p></div>
+  <div><h4>상담</h4><p>전화 000-0000-0000<br>카카오톡 ID: example<br>평일 09:00–18:00</p></div>
+  <div><h4>탑승 장소</h4><p>서울 양재역 · 수원역<br>주소: 서울시 ○○구 ○○로 00</p></div>
+  <p class="copy">© 모시고 여행사</p>
+ </div>
+</footer>
+
+<script>
+(function(){
+ var list=document.getElementById('packList'),cnt=document.getElementById('packCount');
+ var btns=list.querySelectorAll('.chk');
+ function upd(){var n=list.querySelectorAll('[aria-pressed="true"]').length;cnt.textContent=btns.length+'개 중 '+n+'개 챙김';}
+ btns.forEach(function(b){b.addEventListener('click',function(){b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')==='true'?'false':'true');upd();});});
+ var f=document.getElementById('askForm');
+ f.addEventListener('submit',function(e){e.preventDefault();f.classList.add('sent');f.querySelector('.done').scrollIntoView({block:'nearest',behavior:'smooth'});});
+ var els=document.querySelectorAll('.rv');
+ if(!('IntersectionObserver' in window)){els.forEach(function(el){el.classList.add('on')});return;}
+ var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('on');io.unobserve(en.target);}});},{rootMargin:'0px 0px -8% 0px'});
+ els.forEach(function(el){io.observe(el)});
+})();
+</script>
+</body>
+</html>
