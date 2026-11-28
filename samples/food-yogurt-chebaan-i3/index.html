@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>체반 그릭요거트 공방</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;600&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+ --milk:#F3F2EE; --milk2:#E8E8E3; --steel:#C9CFD1; --steel2:#9AA4A8;
+ --ink:#20262A; --ink2:#465056; --ink3:#5F696E; --line:rgba(32,38,42,.14);
+ --berry:#B3313A; --berry2:#952830; --whey:#E4E2BE;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--milk);scroll-behavior:smooth}
+body{font-family:'Noto Sans KR',sans-serif;color:var(--ink);background:var(--milk);line-height:1.6;font-size:16px;word-break:keep-all;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit}
+img,svg{display:block}
+.serif{font-family:'Noto Serif KR',serif}
+.w{max-width:1200px;margin:0 auto;padding:0 40px}
+.num{font-variant-numeric:tabular-nums}
+
+/* header */
+header{position:sticky;top:0;z-index:20;background:rgba(243,242,238,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.hd{display:flex;align-items:center;justify-content:space-between;height:72px;gap:24px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+.logo svg{width:32px;height:32px}
+.logo b{font-family:'Noto Serif KR',serif;font-weight:600;font-size:20px;letter-spacing:-.01em}
+.logo span{font-size:13px;color:var(--ink3);display:block;line-height:1.2}
+nav{display:flex;gap:32px;font-size:15px}
+nav a{text-decoration:none;color:var(--ink2);padding:12px 0}
+nav a:hover{color:var(--ink)}
+.btn{white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 24px;border-radius:8px;font-weight:500;font-size:16px;text-decoration:none;border:0;cursor:pointer;font-family:inherit;transition:background-color .2s,color .2s}
+.btn-p{background:var(--berry);color:#fff}
+.btn-p:hover{background:var(--berry2)}
+.btn-s{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.btn-s:hover{background:var(--milk2)}
+.hd .btn{height:40px;padding:0 16px;font-size:15px}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);min-height:max(640px,calc(100vh - 72px));border-bottom:1px solid var(--line)}
+.hero-t{padding:88px 48px 64px max(40px,calc((100vw - 1200px)/2 + 40px));display:flex;flex-direction:column;justify-content:center}
+.hero-t .kick{font-size:15px;color:var(--ink3);margin-bottom:24px}
+.hero h1{font-family:'Noto Serif KR',serif;font-weight:600;font-size:clamp(36px,4.2vw,56px);line-height:1.22;letter-spacing:-.02em}
+.hero h1 em{font-style:normal;color:var(--berry)}
+.hero p.lead{font-size:18px;color:var(--ink2);margin-top:24px;max-width:480px;line-height:1.7}
+.hero .acts{display:flex;gap:12px;margin-top:40px;flex-wrap:wrap}
+.hero dl{display:flex;gap:40px;margin-top:56px;padding-top:24px;border-top:1px solid var(--line)}
+.hero dt{font-size:13px;color:var(--ink3)}
+.hero dd{font-size:20px;font-weight:500;margin-top:4px}
+.hero-i{background:#DADFE0;position:relative;overflow:hidden}
+.hero-i svg{position:absolute;inset:0;width:100%;height:100%}
+.hero-i .tag{position:absolute;right:32px;top:32px;background:var(--milk);border-radius:8px;padding:12px 16px;font-size:14px;color:var(--ink2);line-height:1.5}
+.hero-i .tag b{display:block;color:var(--ink);font-size:15px;font-weight:500}
+
+/* sections */
+section{padding:96px 0}
+.sh{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:48px;align-items:end;margin-bottom:48px}
+.sh h2{font-family:'Noto Serif KR',serif;font-weight:600;font-size:clamp(28px,3vw,40px);line-height:1.3;letter-spacing:-.015em}
+.sh p{color:var(--ink2);font-size:17px;max-width:560px}
+.lbl{font-size:14px;color:var(--ink3);margin-bottom:12px;display:block}
+
+/* today */
+.today{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr);gap:24px}
+.jar{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px;display:flex;flex-direction:column}
+.jar.main{background:var(--ink);color:var(--milk);border-color:var(--ink)}
+.jar .pic{aspect-ratio:4/3;border-radius:12px;background:var(--milk2);margin-bottom:20px;overflow:hidden}
+.jar:not(.main) .pic{aspect-ratio:auto;flex:1 1 auto;min-height:200px}
+.jar.main .pic{aspect-ratio:4/3;background:#2C3439}
+.jar .pic svg{width:100%;height:100%}
+.jar h3{font-family:'Noto Serif KR',serif;font-weight:600;font-size:22px;line-height:1.35}
+.jar.main h3{font-size:28px}
+.jar p{font-size:15px;color:var(--ink2);margin-top:8px;margin-bottom:16px}
+.jar.main p{color:#C2CACD}
+.jar .pr{margin-top:auto!important;display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:16px;padding-top:16px;border-top:1px solid var(--line);font-size:15px}
+.jar.main .pr{border-color:rgba(243,242,238,.18)}
+.jar .pr b{font-weight:700;font-size:17px}
+.jar .note{font-size:13px;color:var(--ink3);margin-top:12px}
+.jar.main .note{color:#A7B1B5}
+
+/* time */
+.time{background:var(--ink);color:var(--milk)}
+.time .sh p{color:#BFC7CA}
+.time .lbl{color:#A7B1B5}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid rgba(243,242,238,.22)}
+.step{padding:32px 24px 0 0;position:relative}
+.step:before{content:"";position:absolute;top:-5px;left:0;width:9px;height:9px;border-radius:50%;background:var(--milk)}
+.step .t{font-size:14px;color:#A7B1B5}
+.step h3{font-size:20px;font-weight:500;margin:8px 0}
+.step p{font-size:15px;color:#C2CACD;max-width:240px}
+.step.key:before{background:var(--berry);width:12px;height:12px;top:-6px}
+.spoon{margin-top:80px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:48px;align-items:center}
+.spoon h3{font-family:'Noto Serif KR',serif;font-weight:600;font-size:28px;line-height:1.35}
+.spoon h3 .big{display:block;font-size:72px;color:#E8656D;line-height:1.1;margin-top:8px}
+.spoon p{color:#C2CACD;margin-top:16px;font-size:16px}
+.cups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.cup{background:#2C3439;border-radius:12px;padding:20px 20px 24px}
+.cup svg{width:100%;height:auto;aspect-ratio:1/1}
+.cup b{display:block;font-weight:500;font-size:16px;margin-top:12px}
+.cup span{font-size:14px;color:#A7B1B5}
+.cup.on{background:#3A4348;box-shadow:inset 0 0 0 1px rgba(232,101,109,.6)}
+
+/* bowl builder */
+.build{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:48px;align-items:start}
+.opt h3{font-size:17px;font-weight:500;margin:32px 0 12px}
+.opt h3:first-child{margin-top:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 16px;border-radius:8px;border:1px solid var(--line);background:#fff;font:inherit;font-size:15px;color:var(--ink);cursor:pointer;transition:background-color .15s,border-color .15s}
+.chip small{font-size:13px;color:var(--ink3)}
+.chip:hover{border-color:var(--ink2)}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--milk);border-color:var(--ink)}
+.chip[aria-pressed=true] small{color:#C2CACD}
+.receipt{background:#fff;border:1px solid var(--line);border-radius:16px;padding:32px;position:sticky;top:96px}
+.receipt h3{font-family:'Noto Serif KR',serif;font-weight:600;font-size:22px}
+.receipt ul{list-style:none;margin:20px 0;border-top:1px dashed var(--steel2)}
+.receipt li{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px dashed var(--steel2);font-size:15px}
+.receipt li span:last-child{font-variant-numeric:tabular-nums;white-space:nowrap}
+.receipt .tot{display:flex;justify-content:space-between;align-items:baseline;margin:8px 0 24px}
+.receipt .tot b{font-size:28px;font-weight:700;font-variant-numeric:tabular-nums}
+.receipt .btn{width:100%}
+.receipt .msg{font-size:14px;color:var(--ink2);margin-top:12px;min-height:22px}
+
+/* subscribe */
+.sub{background:var(--milk2)}
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.plan{background:var(--milk);border-radius:16px;padding:32px;border:1px solid var(--line)}
+.plan.mid{background:#fff;box-shadow:inset 0 0 0 2px var(--ink)}
+.plan h3{font-size:20px;font-weight:500}
+.plan .p{font-size:32px;font-weight:700;margin:16px 0 4px;font-variant-numeric:tabular-nums}
+.plan .p small{font-size:15px;font-weight:400;color:var(--ink3)}
+.plan ul{list-style:none;margin-top:20px}
+.plan li{font-size:15px;color:var(--ink2);padding:8px 0 8px 20px;position:relative;border-top:1px solid var(--line)}
+.plan li:before{content:"";position:absolute;left:0;top:18px;width:8px;height:2px;background:var(--ink2)}
+.subnote{margin-top:24px;font-size:15px;color:var(--ink2)}
+
+/* whey */
+.whey{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;align-items:center}
+.whey .art{background:#E3E5DF;border-radius:24px;aspect-ratio:5/4;overflow:hidden}
+.whey .art svg{width:100%;height:100%}
+.whey h2{font-family:'Noto Serif KR',serif;font-weight:600;font-size:clamp(28px,3vw,40px);line-height:1.3}
+.whey p{color:var(--ink2);margin-top:20px;font-size:17px}
+.whey ol{list-style:none;margin-top:32px;counter-reset:w}
+.whey li{counter-increment:w;padding:16px 0 16px 48px;border-top:1px solid var(--line);position:relative;font-size:16px}
+.whey li:before{content:counter(w);position:absolute;left:0;top:16px;width:28px;height:28px;border-radius:50%;border:1px solid var(--ink2);font-size:14px;display:grid;place-items:center}
+
+/* visit + order */
+.visit{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:48px}
+.hours{list-style:none;margin-top:24px}
+.hours li{display:flex;justify-content:space-between;padding:12px 0;border-top:1px solid var(--line);font-size:16px}
+.hours li:last-child{border-bottom:1px solid var(--line)}
+.hours li span:last-child{font-variant-numeric:tabular-nums}
+.map{margin-top:32px;border-radius:16px;overflow:hidden;background:#E3E5DF;aspect-ratio:16/9}
+.map svg{width:100%;height:100%}
+.contact{margin-top:20px;font-size:15px;color:var(--ink2)}
+form{background:#fff;border:1px solid var(--line);border-radius:16px;padding:40px}
+form h2{font-family:'Noto Serif KR',serif;font-weight:600;font-size:28px}
+form>p{color:var(--ink2);margin-top:8px;font-size:15px}
+.f{margin-top:20px}
+.f label{display:block;font-size:14px;color:var(--ink2);margin-bottom:8px}
+.f input,.f select,.f textarea{width:100%;height:48px;border:1px solid var(--steel2);border-radius:8px;padding:0 16px;font:inherit;font-size:16px;background:var(--milk);color:var(--ink)}
+.f textarea{height:96px;padding:12px 16px;resize:vertical}
+.f input:focus,.f select:focus,.f textarea:focus{outline:2px solid var(--ink);outline-offset:1px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+form .btn{margin-top:28px;width:100%}
+.done{display:none;margin-top:20px;padding:16px;border-radius:8px;background:var(--milk2);font-size:15px}
+.done.show{display:block}
+
+footer{background:var(--ink);color:#BFC7CA;padding:48px 0;font-size:14px}
+.ft{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.ft b{color:var(--milk);font-family:'Noto Serif KR',serif;font-weight:600;font-size:18px;display:block;margin-bottom:8px}
+
+[data-r]{opacity:0;transform:translateY(12px);transition:opacity .5s ease,transform .5s ease}
+[data-r].in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){[data-r]{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+
+@media (max-width:1024px){
+ nav{display:none}
+ .hero{grid-template-columns:1fr;min-height:0}
+ .hero-t{padding:56px 40px 48px}
+ .hero-i{min-height:440px}
+ .today{grid-template-columns:1fr 1fr}
+ .jar.main{grid-column:span 2}
+ .steps{grid-template-columns:1fr 1fr;row-gap:40px}
+ .spoon,.build,.whey,.visit,.sh{grid-template-columns:1fr}
+ .sh{gap:16px}
+ .plans{grid-template-columns:1fr}
+ .receipt{position:static}
+}
+@media (max-width:620px){
+ .w{padding:0 16px}
+ section{padding:64px 0}
+ .hd{height:64px}
+ .logo span{display:none}
+ .hero-t{padding:40px 16px 40px}
+ .hero p.lead{font-size:17px}
+ .hero dl{gap:24px;flex-wrap:wrap}
+ .hero-i{min-height:360px}
+ .hero-i .tag{right:16px;top:16px}
+ .today{grid-template-columns:1fr}
+ .jar.main{grid-column:auto}
+ .jar.main .pic{aspect-ratio:4/3}
+ .steps{grid-template-columns:1fr}
+ .step{padding-top:24px}
+ .spoon{margin-top:56px}
+ .spoon h3 .big{font-size:56px}
+ .cups{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+ .cup{padding:12px}
+ .cup b{font-size:14px}
+ .cup span{font-size:12px}
+ .receipt,form,.plan{padding:24px}
+ .row2{grid-template-columns:1fr}
+ .hero .acts{flex-direction:column}
+ .hero .acts .btn{width:100%}
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="w hd">
+  <a class="logo" href="#top" aria-label="체반 그릭요거트 공방">
+   <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="none" stroke="#20262A" stroke-width="2"/><path d="M6 14h20" stroke="#20262A" stroke-width="2"/><path d="M9 18h14M11 22h10" stroke="#20262A" stroke-width="1.5" stroke-dasharray="2 2"/><circle cx="16" cy="27" r="1.6" fill="#B3313A"/></svg>
+   <div><b>체반</b><span>그릭요거트 공방</span></div>
+  </a>
+  <nav aria-label="주요 메뉴">
+   <a href="#today">오늘의 요거트</a><a href="#time">만드는 시간</a><a href="#bowl">볼 주문</a><a href="#sub">정기배송</a><a href="#visit">오시는 길</a>
+  </nav>
+  <a class="btn btn-p" href="#order">픽업 예약</a>
+ </div>
+</header>
+
+<main id="top">
+<section class="hero" style="padding:0">
+ <div class="hero-t">
+  <p class="kick">매일 아침 우유 40리터를 발효합니다</p>
+  <h1>면포에 <em class="num">12시간</em> 걸러<br>숟가락이 서는 요거트</h1>
+  <p class="lead">어젯밤 체반에 올린 요거트에서 물이 다 빠지면 아침 8시에 병에 담습니다. 설탕과 젤라틴 없이, 우유와 유산균만으로 이만큼 꾸덕해집니다.</p>
+  <div class="acts">
+   <a class="btn btn-p" href="#order">오늘 픽업 예약</a>
+   <a class="btn btn-s" href="#today">오늘의 요거트 보기</a>
+  </div>
+  <dl>
+   <div><dt>매장 영업</dt><dd class="num">08:00–19:00</dd></div>
+   <div><dt>하루 생산</dt><dd>약 160병</dd></div>
+   <div><dt>정기배송</dt><dd>화·금 새벽</dd></div>
+  </dl>
+ </div>
+ <div class="hero-i" aria-label="스테인리스 볼 위 거름 체에 면포를 깔고 요거트를 거르는 그림. 꾸덕한 요거트 한가운데 숟가락이 꽂혀 서 있고, 체 아래로 연노란 유청이 떨어져 볼 바닥에 고여 있다" role="img">
+  <svg viewBox="0 0 720 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+   <defs>
+    <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E1E5E6"/><stop offset="1" stop-color="#CFD5D7"/></linearGradient>
+    <linearGradient id="counter" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B9C1C4"/><stop offset="1" stop-color="#A3ADB1"/></linearGradient>
+    <linearGradient id="bowlO" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7E8A8F"/><stop offset=".22" stop-color="#E9EDEE"/><stop offset=".45" stop-color="#A9B3B7"/><stop offset=".7" stop-color="#D8DEE0"/><stop offset="1" stop-color="#6E7A80"/></linearGradient>
+    <linearGradient id="bowlIn" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5D686D"/><stop offset=".5" stop-color="#9AA5A9"/><stop offset="1" stop-color="#C9D0D2"/></linearGradient>
+    <radialGradient id="whey" cx=".5" cy=".5" r=".6"><stop offset="0" stop-color="#EFEDCB"/><stop offset="1" stop-color="#D3D09F"/></radialGradient>
+    <linearGradient id="cloth" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FBFAF5"/><stop offset=".6" stop-color="#EDEBE2"/><stop offset="1" stop-color="#D9D6CA"/></linearGradient>
+    <radialGradient id="yog" cx=".42" cy=".35" r=".7"><stop offset="0" stop-color="#FFFFFD"/><stop offset=".55" stop-color="#F6F4EC"/><stop offset="1" stop-color="#E1DED1"/></radialGradient>
+    <linearGradient id="spoon" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6F7B80"/><stop offset=".35" stop-color="#F2F4F4"/><stop offset=".6" stop-color="#AEB7BB"/><stop offset="1" stop-color="#7A858A"/></linearGradient>
+    <pattern id="mesh" width="6" height="6" patternUnits="userSpaceOnUse"><path d="M0 0L6 6M6 0L0 6" stroke="#6B777C" stroke-width=".6" opacity=".55"/></pattern>
+    <radialGradient id="shadow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#5A6468" stop-opacity=".45"/><stop offset="1" stop-color="#5A6468" stop-opacity="0"/></radialGradient>
+   </defs>
+   <rect width="720" height="640" fill="url(#wall)"/>
+   <!-- tile grout lines -->
+   <g stroke="#C3CACC" stroke-width="2">
+    <path d="M0 120H720M0 240H720M0 360H720"/>
+    <path d="M120 0V420M280 0V420M440 0V420M600 0V420"/>
+   </g>
+   <rect y="430" width="720" height="210" fill="url(#counter)"/>
+   <rect y="426" width="720" height="8" fill="#DDE2E3"/>
+   <!-- bowl shadow -->
+   <ellipse cx="380" cy="590" rx="260" ry="34" fill="url(#shadow)"/>
+   <!-- bowl body -->
+   <path d="M150 420 Q160 560 380 586 Q600 560 610 420 Z" fill="url(#bowlO)"/>
+   <ellipse cx="380" cy="420" rx="230" ry="46" fill="url(#bowlIn)"/>
+   <ellipse cx="380" cy="420" rx="230" ry="46" fill="none" stroke="#EEF1F2" stroke-width="5"/>
+   <ellipse cx="380" cy="436" rx="170" ry="26" fill="url(#whey)" opacity=".95"/>
+   <ellipse cx="350" cy="432" rx="60" ry="6" fill="#FAF9E8" opacity=".6"/>
+   <!-- sieve hooks on rim -->
+   <path d="M130 404 Q120 398 126 390 L170 386" stroke="#8B969B" stroke-width="7" fill="none" stroke-linecap="round"/>
+   <path d="M630 404 Q640 398 634 390 L590 386" stroke="#8B969B" stroke-width="7" fill="none" stroke-linecap="round"/>
+   <!-- sieve basket -->
+   <path d="M170 360 Q190 470 380 486 Q570 470 590 360 Z" fill="#9AA5A9"/>
+   <path d="M170 360 Q190 470 380 486 Q570 470 590 360 Z" fill="url(#mesh)"/>
+   <path d="M196 414 Q380 448 566 414" stroke="#7D898E" stroke-width="2" fill="none" opacity=".6"/>
+   <!-- whey drops -->
+   <g fill="#E4E2BE" stroke="#BDB98A" stroke-width="1">
+    <path d="M352 488 q4 8 0 12 q-4 -4 0 -12z"/>
+    <path d="M404 486 q4 8 0 12 q-4 -4 0 -12z"/>
+    <path d="M378 506 q5 10 0 15 q-5 -5 0 -15z"/>
+    <path d="M330 520 q4 8 0 12 q-4 -4 0 -12z" opacity=".8"/>
+    <path d="M428 512 q4 8 0 12 q-4 -4 0 -12z" opacity=".8"/>
+   </g>
+   <!-- cloth over sieve, draped corners -->
+   <path d="M150 352 C200 330 260 342 300 330 C350 316 420 318 460 330 C520 346 560 330 610 352 L622 392 C600 384 590 404 566 396 L560 370 C500 384 260 384 200 370 L194 396 C170 404 160 384 138 392 Z" fill="url(#cloth)"/>
+   <path d="M138 392 C130 420 124 452 132 478 C146 470 156 446 168 420 C172 408 182 398 194 396" fill="#E7E4D9"/>
+   <path d="M622 392 C632 424 640 456 628 484 C614 472 602 446 592 420 C588 408 578 398 566 396" fill="#E4E1D5"/>
+   <path d="M146 404 C142 430 140 452 142 466" stroke="#CFCBBD" stroke-width="2" fill="none"/>
+   <path d="M614 404 C620 430 622 452 620 470" stroke="#CFCBBD" stroke-width="2" fill="none"/>
+   <!-- cloth weave lines -->
+   <g stroke="#D7D3C6" stroke-width="1" opacity=".7">
+    <path d="M200 360 C300 372 460 372 560 360"/>
+    <path d="M220 348 C320 358 440 358 540 348"/>
+   </g>
+   <!-- yogurt mound -->
+   <path d="M210 352 C220 286 300 248 380 246 C468 248 540 290 552 352 C480 372 280 372 210 352 Z" fill="url(#yog)"/>
+   <path d="M250 320 C290 300 330 296 360 302" stroke="#E6E3D7" stroke-width="5" fill="none" stroke-linecap="round"/>
+   <path d="M410 284 C450 290 490 306 510 330" stroke="#E9E6DA" stroke-width="6" fill="none" stroke-linecap="round"/>
+   <path d="M300 340 C340 330 380 334 420 344" stroke="#E2DFD2" stroke-width="4" fill="none" stroke-linecap="round"/>
+   <!-- spoon scoop mark -->
+   <path d="M430 270 C452 262 474 270 482 286 C468 296 444 294 430 270 Z" fill="#E4E1D4"/>
+   <!-- spoon standing -->
+   <g transform="rotate(8 400 280)">
+    <path d="M392 278 L392 70 Q392 56 400 56 Q408 56 408 70 L408 278 Z" fill="url(#spoon)"/>
+    <path d="M396 70 L396 270" stroke="#FFFFFF" stroke-width="2" opacity=".7"/>
+    <ellipse cx="400" cy="286" rx="22" ry="10" fill="#E6E3D6"/>
+   </g>
+   <!-- berries on counter -->
+   <g>
+    <path d="M78 560 C70 530 92 512 112 520 C132 512 150 534 140 560 C132 580 110 594 104 594 C96 592 84 578 78 560Z" fill="#B3313A"/>
+    <path d="M86 548 C90 536 102 532 108 534" stroke="#D6545C" stroke-width="4" fill="none" stroke-linecap="round" opacity=".8"/>
+    <g fill="#F2D88F"><circle cx="98" cy="556" r="1.8"/><circle cx="114" cy="548" r="1.8"/><circle cx="124" cy="566" r="1.8"/><circle cx="104" cy="576" r="1.8"/><circle cx="92" cy="540" r="1.6"/><circle cx="128" cy="540" r="1.6"/></g>
+    <path d="M92 522 L104 506 L112 520 L124 508 L128 524" fill="#4E6B3A"/>
+    
+   </g>
+  </svg>
+  <div class="tag"><b>오늘 새벽 3시에 올린 체반</b>오후 3시면 물이 다 빠집니다</div>
+ </div>
+</section>
+
+<section id="today">
+ <div class="w">
+  <div class="sh" data-r>
+   <div><span class="lbl">오늘의 요거트</span><h2>병에 담는 것은 세 가지,<br>나머지는 그날 과일로</h2></div>
+   <p>플레인은 매일 나옵니다. 꿀과 제철 과일 병은 그날 들어온 과일에 따라 바뀌어서, 매장 칠판과 이 자리에 아침마다 적어 둡니다.</p>
+  </div>
+  <div class="today">
+   <article class="jar main" data-r>
+    <div class="pic" role="img" aria-label="짙은 바탕 위 유리병에 가득 담긴 흰 플레인 요거트, 병 입구 위로 꾸덕하게 솟은 윗면">
+     <svg viewBox="0 0 480 360" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+      <defs>
+       <linearGradient id="gl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8A979C" stop-opacity=".5"/><stop offset=".15" stop-color="#FFFFFF" stop-opacity=".55"/><stop offset=".3" stop-color="#FFFFFF" stop-opacity=".08"/><stop offset=".85" stop-color="#FFFFFF" stop-opacity=".12"/><stop offset="1" stop-color="#8A979C" stop-opacity=".5"/></linearGradient>
+       <linearGradient id="yy" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#DCD9CC"/><stop offset=".4" stop-color="#FAF9F4"/><stop offset="1" stop-color="#D4D1C3"/></linearGradient>
+      </defs>
+      <rect width="480" height="360" fill="#2C3439"/>
+      <rect y="268" width="480" height="92" fill="#262D31"/>
+      <ellipse cx="240" cy="318" rx="120" ry="14" fill="#1B2023" opacity=".7"/>
+      <path d="M150 120 Q150 104 166 104 L314 104 Q330 104 330 120 L330 300 Q330 318 312 318 L168 318 Q150 318 150 300Z" fill="url(#yy)"/>
+      <path d="M156 106 C190 72 226 84 240 70 C258 84 292 74 324 106 Z" fill="#F6F5EF"/>
+      <path d="M200 92 C220 84 236 88 246 80" stroke="#E2DFD3" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <path d="M150 120 Q150 104 166 104 L314 104 Q330 104 330 120 L330 300 Q330 318 312 318 L168 318 Q150 318 150 300Z" fill="url(#gl)" stroke="#9AA5A9" stroke-width="2"/>
+      <rect x="142" y="110" width="196" height="16" rx="4" fill="#9AA5A9" opacity=".55"/>
+      <rect x="172" y="172" width="136" height="88" rx="4" fill="#F3F2EE"/>
+      <text x="240" y="210" text-anchor="middle" font-family="Noto Serif KR" font-size="26" font-weight="600" fill="#20262A">체반</text>
+      <text x="240" y="242" text-anchor="middle" font-family="Noto Sans KR" font-size="19" fill="#465056">플레인 450g</text>
+     </svg>
+    </div>
+    <h3>체반 플레인</h3>
+    <p>우유와 유산균 두 가지만 들어갑니다. 신맛이 가장 순할 때인 담은 날부터 사흘 안에 드시면 좋습니다.</p>
+    <div class="pr num"><span>200g <b>7,500원</b></span><span>450g <b>14,000원</b></span><span>900g <b>26,000원</b></span></div>
+    <p class="note">900g은 전날 18시까지 예약해 주세요</p>
+   </article>
+   <article class="jar" data-r>
+    <div class="pic" role="img" aria-label="흰 요거트 위에 호박색 꿀이 한 줄 흘러내린 작은 유리병">
+     <svg viewBox="0 0 320 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <rect width="320" height="240" fill="#E8E8E3"/>
+      <ellipse cx="160" cy="212" rx="70" ry="9" fill="#C9CFD1"/>
+      <path d="M104 92 L216 92 L210 204 Q208 212 200 212 L120 212 Q112 212 110 204 Z" fill="#F7F6F1" stroke="#AEB7BB" stroke-width="2"/>
+      <path d="M106 92 C130 70 150 80 160 66 C176 80 196 72 214 92Z" fill="#FBFAF6"/>
+      <path d="M136 82 C150 78 170 80 184 86 C186 110 182 140 176 150 C172 128 170 104 160 96 C150 100 140 96 136 82Z" fill="#C98A2B"/>
+      <path d="M150 84 C160 82 170 84 176 88" stroke="#E7B35A" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <path d="M114 100 L118 196" stroke="#FFFFFF" stroke-width="4" opacity=".7" stroke-linecap="round"/>
+     </svg>
+    </div>
+    <h3>밤꿀 한 줄</h3>
+    <p>쌉쌀한 밤꿀을 따로 담은 작은 병이 함께 나갑니다</p>
+    <div class="pr num"><span>200g <b>8,800원</b></span></div>
+    <p class="note">빈 꿀 병은 다음에 오실 때 돌려주세요</p>
+   </article>
+   <article class="jar" data-r>
+    <div class="pic" role="img" aria-label="요거트 위에 반으로 자른 딸기와 딸기 콩포트가 얹힌 작은 유리병">
+     <svg viewBox="0 0 320 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <rect width="320" height="240" fill="#E8E8E3"/>
+      <ellipse cx="160" cy="212" rx="70" ry="9" fill="#C9CFD1"/>
+      <path d="M104 92 L216 92 L210 204 Q208 212 200 212 L120 212 Q112 212 110 204 Z" fill="#F7F6F1" stroke="#AEB7BB" stroke-width="2"/>
+      <path d="M110 160 L210 160 L208 204 Q208 212 200 212 L120 212 Q112 212 112 204Z" fill="#B8424A" opacity=".85"/>
+      <path d="M112 160 C140 168 180 152 210 162" stroke="#D86A70" stroke-width="3" fill="none"/>
+      <path d="M106 92 C130 74 150 82 160 70 C176 82 196 74 214 92Z" fill="#FBFAF6"/>
+      <path d="M128 84 C124 62 140 50 156 58 C164 50 180 54 182 70 C184 84 170 92 156 92 C142 92 130 92 128 84Z" fill="#B3313A"/>
+      <path d="M156 60 C150 70 150 82 156 90" stroke="#E7868C" stroke-width="2" fill="none"/>
+      <g fill="#F4DFA0"><circle cx="140" cy="72" r="1.6"/><circle cx="146" cy="82" r="1.6"/><circle cx="168" cy="70" r="1.6"/><circle cx="172" cy="82" r="1.6"/></g>
+      <path d="M144 56 L150 46 L156 56 L164 46 L168 58" fill="#4E6B3A"/>
+      <path d="M180 88 C182 76 198 74 202 86 C200 94 186 96 180 88Z" fill="#9E2A33"/>
+      <path d="M114 100 L118 150" stroke="#FFFFFF" stroke-width="4" opacity=".7" stroke-linecap="round"/>
+     </svg>
+    </div>
+    <h3>겨울 딸기</h3>
+    <p>아래에는 졸인 딸기, 위에는 오늘 들어온 생딸기</p>
+    <div class="pr num"><span>200g <b>9,500원</b></span></div>
+    <p class="note">12월–3월에만 나옵니다</p>
+   </article>
+  </div>
+ </div>
+</section>
+
+<section class="time" id="time">
+ <div class="w">
+  <div class="sh" data-r>
+   <div><span class="lbl">만드는 시간</span><h2>한 병이 되기까지<br>꼬박 하루가 걸립니다</h2></div>
+   <p>걸러 내는 시간이 길수록 물이 빠지고 단백질이 남습니다. 우유 1리터를 넣으면 요거트는 300g쯤 남고, 나머지는 유청으로 빠집니다.</p>
+  </div>
+  <div class="steps" data-r>
+   <div class="step"><span class="t num">전날 10:00</span><h3>우유를 데웁니다</h3><p>목장에서 받은 우유를 85도까지 올렸다가 천천히 식힙니다</p></div>
+   <div class="step"><span class="t num">전날 13:00</span><h3>발효 8시간</h3><p>43도 발효기 안에서 유산균이 우유를 굳힙니다</p></div>
+   <div class="step key"><span class="t num">새벽 03:00</span><h3>체반에 올려 12시간</h3><p>면포를 깐 체에 붓고 냉장실 안에서 물이 빠지기를 기다립니다</p></div>
+   <div class="step"><span class="t num">오전 08:00</span><h3>병에 담아 진열</h3><p>먼저 거른 체반부터 병에 담고, 나머지는 오후에 이어 담습니다</p></div>
+  </div>
+  <div class="spoon" data-r>
+   <div>
+    <h3>숟가락을 꽂아 보면<span class="big num">12시간</span></h3>
+    <p>체반에서는 숟가락을 세워 보고 쓰러지지 않으면 병에 담습니다. 걸러 낸 시간에 따라 농도가 이렇게 달라집니다.</p>
+   </div>
+   <div class="cups" role="list">
+    <div class="cup" role="listitem">
+     <svg viewBox="0 0 160 160" aria-hidden="true"><ellipse cx="80" cy="132" rx="52" ry="8" fill="#20262A"/><path d="M36 76 L124 76 L116 128 Q114 134 108 134 L52 134 Q46 134 44 128Z" fill="#9AA5A9"/><ellipse cx="80" cy="78" rx="42" ry="7" fill="#F3F2EE"/><g transform="rotate(62 92 72)"><rect x="88" y="10" width="8" height="66" rx="4" fill="#C9CFD1"/></g></svg>
+     <b>발효만</b><span>0시간 · 흘러내림</span>
+    </div>
+    <div class="cup" role="listitem">
+     <svg viewBox="0 0 160 160" aria-hidden="true"><ellipse cx="80" cy="132" rx="52" ry="8" fill="#20262A"/><path d="M36 76 L124 76 L116 128 Q114 134 108 134 L52 134 Q46 134 44 128Z" fill="#9AA5A9"/><path d="M38 78 C56 64 70 70 80 62 C92 70 106 64 122 78Z" fill="#F3F2EE"/><g transform="rotate(32 86 66)"><rect x="82" y="6" width="8" height="66" rx="4" fill="#C9CFD1"/></g></svg>
+     <b>4시간</b><span>떠먹는 요거트</span>
+    </div>
+    <div class="cup on" role="listitem">
+     <svg viewBox="0 0 160 160" aria-hidden="true"><ellipse cx="80" cy="132" rx="52" ry="8" fill="#20262A"/><path d="M36 76 L124 76 L116 128 Q114 134 108 134 L52 134 Q46 134 44 128Z" fill="#9AA5A9"/><path d="M38 78 C48 50 64 44 80 42 C98 44 114 52 122 78Z" fill="#F3F2EE"/><path d="M58 60 C68 54 76 54 84 56" stroke="#DCD9CC" stroke-width="3" fill="none" stroke-linecap="round"/><g transform="rotate(4 80 50)"><rect x="76" y="0" width="8" height="58" rx="4" fill="#C9CFD1"/></g></svg>
+     <b>12시간</b><span>체반의 농도</span>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="bowl">
+ <div class="w">
+  <div class="sh" data-r>
+   <div><span class="lbl">요거트 볼 주문</span><h2>매장에서 먹고 가는<br>볼은 직접 고르세요</h2></div>
+   <p>크기와 위에 올릴 것을 고르면 바로 금액이 나옵니다. 예약해 두시면 도착 시간에 맞춰 담아 둡니다.</p>
+  </div>
+  <div class="build">
+   <div class="opt" data-r>
+    <h3>볼 크기</h3>
+    <div class="chips" data-group="size">
+     <button class="chip" type="button" aria-pressed="false" data-name="작은 볼 150g" data-p="6500">작은 볼 150g <small class="num">6,500원</small></button>
+     <button class="chip" type="button" aria-pressed="true" data-name="기본 볼 250g" data-p="8900">기본 볼 250g <small class="num">8,900원</small></button>
+     <button class="chip" type="button" aria-pressed="false" data-name="큰 볼 400g" data-p="12500">큰 볼 400g <small class="num">12,500원</small></button>
+    </div>
+    <h3>과일 <small style="font-weight:400;color:var(--ink3);font-size:14px">여러 개 고를 수 있어요</small></h3>
+    <div class="chips" data-group="multi">
+     <button class="chip" type="button" aria-pressed="true" data-name="생딸기" data-p="2500">생딸기 <small class="num">+2,500</small></button>
+     <button class="chip" type="button" aria-pressed="false" data-name="제주 귤" data-p="1500">제주 귤 <small class="num">+1,500</small></button>
+     <button class="chip" type="button" aria-pressed="false" data-name="구운 무화과" data-p="3000">구운 무화과 <small class="num">+3,000</small></button>
+     <button class="chip" type="button" aria-pressed="false" data-name="바나나" data-p="1000">바나나 <small class="num">+1,000</small></button>
+    </div>
+    <h3>바삭한 것</h3>
+    <div class="chips" data-group="multi">
+     <button class="chip" type="button" aria-pressed="true" data-name="귀리 그래놀라" data-p="1500">귀리 그래놀라 <small class="num">+1,500</small></button>
+     <button class="chip" type="button" aria-pressed="false" data-name="구운 호두" data-p="2000">구운 호두 <small class="num">+2,000</small></button>
+     <button class="chip" type="button" aria-pressed="false" data-name="카카오닙스" data-p="1500">카카오닙스 <small class="num">+1,500</small></button>
+    </div>
+    <h3>단맛</h3>
+    <div class="chips" data-group="one">
+     <button class="chip" type="button" aria-pressed="false" data-name="단맛 없이" data-p="0">없이</button>
+     <button class="chip" type="button" aria-pressed="true" data-name="밤꿀" data-p="1000">밤꿀 <small class="num">+1,000</small></button>
+     <button class="chip" type="button" aria-pressed="false" data-name="메이플 시럽" data-p="1000">메이플 시럽 <small class="num">+1,000</small></button>
+    </div>
+   </div>
+   <aside class="receipt" data-r aria-live="polite">
+    <h3>내 요거트 볼</h3>
+    <ul id="rlist"></ul>
+    <div class="tot"><span>합계</span><b id="rtot">0원</b></div>
+    <a class="btn btn-p" href="#order" id="rgo">이 볼로 픽업 예약</a>
+    <p class="msg" id="rmsg">예약 칸에 고른 내용이 그대로 들어갑니다</p>
+   </aside>
+  </div>
+ </div>
+</section>
+
+<section class="sub" id="sub">
+ <div class="w">
+  <div class="sh" data-r>
+   <div><span class="lbl">정기배송</span><h2>화요일과 금요일 새벽,<br>문 앞 보냉백에 담아 둡니다</h2></div>
+   <p>서울 전 지역과 경기 일부에 직접 배송합니다. 받은 날부터 나흘 안에 드시는 양으로 맞춰 고르시면 됩니다.</p>
+  </div>
+  <div class="plans">
+   <div class="plan" data-r>
+    <h3>혼자 아침</h3>
+    <p class="p num">52,000원 <small>/ 4주</small></p>
+    <p style="font-size:15px;color:var(--ink2)">주 1회 · 플레인 450g 한 병</p>
+    <ul><li>화요일 또는 금요일 중 하루</li><li>밤꿀 작은 병은 첫 배송에 함께</li><li>주마다 건너뛰기 가능</li></ul>
+   </div>
+   <div class="plan mid" data-r>
+    <h3>둘이서 매일</h3>
+    <p class="p num">98,000원 <small>/ 4주</small></p>
+    <p style="font-size:15px;color:var(--ink2)">주 2회 · 플레인 450g 한 병씩</p>
+    <ul><li>화요일과 금요일 모두</li><li>네 번째 배송마다 과일 병으로 바꿔 드림</li><li>보냉백은 다음 배송 때 회수</li></ul>
+   </div>
+   <div class="plan" data-r>
+    <h3>카페·가게용</h3>
+    <p class="p num">상담 후 결정</p>
+    <p style="font-size:15px;color:var(--ink2)">900g 또는 2kg 업소용 통</p>
+    <ul><li>주 2–3회 배송</li><li>필요한 농도로 거르는 시간 조절</li><li>유청도 함께 받으실 수 있음</li></ul>
+   </div>
+  </div>
+  <p class="subnote">배송비는 4주 요금에 포함되어 있습니다. 배송 지역 확인은 아래 예약 칸에서 주소를 남겨 주세요.</p>
+ </div>
+</section>
+
+<section id="whey-s">
+ <div class="w whey">
+  <div class="art" data-r role="img" aria-label="연노란 유청이 담긴 유리 우유병 두 개와 그 옆에 놓인 둥근 빵 반죽">
+   <svg viewBox="0 0 500 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+     <linearGradient id="wb" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#CFCB96"/><stop offset=".3" stop-color="#F1EFCE"/><stop offset="1" stop-color="#C8C48D"/></linearGradient>
+     <radialGradient id="dough" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#F4E6CC"/><stop offset="1" stop-color="#D8C29C"/></radialGradient>
+    </defs>
+    <rect width="500" height="400" fill="#E3E5DF"/>
+    <rect y="300" width="500" height="100" fill="#CBD0CB"/>
+    <ellipse cx="190" cy="318" rx="60" ry="8" fill="#AEB5AF"/>
+    <ellipse cx="300" cy="322" rx="54" ry="8" fill="#AEB5AF"/>
+    <path d="M160 120 L160 96 L220 96 L220 120 Q244 140 244 176 L244 300 Q244 316 228 316 L152 316 Q136 316 136 300 L136 176 Q136 140 160 120Z" fill="url(#wb)" stroke="#9AA39C" stroke-width="2"/>
+    <rect x="156" y="84" width="68" height="16" rx="4" fill="#9AA5A9"/>
+    <path d="M148 180 L148 296" stroke="#FFFFFF" stroke-width="6" opacity=".6" stroke-linecap="round"/>
+    <path d="M276 150 L276 130 L326 130 L326 150 Q346 168 346 196 L346 304 Q346 318 332 318 L270 318 Q256 318 256 304 L256 196 Q256 168 276 150Z" fill="url(#wb)" stroke="#9AA39C" stroke-width="2"/>
+    <rect x="272" y="118" width="58" height="14" rx="4" fill="#9AA5A9"/>
+    <path d="M266 204 L266 300" stroke="#FFFFFF" stroke-width="5" opacity=".6" stroke-linecap="round"/>
+    <ellipse cx="410" cy="306" rx="64" ry="12" fill="#AEB5AF"/>
+    <path d="M350 300 C350 256 380 240 410 240 C440 240 470 256 470 300 Z" fill="url(#dough)"/>
+    <path d="M384 262 C396 254 410 252 424 256" stroke="#EFE0C2" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <rect x="60" y="250" width="56" height="50" rx="8" fill="#F3F2EE" stroke="#AEB5AF" stroke-width="2"/>
+    <text x="88" y="281" text-anchor="middle" font-family="Noto Sans KR" font-size="14" fill="#465056">유청</text>
+   </svg>
+  </div>
+  <div data-r>
+   <span class="lbl">걸러 낸 물</span>
+   <h2>요거트를 거르고 남은 유청은<br>병에 담아 그냥 드립니다</h2>
+   <p>하루에 80리터쯤 나오는 연노란 물입니다. 빵 반죽이나 스무디, 피클 물에 쓰면 좋아서 찾는 분들이 있어 매일 아침 병에 담아 둡니다.</p>
+   <ol>
+    <li>요거트를 사시면 유청 한 병을 원하실 때 함께 드립니다</li>
+    <li>빈 병을 가져오시면 그 병에 채워 드립니다</li>
+    <li>담은 날 냉장 보관하고 이틀 안에 쓰세요</li>
+   </ol>
+  </div>
+ </div>
+</section>
+
+<section id="visit" style="padding-top:0">
+ <div class="w visit">
+  <div data-r>
+   <span class="lbl">오시는 길과 시간</span>
+   <h2 class="serif" style="font-weight:600;font-size:clamp(28px,3vw,36px);line-height:1.3">골목 안 우윳빛 차양 아래</h2>
+   <ul class="hours">
+    <li><span>화–금</span><span>08:00–19:00</span></li>
+    <li><span>토·일</span><span>09:00–17:00</span></li>
+    <li><span>월요일</span><span>쉽니다 (발효만 합니다)</span></li>
+   </ul>
+   <div class="map" role="img" aria-label="골목 지도. 큰길에서 두 번째 골목으로 들어가 왼쪽 세 번째 가게에 체반 표시">
+    <svg viewBox="0 0 480 270" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+     <rect width="480" height="270" fill="#E3E5DF"/>
+     <rect x="0" y="196" width="480" height="40" fill="#C9CFD1"/>
+     <rect x="128" y="0" width="28" height="196" fill="#D4D9D6"/>
+     <rect x="300" y="0" width="28" height="196" fill="#D4D9D6"/>
+     <g fill="#F3F2EE" stroke="#BCC3C0"><rect x="24" y="24" width="88" height="68" rx="4"/><rect x="24" y="108" width="88" height="72" rx="4"/><rect x="172" y="24" width="112" height="44" rx="4"/><rect x="172" y="84" width="112" height="40" rx="4"/><rect x="172" y="140" width="112" height="40" rx="4"/><rect x="344" y="24" width="112" height="156" rx="4"/></g>
+     <rect x="172" y="84" width="112" height="40" rx="4" fill="#20262A"/>
+     <text x="228" y="112" text-anchor="middle" font-family="Noto Sans KR" font-size="22" font-weight="500" fill="#F3F2EE">체반</text>
+     <circle cx="165" cy="104" r="6" fill="#B3313A"/>
+     <path d="M142 230 L142 112 L160 104" stroke="#B3313A" stroke-width="3" fill="none" stroke-dasharray="6 5"/>
+     <text x="176" y="224" font-family="Noto Sans KR" font-size="20" fill="#465056">큰길 · 버스 정류장</text>
+    </svg>
+   </div>
+   <p class="contact">서울시 ○○구 ○○로 00길 00, 1층 · 전화 <span style="white-space:nowrap">000-0000-0000</span> · 매장 앞 주차 1대</p>
+  </div>
+  <form id="order" data-r novalidate>
+   <h2>픽업·배송 예약</h2>
+   <p>남겨 주시면 영업시간 안에 문자로 확인해 드립니다.</p>
+   <div class="row2">
+    <div class="f"><label for="nm">이름</label><input id="nm" autocomplete="name" placeholder="홍길동"></div>
+    <div class="f"><label for="ph">연락처</label><input id="ph" inputmode="tel" placeholder="000-0000-0000"></div>
+   </div>
+   <div class="row2">
+    <div class="f"><label for="kind">받는 방법</label><select id="kind"><option>매장 픽업</option><option>정기배송 신청</option><option>업소용 상담</option></select></div>
+    <div class="f"><label for="dt">날짜</label><input id="dt" type="date"></div>
+   </div>
+   <div class="f"><label for="memo">주문 내용</label><textarea id="memo" placeholder="예: 플레인 450g 2병, 오후 5시 픽업"></textarea></div>
+   <button class="btn btn-p" type="submit">예약 보내기</button>
+   <div class="done" id="done" role="status"></div>
+  </form>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="w ft">
+  <div><b>체반 그릭요거트 공방</b>우유와 유산균, 그리고 열두 시간</div>
+  <div>사업자 정보 000-00-00000 · 대표 전화 <span style="white-space:nowrap">000-0000-0000</span><br>© 체반</div>
+ </div>
+</footer>
+
+<script>
+(function(){
+ var fmt=function(n){return n.toLocaleString('ko-KR')+'원'};
+ var groups=document.querySelectorAll('.opt .chips');
+ function render(){
+  var list=document.getElementById('rlist'),tot=0,html='',names=[];
+  groups.forEach(function(g){
+   g.querySelectorAll('.chip[aria-pressed=true]').forEach(function(c){
+    var p=+c.dataset.p; tot+=p; names.push(c.dataset.name);
+    html+='<li><span>'+c.dataset.name+'</span><span>'+(p?fmt(p):'0원')+'</span></li>';
+   });
+  });
+  list.innerHTML=html; document.getElementById('rtot').textContent=fmt(tot);
+  document.getElementById('rgo').dataset.memo=names.join(', ')+' · '+fmt(tot);
+ }
+ groups.forEach(function(g){
+  var mode=g.dataset.group;
+  g.addEventListener('click',function(e){
+   var c=e.target.closest('.chip'); if(!c) return;
+   if(mode==='multi'){c.setAttribute('aria-pressed',c.getAttribute('aria-pressed')==='true'?'false':'true')}
+   else{g.querySelectorAll('.chip').forEach(function(x){x.setAttribute('aria-pressed','false')});c.setAttribute('aria-pressed','true')}
+   render();
+  });
+ });
+ render();
+ document.getElementById('rgo').addEventListener('click',function(){
+  document.getElementById('memo').value='요거트 볼: '+this.dataset.memo;
+ });
+ var f=document.getElementById('order');
+ f.addEventListener('submit',function(e){
+  e.preventDefault();
+  var d=document.getElementById('done'),n=document.getElementById('nm').value.trim(),p=document.getElementById('ph').value.trim();
+  if(!n||!p){d.textContent='이름과 연락처를 적어 주세요.';d.classList.add('show');return}
+  d.textContent=n+'님, 예약 요청을 받았습니다. 영업시간 안에 '+p+' 번호로 확인 문자를 드립니다.';
+  d.classList.add('show');
+ });
+ var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}})},{threshold:.12}):null;
+ document.querySelectorAll('[data-r]').forEach(function(el){io?io.observe(el):el.classList.add('in')});
+})();
+</script>
+</body>
+</html>

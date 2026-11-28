@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>뽀득방 프라이빗 세신</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+ --cream:#F6F1E7; --cream2:#ECE4D4; --tile:#A9D2D8; --tile2:#86BCC4; --grout:#E6F0EF;
+ --ink:#2B241F; --ink2:#51463D; --ink3:#6B5F55; --line:rgba(43,36,31,.14);
+ --green:#2D6E4E; --green2:#235A3F; --wood:#B07A45;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--cream);scroll-behavior:smooth}
+body{font-family:'Noto Sans KR',sans-serif;color:var(--ink);background:var(--cream);font-size:16px;line-height:1.6;word-break:keep-all;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit}
+svg{display:block}
+.d{font-family:'Do Hyeon',sans-serif;font-weight:400;letter-spacing:-.01em}
+.w{max-width:1200px;margin:0 auto;padding:0 40px}
+.num{font-variant-numeric:tabular-nums}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 24px;border-radius:8px;font:inherit;font-weight:500;font-size:16px;text-decoration:none;border:0;cursor:pointer;white-space:nowrap;transition:background-color .2s}
+.btn-p{background:var(--green);color:#fff}
+.btn-p:hover{background:var(--green2)}
+.btn-s{background:var(--cream);color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.btn-s:hover{background:var(--cream2)}
+
+header{position:sticky;top:0;z-index:20;background:var(--cream);border-bottom:1px solid var(--line)}
+.hd{display:flex;align-items:center;justify-content:space-between;gap:24px;height:68px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+.logo .mk{width:36px;height:36px;border-radius:8px;background:var(--tile);display:grid;place-items:center}
+.logo b{font-family:'Do Hyeon',sans-serif;font-weight:400;font-size:24px;line-height:1}
+.logo small{font-size:13px;color:var(--ink3);display:block;margin-top:4px}
+nav{display:flex;gap:28px;font-size:15px}
+nav a{text-decoration:none;color:var(--ink2);padding:12px 0}
+nav a:hover{color:var(--ink)}
+.hd .btn{height:40px;padding:0 16px;font-size:15px}
+
+/* hero */
+.hero{position:relative;min-height:max(620px,calc(100vh - 68px));overflow:hidden;background:var(--tile)}
+.hero>svg{position:absolute;inset:0;width:100%;height:100%}
+.hero .w{position:relative;display:flex;align-items:center;min-height:inherit;padding-top:56px;padding-bottom:56px}
+.card{background:var(--cream);border-radius:16px;padding:48px 48px 40px;max-width:520px;position:relative;box-shadow:0 1px 0 rgba(43,36,31,.08),0 16px 40px -24px rgba(30,60,64,.45)}
+.card:before{content:"";position:absolute;top:20px;left:50%;width:20px;height:20px;margin-left:-10px;border-radius:50%;background:var(--tile);box-shadow:inset 0 2px 3px rgba(43,36,31,.25)}
+.card .no{display:flex;justify-content:space-between;font-size:14px;color:var(--ink3);margin-bottom:24px;padding-top:8px}
+.card h1{font-family:'Do Hyeon',sans-serif;font-weight:400;font-size:clamp(40px,4.6vw,60px);line-height:1.15}
+.card h1 span{color:var(--green)}
+.card p{font-size:17px;color:var(--ink2);margin-top:20px;line-height:1.7}
+.card .acts{display:flex;gap:12px;margin-top:32px;flex-wrap:wrap}
+.card .meta{display:flex;gap:24px;flex-wrap:wrap;margin-top:28px;padding-top:20px;border-top:1px dashed rgba(43,36,31,.3);font-size:14px;color:var(--ink3)}
+.card .meta b{color:var(--ink);font-weight:500}
+
+section{padding:96px 0}
+.sh{max-width:720px;margin-bottom:48px}
+.sh .lb{font-size:14px;color:var(--green);font-weight:500;display:block;margin-bottom:12px}
+.sh h2{font-family:'Do Hyeon',sans-serif;font-weight:400;font-size:clamp(32px,3.4vw,44px);line-height:1.25}
+.sh p{color:var(--ink2);font-size:17px;margin-top:16px}
+
+/* courses */
+.courses{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px}
+.course{background:#fff;border:1px solid var(--line);border-radius:16px;padding:32px}
+.course.big{background:var(--ink);color:var(--cream);border-color:var(--ink);grid-row:span 2;display:flex;flex-direction:column}
+.course .top{display:flex;justify-content:space-between;align-items:baseline;gap:16px}
+.course h3{font-family:'Do Hyeon',sans-serif;font-weight:400;font-size:28px;line-height:1.25}
+.course.big h3{font-size:36px}
+.course .min{font-size:15px;color:var(--ink3);white-space:nowrap}
+.course.big .min{color:#CDBFAE}
+.course p{font-size:15px;color:var(--ink2);margin-top:8px}
+.course.big p{color:#D9CDBD;font-size:16px}
+.course .price{font-size:28px;font-weight:700;margin-top:20px}
+.course.big .price{font-size:40px;margin-top:auto;padding-top:32px}
+.course .price small{font-size:15px;font-weight:400;color:var(--ink3)}
+.course.big .price small{color:#CDBFAE}
+.flow{list-style:none;margin-top:28px;border-top:1px solid rgba(246,241,231,.18)}
+.flow li{display:grid;grid-template-columns:64px 1fr;gap:16px;padding:12px 0;border-bottom:1px solid rgba(246,241,231,.18);font-size:15px;color:#E6DCCD}
+.flow li span{color:#A9D2D8;font-variant-numeric:tabular-nums}
+.addons{margin-top:24px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.addon{border-top:2px solid var(--ink);padding-top:16px}
+.addon b{display:block;font-weight:500}
+.addon span{font-size:15px;color:var(--ink2)}
+
+/* room */
+.room{background:var(--cream2)}
+.room-g{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:56px;align-items:center}
+.plan{background:var(--cream);border-radius:20px;padding:24px;border:1px solid var(--line)}
+.plan svg{width:100%;height:auto}
+.keys{list-style:none}
+.keys li{display:grid;grid-template-columns:40px 1fr;gap:16px;padding:20px 0;border-top:1px solid var(--line)}
+.keys li:last-child{border-bottom:1px solid var(--line)}
+.keys .n{width:32px;height:32px;border-radius:50%;background:var(--ink);color:var(--cream);font-size:15px;display:grid;place-items:center;font-variant-numeric:tabular-nums}
+.keys b{display:block;font-weight:500;font-size:17px}
+.keys span{font-size:15px;color:var(--ink2)}
+
+/* booking */
+.book-g{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:40px;align-items:start}
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin-bottom:24px}
+.day{min-height:64px;border-radius:8px;border:1px solid var(--line);background:#fff;font:inherit;cursor:pointer;color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;transition:background-color .15s}
+.day small{font-size:13px;color:var(--ink3)}
+.day b{font-size:18px;font-weight:500;font-variant-numeric:tabular-nums}
+.day[aria-pressed=true]{background:var(--ink);color:var(--cream);border-color:var(--ink)}
+.day[aria-pressed=true] small{color:#CDBFAE}
+.day:disabled{background:transparent;color:#A69A8E;cursor:not-allowed}
+.day:disabled small{color:#A69A8E}
+.who{display:flex;gap:8px;margin-bottom:24px;flex-wrap:wrap}
+.seg{min-height:44px;padding:0 20px;border-radius:8px;border:1px solid var(--line);background:#fff;font:inherit;font-size:15px;color:var(--ink);cursor:pointer}
+.seg[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--green);border-color:var(--green);color:var(--green);font-weight:500}
+.slots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.slot{height:48px;border-radius:8px;border:1px solid var(--line);background:#fff;font:inherit;font-size:16px;color:var(--ink);cursor:pointer;font-variant-numeric:tabular-nums;transition:background-color .15s}
+.slot:hover:not(:disabled){border-color:var(--ink2)}
+.slot[aria-pressed=true]{background:var(--green);color:#fff;border-color:var(--green)}
+.slot:disabled{background:repeating-linear-gradient(135deg,transparent 0 6px,rgba(43,36,31,.06) 6px 12px);color:#9C9086;text-decoration:line-through;cursor:not-allowed}
+.legend{font-size:14px;color:var(--ink3);margin-top:12px}
+.binfo{margin-top:40px;border-top:2px solid var(--ink)}
+.binfo div{padding:16px 0;border-bottom:1px solid var(--line)}
+.binfo b{display:block;font-weight:500;font-size:16px}
+.binfo span{font-size:15px;color:var(--ink2)}
+.ticket{background:#fff;border-radius:16px;border:1px solid var(--line);overflow:hidden;position:sticky;top:96px}
+.ticket .tt{background:var(--tile);padding:20px 24px;display:flex;justify-content:space-between;align-items:center}
+.ticket .tt b{font-family:'Do Hyeon',sans-serif;font-weight:400;font-size:24px}
+.ticket .tt span{font-size:14px;color:#24484D}
+.ticket form{padding:24px}
+.ticket dl{display:grid;grid-template-columns:auto 1fr;gap:12px 16px;font-size:15px;padding-bottom:20px;border-bottom:1px dashed rgba(43,36,31,.3)}
+.ticket dt{color:var(--ink3)}
+.ticket dd{text-align:right;font-weight:500}
+.f{margin-top:16px}
+.f label{display:block;font-size:14px;color:var(--ink2);margin-bottom:8px}
+.f input,.f select{width:100%;height:48px;border:1px solid #B9AD9F;border-radius:8px;padding:0 16px;font:inherit;font-size:16px;background:var(--cream);color:var(--ink)}
+.f input:focus,.f select:focus{outline:2px solid var(--green);outline-offset:1px}
+.ticket .btn{width:100%;margin-top:24px}
+.ok{display:none;margin-top:16px;padding:16px;background:#E5F0EA;border-radius:8px;font-size:15px;color:#1E4A34}
+.ok.show{display:block}
+
+/* notes */
+.notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.note{border-radius:16px;padding:28px;background:#fff;border:1px solid var(--line)}
+.note h3{font-size:18px;font-weight:500;margin-bottom:12px}
+.note ul{list-style:none}
+.note li{font-size:15px;color:var(--ink2);padding:8px 0 8px 20px;position:relative}
+.note li:before{content:"";position:absolute;left:0;top:18px;width:8px;height:8px;border-radius:2px;background:var(--tile2)}
+
+/* visit */
+.visit{background:var(--ink);color:var(--cream)}
+.visit-g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center}
+.visit h2{font-family:'Do Hyeon',sans-serif;font-weight:400;font-size:clamp(32px,3.4vw,44px);line-height:1.25}
+.visit p{color:#D9CDBD;margin-top:16px}
+.hrs{list-style:none;margin-top:32px}
+.hrs li{display:flex;justify-content:space-between;padding:12px 0;border-top:1px solid rgba(246,241,231,.18);font-size:16px}
+.hrs li span:last-child{font-variant-numeric:tabular-nums}
+.sign{background:#3A322B;border-radius:20px;padding:24px}
+.sign svg{width:100%;height:auto}
+
+footer{background:#211B17;color:#BFB2A3;padding:40px 0;font-size:14px}
+.ft{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.ft b{color:var(--cream);font-family:'Do Hyeon',sans-serif;font-weight:400;font-size:20px;display:block}
+
+[data-r]{opacity:0;transform:translateY(12px);transition:opacity .5s ease,transform .5s ease}
+[data-r].in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){[data-r]{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+
+@media (max-width:1024px){
+ nav{display:none}
+ .courses,.room-g,.book-g,.visit-g{grid-template-columns:1fr}
+ .course.big{grid-row:auto}
+ .notes{grid-template-columns:1fr}
+ .ticket{position:static}
+}
+@media (max-width:620px){
+ .w{padding:0 16px}
+ section{padding:64px 0}
+ .hd{height:60px}
+ .logo small{display:none}
+ .hero{min-height:0}
+ .hero>svg{inset:auto;top:0;right:-40px;width:720px;height:410px}
+ .hero .w{padding-top:340px;padding-bottom:24px;align-items:flex-end}
+ .card{padding:40px 24px 28px}
+ .card .acts{flex-direction:column}
+ .card .acts .btn{width:100%}
+ .course{padding:24px}
+ .course.big h3{font-size:32px}
+ .addons{grid-template-columns:1fr}
+ .days{gap:4px}
+ .day{min-height:56px}
+ .day b{font-size:16px}
+ .day small{font-size:12px}
+ .slots{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .plan{padding:12px}
+ .plan svg text{font-size:28px}
+ .plan svg circle[r="17"]{r:22px}
+ .plan svg circle[r="16"]{r:20px}
+}
+</style>
+</head>
+<body>
+<header>
+ <div class="w hd">
+  <a class="logo" href="#top" aria-label="뽀득방 프라이빗 세신">
+   <span class="mk" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 20 20"><rect x="3" y="5" width="14" height="10" rx="2" fill="#2D6E4E"/><path d="M5 8h10M5 10h10M5 12h10" stroke="#A9D2D8" stroke-width="1"/></svg></span>
+   <span><b>뽀득방</b><small>1인실 프라이빗 세신</small></span>
+  </a>
+  <nav aria-label="주요 메뉴"><a href="#course">코스와 가격</a><a href="#room">방 안내</a><a href="#book">예약</a><a href="#notes">오시기 전에</a><a href="#visit">오시는 길</a></nav>
+  <a class="btn btn-p" href="#book">시간 고르기</a>
+ </div>
+</header>
+
+<main id="top">
+<section class="hero" style="padding:0" aria-label="첫 화면">
+ <svg viewBox="0 0 1440 820" preserveAspectRatio="xMidYMid slice" role="img" aria-label="위에서 내려다본 젖은 하늘색 타일 바닥. 오른쪽에 접힌 초록 때수건 두 장, 물이 반쯤 담긴 나무 바가지, 고무줄 고리에 17번 번호표가 달린 사물함 열쇠, 거품이 묻은 흰 비누가 놓여 있다">
+  <defs>
+   <pattern id="tiles" width="48" height="48" patternUnits="userSpaceOnUse">
+    <rect width="48" height="48" fill="#E6F0EF"/>
+    <rect x="2" y="2" width="44" height="44" rx="3" fill="#A9D2D8"/>
+    <path d="M6 6 L22 6" stroke="#C9E5E9" stroke-width="2" stroke-linecap="round"/>
+   </pattern>
+   <radialGradient id="wet" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".35"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></radialGradient>
+   <radialGradient id="bowlw" cx=".45" cy=".4" r=".6"><stop offset="0" stop-color="#D49A5E"/><stop offset=".8" stop-color="#A86F3B"/><stop offset="1" stop-color="#7E4F27"/></radialGradient>
+   <radialGradient id="bowlin" cx=".55" cy=".6" r=".6"><stop offset="0" stop-color="#C38B52"/><stop offset="1" stop-color="#8F5A2C"/></radialGradient>
+   <radialGradient id="water" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#E9F6F7" stop-opacity=".85"/><stop offset="1" stop-color="#9CCBD2" stop-opacity=".55"/></radialGradient>
+   <pattern id="ridge" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="10" height="10" fill="#2F7551"/><rect width="4" height="10" fill="#3D8A62"/></pattern>
+   <pattern id="ridge2" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><rect width="10" height="10" fill="#28684A"/><rect width="4" height="10" fill="#35805A"/></pattern>
+   <filter id="sh" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#2E5A60" flood-opacity=".35"/></filter>
+  </defs>
+  <rect width="1440" height="820" fill="url(#tiles)"/>
+  <ellipse cx="980" cy="300" rx="260" ry="120" fill="url(#wet)"/>
+  <ellipse cx="1180" cy="640" rx="200" ry="90" fill="url(#wet)"/>
+  <ellipse cx="300" cy="700" rx="220" ry="80" fill="url(#wet)"/>
+  <!-- water drops -->
+  <g fill="#E8F6F8" opacity=".85"><circle cx="880" cy="560" r="6"/><circle cx="902" cy="574" r="3"/><circle cx="1290" cy="200" r="5"/><circle cx="760" cy="180" r="4"/><circle cx="1360" cy="480" r="7"/><circle cx="1040" cy="720" r="4"/></g>
+  <!-- towel 1 (folded) -->
+  <g filter="url(#sh)" transform="rotate(-14 1020 300)">
+   <rect x="880" y="200" width="290" height="190" rx="6" fill="url(#ridge)"/>
+   
+   
+   <path d="M1150 200 Q1196 200 1196 244 V346 Q1196 390 1150 390 Z" fill="url(#ridge)"/>
+   <path d="M1150 200 Q1196 200 1196 244 V346 Q1196 390 1150 390" fill="none" stroke="#1F5A3E" stroke-width="3"/>
+   <rect x="872" y="196" width="48" height="198" rx="10" fill="#1F5A3E"/>
+   <path d="M884 206 V384" stroke="#3D8A62" stroke-width="2" stroke-dasharray="6 5"/>
+   <ellipse cx="900" cy="295" rx="10" ry="74" fill="#123826"/>
+   <path d="M1020 196 q14 -26 34 -10" stroke="#1F5A3E" stroke-width="5" fill="none" stroke-linecap="round"/>
+  </g>
+  <!-- towel 2 under, peeking -->
+  <g filter="url(#sh)" transform="rotate(10 1180 440)">
+   <rect x="1080" y="380" width="230" height="130" rx="12" fill="url(#ridge2)"/>
+   <rect x="1080" y="380" width="230" height="130" rx="12" fill="none" stroke="#1C523A" stroke-width="3"/>
+   <rect x="1272" y="378" width="40" height="134" rx="8" fill="#1C523A"/><ellipse cx="1290" cy="445" rx="8" ry="50" fill="#0F2E20"/>
+  </g>
+  <!-- wooden bowl -->
+  <g filter="url(#sh)">
+   <ellipse cx="1150" cy="640" rx="140" ry="140" fill="url(#bowlw)"/>
+   <ellipse cx="1150" cy="640" rx="118" ry="118" fill="url(#bowlin)"/>
+   <g stroke="#7E4F27" stroke-width="2" fill="none" opacity=".45"><circle cx="1150" cy="640" r="100"/><circle cx="1150" cy="640" r="80"/><circle cx="1150" cy="640" r="128"/></g>
+   <ellipse cx="1156" cy="650" rx="94" ry="90" fill="url(#water)"/>
+   <path d="M1100 610 q30 -20 64 -6" stroke="#FFFFFF" stroke-width="5" fill="none" stroke-linecap="round" opacity=".7"/>
+   <rect x="1270" y="620" width="120" height="40" rx="18" fill="#A86F3B"/>
+   <rect x="1270" y="620" width="120" height="14" rx="7" fill="#C38B52"/>
+  </g>
+  <!-- soap -->
+  <g filter="url(#sh)" transform="rotate(18 850 470)">
+   <rect x="790" y="430" width="120" height="76" rx="26" fill="#FBF8F1"/>
+   <rect x="806" y="442" width="88" height="20" rx="10" fill="#FFFFFF"/>
+  </g>
+  <g fill="#FFFFFF" stroke="#D5E8EA" stroke-width="2"><circle cx="796" cy="430" r="14"/><circle cx="818" cy="414" r="9"/><circle cx="780" cy="452" r="7"/><circle cx="920" cy="520" r="10"/><circle cx="938" cy="506" r="6"/></g>
+  <!-- locker key -->
+  <g filter="url(#sh)">
+   <ellipse cx="760" cy="680" rx="62" ry="52" fill="none" stroke="#C74A3A" stroke-width="12"/>
+   <ellipse cx="760" cy="680" rx="62" ry="52" fill="none" stroke="#E07060" stroke-width="3" stroke-dasharray="4 10"/>
+   <rect x="800" y="696" width="82" height="52" rx="10" fill="#F2C94C"/>
+   <text x="841" y="732" text-anchor="middle" font-family="Do Hyeon" font-size="30" fill="#2B241F">17</text>
+   <rect x="884" y="712" width="80" height="16" rx="4" fill="#C2C8CA"/>
+   <path d="M940 728 v10 h8 v-10 M952 728 v6 h8 v-6" fill="#C2C8CA"/>
+  </g>
+ </svg>
+ <div class="w">
+  <div class="card" data-r>
+   <div class="no"><span>예약제 · 1인실 4개</span><span class="num">No. 17</span></div>
+   <h1>탕에 안 가도<br><span>뽀득하게</span> 밀어<br>드립니다</h1>
+   <p>문 닫히는 방 안에서 온탕에 몸을 불리고, 세신사 한 분에게 처음부터 끝까지 받습니다. 사람 많은 목욕탕이 불편했던 분들을 위한 동네 세신방입니다.</p>
+   <div class="acts"><a class="btn btn-p" href="#book">빈 시간 보기</a><a class="btn btn-s" href="#course">코스와 가격</a></div>
+   <div class="meta"><span>기본 세신 <b class="num">40분 35,000원</b></span><span>매일 <b class="num">10:00–22:00</b></span></div>
+  </div>
+ </div>
+</section>
+
+<section id="course">
+ <div class="w">
+  <div class="sh" data-r><span class="lb">코스와 가격</span><h2>불리고, 밀고, 헹구는 것까지<br>시간에 다 들어 있습니다</h2><p>모든 코스에 온탕 15분, 샤워, 수건 두 장과 가운이 포함됩니다. 때수건은 한 번 쓰고 가져가시면 됩니다.</p></div>
+  <div class="courses">
+   <article class="course big" data-r>
+    <div class="top"><h3>기본 세신</h3><span class="min num">총 60분 · 세신 40분</span></div>
+    <p>처음 오시는 분 대부분이 고르는 코스입니다. 등과 팔다리, 손발 뒤꿈치까지 한 번씩 꼼꼼히 밉니다.</p>
+    <ul class="flow">
+     <li><span>0–15분</span>개인 온탕에서 몸 불리기</li>
+     <li><span>15–55분</span>세신 베드에서 앞·뒤 세신</li>
+     <li><span>55–60분</span>헹굼과 보습 로션</li>
+    </ul>
+    <p class="price num">35,000원 <small>/ 1인</small></p>
+   </article>
+   <article class="course" data-r>
+    <div class="top"><h3>세신 + 소금 스크럽</h3><span class="min num">총 80분</span></div>
+    <p>세신 뒤에 굵은 소금 스크럽과 따뜻한 오일 마무리를 더합니다</p>
+    <p class="price num">52,000원</p>
+   </article>
+   <article class="course" data-r>
+    <div class="top"><h3>둘이 같이</h3><span class="min num">총 60분 · 2인실</span></div>
+    <p>침대 두 개가 있는 방에서 세신사 두 분이 동시에 진행합니다</p>
+    <p class="price num">68,000원 <small>/ 2인</small></p>
+   </article>
+  </div>
+  <div class="addons" data-r>
+   <div class="addon"><b>등만 빠르게</b><span class="num">20분 · 18,000원</span></div>
+   <div class="addon"><b>얼굴 각질 추가</b><span class="num">10분 · 8,000원</span></div>
+   <div class="addon"><b>10회 이용권</b><span class="num">기본 세신 315,000원</span></div>
+  </div>
+ </div>
+</section>
+
+<section class="room" id="room">
+ <div class="w room-g">
+  <div class="plan" data-r role="img" aria-label="1인실 평면도. 문을 열면 옷장과 탈의 공간, 그 안쪽에 개인 온탕과 샤워기, 가운데 세신 베드가 있다">
+   <svg viewBox="0 0 560 400" aria-hidden="true">
+    <rect x="20" y="20" width="520" height="360" rx="8" fill="#F6F1E7" stroke="#2B241F" stroke-width="4"/>
+    <rect x="200" y="24" width="336" height="352" fill="url(#tilesmall)"/>
+    <defs><pattern id="tilesmall" width="24" height="24" patternUnits="userSpaceOnUse"><rect width="24" height="24" fill="#E6F0EF"/><rect x="1.5" y="1.5" width="21" height="21" rx="2" fill="#A9D2D8"/></pattern></defs>
+    <path d="M200 24 V160 M200 240 V376" stroke="#2B241F" stroke-width="4"/>
+    <path d="M200 160 A80 80 0 0 1 280 240" stroke="#2B241F" stroke-width="1.5" fill="none" stroke-dasharray="5 4"/>
+    <rect x="40" y="40" width="64" height="120" rx="4" fill="#ECE4D4" stroke="#6B5F55" stroke-width="2"/>
+    <text x="72" y="105" text-anchor="middle" font-family="Noto Sans KR" font-size="19" fill="#51463D">옷장</text>
+    <rect x="40" y="250" width="140" height="64" rx="8" fill="#ECE4D4" stroke="#6B5F55" stroke-width="2"/>
+    <text x="110" y="287" text-anchor="middle" font-family="Noto Sans KR" font-size="19" fill="#51463D">파우더</text>
+    <path d="M20 330 h0" />
+    <rect x="12" y="330" width="16" height="40" fill="#C74A3A"/>
+    <text x="40" y="360" font-family="Noto Sans KR" font-size="18" fill="#6B5F55">입구</text>
+    <rect x="390" y="44" width="130" height="120" rx="16" fill="#F6F1E7" stroke="#2B241F" stroke-width="3"/>
+    <rect x="402" y="56" width="106" height="96" rx="10" fill="#CFE8EC"/>
+    <text x="455" y="110" text-anchor="middle" font-family="Noto Sans KR" font-size="19" fill="#24484D">온탕</text>
+    <rect x="300" y="226" width="210" height="76" rx="10" fill="#2D6E4E"/>
+    <rect x="300" y="226" width="44" height="76" rx="10" fill="#235A3F"/>
+    <text x="420" y="270" text-anchor="middle" font-family="Noto Sans KR" font-size="19" fill="#FFFFFF">세신 베드</text>
+    <circle cx="240" cy="64" r="16" fill="#F6F1E7" stroke="#2B241F" stroke-width="2"/>
+    <text x="268" y="70" font-family="Noto Sans KR" font-size="18" fill="#2B241F">샤워</text>
+    <g fill="#2B241F" font-family="Noto Sans KR" font-size="19" font-weight="500"><circle cx="72" cy="186" r="17"/><circle cx="455" cy="186" r="17"/><circle cx="405" cy="330" r="17"/></g>
+    <g fill="#F6F1E7" font-family="Noto Sans KR" font-size="19" text-anchor="middle"><text x="72" y="192">1</text><text x="455" y="192">2</text><text x="405" y="336">3</text></g>
+   </svg>
+  </div>
+  <div data-r>
+   <div class="sh" style="margin-bottom:32px"><span class="lb">방 안내</span><h2>문을 닫으면<br>나 혼자 쓰는 목욕탕</h2></div>
+   <ul class="keys">
+    <li><span class="n">1</span><div><b>탈의는 방 안에서</b><span>옷장과 파우더 자리가 따로 있어 복도로 나갈 일이 없습니다</span></div></li>
+    <li><span class="n">2</span><div><b>나만 쓰는 온탕</b><span>손님마다 물을 새로 받습니다. 온도는 40도에서 시작해 원하시면 조절해 드립니다</span></div></li>
+    <li><span class="n">3</span><div><b>세신사는 처음부터 끝까지 한 분</b><span>예약할 때 여성·남성 세신사를 고를 수 있고, 세기는 시작하면서 말씀해 주시면 됩니다</span></div></li>
+   </ul>
+  </div>
+ </div>
+</section>
+
+<section id="book">
+ <div class="w">
+  <div class="sh" data-r><span class="lb">예약</span><h2>날짜와 세신사를 고르면<br>남은 시간이 보입니다</h2><p>회색 빗금 칸은 이미 찬 시간입니다. 고른 시간은 확인 문자를 드리기 전까지 30분 동안 잡아 둡니다.</p></div>
+  <div class="book-g">
+   <div data-r>
+    <div class="days" id="days" role="group" aria-label="날짜"></div>
+    <div class="who" role="group" aria-label="세신사">
+     <button class="seg" type="button" aria-pressed="true" data-who="여성 세신사">여성 세신사</button>
+     <button class="seg" type="button" aria-pressed="false" data-who="남성 세신사">남성 세신사</button>
+     <button class="seg" type="button" aria-pressed="false" data-who="상관없음">상관없음</button>
+    </div>
+    <div class="slots" id="slots" role="group" aria-label="시간"></div>
+    <p class="legend">시작 시간 기준 · 코스가 길면 다음 칸까지 이어서 잡힙니다</p>
+    <div class="binfo">
+     <div><b>예약금 없이 잡습니다</b><span>확인 문자에 답장만 주시면 예약이 확정됩니다</span></div>
+     <div><b>처음이시면 15분 일찍</b><span>방 사용법과 세기를 먼저 여쭤보고 시작합니다</span></div>
+     <div><b>같은 세신사로 다시</b><span>다음 예약 때 지난번 세신사를 지정할 수 있습니다</span></div>
+    </div>
+   </div>
+   <aside class="ticket" data-r>
+    <div class="tt"><b>예약표</b><span>No. 17</span></div>
+    <form id="bf" novalidate>
+     <dl>
+      <dt>날짜</dt><dd id="tDay">-</dd>
+      <dt>시간</dt><dd id="tTime" class="num">시간을 골라 주세요</dd>
+      <dt>세신사</dt><dd id="tWho">여성 세신사</dd>
+     </dl>
+     <div class="f"><label for="cs">코스</label><select id="cs"><option>기본 세신 · 35,000원</option><option>세신 + 소금 스크럽 · 52,000원</option><option>둘이 같이 · 68,000원</option><option>등만 빠르게 · 18,000원</option></select></div>
+     <div class="f"><label for="nm">이름</label><input id="nm" autocomplete="name" placeholder="홍길동"></div>
+     <div class="f"><label for="ph">연락처</label><input id="ph" inputmode="tel" placeholder="000-0000-0000"></div>
+     <button class="btn btn-p" type="submit">이 시간으로 예약</button>
+     <div class="ok" id="ok" role="status"></div>
+    </form>
+   </aside>
+  </div>
+ </div>
+</section>
+
+<section id="notes" style="padding-top:0">
+ <div class="w">
+  <div class="sh" data-r><span class="lb">오시기 전에</span><h2>빈손으로 오셔도 됩니다</h2></div>
+  <div class="notes">
+   <div class="note" data-r><h3>방에 준비된 것</h3><ul><li>수건 두 장, 가운, 일회용 속옷</li><li>샴푸, 바디워시, 보습 로션</li><li>드라이기와 빗, 머리끈</li></ul></div>
+   <div class="note" data-r><h3>이런 날은 미뤄 주세요</h3><ul><li>왁싱이나 피부 시술을 받고 일주일이 안 된 날</li><li>햇볕에 타서 피부가 따가운 날</li><li>술을 마신 날</li></ul></div>
+   <div class="note" data-r><h3>변경과 취소</h3><ul><li>전날 21시까지는 문자로 바로 바꿔 드립니다</li><li>당일 변경은 빈 시간이 있을 때만 됩니다</li><li>10분 넘게 늦으시면 세신 시간이 줄어듭니다</li></ul></div>
+  </div>
+ </div>
+</section>
+
+<section class="visit" id="visit">
+ <div class="w visit-g">
+  <div data-r>
+   <h2>상가 2층,<br>하늘색 타일 문</h2>
+   <p>엘리베이터에서 내려 오른쪽 끝입니다. 건물 지하 주차장 1시간 무료이고, 카운터에서 차량 번호를 말씀해 주세요.</p>
+   <ul class="hrs">
+    <li><span>매일</span><span>10:00–22:00</span></li>
+    <li><span>마지막 예약</span><span>20:40 시작</span></li>
+    <li><span>쉬는 날</span><span>설·추석 당일</span></li>
+   </ul>
+   <p style="font-size:15px;color:#BFB2A3">○○시 ○○구 ○○로 00, ○○상가 2층 · <span style="white-space:nowrap">000-0000-0000</span></p>
+  </div>
+  <div class="sign" data-r role="img" aria-label="하늘색 타일로 둘러싼 나무 문과 그 위 뽀득방 간판, 문고리에 걸린 영업 중 팻말">
+   <svg viewBox="0 0 520 360" aria-hidden="true">
+    <defs><pattern id="tl2" width="32" height="32" patternUnits="userSpaceOnUse"><rect width="32" height="32" fill="#E6F0EF"/><rect x="2" y="2" width="28" height="28" rx="2" fill="#A9D2D8"/></pattern>
+    <linearGradient id="door" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9C6A3A"/><stop offset=".5" stop-color="#B9834E"/><stop offset="1" stop-color="#946232"/></linearGradient></defs>
+    <rect width="520" height="360" rx="12" fill="url(#tl2)"/>
+    <rect x="150" y="24" width="220" height="56" rx="8" fill="#F6F1E7" stroke="#2B241F" stroke-width="3"/>
+    <text x="260" y="64" text-anchor="middle" font-family="Do Hyeon" font-size="32" fill="#2B241F">뽀득방</text>
+    <rect x="180" y="100" width="160" height="260" fill="url(#door)"/>
+    <rect x="196" y="118" width="128" height="96" rx="4" fill="#CFE8EC" opacity=".8"/>
+    <path d="M206 128 L246 128" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" opacity=".8"/>
+    <rect x="196" y="230" width="128" height="110" rx="4" fill="none" stroke="#7E4F27" stroke-width="2"/>
+    <circle cx="318" cy="240" r="7" fill="#D8C9A4"/>
+    <path d="M318 248 L298 278 M318 248 L338 278" stroke="#6B5F55" stroke-width="2"/>
+    <rect x="270" y="276" width="100" height="44" rx="6" fill="#2D6E4E"/>
+    <text x="320" y="306" text-anchor="middle" font-family="Noto Sans KR" font-size="24" fill="#FFFFFF">영업 중</text>
+    <rect x="60" y="300" width="80" height="60" rx="6" fill="#F6F1E7" opacity=".9"/>
+    <path d="M70 316 h60 M70 330 h44" stroke="#86BCC4" stroke-width="4" stroke-linecap="round"/>
+   </svg>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer><div class="w ft"><div><b>뽀득방</b>1인실 프라이빗 세신</div><div>사업자 정보 000-00-00000 · 예약 문의 <span style="white-space:nowrap">000-0000-0000</span><br>© 뽀득방</div></div></footer>
+
+<script>
+(function(){
+ var wd=['일','월','화','수','목','금','토'], base=new Date(2026,11,1), state={day:null,time:null,who:'여성 세신사'};
+ var daysEl=document.getElementById('days'), slotsEl=document.getElementById('slots');
+ var times=['10:00','11:20','12:40','14:00','15:20','16:40','18:00','19:20','20:40'];
+ for(var i=0;i<7;i++){
+  var d=new Date(base); d.setDate(base.getDate()+i);
+  var b=document.createElement('button'); b.type='button'; b.className='day';
+  b.innerHTML='<small>'+wd[d.getDay()]+'</small><b>'+(d.getMonth()+1)+'/'+d.getDate()+'</b>';
+  b.dataset.label=(d.getMonth()+1)+'월 '+d.getDate()+'일 ('+wd[d.getDay()]+')'; b.dataset.i=i;
+  b.setAttribute('aria-pressed',i===1?'true':'false');
+  daysEl.appendChild(b);
+ }
+ function seed(n){var x=Math.sin(n*9301+49297)*233280;return x-Math.floor(x)}
+ function drawSlots(){
+  var di=+daysEl.querySelector('[aria-pressed=true]').dataset.i, wi=['여성 세신사','남성 세신사','상관없음'].indexOf(state.who);
+  slotsEl.innerHTML='';
+  times.forEach(function(t,k){
+   var s=document.createElement('button'); s.type='button'; s.className='slot'; s.textContent=t;
+   var full=seed(di*31+k*7+wi*3)<(wi===2?.25:.42); if(full){s.disabled=true;s.setAttribute('aria-label',t+' 마감')}
+   s.setAttribute('aria-pressed',state.time===t&&!full?'true':'false');
+   slotsEl.appendChild(s);
+  });
+  if(state.time&&!slotsEl.querySelector('[aria-pressed=true]')) state.time=null;
+  upd();
+ }
+ function upd(){
+  state.day=daysEl.querySelector('[aria-pressed=true]').dataset.label;
+  document.getElementById('tDay').textContent=state.day;
+  document.getElementById('tTime').textContent=state.time?state.time+' 시작':'시간을 골라 주세요';
+  document.getElementById('tWho').textContent=state.who;
+ }
+ daysEl.addEventListener('click',function(e){var b=e.target.closest('.day');if(!b)return;daysEl.querySelectorAll('.day').forEach(function(x){x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true');drawSlots()});
+ document.querySelector('.who').addEventListener('click',function(e){var b=e.target.closest('.seg');if(!b)return;this.querySelectorAll('.seg').forEach(function(x){x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true');state.who=b.dataset.who;drawSlots()});
+ slotsEl.addEventListener('click',function(e){var b=e.target.closest('.slot');if(!b||b.disabled)return;slotsEl.querySelectorAll('.slot').forEach(function(x){x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true');state.time=b.textContent;upd()});
+ drawSlots();
+ var first=slotsEl.querySelector('.slot:not(:disabled)'); if(first){first.click()}
+ document.getElementById('bf').addEventListener('submit',function(e){
+  e.preventDefault(); var ok=document.getElementById('ok'),n=document.getElementById('nm').value.trim(),p=document.getElementById('ph').value.trim();
+  if(!state.time){ok.textContent='먼저 왼쪽에서 시간을 골라 주세요.';ok.classList.add('show');return}
+  if(!n||!p){ok.textContent='이름과 연락처를 적어 주세요.';ok.classList.add('show');return}
+  ok.textContent=state.day+' '+state.time+', '+document.getElementById('cs').value.split(' · ')[0]+'로 잡아 두었습니다. 30분 안에 '+p+'로 확인 문자를 드립니다.'; ok.classList.add('show');
+ });
+ var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}})},{threshold:.12}):null;
+ document.querySelectorAll('[data-r]').forEach(function(el){io?io.observe(el):el.classList.add('in')});
+})();
+</script>
+</body>
+</html>
