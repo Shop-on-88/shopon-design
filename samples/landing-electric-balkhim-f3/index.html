@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>밝힘전기 · 12월 누전·차단기 무료 점검</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@500;600&family=Noto+Sans+KR:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Nanum+Pen+Script&display=swap" rel="stylesheet">
+<style>
+:root{
+ --bg:#DCE0DA;--panel:#E7EAE4;--paper:#F6F7F3;--ink:#1F2420;--ink2:#424841;--mute:#575E57;
+ --line:rgba(31,36,32,.15);--line2:rgba(31,36,32,.28);
+ --on:#2E7650;--on-d:#245E40;--on-soft:#DCE7DE;
+ --wire-br:#7A4A2B;--wire-bl:#2F5C8A;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg);scroll-behavior:smooth}
+body{font-family:'Noto Sans KR',sans-serif;color:var(--ink);background:var(--bg);font-size:16px;line-height:1.6;word-break:keep-all;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit}
+.in{max-width:1200px;margin:0 auto;padding:0 32px}
+.num{font-family:'JetBrains Mono',monospace;font-variant-numeric:tabular-nums;letter-spacing:-.5px}
+h1,h2,h3{font-family:'Hahmlet',serif;font-weight:600;letter-spacing:-.5px}
+
+/* header */
+.top{position:sticky;top:0;z-index:20;background:rgba(220,224,218,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .in{display:flex;align-items:center;justify-content:space-between;height:68px;gap:24px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:700;font-size:20px;letter-spacing:-.5px}
+.logo svg{width:28px;height:28px}
+.nav{display:flex;align-items:center;gap:28px;font-size:15px;color:var(--ink2)}
+.nav a{text-decoration:none;padding:12px 0}
+.nav a:hover{color:var(--ink)}
+.tel{display:flex;align-items:center;gap:8px;font-weight:600;color:var(--ink)}
+.tel svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 24px;border-radius:8px;font-weight:600;font-size:16px;text-decoration:none;border:0;cursor:pointer;font-family:inherit;transition:background-color .2s,color .2s,border-color .2s}
+.btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.btn-on{background:var(--on);color:#F4F7F2}
+.btn-on:hover{background:var(--on-d)}
+.btn-line{background:transparent;color:var(--ink);border:1px solid var(--line2)}
+.btn-line:hover{background:var(--panel)}
+.top .btn{height:40px;padding:0 16px;font-size:15px;background:var(--ink);color:var(--paper)}
+.top .btn:hover{background:#3A3B35}
+
+/* hero */
+.hero{padding:64px 0 96px}
+.hero .in{display:grid;grid-template-columns:minmax(0,13fr) minmax(0,11fr);gap:56px;align-items:center}
+.hero .txt{order:2}.hero .fig{order:1}
+.kick{font-size:15px;color:var(--mute);font-weight:500}
+.hero h1{font-size:clamp(32px,3.6vw,46px);line-height:1.28;margin-top:20px}
+.hero h1 .l{display:block}
+.hero .lead{font-size:17px;color:var(--ink2);margin-top:24px;line-height:1.75;max-width:520px}
+.tags{list-style:none;display:flex;flex-wrap:wrap;gap:12px;margin-top:32px;padding:12px;border-radius:6px;background:linear-gradient(#C9CEC6,#B7BDB4 50%,#C6CBC3);border:1px solid #9AA197}
+.tags li{flex:1 1 0;min-width:120px;background:#F7F3E8;border:1px solid #CFC9BB;border-radius:2px;padding:8px 12px 12px;box-shadow:0 2px 3px -1px rgba(31,36,32,.25)}
+.tags li:nth-child(2){transform:rotate(-.8deg)}
+.tags span{display:block;font-family:'Nanum Pen Script',cursive;font-size:20px;line-height:1.2;color:#3A3B35}
+.tags b{display:block;font-family:'JetBrains Mono',monospace;font-size:24px;font-weight:600;line-height:1.25;letter-spacing:-1px;margin-top:4px}
+.tags b.g{color:var(--on)}
+.textlink{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 8px;font-weight:600;color:var(--ink);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.textlink:hover{color:var(--on)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);margin-top:32px;border-top:1px solid var(--line2);border-bottom:1px solid var(--line2)}
+.stats div{padding:16px 16px 16px 0}
+.stats div+div{padding-left:16px;border-left:1px solid var(--line)}
+.stats b{display:block;font-family:'JetBrains Mono',monospace;font-size:28px;font-weight:600;line-height:1.2;letter-spacing:-1px}
+.stats b.g{color:var(--on)}
+.stats span{display:block;font-size:13px;color:var(--mute);margin-top:4px;line-height:1.45}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.fine{font-size:13px;color:var(--mute);margin-top:16px;line-height:1.6}
+.fig{position:relative}
+.fig svg{display:block;width:100%;height:auto}
+.call{position:absolute;left:81.4%;top:66.5%;width:152px;background:var(--paper);border:1px solid var(--line2);border-left:3px solid var(--ink);border-radius:4px;padding:12px 10px;box-shadow:0 8px 20px -12px rgba(34,35,31,.4)}
+.call b{white-space:nowrap;display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700;line-height:1.35}
+.no{display:inline-flex;align-items:center;justify-content:center;flex:none;width:24px;height:24px;border-radius:50%;background:var(--ink);color:#F6F7F3;font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:600;font-style:normal}
+.call span{display:block;font-size:13px;color:var(--ink2);line-height:1.45;margin-top:4px}
+
+/* sections */
+section.s{padding:112px 0;border-top:1px solid var(--line)}
+.sh{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px;align-items:end;margin-bottom:48px}
+.sh small{display:block;font-size:14px;color:var(--mute);font-weight:500;margin-bottom:12px}
+.sh h2{font-size:clamp(28px,3vw,40px);line-height:1.3}
+.sh p{font-size:16px;color:var(--ink2);line-height:1.75;max-width:600px}
+
+/* signs */
+.signs{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px;align-items:start}
+.quote{background:var(--ink);color:#E9E6DE;border-radius:16px;padding:40px 32px}
+.quote small{display:block;font-size:14px;color:#AEB6AD;font-weight:500;margin-bottom:8px}
+.quote p{font-family:'Hahmlet',serif;font-size:32px;line-height:1.5;font-weight:500;color:#F7F4EE}
+.quote span{display:block;margin-top:24px;font-size:15px;line-height:1.7;color:#C9C5BB}
+.lcol{display:flex;flex-direction:column;gap:24px}
+.levers{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:28px 32px}
+.levers h3{font-size:20px;line-height:1.4}
+.levers ul{list-style:none;margin-top:12px}
+.levers li{display:grid;grid-template-columns:32px 1fr;gap:16px;align-items:start;padding:12px 0;border-top:1px solid var(--line)}
+.levers li:first-child{border-top:0}
+.levers svg{width:32px;height:48px}
+.levers b{display:block;font-size:15px;font-weight:600}
+.levers span{display:block;font-size:14px;color:var(--ink2);line-height:1.6;margin-top:2px}
+.slist{list-style:none;border-top:1px solid var(--line2)}
+.slist li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:16px;padding:20px 0;border-bottom:1px solid var(--line)}
+.slist svg{width:28px;height:28px;fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;margin-top:2px}
+.slist b{display:block;font-size:17px;font-weight:600;line-height:1.45}
+.slist span{display:block;font-size:15px;color:var(--ink2);margin-top:4px;line-height:1.65}
+
+/* timeline */
+.rail{position:relative;display:grid;grid-template-columns:repeat(5,1fr);gap:0;background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.step{padding:28px 24px 32px;border-left:1px solid var(--line);position:relative}
+.step:first-child{border-left:0}
+.step .t{font-family:'JetBrains Mono',monospace;font-size:14px;font-weight:600;color:var(--ink2)}
+.step .bar{height:8px;border-radius:2px;background:#C3C9C1;margin:12px 0 20px;position:relative;overflow:hidden}
+.step .bar i{position:absolute;left:0;top:0;bottom:0;background:var(--ink)}
+.step h3{font-family:'Noto Sans KR',sans-serif;font-size:17px;font-weight:600;letter-spacing:-.3px;line-height:1.4}
+.step p{font-size:14px;color:var(--ink2);margin-top:8px;line-height:1.65}
+.after{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:24px;font-size:15px;color:var(--ink2)}
+.after b{color:var(--ink);font-weight:600}
+
+/* price */
+.price{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:48px;align-items:start}
+.ptab{width:100%;border-collapse:collapse;background:var(--paper);border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+.ptab th,.ptab td{text-align:left;padding:16px 20px;border-bottom:1px solid var(--line);vertical-align:top}
+.ptab thead th{font-size:13px;font-weight:600;color:var(--mute);background:var(--panel)}
+.ptab tbody tr:last-child td{border-bottom:0}
+.ptab td:first-child b{display:block;font-size:16px;font-weight:600;line-height:1.45}
+.ptab td:first-child span{display:block;font-size:13px;color:var(--mute);margin-top:2px;line-height:1.5}
+.ptab .r{text-align:right;white-space:nowrap}
+.ptab s{color:var(--mute);font-size:14px;font-family:'JetBrains Mono',monospace}
+.ptab .now{display:block;font-family:'JetBrains Mono',monospace;font-size:17px;font-weight:600;font-variant-numeric:tabular-nums}
+.ptab tr.free .now{color:var(--on);font-size:20px}
+.ptab .off{display:inline-block;font-size:12px;font-weight:600;color:var(--ink);border:1px solid var(--line2);border-radius:4px;padding:0 6px;margin-left:8px;vertical-align:2px}
+.pnote{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:32px}
+.pnote h3{font-size:22px;line-height:1.4}
+.pnote ul{list-style:none;margin-top:16px}
+.pnote li{font-size:15px;color:var(--ink2);padding:12px 0 12px 20px;border-top:1px solid var(--line);position:relative;line-height:1.65}
+.pnote li:before{content:"";position:absolute;left:0;top:21px;width:8px;height:8px;border:2px solid var(--ink);border-radius:2px}
+.wires{display:flex;gap:16px;margin-top:20px;flex-wrap:wrap;font-size:13px;color:var(--mute)}
+.wires span{display:flex;align-items:center;gap:8px}
+.wires i{display:block;width:24px;height:6px;border-radius:3px}
+
+/* form */
+.formwrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px;align-items:start}
+.fside h2{font-size:clamp(28px,3vw,40px);line-height:1.3}
+.fside p{font-size:16px;color:var(--ink2);margin-top:16px;line-height:1.75}
+.fside dl{margin-top:32px;border-top:1px solid var(--line2)}
+.fside dl div{display:grid;grid-template-columns:96px 1fr;gap:16px;padding:16px 0;border-bottom:1px solid var(--line);font-size:15px}
+.fside dt{color:var(--mute)}
+.fside dd{font-weight:500}
+form{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:40px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.fld{display:flex;flex-direction:column;gap:8px;margin-bottom:20px}
+.fld label,.fld legend{font-size:14px;font-weight:600}
+.fld input,.fld select{height:48px;border:1px solid var(--line2);border-radius:8px;background:#FFFDF9;padding:0 16px;font:inherit;font-size:16px;color:var(--ink)}
+.fld select{appearance:none;-webkit-appearance:none;background:#FFFDF9 url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27%2322231F%27 stroke-width=%272%27 stroke-linecap=%27round%27%3E%3Cpath d=%27M6 9l6 6 6-6%27/%3E%3C/svg%3E") no-repeat right 16px center/16px;padding-right:44px}
+.fld input:focus,.fld select:focus{outline:2px solid var(--on);outline-offset:1px;border-color:var(--on)}
+fieldset.fld{border:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{position:relative;font-weight:500;font-size:15px}
+.chips input{position:absolute;opacity:0;width:1px;height:1px}
+.chips span{display:flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--line2);border-radius:8px;background:#FFFDF9;cursor:pointer;transition:background-color .2s,border-color .2s}
+.chips input:checked+span{background:var(--on-soft);border-color:var(--on);color:var(--ink)}
+.chips input:focus-visible+span{outline:2px solid var(--on);outline-offset:2px}
+.agree{display:flex;align-items:flex-start;gap:12px;font-size:14px;color:var(--ink2);margin:4px 0 24px;line-height:1.6;cursor:pointer;min-height:44px}
+.agree input{width:20px;height:20px;margin-top:1px;accent-color:var(--on);flex:none}
+form .btn{width:100%}
+.err{font-size:14px;color:#9A2F21;margin-top:12px;min-height:20px}
+.done{display:none;background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:40px}
+.done.show{display:block}
+.done .ok{display:flex;align-items:center;gap:12px;font-size:15px;font-weight:600;color:var(--on)}
+.done .ok svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.done h3{font-size:26px;margin-top:16px;line-height:1.4}
+.done p{font-size:16px;color:var(--ink2);margin-top:12px;line-height:1.75}
+.done dl{margin-top:24px;border-top:1px solid var(--line)}
+.done dl div{display:grid;grid-template-columns:96px 1fr;gap:16px;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}
+.done dt{color:var(--mute)}
+.redo{margin-top:16px;min-height:44px;padding:0 4px;background:none;border:0;font:inherit;font-size:15px;color:var(--ink2);text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.redo:hover{color:var(--ink)}
+
+/* area */
+.area{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--line2)}
+.area div{padding:24px 24px 24px 0}
+.area div+div{padding-left:24px;border-left:1px solid var(--line)}
+.area h3{font-family:'Noto Sans KR',sans-serif;font-size:17px;font-weight:600;letter-spacing:-.3px}
+.area p{font-size:15px;color:var(--ink2);margin-top:8px;line-height:1.7}
+
+/* faq */
+.faq{border-top:1px solid var(--line2);max-width:880px}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:64px;padding:16px 0;font-size:17px;font-weight:600;line-height:1.45}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;transition:transform .2s}
+.faq details[open] summary svg{transform:rotate(45deg)}
+.faq details p{font-size:15px;color:var(--ink2);padding:0 40px 24px 0;line-height:1.75}
+
+footer{background:var(--ink);color:#BDB9AF;padding:48px 0 56px;font-size:14px}
+footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px}
+footer .logo{color:#F2EFE8}
+footer p{margin-top:12px;line-height:1.7}
+footer .btn{background:#F2EFE8;color:var(--ink)}
+footer .btn:hover{background:#DCD8CF}
+
+.rv{opacity:0;transform:translateY(12px);transition:opacity .5s ease,transform .5s ease}
+.rv.vis{opacity:1;transform:none}
+
+@media(max-width:1080px){
+ .nav .hide-md{display:none}
+ .hero .in,.sh,.signs,.price,.formwrap{grid-template-columns:1fr}
+ .hero .in{gap:40px}
+ .rail{grid-template-columns:1fr}
+ .step{border-left:0;border-top:1px solid var(--line);display:grid;grid-template-columns:120px 1fr;gap:4px 20px;padding:24px}
+ .step:first-child{border-top:0}
+ .step .t{grid-row:span 3}
+ .step .bar{grid-column:2;margin:4px 0 8px}
+ .step h3,.step p{grid-column:2}
+}
+@media(max-width:720px){
+ .in{padding:0 16px}
+ .nav a:not(.btn){display:none}
+ .top .in{height:60px}
+ .hero{padding:40px 0 80px}
+ .stats div{padding:12px 8px 12px 0}
+ .stats div+div{padding-left:12px}
+ .acts .btn{flex:1 1 100%}
+ .call{position:static;width:auto;margin-top:12px}
+ section.s{padding:80px 0}
+ .sh{margin-bottom:32px;gap:16px}
+ .quote{padding:32px 24px}
+ .levers{padding:24px}
+ .quote p{font-size:28px}
+ .step{grid-template-columns:1fr;gap:0}
+ .step .t{grid-row:auto}
+ .step .bar,.step h3,.step p{grid-column:1}
+ .ptab thead{display:none}
+ .ptab td{padding:12px 16px}
+ .ptab tr{display:grid;grid-template-columns:1fr auto;border-bottom:1px solid var(--line)}
+ .ptab tbody tr:last-child{border-bottom:0}
+ .ptab td{border-bottom:0}
+ .ptab td:first-child{grid-column:1/-1;padding-bottom:0}
+ .ptab tr{align-items:end}
+ .ptab td.r.was{text-align:left;padding-top:4px;grid-column:1}
+ .ptab td.r.was.none{visibility:hidden}
+ .ptab td:last-child{grid-column:2}
+ .hero .txt{order:1}.hero .fig{order:2}
+ .fig{overflow:hidden;margin:0 -16px}
+ .fig svg{width:110%;max-width:none;margin-left:-6%}
+ .fig .lbs text{font-size:31px}
+ .fig .lb1{font-size:30px}
+ .call{margin:12px 16px 0}
+ .tags{gap:8px;padding:8px}
+ .tags li{min-width:0;padding:8px}
+ .tags b{font-size:19px}
+ .tags span{font-size:18px}
+ .acts .textlink{flex:1 1 100%;justify-content:center}
+ .pnote{padding:24px}
+ form,.done{padding:24px}
+ .row2{grid-template-columns:1fr;gap:0}
+ .area{grid-template-columns:1fr}
+ .area div,.area div+div{padding:20px 0;border-left:0;border-bottom:1px solid var(--line)}
+ .faq details p{padding-right:0}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<header class="top">
+ <div class="in">
+  <a class="logo" href="#">
+   <svg viewBox="0 0 28 28" aria-hidden="true"><rect x="3" y="2" width="22" height="24" rx="3" fill="#22231F"/><rect x="11" y="7" width="6" height="14" rx="1" fill="#3E3F38"/><rect x="10" y="7" width="8" height="7" rx="1.5" fill="#F2EFE8"/></svg>
+   밝힘전기
+  </a>
+  <nav class="nav">
+   <a href="#steps" class="hide-md">점검 순서</a>
+   <a href="#price">가격표</a>
+   <a href="#area" class="hide-md">출장 지역</a>
+   <a class="tel" href="#apply"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span class="num">000-0000-0000</span></a>
+   <a class="btn" href="#apply">점검 신청</a>
+  </nav>
+ </div>
+</header>
+
+<main>
+<section class="hero">
+ <div class="in">
+  <div class="txt">
+   <p class="kick">현관 분전반 누전 점검 · 아파트와 단독주택</p>
+   <h1><span class="l">차단기 여덟 칸 중</span> <span class="l">자꾸 내려가는 한 칸,</span> <span class="l">40분 안에 짚어 드립니다</span></h1>
+   <p class="lead">밝힘전기는 분전반을 열고 회로마다 절연 저항을 재서, 전기가 새는 칸과 그 칸에 물린 콘센트까지 찾아냅니다. 12월 31일까지 신청하시면 점검비와 출장비를 받지 않습니다.</p>
+   <ul class="tags" aria-label="12월 혜택">
+    <li><span>점검비·출장비</span><b class="g">0원</b></li>
+    <li><span>LED 조명 교체</span><b>15% 할인</b></li>
+    <li><span>신청 마감</span><b>12.31</b></li>
+   </ul>
+   <div class="acts">
+    <a class="btn btn-on" href="#apply">무료 점검 신청하기 <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <a class="textlink" href="#price">가격표 먼저 보기</a>
+   </div>
+   <p class="fine">점검만 받고 수리를 맡기지 않으셔도 됩니다. 고칠 곳이 없으면 그대로 끝납니다.</p>
+  </div>
+
+  <div class="fig">
+   <svg viewBox="0 0 720 760" role="img" aria-label="문이 열린 현관 분전반. 위에 메인 누전차단기, 아래 두 줄에 분기 차단기 여덟 개가 있고 각각 손글씨 이름표가 붙어 있다. 두 번째 줄의 욕실 콘센트 차단기만 레버가 내려가 있다. 오른쪽 위에는 절연 저항 테스터기가 걸려 있다.">
+    <defs>
+     <linearGradient id="steel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#D2D7CF"/><stop offset=".55" stop-color="#C3C9C0"/><stop offset="1" stop-color="#AEB5AB"/></linearGradient>
+     <linearGradient id="inner" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9FA69C"/><stop offset=".12" stop-color="#B4BAB0"/><stop offset="1" stop-color="#BEC4BA"/></linearGradient>
+     <linearGradient id="door" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#A1A89E"/><stop offset="1" stop-color="#CBD0C7"/></linearGradient>
+     <linearGradient id="rail" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E6E3DC"/><stop offset=".5" stop-color="#A9A69E"/><stop offset="1" stop-color="#D3D0C8"/></linearGradient>
+     <linearGradient id="brk" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#E9E6DE"/><stop offset=".25" stop-color="#F8F6F1"/><stop offset="1" stop-color="#DDD9CF"/></linearGradient>
+     <linearGradient id="lever" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4A4B44"/><stop offset="1" stop-color="#2A2B26"/></linearGradient>
+     <linearGradient id="tester" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3B3D37"/><stop offset="1" stop-color="#22231F"/></linearGradient>
+     <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#DCE0DA" stop-opacity="0"/><stop offset=".7" stop-color="#DCE0DA"/></linearGradient>
+     <filter id="sh" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#3A352B" flood-opacity=".28"/></filter>
+     <filter id="sh2" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="3" stdDeviation="2.5" flood-color="#2B2820" flood-opacity=".3"/></filter>
+     <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 .2  0 0 0 0 .19  0 0 0 0 .16  0 0 0 .07 0"/><feComposite in2="SourceGraphic" operator="in"/></filter>
+     <symbol id="screw" viewBox="0 0 12 12"><circle cx="6" cy="6" r="5.5" fill="#A8A296"/><circle cx="6" cy="6" r="4.5" fill="#CFCABF"/><path d="M3.2 6h5.6" stroke="#6F6A5F" stroke-width="1.3"/></symbol>
+    </defs>
+
+    <!-- wall shadow -->
+    <ellipse cx="300" cy="738" rx="250" ry="14" fill="#3A352B" opacity=".12"/>
+
+    <!-- door (opened to left, perspective) -->
+    <g filter="url(#sh)">
+     <path d="M70 44 L22 88 L22 690 L70 724 Z" fill="url(#door)"/>
+     <path d="M70 44 L22 88 L22 690 L70 724 Z" fill="none" stroke="#858C82" stroke-width="1.5"/>
+     <path d="M34 300 L34 470" stroke="#858C82" stroke-width="5" stroke-linecap="round"/>
+     <rect x="64" y="150" width="10" height="34" rx="2" fill="#858C82"/><rect x="64" y="580" width="10" height="34" rx="2" fill="#858C82"/>
+    </g>
+
+    <!-- box -->
+    <g filter="url(#sh)">
+     <rect x="70" y="40" width="480" height="688" rx="10" fill="url(#steel)"/>
+    </g>
+    <rect x="70" y="40" width="480" height="688" rx="10" filter="url(#grain)" fill="#000"/>
+    <rect x="70.75" y="40.75" width="478.5" height="686.5" rx="9.5" fill="none" stroke="#8E958B" stroke-width="1.5"/>
+    <rect x="92" y="62" width="436" height="644" rx="4" fill="url(#inner)"/>
+    <rect x="92" y="62" width="436" height="644" rx="4" fill="none" stroke="#89908A" stroke-width="1.5"/>
+    <use href="#screw" x="78" y="48" width="12" height="12"/><use href="#screw" x="530" y="48" width="12" height="12"/>
+    <use href="#screw" x="78" y="708" width="12" height="12"/><use href="#screw" x="530" y="708" width="12" height="12"/>
+
+    <!-- wires duct at bottom -->
+    <rect x="108" y="664" width="404" height="28" rx="3" fill="#D0D5CD" stroke="#9AA197"/>
+    <path d="M150 664 V600" stroke="#7A4A2B" stroke-width="5" stroke-linecap="round"/>
+    <path d="M266 664 V600" stroke="#7A4A2B" stroke-width="5" stroke-linecap="round"/>
+    <path d="M382 664 V600" stroke="#7A4A2B" stroke-width="5" stroke-linecap="round"/>
+    <path d="M498 664 V600" stroke="#7A4A2B" stroke-width="5" stroke-linecap="round"/>
+
+    <!-- main breaker label rails -->
+    <rect x="84" y="118" width="452" height="26" fill="url(#rail)" stroke="#8F8B83"/>
+    <!-- main ELB -->
+    <g filter="url(#sh2)">
+     <rect x="226" y="76" width="168" height="124" rx="6" fill="url(#brk)" stroke="#A9A49A"/>
+    </g>
+    <rect x="236" y="86" width="148" height="18" rx="2" fill="#E2DED5"/>
+    <text x="246" y="100" font-family="JetBrains Mono" font-size="12" font-weight="600" fill="#5A5850">ELB 2P 30A</text>
+    <rect x="270" y="112" width="40" height="64" rx="3" fill="#2D2E29"/>
+    <rect x="266" y="110" width="48" height="30" rx="4" fill="url(#lever)"/>
+    <rect x="272" y="114" width="36" height="4" rx="2" fill="#6A6B63"/>
+    <circle cx="352" cy="140" r="10" fill="#D7D3CA" stroke="#9C978C"/><circle cx="352" cy="140" r="6" fill="#B9B4A9"/>
+    <rect x="236" y="182" width="12" height="8" rx="1" fill="#2E7650"/>
+    <!-- main label -->
+    <rect x="216" y="210" width="188" height="34" rx="2" fill="#F7F3E8" stroke="#CFC9BB"/>
+    <text class="lb1" x="310" y="235" text-anchor="middle" font-family="Nanum Pen Script" font-size="26" fill="#2A2B26">메인 누전차단기</text>
+
+    <!-- rows -->
+    <g id="row1">
+     <rect x="84" y="326" width="452" height="28" fill="url(#rail)" stroke="#8F8B83"/>
+    </g>
+    <rect x="84" y="526" width="452" height="28" fill="url(#rail)" stroke="#8F8B83"/>
+
+    <!-- breaker template drawn per position -->
+    <g class="lbs" font-family="Nanum Pen Script" font-size="26" fill="#2A2B26" text-anchor="middle">
+     <!-- row1: x = 108, 224, 340, 456 ; y 280 -->
+     <g transform="translate(108 280)">
+      <g filter="url(#sh2)"><rect width="84" height="120" rx="5" fill="url(#brk)" stroke="#A9A49A"/></g>
+      <rect x="10" y="10" width="64" height="12" rx="2" fill="#E2DED5"/><rect x="10" y="98" width="10" height="8" rx="1" fill="#2E7650"/>
+      <rect x="28" y="34" width="28" height="56" rx="3" fill="#2D2E29"/><rect x="24" y="32" width="36" height="28" rx="4" fill="url(#lever)"/><rect x="29" y="36" width="26" height="3" rx="1.5" fill="#6A6B63"/>
+      <rect x="-6" y="128" width="96" height="34" rx="2" fill="#F7F3E8" stroke="#CFC9BB"/><text x="42" y="153">거실 조명</text>
+     </g>
+     <g transform="translate(224 280)">
+      <g filter="url(#sh2)"><rect width="84" height="120" rx="5" fill="url(#brk)" stroke="#A9A49A"/></g>
+      <rect x="10" y="10" width="64" height="12" rx="2" fill="#E2DED5"/><rect x="10" y="98" width="10" height="8" rx="1" fill="#2E7650"/>
+      <rect x="28" y="34" width="28" height="56" rx="3" fill="#2D2E29"/><rect x="24" y="32" width="36" height="28" rx="4" fill="url(#lever)"/><rect x="29" y="36" width="26" height="3" rx="1.5" fill="#6A6B63"/>
+      <rect x="-6" y="128" width="96" height="34" rx="2" fill="#F7F3E8" stroke="#CFC9BB" transform="rotate(-1.5 42 145)"/><text x="42" y="153" transform="rotate(-1.5 42 145)">주방 콘센트</text>
+     </g>
+     <g transform="translate(340 280)">
+      <g filter="url(#sh2)"><rect width="84" height="120" rx="5" fill="url(#brk)" stroke="#A9A49A"/></g>
+      <rect x="10" y="10" width="64" height="12" rx="2" fill="#E2DED5"/><rect x="10" y="98" width="10" height="8" rx="1" fill="#2E7650"/>
+      <rect x="28" y="34" width="28" height="56" rx="3" fill="#2D2E29"/><rect x="24" y="32" width="36" height="28" rx="4" fill="url(#lever)"/><rect x="29" y="36" width="26" height="3" rx="1.5" fill="#6A6B63"/>
+      <rect x="-6" y="128" width="96" height="34" rx="2" fill="#F7F3E8" stroke="#CFC9BB"/><text x="42" y="153">안방</text>
+     </g>
+     <g transform="translate(456 280)">
+      <g filter="url(#sh2)"><rect width="84" height="120" rx="5" fill="url(#brk)" stroke="#A9A49A"/></g>
+      <rect x="10" y="10" width="64" height="12" rx="2" fill="#E2DED5"/><rect x="10" y="98" width="10" height="8" rx="1" fill="#2E7650"/>
+      <rect x="28" y="34" width="28" height="56" rx="3" fill="#2D2E29"/><rect x="24" y="32" width="36" height="28" rx="4" fill="url(#lever)"/><rect x="29" y="36" width="26" height="3" rx="1.5" fill="#6A6B63"/>
+      <rect x="-6" y="128" width="96" height="34" rx="2" fill="#F7F3E8" stroke="#CFC9BB" transform="rotate(1.2 42 145)"/><text x="42" y="153" transform="rotate(1.2 42 145)">작은방</text>
+     </g>
+
+     <!-- row2 y 480 -->
+     <g transform="translate(108 480)">
+      <g filter="url(#sh2)"><rect width="84" height="120" rx="5" fill="url(#brk)" stroke="#A9A49A"/></g>
+      <rect x="10" y="10" width="64" height="12" rx="2" fill="#E2DED5"/><rect x="10" y="98" width="10" height="8" rx="1" fill="#2E7650"/>
+      <rect x="28" y="34" width="28" height="56" rx="3" fill="#2D2E29"/><rect x="24" y="32" width="36" height="28" rx="4" fill="url(#lever)"/><rect x="29" y="36" width="26" height="3" rx="1.5" fill="#6A6B63"/>
+      <rect x="-6" y="128" width="96" height="34" rx="2" fill="#F7F3E8" stroke="#CFC9BB"/><text x="42" y="153">에어컨</text>
+     </g>
+     <!-- tripped -->
+     <g transform="translate(224 480)">
+      <rect x="-8" y="-8" width="100" height="136" rx="8" fill="none" stroke="#22231F" stroke-width="2" stroke-dasharray="6 5"/>
+      <g filter="url(#sh2)"><rect width="84" height="120" rx="5" fill="url(#brk)" stroke="#A9A49A"/></g>
+      <rect x="10" y="10" width="64" height="12" rx="2" fill="#E2DED5"/><rect x="10" y="98" width="10" height="8" rx="1" fill="#E9E6DE" stroke="#9C978C"/>
+      <rect x="28" y="34" width="28" height="56" rx="3" fill="#2D2E29"/><rect x="24" y="64" width="36" height="28" rx="4" fill="url(#lever)"/><rect x="29" y="85" width="26" height="3" rx="1.5" fill="#6A6B63"/>
+      <rect x="-6" y="128" width="96" height="34" rx="2" fill="#F7F3E8" stroke="#CFC9BB"/><text x="42" y="153">욕실 콘센트</text>
+     </g>
+     <g transform="translate(340 480)">
+      <g filter="url(#sh2)"><rect width="84" height="120" rx="5" fill="url(#brk)" stroke="#A9A49A"/></g>
+      <rect x="10" y="10" width="64" height="12" rx="2" fill="#E2DED5"/><rect x="10" y="98" width="10" height="8" rx="1" fill="#2E7650"/>
+      <rect x="28" y="34" width="28" height="56" rx="3" fill="#2D2E29"/><rect x="24" y="32" width="36" height="28" rx="4" fill="url(#lever)"/><rect x="29" y="36" width="26" height="3" rx="1.5" fill="#6A6B63"/>
+      <rect x="-6" y="128" width="96" height="34" rx="2" fill="#F7F3E8" stroke="#CFC9BB" transform="rotate(-1 42 145)"/><text x="42" y="153" transform="rotate(-1 42 145)">세탁기</text>
+     </g>
+     <g transform="translate(456 480)">
+      <g filter="url(#sh2)"><rect width="84" height="120" rx="5" fill="url(#brk)" stroke="#A9A49A"/></g>
+      <rect x="10" y="10" width="64" height="12" rx="2" fill="#E2DED5"/><rect x="10" y="98" width="10" height="8" rx="1" fill="#2E7650"/>
+      <rect x="28" y="34" width="28" height="56" rx="3" fill="#2D2E29"/><rect x="24" y="32" width="36" height="28" rx="4" fill="url(#lever)"/><rect x="29" y="36" width="26" height="3" rx="1.5" fill="#6A6B63"/>
+      <rect x="-6" y="128" width="96" height="34" rx="2" fill="#F7F3E8" stroke="#CFC9BB"/><text x="42" y="153">현관·복도</text>
+     </g>
+    </g>
+
+    <!-- leader line from tripped breaker to callout -->
+    <path d="M316 548 H554" stroke="#1F2420" stroke-width="1.5" fill="none"/>
+    <circle cx="568" cy="548" r="14" fill="#1F2420"/><text x="568" y="553" text-anchor="middle" font-family="JetBrains Mono" font-size="15" font-weight="600" fill="#F6F7F3">1</text>
+    <circle cx="316" cy="548" r="4" fill="#22231F"/>
+
+    <g class="tool">
+    <!-- tester -->
+    <g transform="translate(560 66) rotate(8)" filter="url(#sh)">
+     <rect width="112" height="200" rx="16" fill="url(#tester)"/>
+     <rect x="12" y="16" width="88" height="52" rx="6" fill="#B9C2AE"/>
+     <rect x="12" y="16" width="88" height="52" rx="6" fill="none" stroke="#151612" stroke-width="2"/>
+     <text x="92" y="52" text-anchor="end" font-family="JetBrains Mono" font-size="24" font-weight="600" fill="#22261C">0.08</text>
+     <text x="92" y="64" text-anchor="end" font-family="JetBrains Mono" font-size="9" fill="#3A4030">MΩ</text>
+     <circle cx="56" cy="118" r="28" fill="#2E2F2A" stroke="#4C4D46" stroke-width="2"/>
+     <path d="M56 96 V108" stroke="#C9C5BB" stroke-width="4" stroke-linecap="round" transform="rotate(35 56 118)"/>
+     <circle cx="56" cy="118" r="10" fill="#3B3C36"/>
+     <rect x="20" y="160" width="28" height="12" rx="3" fill="#4C4D46"/><rect x="64" y="160" width="28" height="12" rx="3" fill="#4C4D46"/>
+     <circle cx="36" cy="200" r="7" fill="#7A2E24"/><circle cx="76" cy="200" r="7" fill="#151612"/>
+    </g>
+    <path d="M592 272 C594 326 586 356 566 388" stroke="#7A2E24" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <path d="M632 278 C646 336 662 376 658 426" stroke="#151612" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <rect x="556" y="382" width="14" height="38" rx="3" fill="#7A2E24" transform="rotate(30 563 401)"/>
+    <rect x="650" y="422" width="14" height="38" rx="3" fill="#2A2B26" transform="rotate(-6 657 441)"/>
+    </g>
+    <rect x="0" y="704" width="720" height="56" fill="url(#fade)"/>
+   </svg>
+   <div class="call"><b><i class="no">1</i>욕실 콘센트</b><span>절연 저항 0.08MΩ<br>누전이 의심되는 회로</span></div>
+  </div>
+ </div>
+</section>
+
+<section class="s" id="signs">
+ <div class="in">
+  <div class="sh rv">
+   <div><small>신청 전에 확인해 보세요</small><h2>이런 때 점검을 신청하세요</h2></div>
+   <p>차단기는 위험할 때 전기를 끊으려고 내려갑니다. 다시 올려서 당장 불이 들어와도, 같은 차단기가 자꾸 내려간다면 그 회로 어딘가에서 전기가 새고 있을 수 있습니다.</p>
+  </div>
+  <div class="signs">
+   <div class="lcol">
+   <div class="quote rv">
+    <small>겨울에 가장 많은 전화</small>
+    <p>샤워 중 정전</p>
+    <span>겨울에 가장 자주 받는 전화입니다. 욕실 콘센트나 환풍기 회로에 습기가 차서 메인 누전차단기까지 내려가는 경우가 많습니다. 어느 회로인지 찾으면 고칠 곳은 대개 한두 군데입니다.</span>
+   </div>
+    <div class="levers rv">
+     <h3>레버 위치로 먼저 확인해 보세요</h3>
+     <ul>
+      <li><svg viewBox="0 0 32 48" aria-hidden="true"><rect x="2" y="2" width="28" height="44" rx="4" fill="#F6F7F3" stroke="#8E958B"/><rect x="11" y="10" width="10" height="28" rx="2" fill="#2D2E29"/><rect x="9" y="9" width="14" height="13" rx="2" fill="#4A4B44"/></svg><div><b>레버가 위</b><span>켜진 상태입니다</span></div></li>
+      <li><svg viewBox="0 0 32 48" aria-hidden="true"><rect x="2" y="2" width="28" height="44" rx="4" fill="#F6F7F3" stroke="#8E958B"/><rect x="11" y="10" width="10" height="28" rx="2" fill="#2D2E29"/><rect x="9" y="26" width="14" height="13" rx="2" fill="#4A4B44"/></svg><div><b>레버가 아래</b><span>한 번만 올려 보고, 바로 또 내려가면 그대로 두고 연락 주세요</span></div></li>
+      <li><svg viewBox="0 0 32 48" aria-hidden="true"><rect x="2" y="2" width="28" height="44" rx="4" fill="#F6F7F3" stroke="#8E958B"/><circle cx="16" cy="24" r="7" fill="#D3D7D0" stroke="#8E958B"/><circle cx="16" cy="24" r="3.5" fill="#AEB5AB"/></svg><div><b>메인 차단기 시험 버튼</b><span>한 달에 한 번 눌러서 레버가 내려가는지 보면 누전차단기가 살아 있는지 알 수 있습니다</span></div></li>
+     </ul>
+    </div>
+   </div>
+   <ul class="slist rv">
+    <li><svg viewBox="0 0 28 28"><rect x="8" y="3" width="12" height="22" rx="2"/><rect x="11" y="14" width="6" height="7" rx="1"/><path d="M14 8v2"/></svg><div><b>같은 차단기가 한 달에 두 번 이상 내려간다</b><span>올리면 다시 켜지지만 며칠 뒤 또 내려가는 경우</span></div></li>
+    <li><svg viewBox="0 0 28 28"><rect x="4" y="4" width="20" height="20" rx="4"/><circle cx="14" cy="14" r="6"/><path d="M11.5 12v3M16.5 12v3"/></svg><div><b>콘센트 주변이 누렇게 그을렸거나 타는 냄새가 난다</b><span>플러그가 헐겁게 꽂히거나 꽂을 때 불꽃이 튀는 것도 같은 신호입니다</span></div></li>
+    <li><svg viewBox="0 0 28 28"><path d="M4 13 14 5l10 8"/><path d="M7 11v12h14V11"/><path d="M12 23v-6h4v6"/></svg><div><b>지은 지 20년이 넘은 집이다</b><span>분전반에 누전차단기가 없거나, 접지선이 연결되지 않은 콘센트가 남아 있을 수 있습니다</span></div></li>
+    <li><svg viewBox="0 0 28 28"><path d="M8 14a6 6 0 0 1 12 0"/><path d="M6 14h16"/><path d="M10 18l-1 4M15 18l-1 4M20 18l-1 4"/></svg><div><b>비 오는 날이나 장마철에만 내려간다</b><span>베란다·외벽 콘센트, 실외기 전선에 물이 스미는 경우가 많습니다</span></div></li>
+    <li><svg viewBox="0 0 28 28"><path d="M10 20h8M11 23h6"/><path d="M14 4a6 6 0 0 0-4 10.5c.8.8 1 1.7 1 2.5h6c0-.8.2-1.7 1-2.5A6 6 0 0 0 14 4z"/></svg><div><b>전등이 깜빡이거나 스위치가 따뜻하다</b><span>접촉 불량이 있는 스위치는 누르는 부분이 손으로 느껴질 만큼 데워집니다</span></div></li>
+    <li><svg viewBox="0 0 28 28"><rect x="3" y="11" width="14" height="7" rx="2"/><circle cx="7" cy="14.5" r="1"/><circle cx="12" cy="14.5" r="1"/><path d="M17 14.5h3a4 4 0 0 0 4-4V6"/></svg><div><b>멀티탭을 여러 개 이어서 쓰고 있다</b><span>전기난로·온수매트를 한 콘센트에 몰아 쓰면 선이 버티는 양을 넘기 쉽습니다</span></div></li>
+   </ul>
+  </div>
+ </div>
+</section>
+
+<section class="s" id="steps">
+ <div class="in">
+  <div class="sh rv">
+   <div><small>방문 점검 순서</small><h2>분전반 하나에 40분</h2></div>
+   <p>측정한 숫자는 차단기 이름표 사진과 함께 문자로 보내 드립니다. 수리가 필요한 곳은 그 자리에서 가격을 말씀드리고, 동의하신 것만 고칩니다.</p>
+  </div>
+  <div class="rail rv">
+   <div class="step"><span class="t">00:00 – 05</span><div class="bar"><i style="width:12.5%"></i></div><h3>분전반 열고 사진 찍기</h3><p>차단기 배치와 이름표를 그대로 사진으로 남기고, 이름표가 없는 칸은 어디로 가는 선인지 표시해 둡니다</p></div>
+   <div class="step"><span class="t">05 – 20</span><div class="bar"><i style="width:37.5%;left:12.5%"></i></div><h3>회로마다 절연 저항 재기</h3><p>차단기를 한 칸씩 내리고 테스터기로 선이 얼마나 새는지 잽니다. 기준보다 낮은 회로를 찾는 단계입니다</p></div>
+   <div class="step"><span class="t">20 – 30</span><div class="bar"><i style="width:25%;left:50%"></i></div><h3>콘센트·스위치 발열 확인</h3><p>문제가 나온 회로의 콘센트 덮개를 열어 그을음, 헐거운 나사, 녹은 자국을 봅니다</p></div>
+   <div class="step"><span class="t">30 – 35</span><div class="bar"><i style="width:12.5%;left:75%"></i></div><h3>접지 연결 확인</h3><p>세탁기·전자레인지·정수기처럼 물이나 금속이 닿는 기기의 콘센트에 접지가 살아 있는지 봅니다</p></div>
+   <div class="step"><span class="t">35 – 40</span><div class="bar"><i style="width:12.5%;left:87.5%"></i></div><h3>결과 설명과 견적</h3><p>어느 칸이 왜 내려갔는지 분전반 앞에서 설명하고, 고칠 곳이 있으면 부품값까지 적어 드립니다</p></div>
+  </div>
+  <div class="after rv"><span><b>점검 중</b> 집 전체 전기가 길어야 15분 동안 꺼집니다</span><span><b>준비할 것</b> 분전반 앞 물건만 치워 주세요</span></div>
+ </div>
+</section>
+
+<section class="s" id="price">
+ <div class="in">
+  <div class="sh rv">
+   <div><small>부품값 포함 · 부가세 별도</small><h2>가격표</h2></div>
+   <p>12월 31일까지 신청하신 집은 점검비와 출장비를 받지 않고, LED 조명 교체는 15% 할인해 드립니다. 시공은 1월 15일까지 마치면 됩니다.</p>
+  </div>
+  <div class="price">
+   <table class="ptab rv">
+    <thead><tr><th>항목</th><th class="r">정가</th><th class="r">12월 신청가</th></tr></thead>
+    <tbody>
+     <tr class="free"><td><b>누전·차단기 점검</b><span>출장비 포함 · 분전반 1개 기준</span></td><td class="r was"><s>30,000원</s></td><td class="r"><span class="now">0원</span></td></tr>
+     <tr><td><b>LED 거실등 교체</b><span>50W 사각 등기구 포함 · 기존 등 철거</span></td><td class="r was"><s>150,000원</s></td><td class="r"><span class="now">127,500원</span></td></tr>
+     <tr><td><b>LED 방등 교체</b><span>30W 원형 등기구 포함 · 기존 등 철거</span></td><td class="r was"><s>90,000원</s></td><td class="r"><span class="now">76,500원</span></td></tr>
+     <tr><td><b>콘센트 교체</b><span>2구 접지 콘센트 · 1개당</span></td><td class="r was none">–</td><td class="r"><span class="now">15,000원</span></td></tr>
+     <tr><td><b>스위치 교체</b><span>1구–3구 스위치 · 1개당</span></td><td class="r was none">–</td><td class="r"><span class="now">12,000원</span></td></tr>
+     <tr><td><b>분기 차단기 교체</b><span>20A 배선용·누전 겸용 · 1개당</span></td><td class="r was none">–</td><td class="r"><span class="now">25,000원</span></td></tr>
+    </tbody>
+   </table>
+   <div class="pnote rv">
+    <h3>점검만 받으셔도 됩니다</h3>
+    <ul>
+     <li>견적을 듣고 수리를 미루셔도 점검비는 0원입니다</li>
+     <li>콘센트·스위치는 같은 날 고쳐 드리고, 조명은 등기구 재고에 따라 2–3일 안에 다시 방문합니다</li>
+     <li>벽 안 배선을 새로 깔아야 하는 공사는 따로 견적을 드립니다</li>
+    </ul>
+    <div class="wires"><span><i style="background:var(--wire-br)"></i>갈색 · 전원선</span><span><i style="background:var(--wire-bl)"></i>청색 · 중성선</span><span><i style="background:repeating-linear-gradient(90deg,#7E9B3B 0 6px,#D8C33A 6px 12px)"></i>녹황 · 접지선</span></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="s" id="apply">
+ <div class="in formwrap">
+  <div class="fside rv">
+   <h2>무료 점검 신청</h2>
+   <p>신청서를 남기시면 영업일 기준 하루 안에 전화로 방문 시간을 정합니다. 차단기가 지금 내려가 있고 다시 올라가지 않는다면 신청서보다 전화가 빠릅니다.</p>
+   <dl>
+    <div><dt>전화</dt><dd class="num">000-0000-0000</dd></div>
+    <div><dt>카카오톡</dt><dd>ID: example</dd></div>
+    <div><dt>방문 시간</dt><dd>평일 09:00–18:00 · 토 09:00–13:00</dd></div>
+    <div><dt>신청 마감</dt><dd>12월 31일 신청분까지 무료</dd></div>
+   </dl>
+  </div>
+  <div>
+   <form id="f" novalidate>
+    <div class="row2">
+     <div class="fld"><label for="nm">이름</label><input id="nm" name="nm" autocomplete="name" placeholder="홍길동"></div>
+     <div class="fld"><label for="ph">연락처</label><input id="ph" name="ph" inputmode="tel" autocomplete="tel" placeholder="010-0000-0000"></div>
+    </div>
+    <div class="row2">
+     <div class="fld"><label for="dong">주소 (동까지)</label><input id="dong" name="dong" placeholder="예: 망원동"></div>
+     <div class="fld"><label for="dt">희망 방문 시간</label><select id="dt" name="dt"><option value="">전화로 정하기</option><option>평일 오전 (09–12시)</option><option>평일 오후 (13–18시)</option><option>토요일 오전 (09–13시)</option></select></div>
+    </div>
+    <fieldset class="fld">
+     <legend>어떤 증상인가요 (여러 개 선택)</legend>
+     <div class="chips">
+      <label><input type="checkbox" name="sy" value="차단기가 자꾸 내려감"><span>차단기가 자꾸 내려감</span></label>
+      <label><input type="checkbox" name="sy" value="콘센트 그을음·냄새"><span>콘센트 그을음·냄새</span></label>
+      <label><input type="checkbox" name="sy" value="오래된 집 전체 점검"><span>오래된 집 전체 점검</span></label>
+      <label><input type="checkbox" name="sy" value="LED 조명 교체"><span>LED 조명 교체</span></label>
+      <label><input type="checkbox" name="sy" value="콘센트·스위치 교체"><span>콘센트·스위치 교체</span></label>
+     </div>
+    </fieldset>
+    <label class="agree"><input type="checkbox" id="ag">방문 일정 연락을 위해 이름과 연락처를 받는 데 동의합니다. 점검이 끝나면 30일 뒤 지웁니다.</label>
+    <button class="btn btn-on" type="submit">점검 신청 보내기</button>
+    <p class="err" id="err" role="alert"></p>
+   </form>
+   <div class="done" id="done" aria-live="polite">
+    <p class="ok"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>신청이 접수되었습니다</p>
+    <h3 id="dtitle">방문 시간을 정하러 전화드리겠습니다</h3>
+    <p>영업일 기준 하루 안에 000-0000-0000 번호로 연락드립니다. 그 사이 차단기가 다시 내려가면 억지로 올리지 말고 그대로 두세요.</p>
+    <dl id="dsum"></dl>
+    <button type="button" class="redo" id="redo">다시 작성</button>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="s" id="area">
+ <div class="in">
+  <div class="sh rv">
+   <div><small>출장 지역</small><h2>40분 안에 가는 동네까지</h2></div>
+   <p>아래 지역은 12월 무료 점검 대상입니다. 목록에 없는 동네도 전화로 물어봐 주세요. 가능한 날을 따로 잡아 드립니다.</p>
+  </div>
+  <div class="area rv">
+   <div><h3>마포구</h3><p>망원동 · 합정동 · 서교동 · 연남동 · 성산동 · 상암동</p></div>
+   <div><h3>서대문구 · 은평구</h3><p>연희동 · 남가좌동 · 북가좌동 · 응암동 · 증산동 · 수색동</p></div>
+   <div><h3>고양시 덕양구</h3><p>화정동 · 행신동 · 향동동 · 덕은동 · 이 외 지역은 출장비 별도 상담</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="s" id="faq">
+ <div class="in">
+  <div class="sh rv">
+   <div><small>자주 묻는 질문</small><h2>많이 물어보시는 것</h2></div>
+  </div>
+  <div class="faq rv">
+   <details open><summary>정말 점검비가 0원인가요<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></summary><p>12월 31일까지 신청하신 집은 분전반 1개 점검과 출장비를 받지 않습니다. 수리를 맡기지 않으셔도 마찬가지입니다. 상가나 분전반이 두 개 이상인 집은 두 번째부터 15,000원입니다.</p></details>
+   <details><summary>점검하는 동안 전기를 못 쓰나요<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></summary><p>회로를 한 칸씩 내리며 재기 때문에 방마다 몇 분씩 꺼지고, 집 전체가 꺼지는 시간은 길어야 15분입니다. 냉장고 회로는 마지막에 짧게 잽니다.</p></details>
+   <details><summary>아파트 관리사무소에 따로 알려야 하나요<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></summary><p>세대 안 분전반만 다루므로 보통은 필요 없습니다. 공용 배선 문제로 보이면 관리사무소에 전할 내용을 정리해 드립니다.</p></details>
+   <details><summary>조명은 직접 사 둔 것으로 달아 줄 수 있나요<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></summary><p>네, 설치만 하면 거실등 45,000원, 방등 30,000원입니다. 이 경우 15% 할인은 설치비에 적용됩니다.</p></details>
+   <details><summary>신청한 날짜를 바꾸고 싶어요<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></summary><p>방문 전날 오후 6시까지 전화나 카카오톡으로 알려 주시면 됩니다. 날짜를 바꿔도 12월에 신청하셨다면 무료 점검은 그대로입니다.</p></details>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="in">
+  <div>
+   <a class="logo" href="#"><svg viewBox="0 0 28 28" aria-hidden="true"><rect x="3" y="2" width="22" height="24" rx="3" fill="#F2EFE8"/><rect x="11" y="7" width="6" height="14" rx="1" fill="#C9C5BB"/><rect x="10" y="7" width="8" height="7" rx="1.5" fill="#22231F"/></svg>밝힘전기</a>
+   <p>누전·차단기 점검 · 콘센트·스위치·조명 교체<br>대표전화 <span class="num">000-0000-0000</span> · 카카오톡 ID: example</p>
+  </div>
+  <div><a class="btn" href="#apply">무료 점검 신청하기</a></div>
+ </div>
+</footer>
+
+<script>
+(function(){
+ var els=document.querySelectorAll('.rv');
+ if('IntersectionObserver' in window){
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('vis');io.unobserve(e.target)}})},{threshold:.12});
+  els.forEach(function(el){io.observe(el)});
+ }else{els.forEach(function(el){el.classList.add('vis')})}
+
+ var f=document.getElementById('f'),err=document.getElementById('err'),done=document.getElementById('done');
+ f.addEventListener('submit',function(ev){
+  ev.preventDefault();
+  var nm=f.nm.value.trim(),ph=f.ph.value.trim(),dong=f.dong.value.trim(),dt=f.dt.value;
+  var sy=[].slice.call(f.querySelectorAll('input[name=sy]:checked')).map(function(i){return i.value});
+  if(!nm){err.textContent='이름을 적어 주세요';f.nm.focus();return}
+  if(ph.replace(/\D/g,'').length<9){err.textContent='연락처를 숫자로 9자리 이상 적어 주세요';f.ph.focus();return}
+  if(!dong){err.textContent='방문할 동을 적어 주세요';f.dong.focus();return}
+  if(!document.getElementById('ag').checked){err.textContent='연락처 수집에 동의해 주세요';return}
+  err.textContent='';
+  var esc=function(s){return s.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+  var rows=[['이름',nm],['연락처',ph],['동',dong],['희망 시간',dt||'전화로 정하기'],['증상',sy.length?sy.join(', '):'전화로 설명']];
+  document.getElementById('dsum').innerHTML=rows.map(function(r){return '<div><dt>'+r[0]+'</dt><dd>'+esc(r[1])+'</dd></div>'}).join('');
+  document.getElementById('dtitle').textContent=nm+' 님, 방문 시간을 정하러 전화드리겠습니다';
+  f.style.display='none';done.classList.add('show');done.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'});
+ });
+ document.getElementById('redo').addEventListener('click',function(){done.classList.remove('show');f.style.display='';f.nm.focus()});
+})();
+</script>
+</body>
+</html>
