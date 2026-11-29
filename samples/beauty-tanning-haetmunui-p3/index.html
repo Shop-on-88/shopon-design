@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>햇무늬 태닝 스튜디오 · 성수</title>
+<meta name="description" content="성수동 1인 예약제 태닝 스튜디오. 머신 태닝과 스프레이 태닝, 6단계 톤 칩으로 회차를 먼저 정합니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@500;600;700&family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#EEE3D1;--paper:#F7F0E4;--paper2:#E6D8C2;
+  --ink:#123B3B;--ink2:#3E5855;--ink3:#5C6E69;
+  --line:rgba(18,59,59,.16);--line2:rgba(18,59,59,.28);
+  --accent:#8A4A26;--accentBg:#F0DFD0;
+  --t1:#F1D3B8;--t2:#E3B58F;--t3:#CF9468;--t4:#B47447;--t5:#8E5530;--t6:#6A3C20;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;background:var(--bg)}
+body{font-family:'IBM Plex Sans KR',sans-serif;font-size:16px;line-height:1.65;color:var(--ink);background:var(--bg);word-break:keep-all;-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3{font-family:'Hahmlet',serif;font-weight:600;line-height:1.25;letter-spacing:-.01em}
+a{color:inherit}
+button,input,select{font:inherit;color:inherit}
+.num{font-variant-numeric:tabular-nums}
+.wrap{max-width:1200px;margin:0 auto;padding:0 32px}
+.ico{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* header */
+.hdr{position:sticky;top:0;z-index:20;background:rgba(238,227,209,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.hdr .wrap{display:flex;align-items:center;justify-content:space-between;height:72px;gap:24px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+.logo svg{width:36px;height:36px}
+.logo b{font-family:'Hahmlet',serif;font-weight:700;font-size:22px;letter-spacing:-.02em}
+.logo span{font-size:13px;color:var(--ink3);display:block;line-height:1.2}
+.nav{display:flex;gap:32px;font-size:15px}
+.nav a{text-decoration:none;color:var(--ink2);padding:12px 0;transition:color .2s}
+.nav a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 24px;border-radius:8px;font-weight:600;font-size:16px;text-decoration:none;border:0;cursor:pointer;transition:background-color .2s,color .2s,border-color .2s}
+.btn-p{background:var(--ink);color:var(--paper)}
+.btn-p:hover{background:#0B2C2C}
+.btn-s{background:transparent;color:var(--ink);border:1px solid var(--line2)}
+.btn-s:hover{background:var(--paper)}
+.hdr .btn{height:40px;padding:0 20px;font-size:15px}
+.menuBtn{display:none;width:44px;height:44px;border:1px solid var(--line2);border-radius:8px;background:transparent;align-items:center;justify-content:center}
+
+/* hero */
+.hero{padding:56px 0 24px}
+.h-top{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:48px;align-items:end}
+.where{font-size:15px;color:var(--ink2);display:flex;align-items:center;gap:8px;margin-bottom:20px}
+.where:before{content:"";width:24px;height:1px;background:var(--ink2)}
+.hero h1{font-size:clamp(40px,5.2vw,68px);font-weight:600}
+.hero h1 em{font-style:normal;color:var(--ink);box-shadow:inset 0 -.18em 0 var(--t2)}
+.hero .lead{font-size:17px;color:var(--ink2);margin-bottom:24px;line-height:1.75}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.stage{display:grid;grid-template-columns:200px minmax(0,1fr) 200px;gap:32px;align-items:end;margin-top:40px;padding-top:32px;border-top:1px solid var(--line)}
+.stage svg{width:100%;height:auto;display:block}
+.st-col{display:flex;flex-direction:column;gap:28px;padding-bottom:40px}
+.st b{display:block;font-family:'Hahmlet',serif;font-size:30px;font-weight:600;line-height:1.2}
+.st span{font-size:14px;color:var(--ink3)}
+.st.ex p{font-size:15px;line-height:1.55;margin-top:6px}
+.st.ex .arrow{display:flex;align-items:center;gap:8px;margin-top:8px}
+.chip{display:inline-block;width:24px;height:24px;border-radius:4px;border:1px solid rgba(0,0,0,.08)}
+
+/* sections */
+section{padding:96px 0}
+.sec-hd{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:48px;align-items:end;margin-bottom:48px}
+.sec-hd h2{font-size:clamp(28px,3.2vw,40px)}
+.sec-hd p{color:var(--ink2);font-size:17px;max-width:560px}
+.kicker{font-size:14px;color:var(--accent);font-weight:600;margin-bottom:12px;display:block}
+
+/* sessions */
+.sess{display:grid;grid-template-columns:1.3fr 1fr;gap:24px}
+.s-main{background:var(--ink);color:var(--paper);border-radius:20px;padding:40px;display:grid;grid-template-rows:auto 1fr auto;gap:24px;min-height:420px;position:relative;overflow:hidden}
+.s-main h3{font-size:32px}
+.s-main p{color:#C9D6D1;font-size:16px;max-width:400px}
+.s-main .booth{position:absolute;right:28px;bottom:32px;width:270px;height:auto}
+.s-main p{max-width:360px}
+.s-meta{display:flex;gap:32px;flex-wrap:wrap;position:relative;z-index:1}
+.s-meta div{border-top:1px solid rgba(247,240,228,.24);padding-top:12px;min-width:120px}
+.s-meta small{display:block;font-size:13px;color:#A9BDB7}
+.s-meta b{font-family:'Hahmlet',serif;font-size:24px;font-weight:600}
+.s-side{display:grid;grid-template-rows:1fr 1fr;gap:24px}
+.s-card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:28px;display:flex;flex-direction:column;gap:12px}
+.s-card h3{font-size:22px}
+.s-card p{color:var(--ink2);font-size:15px}
+.s-card .row{display:flex;justify-content:space-between;align-items:baseline;margin-top:auto;padding-top:16px;border-top:1px solid var(--line);font-size:14px;color:var(--ink3)}
+.s-card .row b{font-family:'Hahmlet',serif;font-size:22px;color:var(--ink);font-weight:600}
+
+/* planner */
+.plan{background:var(--paper2)}
+.planner{display:grid;grid-template-columns:380px minmax(0,1fr);gap:32px;background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:40px}
+.fld{margin-bottom:28px}
+.fld>label,.fld>span.lb{display:block;font-size:15px;font-weight:600;margin-bottom:12px}
+.tones{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.tones button{height:52px;border-radius:8px;border:2px solid transparent;cursor:pointer;position:relative;font-size:14px;font-weight:600;transition:border-color .2s}
+.tones button[disabled]{opacity:.28;cursor:not-allowed}
+.tones button[aria-pressed="true"]{border-color:var(--ink);outline:2px solid var(--paper);outline-offset:-4px}
+.tones button span{position:absolute;inset:auto 0 -24px 0;font-size:12px;color:var(--ink3);font-weight:500}
+.tones+.tn{height:24px}
+.days{display:flex;align-items:center;gap:12px}
+.days input[type=range]{flex:1;accent-color:var(--ink);height:44px}
+.days output{font-family:'Hahmlet',serif;font-size:22px;font-weight:600;min-width:72px;text-align:right}
+.result{border-left:1px solid var(--line);padding-left:32px;display:flex;flex-direction:column}
+.r-top{display:flex;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:8px}
+.r-top b{font-family:'Hahmlet',serif;font-size:72px;line-height:1;font-weight:600;color:var(--accent)}
+.r-top span{font-size:18px;padding-bottom:8px}
+.r-sub{color:var(--ink2);margin-bottom:32px}
+.cal{display:grid;grid-template-columns:repeat(14,1fr);gap:4px;margin-bottom:12px}
+.cal div{aspect-ratio:1;border-radius:6px;background:var(--bg);display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--ink3);position:relative}
+.cal div.on{background:var(--ink);color:var(--paper);font-weight:600}
+.cal div.trip{background:transparent;border:2px solid var(--accent);color:var(--accent);font-weight:600}
+.legend{display:flex;gap:20px;flex-wrap:wrap;font-size:13px;color:var(--ink3);margin-bottom:24px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.note{margin-top:8px;background:var(--bg);border-radius:12px;padding:16px 20px;font-size:15px;color:var(--ink2);display:flex;gap:12px}
+.note.warn{background:var(--accentBg);color:#6E2B12}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid var(--ink)}
+.step{padding:28px 24px 0 0;position:relative}
+.step+.step{padding-left:24px;border-left:1px solid var(--line)}
+.step .n{font-family:'Hahmlet',serif;font-size:15px;color:var(--accent);font-weight:600}
+.step h3{font-size:20px;margin:8px 0 12px}
+.step p{font-size:15px;color:var(--ink2)}
+.step .t{display:block;margin-top:16px;font-size:13px;color:var(--ink3)}
+
+/* price */
+.price-wrap{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:48px;align-items:start}
+table{width:100%;border-collapse:collapse}
+caption{text-align:left;font-size:14px;color:var(--ink3);padding-bottom:12px}
+th,td{text-align:left;padding:20px 0;border-bottom:1px solid var(--line);vertical-align:top}
+thead th{font-size:13px;color:var(--ink3);font-weight:500;padding:12px 0;border-bottom:1px solid var(--ink)}
+td.p,th.p{text-align:right;white-space:nowrap}
+td b{display:block;font-size:17px;font-weight:600}
+td small{font-size:14px;color:var(--ink3)}
+td.p{font-family:'Hahmlet',serif;font-size:20px;font-weight:600}
+td.p small{display:block;font-family:'IBM Plex Sans KR',sans-serif;font-size:13px;font-weight:400}
+.pr-aside{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:32px}
+.pr-aside h3{font-size:22px;margin-bottom:16px}
+.pr-aside li{list-style:none;display:flex;gap:12px;padding:12px 0;border-top:1px solid var(--line);font-size:15px;color:var(--ink2)}
+.pr-aside li:first-of-type{border-top:0}
+.pr-aside li .ico{margin-top:2px;color:var(--ink)}
+
+/* space */
+.space{background:var(--ink);color:var(--paper)}
+.space .sec-hd p{color:#C2D1CC}
+.space .kicker{color:#E6B894}
+.plan-svg{background:#0E3232;border-radius:20px;padding:24px;border:1px solid rgba(247,240,228,.12)}
+.plan-svg svg{width:100%;height:auto;display:block}
+.sp-list{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:40px}
+.sp-list h3{font-size:19px;margin-bottom:8px}
+.sp-list p{font-size:15px;color:#C2D1CC}
+
+/* faq */
+.faq{max-width:840px}
+details{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:24px 0;font-size:18px;font-weight:600;min-height:44px}
+summary::-webkit-details-marker{display:none}
+summary .ico{transition:transform .2s}
+details[open] summary .ico{transform:rotate(45deg)}
+details p{padding:0 0 24px;color:var(--ink2);max-width:680px}
+
+/* booking */
+.book{background:var(--paper2)}
+.book-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:48px}
+.book-info p{color:var(--ink2);margin-bottom:24px}
+.contact li{list-style:none;display:flex;gap:12px;padding:12px 0;font-size:15px;border-top:1px solid var(--line)}
+.contact li b{min-width:72px;font-weight:600}
+form{background:var(--paper);border-radius:20px;padding:32px;border:1px solid var(--line)}
+.f-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.f-it{margin-bottom:20px}
+.f-it label,.f-it .lb{display:block;font-size:14px;font-weight:600;margin-bottom:8px}
+.f-it input,.f-it select{width:100%;height:48px;border:1px solid var(--line2);border-radius:8px;background:#FFFCF6;padding:0 16px;font-size:16px}
+.f-it input:focus,.f-it select:focus{outline:2px solid var(--ink);outline-offset:1px}
+.slots{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.slots button{height:44px;border-radius:8px;border:1px solid var(--line2);background:#FFFCF6;cursor:pointer;font-size:15px;transition:background-color .2s,color .2s}
+.slots button[disabled]{text-decoration:line-through;color:#8A9692;cursor:not-allowed;background:var(--bg)}
+.slots button[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.f-foot{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:8px}
+.f-foot small{font-size:13px;color:var(--ink3)}
+.done{display:none;text-align:left;padding:8px 0}
+.done h3{font-size:26px;margin-bottom:12px}
+.done p{color:var(--ink2)}
+form.ok .fields{display:none}
+form.ok .done{display:block}
+
+footer{background:var(--ink);color:#C2D1CC;padding:56px 0 40px;font-size:14px}
+footer .wrap{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:32px}
+footer b{color:var(--paper);font-family:'Hahmlet',serif;font-size:20px;display:block;margin-bottom:8px}
+footer h4{color:var(--paper);font-size:14px;font-weight:600;margin-bottom:8px}
+footer .cp{grid-column:1/-1;border-top:1px solid rgba(247,240,228,.16);padding-top:20px;margin-top:16px;color:#9FB3AD;font-size:13px}
+
+.rv{opacity:0;transform:translateY(12px);transition:opacity .5s ease,transform .5s ease}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
+
+@media(max-width:1020px){
+  .nav{display:none}
+  .h-top,.sec-hd,.price-wrap,.book-grid{grid-template-columns:1fr}
+  .h-top{gap:24px}
+  .stage{grid-template-columns:1fr 1fr;gap:24px}
+  .stage>div[role=img]{grid-column:1/-1;order:-1}
+  .st-col{padding-bottom:0}
+  .sec-hd{gap:16px}
+  .planner{grid-template-columns:1fr}
+  .result{border-left:0;padding-left:0;border-top:1px solid var(--line);padding-top:32px}
+  .steps{grid-template-columns:1fr 1fr}
+  .step:nth-child(3){padding-left:0;border-left:0}
+  .step{padding-bottom:28px}
+  .sess{grid-template-columns:1fr}
+}
+@media(max-width:640px){
+  .wrap{padding:0 16px}
+  .hdr .wrap{height:64px}
+  .hdr .btn{display:none}
+  .menuBtn{display:inline-flex}
+  .hero{padding:40px 0 56px}
+  .hero .lead{font-size:16px}
+  .st b{font-size:24px}
+  .st-col{gap:20px}
+  section{padding:64px 0}
+  .s-main{padding:28px;min-height:0;display:flex;flex-direction:column}
+  .plan-svg{overflow-x:auto;padding:16px}
+  .plan-svg svg{min-width:760px}
+  .plan-hint{display:block!important}
+  .s-main .booth{position:static;width:100%;order:-1;margin-bottom:-8px}
+  .planner{padding:24px 20px}
+  .tones button{height:44px}
+  .cal{grid-template-columns:repeat(7,1fr)}
+  .r-top b{font-size:56px}
+  .steps{grid-template-columns:1fr}
+  .step,.step+.step{padding:24px 0;border-left:0;border-bottom:1px solid var(--line)}
+  .sp-list{grid-template-columns:1fr;gap:24px}
+  form{padding:24px 20px}
+  .f-row{grid-template-columns:1fr;gap:0}
+  .slots{grid-template-columns:repeat(4,1fr)}
+  .slots button{font-size:14px}
+  footer .wrap{grid-template-columns:1fr}
+  .mnav-open .nav{display:flex;position:absolute;top:64px;left:0;right:0;flex-direction:column;gap:0;background:var(--paper);border-bottom:1px solid var(--line);padding:8px 16px}
+  .mnav-open .nav a{padding:12px 0;border-bottom:1px solid var(--line)}
+}
+</style>
+</head>
+<body>
+
+<header class="hdr" id="top">
+ <div class="wrap">
+  <a class="logo" href="#top" aria-label="햇무늬 태닝 스튜디오 처음으로">
+   <svg viewBox="0 0 36 36" aria-hidden="true"><path d="M4 24a14 14 0 0 1 28 0Z" fill="#123B3B"/><path d="M4 28h28M8 32h20" stroke="#123B3B" stroke-width="2" stroke-linecap="round"/><path d="M11 24a7 7 0 0 1 14 0" fill="none" stroke="#EEE3D1" stroke-width="2"/></svg>
+   <div><b>햇무늬</b><span>태닝 스튜디오 · 성수</span></div>
+  </a>
+  <nav class="nav" aria-label="주 메뉴">
+   <a href="#session">세션</a><a href="#plan">톤 계획</a><a href="#first">첫 방문</a><a href="#price">가격</a><a href="#faq">자주 묻는 것</a>
+  </nav>
+  <a class="btn btn-p" href="#book">예약하기</a>
+  <button class="menuBtn" type="button" aria-label="메뉴 열기" aria-expanded="false" id="menuBtn"><svg class="ico" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+ </div>
+</header>
+
+<main>
+<section class="hero" aria-labelledby="h1">
+ <div class="wrap">
+  <div class="h-top">
+   <div>
+    <p class="where">성수동 2층 · 1인 예약제 태닝 스튜디오</p>
+    <h1 id="h1">두 단계 짙게,<br>회차는 <em>네 번</em></h1>
+   </div>
+   <div>
+    <p class="lead">지금 톤에서 원하는 톤까지 몇 번이면 되는지 먼저 알려 드립니다. 첫 방문에는 여섯 장짜리 톤 칩을 팔 안쪽에 대 보고, 목표 톤과 휴가 날짜를 들으면 회차와 간격을 그 자리에서 달력에 적어 드려요.</p>
+    <div class="cta-row">
+     <a class="btn btn-p" href="#book">첫 방문 예약</a>
+     <a class="btn btn-s" href="#plan">내 회차 계산해 보기</a>
+    </div>
+   </div>
+  </div>
+  <div class="stage">
+   <div class="st-col">
+    <div class="st"><b class="num">8~12분</b><span>머신 1회 시간</span></div>
+    <div class="st"><b class="num">48시간</b><span>회차 사이 간격</span></div>
+   </div>
+   <div aria-label="여섯 단계 피부 톤 칩이 부채처럼 펼쳐진 그림" role="img">
+   <svg viewBox="-40 92 680 468" role="img" aria-hidden="true">
+    <defs>
+     <linearGradient id="sheen" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".10"/>
+     </linearGradient>
+     <linearGradient id="vfade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity=".14"/><stop offset="1" stop-color="#000" stop-opacity=".06"/>
+     </linearGradient>
+     <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="3" result="n"/>
+      <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .10 0"/>
+      <feComposite in2="SourceGraphic" operator="in"/>
+      <feBlend in="SourceGraphic" mode="multiply"/>
+     </filter>
+     <filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#123B3B" flood-opacity=".14"/></filter>
+     <g id="chipShape">
+      <rect x="-56" y="-350" width="112" height="370" rx="14"/>
+     </g>
+    </defs>
+    <!-- towel stripes behind -->
+    <g opacity=".9">
+     <rect x="-40" y="430" width="680" height="96" fill="#F7F0E4"/>
+     <rect x="-40" y="448" width="680" height="8" fill="#123B3B" opacity=".85"/>
+     <rect x="-40" y="464" width="680" height="3" fill="#8A4A26" opacity=".8"/>
+     <rect x="-40" y="498" width="680" height="3" fill="#8A4A26" opacity=".8"/>
+     <rect x="-40" y="506" width="680" height="8" fill="#123B3B" opacity=".85"/>
+     <path d="M-40 526h680" stroke="#E6D8C2" stroke-width="2"/>
+    </g>
+    <!-- fan -->
+    <g transform="translate(300 490)" filter="url(#soft)">
+     <g transform="rotate(-48)"><use href="#chipShape" fill="#F1D3B8"/><use href="#chipShape" fill="url(#sheen)"/><text x="0" y="-312" text-anchor="middle" font-family="Hahmlet" font-weight="600" font-size="28" fill="#123B3B">1</text></g>
+     <g transform="rotate(-30)"><use href="#chipShape" fill="#E3B58F"/><use href="#chipShape" fill="url(#sheen)"/><text x="0" y="-312" text-anchor="middle" font-family="Hahmlet" font-weight="600" font-size="28" fill="#123B3B">2</text></g>
+     <g transform="rotate(-12)"><use href="#chipShape" fill="#CF9468"/><use href="#chipShape" fill="url(#sheen)"/><text x="0" y="-312" text-anchor="middle" font-family="Hahmlet" font-weight="600" font-size="28" fill="#123B3B">3</text></g>
+     <g transform="rotate(40)"><use href="#chipShape" fill="#6A3C20"/><use href="#chipShape" fill="url(#sheen)"/><text x="0" y="-312" text-anchor="middle" font-family="Hahmlet" font-weight="600" font-size="28" fill="#FBF6EE">6</text></g>
+     <g transform="rotate(22)"><use href="#chipShape" fill="#8E5530"/><use href="#chipShape" fill="url(#sheen)"/><text x="0" y="-312" text-anchor="middle" font-family="Hahmlet" font-weight="600" font-size="28" fill="#FBF6EE">5</text></g>
+     <g transform="rotate(4) translate(0 -22)">
+      <use href="#chipShape" fill="#B47447" filter="url(#grain)"/>
+      <use href="#chipShape" fill="url(#sheen)"/>
+      <use href="#chipShape" fill="url(#vfade)"/>
+      <text x="0" y="-312" text-anchor="middle" font-family="Hahmlet" font-weight="700" font-size="30" fill="#FBF6EE">4</text>
+      <rect x="-56" y="-120" width="112" height="76" fill="#FBF6EE"/>
+      <rect x="-56" y="-122" width="112" height="4" fill="#8A4A26"/>
+      <text x="0" y="-90" text-anchor="middle" font-family="Hahmlet" font-weight="600" font-size="20" fill="#123B3B">구리</text>
+      <text x="0" y="-62" text-anchor="middle" font-family="IBM Plex Sans KR" font-weight="500" font-size="17" fill="#3E5855">목표 톤</text>
+      <use href="#chipShape" fill="none" stroke="#123B3B" stroke-opacity=".25"/>
+     </g>
+     <circle r="15" fill="#C9A66B"/><circle r="15" fill="none" stroke="#8A6A36" stroke-width="2"/><circle r="5" fill="#8A6A36"/>
+    </g>
+    <!-- session tick arc -->
+    <g font-family="IBM Plex Sans KR" font-size="17" fill="#3E5855" text-anchor="middle">
+     <path d="M20 250 A 340 340 0 0 1 590 230" fill="none" stroke="#123B3B" stroke-opacity=".3" stroke-dasharray="2 8" stroke-linecap="round" stroke-width="2"/>
+    </g>
+    <!-- goggles on towel -->
+    <g transform="translate(40 486)">
+     <ellipse cx="0" cy="0" rx="24" ry="14" fill="#123B3B"/><ellipse cx="0" cy="-2" rx="14" ry="7" fill="#3E7A77" opacity=".9"/>
+     <ellipse cx="60" cy="0" rx="24" ry="14" fill="#123B3B"/><ellipse cx="60" cy="-2" rx="14" ry="7" fill="#3E7A77" opacity=".9"/>
+     <path d="M24 0 C 32 -8, 28 -8, 36 0" stroke="#123B3B" stroke-width="5" fill="none" stroke-linecap="round"/>
+     <path d="M-24 2 C -60 8, -70 -10, -60 -20" stroke="#123B3B" stroke-width="3" fill="none" stroke-linecap="round"/>
+    </g>
+   </svg>
+   </div>
+   <div class="st-col">
+    <div class="st ex"><span>오늘 측정한 예시</span><p><b style="display:inline;font-family:inherit;font-size:inherit">2단계</b>에서 <b style="display:inline;font-family:inherit;font-size:inherit">4단계</b>까지</p><div class="arrow"><span class="chip" style="background:var(--t2)"></span><svg class="ico" viewBox="0 0 24 24" style="width:16px;height:16px"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span class="chip" style="background:var(--t4)"></span><span class="num" style="font-size:14px">4회</span></div></div>
+    <div class="st"><b class="num">부스 3개</b><span>1인 예약제</span></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="session" aria-labelledby="h-sess">
+ <div class="wrap">
+  <div class="sec-hd rv">
+   <div><span class="kicker">세션</span><h2 id="h-sess">머신으로 천천히,<br>급할 땐 스프레이로</h2></div>
+   <p>대부분은 머신 태닝을 이틀 간격으로 나눠 받습니다. 촬영이나 행사가 사흘 안이면 스프레이 태닝으로 하루 만에 색을 올리고, 원하는 수영복 자리에 라인을 남기는 것도 함께 정합니다.</p>
+  </div>
+  <div class="sess">
+   <article class="s-main rv">
+    <div>
+     <span class="kicker" style="color:#E6B894">대부분 이것부터</span>
+     <h3>머신 태닝</h3>
+    </div>
+    <p>누워서 받는 부스형 머신입니다. 첫 회는 8분으로 시작하고, 피부가 붉어지지 않았는지 보고 회차마다 1~2분씩 늘립니다. 고글과 입술 보호 밤은 부스마다 새로 꺼내 드려요.</p>
+    <div class="s-meta">
+     <div><small>1회 시간</small><b class="num">8~12분</b></div>
+     <div><small>1회 가격</small><b class="num">25,000원</b></div>
+    </div>
+    <svg class="booth" viewBox="0 0 380 220" style="overflow:visible" aria-hidden="true">
+     <defs>
+      <linearGradient id="bBase" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3A6664"/><stop offset="1" stop-color="#1B4544"/></linearGradient>
+      <linearGradient id="bLid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4A7674"/><stop offset=".6" stop-color="#2A5655"/><stop offset="1" stop-color="#204847"/></linearGradient>
+      <linearGradient id="bGlow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6D3AE" stop-opacity=".0"/><stop offset="1" stop-color="#F6D3AE" stop-opacity=".55"/></linearGradient>
+      <linearGradient id="bAcr" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#F1C9A0"/><stop offset=".5" stop-color="#FBE3C6"/><stop offset="1" stop-color="#F1C9A0"/></linearGradient>
+     </defs>
+     <ellipse cx="190" cy="206" rx="170" ry="10" fill="#071F1F" opacity=".5"/>
+     <!-- light spill between lid and bed -->
+     <path d="M44 124 L50 58 L346 116 L346 124Z" fill="url(#bGlow)"/>
+     <!-- bed base -->
+     <path d="M24 132h328a10 10 0 0 1 10 10v36a14 14 0 0 1-14 14H38a14 14 0 0 1-14-14v-36a10 10 0 0 1 10-10Z" fill="url(#bBase)"/>
+     <rect x="30" y="122" width="318" height="12" rx="6" fill="url(#bAcr)"/>
+     <g stroke="#E8B88A" stroke-width="2" opacity=".55"><path d="M60 128h40M120 128h40M180 128h40M240 128h40M300 128h30"/></g>
+     <rect x="44" y="150" width="120" height="4" rx="2" fill="#0F3030" opacity=".6"/>
+     <circle cx="330" cy="160" r="6" fill="#F3C9A0"/>
+     <!-- lid, hinged at the back right -->
+     <g transform="rotate(13 352 120)">
+      <path d="M40 92h300a16 16 0 0 1 16 16v4a10 10 0 0 1-10 10H34a10 10 0 0 1-10-10v-4a16 16 0 0 1 16-16Z" fill="url(#bLid)"/>
+      <rect x="36" y="114" width="312" height="8" rx="4" fill="url(#bAcr)"/>
+      <g stroke="#FFF1DE" stroke-width="3" stroke-linecap="round" opacity=".9"><path d="M54 118h30M96 118h30M138 118h30M180 118h30M222 118h30M264 118h30M306 118h30"/></g>
+      <path d="M60 98h250" stroke="#7FA7A3" stroke-width="2" opacity=".5" stroke-linecap="round"/>
+     </g>
+     <rect x="346" y="104" width="14" height="40" rx="4" fill="#163C3B"/>
+     <rect x="44" y="192" width="18" height="10" fill="#0F3030"/><rect x="316" y="192" width="18" height="10" fill="#0F3030"/>
+    </svg>
+   </article>
+   <div class="s-side">
+    <article class="s-card rv">
+     <h3>스프레이 태닝</h3>
+     <p>서서 받는 분사형으로 약 20분 걸립니다. 색은 6~8시간 뒤에 자리 잡고, 샤워는 다음 날 아침부터 하시면 돼요. 일주일 정도 유지됩니다.</p>
+     <div class="row"><span>1회 · 약 20분</span><b class="num">59,000원</b></div>
+    </article>
+    <article class="s-card rv">
+     <h3>탄 라인 맞춤</h3>
+     <p>남기고 싶은 수영복·끈 자리를 고르면 피부용 스티커를 그 모양대로 잘라 붙이고 세션을 받습니다. 머신·스프레이 모두 가능해요.</p>
+     <div class="row"><span>세션에 추가</span><b class="num">+5,000원</b></div>
+    </article>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="plan" id="plan" aria-labelledby="h-plan">
+ <div class="wrap">
+  <div class="sec-hd rv">
+   <div><span class="kicker">톤 계획</span><h2 id="h-plan">내 회차를 먼저<br>계산해 보세요</h2></div>
+   <p>한 단계를 올리는 데 머신 태닝 두 번이 기준입니다. 실제 회차는 첫 방문에서 피부를 보고 다시 정해요. 아래 칩은 위 부채 그림과 같은 여섯 단계입니다.</p>
+  </div>
+  <div class="planner rv">
+   <div>
+    <div class="fld"><span class="lb" id="lb-now">지금 내 톤</span><div class="tones" id="nowT" role="group" aria-labelledby="lb-now"></div><div class="tn"></div></div>
+    <div class="fld"><span class="lb" id="lb-goal">원하는 톤</span><div class="tones" id="goalT" role="group" aria-labelledby="lb-goal"></div><div class="tn"></div></div>
+    <div class="fld"><label for="days">휴가·촬영까지 남은 날</label><div class="days"><input type="range" id="days" min="2" max="21" value="10"><output id="daysOut" class="num" for="days">10일</output></div></div>
+   </div>
+   <div class="result" aria-live="polite">
+    <div class="r-top"><b class="num" id="rN">4</b><span>회 머신 태닝</span></div>
+    <p class="r-sub" id="rSub">이틀 간격으로 오시면 7일째에 4단계가 됩니다.</p>
+    <div class="cal" id="cal"></div>
+    <div class="legend"><span><i style="background:var(--ink)"></i>방문하는 날</span><span><i style="border:2px solid var(--accent)"></i>휴가·촬영 날</span></div>
+    <div class="note" id="rNote"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16v.5"/></svg><span id="rNoteT">마지막 회차와 출발 사이에 하루 이상 비워 두면 색이 고르게 자리 잡습니다.</span></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="first" aria-labelledby="h-first">
+ <div class="wrap">
+  <div class="sec-hd rv">
+   <div><span class="kicker">첫 방문</span><h2 id="h-first">처음 오시면<br>40분쯤 걸려요</h2></div>
+   <p>첫 회는 상담과 측정이 있어 조금 깁니다. 두 번째부터는 도착해서 나가기까지 20분 안쪽이에요.</p>
+  </div>
+  <div class="steps rv">
+   <div class="step"><span class="n">01</span><h3>톤 칩으로 재기</h3><p>햇볕을 덜 받는 팔 안쪽에 칩을 대 보고 지금 단계를 적습니다.</p><span class="t">약 5분</span></div>
+   <div class="step"><span class="n">02</span><h3>피부 상태 묻기</h3><p>최근 각질 관리나 시술, 햇볕에 잘 붉어지는 편인지 여쭤보고 첫 회 시간을 정합니다.</p><span class="t">약 10분</span></div>
+   <div class="step"><span class="n">03</span><h3>세션 받기</h3><p>고글을 쓰고 부스에 들어갑니다. 끝나기 1분 전에 부스 안 타이머가 알려 줘요.</p><span class="t">8분부터</span></div>
+   <div class="step"><span class="n">04</span><h3>보습과 다음 날짜</h3><p>샤워실에서 보습 로션을 바르는 동안, 다음 회차 날짜를 달력에 적어 드립니다.</p><span class="t">약 15분</span></div>
+  </div>
+ </div>
+</section>
+
+<section id="price" aria-labelledby="h-price" style="padding-top:0">
+ <div class="wrap">
+  <div class="sec-hd rv">
+   <div><span class="kicker">가격</span><h2 id="h-price">회수권은 나눠 쓸 수 있어요</h2></div>
+   <p>회수권은 구매일로부터 3개월 동안 쓰고, 두 사람까지 나눠 쓸 수 있습니다. 부가세 포함 가격입니다.</p>
+  </div>
+  <div class="price-wrap">
+   <table class="rv">
+    <caption>2026년 12월 기준</caption>
+    <thead><tr><th scope="col">항목</th><th scope="col" class="p">가격</th></tr></thead>
+    <tbody>
+     <tr><td><b>머신 태닝 1회</b><small>8~12분 · 고글·입술 밤 포함</small></td><td class="p num">25,000원</td></tr>
+     <tr><td><b>머신 태닝 5회권</b><small>3개월 · 2인까지 나눠 쓰기</small></td><td class="p num">110,000원<small>1회 22,000원</small></td></tr>
+     <tr><td><b>머신 태닝 10회권</b><small>3개월 · 2인까지 나눠 쓰기</small></td><td class="p num">200,000원<small>1회 20,000원</small></td></tr>
+     <tr><td><b>스프레이 태닝 1회</b><small>약 20분 · 일주일 유지</small></td><td class="p num">59,000원</td></tr>
+     <tr><td><b>탄 라인 맞춤</b><small>세션에 추가</small></td><td class="p num">5,000원</td></tr>
+    </tbody>
+   </table>
+   <aside class="pr-aside rv">
+    <h3>오시기 전에</h3>
+    <ul>
+     <li><svg class="ico" viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/></svg>향수·데오드란트·화장은 지우고 오시면 색이 고르게 나와요</li>
+     <li><svg class="ico" viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/></svg>각질 관리는 하루 전에, 왁싱·제모는 이틀 전까지</li>
+     <li><svg class="ico" viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/></svg>스프레이 태닝 날은 헐렁한 어두운 옷을 입고 오세요</li>
+     <li><svg class="ico" viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/></svg>예약 변경은 3시간 전까지 카카오톡으로</li>
+    </ul>
+   </aside>
+  </div>
+ </div>
+</section>
+
+<section class="space" aria-labelledby="h-space">
+ <div class="wrap">
+  <div class="sec-hd rv">
+   <div><span class="kicker">공간</span><h2 id="h-space">부스마다 문이 닫히고,<br>샤워실은 따로 있어요</h2></div>
+   <p>2층 한 층을 부스 세 개와 샤워실 두 개로 나눴습니다. 대기 공간 없이 예약 시간에 맞춰 바로 들어가요.</p>
+  </div>
+  <div class="plan-svg rv">
+   <svg viewBox="0 0 1120 420" role="img" aria-label="스튜디오 평면도. 입구 옆 상담 테이블, 위쪽에 머신 부스 두 개와 스프레이 부스 한 개, 아래쪽에 샤워실 두 개와 탈의 공간이 있습니다.">
+    <g fill="none" stroke="#C2D1CC" stroke-width="2">
+     <rect x="20" y="20" width="1080" height="380" rx="6"/>
+     <path d="M20 220h330M450 220h650"/>
+     <path d="M350 20v380M640 20v200M870 20v200M780 220v180"/>
+    </g>
+    <path d="M350 300 a60 60 0 0 1 60 -60" fill="none" stroke="#C2D1CC" stroke-dasharray="4 6" stroke-width="1.5"/>
+    <!-- door gap -->
+    <rect x="20" y="320" width="6" height="60" fill="#0E3232"/>
+    <!-- consult -->
+    <g transform="translate(150 300)"><circle r="44" fill="none" stroke="#E6B894" stroke-width="2"/><circle cx="-62" r="12" fill="none" stroke="#C2D1CC" stroke-width="2"/><circle cx="62" r="12" fill="none" stroke="#C2D1CC" stroke-width="2"/></g>
+    <!-- booths -->
+    <g fill="none" stroke="#F3C9A0" stroke-width="2"><rect x="420" y="70" width="170" height="80" rx="30"/><rect x="680" y="70" width="150" height="80" rx="30"/></g>
+    <circle cx="985" cy="110" r="40" fill="none" stroke="#F3C9A0" stroke-width="2"/>
+    <!-- showers -->
+    <g fill="none" stroke="#C2D1CC" stroke-width="2"><rect x="820" y="260" width="80" height="80" rx="4"/><rect x="960" y="260" width="80" height="80" rx="4"/><circle cx="860" cy="300" r="6"/><circle cx="1000" cy="300" r="6"/></g>
+    <!-- bench -->
+    <rect x="470" y="330" width="240" height="30" rx="4" fill="none" stroke="#C2D1CC" stroke-width="2"/>
+    <g font-family="IBM Plex Sans KR" font-size="20" fill="#F7F0E4">
+     <text x="40" y="60">상담·톤 측정</text>
+     <text x="370" y="200">머신 부스 1</text><text x="660" y="200">머신 부스 2</text><text x="890" y="200">스프레이 부스</text>
+     <text x="470" y="310">탈의·보습</text><text x="820" y="380">샤워실 1</text><text x="960" y="380">샤워실 2</text>
+     <text x="40" y="390" font-size="16" fill="#9FB3AD">입구</text>
+    </g>
+   </svg>
+  </div>
+  <p class="plan-hint" style="display:none;font-size:13px;color:#9FB3AD;margin-top:8px">평면도는 옆으로 밀어서 볼 수 있어요</p>
+  <div class="sp-list">
+   <div class="rv"><h3>부스마다 냉방</h3><p>세션 중 덥지 않도록 부스 안 송풍 세기를 직접 조절할 수 있어요.</p></div>
+   <div class="rv"><h3>새로 꺼내는 고글</h3><p>고글은 소독해 개별 포장해 두고, 입술 보호 밤은 일회용입니다.</p></div>
+   <div class="rv"><h3>휴대폰 음악 연결</h3><p>부스 스피커에 휴대폰을 연결해 듣고 싶은 음악을 틀 수 있습니다.</p></div>
+  </div>
+ </div>
+</section>
+
+<section id="faq" aria-labelledby="h-faq">
+ <div class="wrap">
+  <div class="sec-hd rv"><div><span class="kicker">자주 묻는 것</span><h2 id="h-faq">예약 전에 많이 물어보세요</h2></div></div>
+  <div class="faq rv">
+   <details><summary>처음인데 한 번에 많이 하면 빨리 되지 않나요?<svg class="ico" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></summary><p>한 번에 시간을 늘리면 색보다 붉어짐이 먼저 옵니다. 그래서 첫 회는 8분으로 정해 두고, 다음 회차에 피부를 보고 늘려요. 급하면 스프레이 태닝을 권해 드립니다.</p></details>
+   <details><summary>타투가 있는 부위도 받을 수 있나요?<svg class="ico" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></summary><p>받을 수 있습니다. 타투 색을 그대로 두고 싶으면 그 자리에 스티커를 붙여 가려 드려요. 새로 한 지 한 달이 안 된 타투는 다 아물고 오시는 게 좋습니다.</p></details>
+   <details><summary>피부 질환이 있거나 약을 먹고 있어요<svg class="ico" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></summary><p>예약 전에 카카오톡으로 먼저 알려 주세요. 햇볕에 예민해지는 약도 있어서, 담당 의사와 먼저 상의하신 뒤 진행 여부를 함께 정합니다.</p></details>
+   <details><summary>색은 얼마나 유지되나요?<svg class="ico" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></summary><p>머신 태닝으로 올린 색은 사람마다 다르지만 보통 2~3주에 걸쳐 천천히 옅어집니다. 유지하고 싶으면 일주일에 한 번 오시면 돼요.</p></details>
+   <details><summary>남자도 받나요? 커플로 같이 가도 되나요?<svg class="ico" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></summary><p>성별 상관없이 받습니다. 부스가 세 개라 같은 시간으로 두 자리를 예약하면 나란히 받을 수 있어요.</p></details>
+  </div>
+ </div>
+</section>
+
+<section class="book" id="book" aria-labelledby="h-book">
+ <div class="wrap book-grid">
+  <div class="book-info rv">
+   <span class="kicker">예약</span>
+   <h2 id="h-book" style="font-size:clamp(28px,3.2vw,40px);margin-bottom:16px">원하는 날과 시간을<br>골라 주세요</h2>
+   <p>예약을 보내면 영업시간 안에 카카오톡으로 확정 메시지를 드립니다. 첫 방문이면 40분을 비워 두세요.</p>
+   <ul class="contact">
+    <li><b>주소</b><span>서울 성동구 ○○로 00, 2층</span></li>
+    <li><b>영업</b><span class="num">화–일 11:00–21:00 · 월요일 쉼</span></li>
+    <li><b>전화</b><span class="num">000-0000-0000</span></li>
+    <li><b>카카오톡</b><span>ID: example</span></li>
+   </ul>
+  </div>
+  <form id="bk" class="rv" novalidate>
+   <div class="fields">
+    <div class="f-row">
+     <div class="f-it"><label for="bkDate">날짜</label><input type="date" id="bkDate" required></div>
+     <div class="f-it"><label for="bkType">세션</label><select id="bkType"><option>첫 방문 · 머신 태닝</option><option>머신 태닝</option><option>스프레이 태닝</option><option>머신 태닝 + 탄 라인</option></select></div>
+    </div>
+    <div class="f-it"><span class="lb" id="lb-slot">시간</span><div class="slots" id="slots" role="group" aria-labelledby="lb-slot"></div></div>
+    <div class="f-row">
+     <div class="f-it"><label for="bkName">이름</label><input id="bkName" autocomplete="name" placeholder="홍길동" required></div>
+     <div class="f-it"><label for="bkTel">연락처</label><input id="bkTel" inputmode="tel" autocomplete="tel" placeholder="010-0000-0000" required></div>
+    </div>
+    <div class="f-foot"><small id="bkMsg">날짜와 시간을 고르면 보낼 수 있어요</small><button class="btn btn-p" type="submit">예약 보내기</button></div>
+   </div>
+   <div class="done" role="status">
+    <h3>예약을 보냈어요</h3>
+    <p id="doneT">확정 메시지를 카카오톡으로 드릴게요.</p>
+    <button class="btn btn-s" type="button" id="again" style="margin-top:24px">다시 고르기</button>
+   </div>
+  </form>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="wrap">
+  <div><b>햇무늬 태닝 스튜디오</b><p>서울 성동구 ○○로 00, 2층</p></div>
+  <div><h4>영업시간</h4><p class="num">화–일 11:00–21:00<br>마지막 예약 20:20 · 월요일 쉼</p></div>
+  <div><h4>문의</h4><p class="num">000-0000-0000<br>카카오톡 ID: example</p></div>
+  <p class="cp">© 햇무늬 태닝 스튜디오</p>
+ </div>
+</footer>
+
+<script>
+(function(){
+  var tones=['#F1D3B8','#E3B58F','#CF9468','#B47447','#8E5530','#6A3C20'];
+  var names=['모래','밀','꿀','구리','호두','커피'];
+  var now=2,goal=4;
+  function mk(el,cb){
+    el.innerHTML='';
+    for(var i=1;i<=6;i++){
+      var b=document.createElement('button');
+      b.type='button';b.style.background=tones[i-1];
+      b.style.color=i>3?'#FBF6EE':'#123B3B';
+      b.textContent=i;b.dataset.v=i;
+      b.setAttribute('aria-label',i+'단계 '+names[i-1]);
+      var s=document.createElement('span');s.textContent=names[i-1];b.appendChild(s);
+      b.addEventListener('click',function(){cb(+this.dataset.v)});
+      el.appendChild(b);
+    }
+  }
+  var nowT=document.getElementById('nowT'),goalT=document.getElementById('goalT'),days=document.getElementById('days');
+  mk(nowT,function(v){now=v;if(goal<=now)goal=Math.min(6,now+1);render()});
+  mk(goalT,function(v){if(v>now){goal=v;render()}});
+  days.addEventListener('input',render);
+  function render(){
+    [].forEach.call(nowT.children,function(b){b.setAttribute('aria-pressed',+b.dataset.v===now);b.disabled=+b.dataset.v===6});
+    [].forEach.call(goalT.children,function(b){b.setAttribute('aria-pressed',+b.dataset.v===goal);b.disabled=+b.dataset.v<=now});
+    var d=+days.value;document.getElementById('daysOut').textContent=d+'일';
+    var n=(goal-now)*2;var need=(n-1)*2+1;
+    document.getElementById('rN').textContent=n;
+    var cal=document.getElementById('cal');cal.innerHTML='';
+    var len=Math.max(14,Math.ceil((d+1)/7)*7);if(len>21)len=21;
+    var visits=[];for(var k=0;k<n;k++)visits.push(1+k*2);
+    for(var i=1;i<=len;i++){var c=document.createElement('div');c.textContent=i;c.className='num';
+      if(visits.indexOf(i)>-1&&i<d)c.className+=' on';
+      if(i===d)c.className+=' trip';
+      cal.appendChild(c)}
+    var note=document.getElementById('rNote'),nt=document.getElementById('rNoteT'),sub=document.getElementById('rSub');
+    if(need<d){
+      sub.textContent='이틀 간격으로 오시면 '+need+'일째에 '+goal+'단계가 됩니다.';
+      note.className='note';nt.textContent='마지막 회차와 출발 사이에 하루 이상 비워 두면 색이 고르게 자리 잡습니다.';
+    }else{
+      var can=Math.max(1,Math.floor((d-2)/2)+1);
+      sub.textContent='남은 '+d+'일 안에는 머신 '+can+'회까지 받을 수 있어요.';
+      note.className='note warn';nt.textContent='회차가 모자라면 출발 하루 전 스프레이 태닝으로 나머지 색을 채우는 방법을 권해 드립니다.';
+    }
+  }
+  render();
+
+  // booking
+  var slots=document.getElementById('slots'),times=['11:00','12:20','13:40','15:00','16:20','17:40','19:00','20:20'],full=['13:40','19:00'],pick='';
+  times.forEach(function(t){var b=document.createElement('button');b.type='button';b.textContent=t;b.className='num';
+    if(full.indexOf(t)>-1){b.disabled=true;b.setAttribute('aria-label',t+' 마감')}
+    b.setAttribute('aria-pressed','false');
+    b.addEventListener('click',function(){pick=t;[].forEach.call(slots.children,function(x){x.setAttribute('aria-pressed',x.textContent===t)});});
+    slots.appendChild(b)});
+  var dt=document.getElementById('bkDate');var td=new Date();td.setDate(td.getDate()+1);
+  dt.value=td.toISOString().slice(0,10);dt.min=new Date().toISOString().slice(0,10);
+  var f=document.getElementById('bk');
+  f.addEventListener('submit',function(e){e.preventDefault();
+    var nm=document.getElementById('bkName').value.trim(),tel=document.getElementById('bkTel').value.trim(),msg=document.getElementById('bkMsg');
+    if(!dt.value||!pick){msg.textContent='날짜와 시간을 골라 주세요';msg.style.color='#8A4A26';return}
+    if(!nm||!tel){msg.textContent='이름과 연락처를 적어 주세요';msg.style.color='#8A4A26';return}
+    document.getElementById('doneT').textContent=dt.value.replace(/-/g,'.')+' '+pick+' · '+document.getElementById('bkType').value+'. 확정 메시지를 카카오톡으로 드릴게요.';
+    f.classList.add('ok')});
+  document.getElementById('again').addEventListener('click',function(){f.classList.remove('ok')});
+
+  // mobile nav
+  var mb=document.getElementById('menuBtn'),hd=document.querySelector('.hdr');
+  mb.addEventListener('click',function(){var o=hd.classList.toggle('mnav-open');mb.setAttribute('aria-expanded',o)});
+  document.querySelectorAll('.nav a').forEach(function(a){a.addEventListener('click',function(){hd.classList.remove('mnav-open');mb.setAttribute('aria-expanded','false')})});
+
+  // reveal
+  var els=document.querySelectorAll('.rv');
+  if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.12});els.forEach(function(e){io.observe(e)})}
+  else els.forEach(function(e){e.classList.add('in')});
+})();
+</script>
+</body>
+</html>
