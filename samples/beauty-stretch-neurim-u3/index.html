@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>늘임 스트레칭 하우스 · 1:1 보조 스트레칭 예약제</title>
+<meta name="description" content="늘임 스트레칭 하우스는 트레이너가 팔다리를 잡아 늘여 주는 50분 1:1 보조 스트레칭 스튜디오입니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+ --paper:#E9E9E1; --sheet:#F7F7F2; --linen:#DADBCD; --ink:#22262A; --mid:#555A5C; --soft:#6E7375;
+ --line:rgba(34,38,42,.14); --line2:rgba(34,38,42,.3);
+ --band:#2F6B57; --band-d:#24574A; --band-t:rgba(47,107,87,.12);
+ --wood:#B88B58; --dark:#23302C; --dark2:#2E3D38;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--paper);scroll-behavior:smooth}
+body{font-family:'Gothic A1',sans-serif;color:var(--ink);background:var(--paper);font-size:16px;line-height:1.65;word-break:keep-all;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit}
+.m{font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.w{max-width:1200px;margin:0 auto;padding:0 40px}
+svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 24px;border-radius:8px;font-size:16px;font-weight:600;text-decoration:none;border:0;cursor:pointer;font-family:inherit;transition:background-color .2s,border-color .2s}
+.btn-p{background:var(--band);color:#fff}
+.btn-p:hover{background:var(--band-d)}
+.btn-s{background:transparent;color:var(--ink);border:1px solid var(--line2)}
+.btn-s:hover{background:var(--sheet)}
+h2{font-size:clamp(28px,3.2vw,40px);font-weight:600;line-height:1.3;letter-spacing:-.02em}
+.lead{font-size:17px;color:var(--mid);margin-top:16px;max-width:600px}
+.kick{font-size:14px;color:var(--band);font-weight:600;margin-bottom:12px}
+section{padding:96px 0}
+
+/* header */
+header{position:sticky;top:0;z-index:20;background:rgba(233,233,225,.96);border-bottom:1px solid var(--line)}
+header .w{display:flex;align-items:center;justify-content:space-between;height:68px;gap:24px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+.logo svg{width:32px;height:32px;flex:none}
+.logo b{font-size:19px;font-weight:700;letter-spacing:-.02em}
+.logo span{font-size:13px;color:var(--soft)}
+nav ul{display:flex;gap:32px;list-style:none}
+nav a{text-decoration:none;font-size:15px;color:var(--mid);padding:12px 0;transition:color .2s}
+nav a:hover{color:var(--ink)}
+header .btn{height:40px;padding:0 16px;font-size:15px}
+
+/* hero */
+.hero{padding:72px 0 96px}
+.hhead{display:grid;grid-template-columns:1.35fr .65fr;gap:64px;align-items:end;margin-bottom:48px}
+.sheet.wide .body{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.hero small{display:block;font-size:15px;color:var(--mid);margin-bottom:20px}
+.hero h1{font-size:clamp(34px,3.8vw,52px);font-weight:600;line-height:1.24;letter-spacing:-.03em}
+.hero h1 em{font-style:normal;color:var(--band)}
+.hero p{font-size:18px;color:var(--mid);max-width:480px}
+.hero .acts{display:flex;gap:12px;margin-top:32px;flex-wrap:wrap}
+.facts{display:flex;gap:32px;margin-top:40px;padding-top:24px;border-top:1px solid var(--line);flex-wrap:wrap}
+.facts div b{display:block;font-size:24px;font-weight:600;letter-spacing:-.02em}
+.facts div span{font-size:14px;color:var(--soft)}
+
+.sheet{background:var(--sheet);border:1px solid var(--line);border-radius:16px;padding:24px;box-shadow:0 1px 0 rgba(39,36,31,.06),0 24px 48px -24px rgba(60,44,24,.28);position:relative}
+.sheet:before{content:"";position:absolute;left:50%;top:-12px;width:120px;height:24px;margin-left:-60px;border-radius:6px;background:#8D8880;box-shadow:inset 0 -3px 0 rgba(0,0,0,.18)}
+.sh-top{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding-bottom:16px;border-bottom:1px dashed var(--line2)}
+.sh-top b{font-size:18px;font-weight:600}
+.sh-top span{font-size:13px;color:var(--soft)}
+.diagram{display:block;width:100%;height:auto;margin:8px 0 4px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{font-weight:500;color:var(--soft);font-size:13px;text-align:left;padding:8px 0;border-bottom:1px solid var(--line)}
+th:not(:first-child),td:not(:first-child){text-align:right;width:72px}
+td{padding:12px 0;border-bottom:1px solid var(--line)}
+tr.on td{color:var(--band);font-weight:600}
+tr.on td:first-child{color:var(--ink)}
+.sh-foot{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--soft);margin-top:16px}
+.sh-foot svg{width:16px;height:16px}
+
+/* flow */
+.flow{background:var(--sheet);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.flow-head{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:end}
+.bar{display:flex;margin-top:56px;margin-bottom:24px;border-radius:8px;overflow:hidden;height:16px}
+.barlab{display:flex;justify-content:space-between;font-size:14px;color:var(--soft);margin-top:-16px;margin-bottom:24px}
+.bar i{display:block;height:100%}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);margin-top:0}
+.steps>div{padding:20px 24px 0 16px;border-left:4px solid var(--c);min-width:0}
+.steps .t{font-size:14px;color:var(--soft)}
+.steps b{display:block;font-size:17px;font-weight:600;margin-top:4px}
+.steps p{font-size:15px;color:var(--mid);margin-top:8px}
+
+/* parts */
+.parts .w{display:grid;grid-template-columns:.9fr 1.1fr;gap:64px;align-items:start}
+.plist{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.part{background:var(--sheet);border:1px solid var(--line);border-radius:12px;padding:24px;display:flex;flex-direction:column;gap:12px}
+.part svg{width:56px;height:56px;fill:none;stroke:var(--ink);stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.part svg .a{stroke:var(--band)}
+.part b{font-size:18px;font-weight:600}
+.part p{font-size:15px;color:var(--mid)}
+.parts .w>div:first-child,.book .w>div:first-child{position:sticky;top:96px}
+.part.big{flex-direction:column;align-items:flex-start;gap:16px;background:var(--dark);color:#EEF1EC;border-color:var(--dark)}
+.part.big svg{width:72px;height:72px;stroke:#EEF1EC;flex:none}
+.part.big p{color:#BFC8C3}
+.part.big .sub{font-size:14px;color:#9FA9A4;margin-top:8px}
+
+/* price */
+.price{background:var(--linen)}
+.ptable{margin-top:48px;display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:16px}
+.pcard{background:var(--sheet);border-radius:12px;padding:32px;border:1px solid var(--line);display:flex;flex-direction:column}
+.pcard.first{border:2px solid var(--band)}
+.pcard h3{font-size:19px;font-weight:600}
+.pcard .note{font-size:14px;color:var(--band);font-weight:600;margin-top:4px}
+.pcard .amt{font-size:40px;font-weight:600;letter-spacing:-.03em;margin-top:24px;line-height:1.2}
+.pcard .amt span{font-size:17px;font-weight:500;margin-left:4px}
+.pcard .per{font-size:14px;color:var(--soft);margin-top:4px}
+.pcard ul{list-style:none;margin-top:24px;padding-top:20px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:8px;flex:1}
+.pcard li{font-size:15px;color:var(--mid);display:flex;gap:8px}
+.pcard li svg{width:18px;height:18px;margin-top:3px;color:var(--ink)}
+.pcard .btn{margin-top:24px}
+.pnote{font-size:14px;color:var(--mid);margin-top:24px}
+
+/* room */
+.room .w{display:grid;grid-template-columns:1.1fr .9fr;gap:64px;align-items:center}
+.plan{background:var(--sheet);border:1px solid var(--line);border-radius:16px;padding:24px}
+.plan svg{display:block;width:100%;height:auto}
+.plan .cap{display:flex;gap:16px 24px;flex-wrap:wrap;margin-top:16px;font-size:14px;color:var(--mid)}
+.plan .cap span{display:flex;align-items:center;gap:8px}
+.plan .cap i{width:12px;height:12px;border-radius:3px;display:block}
+.rlist{list-style:none;margin-top:32px;display:flex;flex-direction:column}
+.rlist li{display:grid;grid-template-columns:120px 1fr;gap:16px;padding:16px 0;border-top:1px solid var(--line);font-size:16px}
+.rlist li b{font-weight:600}
+.rlist li span{color:var(--mid)}
+
+/* faq */
+.faq{background:var(--dark);color:#EEF1EC}
+.faq .w{display:grid;grid-template-columns:.8fr 1.2fr;gap:64px}
+.faq h2{color:#EEF1EC}
+.faq .lead{color:#BFC8C3}
+.faq .kick{color:#9CCBB8}
+details{border-top:1px solid rgba(243,237,226,.18)}
+details:last-child{border-bottom:1px solid rgba(243,237,226,.18)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 0;font-size:17px;font-weight:600;min-height:44px}
+summary::-webkit-details-marker{display:none}
+summary svg{transition:transform .2s}
+details[open] summary svg{transform:rotate(45deg)}
+details p{font-size:16px;color:#BFC8C3;padding:0 40px 24px 0}
+
+/* book */
+.book .w{display:grid;grid-template-columns:.85fr 1.15fr;gap:64px;align-items:start}
+.form{background:var(--sheet);border:1px solid var(--line);border-radius:16px;padding:32px}
+.form h3{font-size:15px;font-weight:600;margin-bottom:12px}
+.form .grp{margin-bottom:28px}
+.days{display:grid;grid-template-columns:repeat(8,1fr);gap:8px}
+.chip{height:64px;border:1px solid var(--line2);border-radius:8px;background:transparent;font-family:inherit;color:var(--ink);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;transition:background-color .2s,border-color .2s}
+.chip small{font-size:12px;color:var(--soft)}
+.chip b{font-size:17px;font-weight:600}
+.chip:hover{background:var(--paper)}
+.chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#F9F6EF}
+.chip[aria-pressed=true] small{color:#D6CEC1}
+.chip:disabled{opacity:.4;cursor:not-allowed;text-decoration:line-through}
+.times{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.times .chip{height:44px;flex-direction:row}
+.times .chip b{font-size:15px;font-weight:500}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+label.fl{display:flex;flex-direction:column;gap:8px;font-size:14px;color:var(--mid)}
+input,select{height:48px;border:1px solid var(--line2);border-radius:8px;padding:0 16px;font-family:inherit;font-size:16px;color:var(--ink);background:#fff;width:100%}
+input:focus,select:focus,.chip:focus-visible,.btn:focus-visible{outline:2px solid var(--band);outline-offset:2px}
+.sum{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-top:24px;border-top:1px solid var(--line);flex-wrap:wrap}
+.sum p{font-size:15px;color:var(--mid)}
+.sum p b{color:var(--ink);font-weight:600}
+.done{display:none;padding:24px;border-radius:12px;background:var(--band-t);margin-top:24px}
+.done.on{display:block}
+.done b{font-size:17px;font-weight:600;display:block}
+.done p{font-size:15px;color:var(--mid);margin-top:4px}
+.err{font-size:14px;color:var(--band-d);margin-top:12px;min-height:20px}
+
+.after{list-style:none;margin-top:40px;counter-reset:a}
+.after li{display:grid;grid-template-columns:32px 96px 1fr;gap:12px;padding:16px 0;border-top:1px solid var(--line);font-size:15px;counter-increment:a}
+.after li:before{content:counter(a);width:24px;height:24px;border-radius:50%;background:var(--band);color:#fff;font-size:13px;display:flex;align-items:center;justify-content:center;font-weight:600}
+.after b{font-weight:600}
+.after span{color:var(--mid)}
+@media(max-width:640px){.after li{grid-template-columns:32px 1fr}.after span{grid-column:2}}
+/* visit + footer */
+.visit{background:var(--sheet);border-top:1px solid var(--line)}
+.visit .w{display:grid;grid-template-columns:repeat(3,1fr);gap:48px}
+.visit h3{font-size:15px;color:var(--soft);font-weight:500;margin-bottom:12px}
+.visit p{font-size:17px}
+.visit p+p{margin-top:4px}
+.visit .s{font-size:15px;color:var(--mid)}
+footer{padding:32px 0;font-size:14px;color:var(--soft)}
+footer .w{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+
+.rv{opacity:0;transform:translateY(12px);transition:opacity .5s ease,transform .5s ease}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}*{transition:none!important}}
+
+@media(max-width:1020px){
+ nav{display:none}
+ .hhead{grid-template-columns:1fr;gap:24px}
+ .hero .w,.flow-head,.parts .w,.room .w,.faq .w,.book .w{grid-template-columns:1fr;gap:40px}
+ .ptable{grid-template-columns:1fr}
+ .visit .w{grid-template-columns:1fr 1fr}
+}
+@media(max-width:640px){
+ .w{padding:0 16px}
+ section{padding:64px 0}
+ .hero{padding:40px 0 64px}
+ .hero p{font-size:17px}
+ .hero .acts .btn{flex:1}
+ .hhead{grid-template-columns:1fr;gap:24px;margin-bottom:32px}
+ .sheet.wide .body{grid-template-columns:1fr;gap:8px}
+ .sheet{padding:16px}
+ .logo span{display:none}
+ .steps{grid-template-columns:1fr;gap:0}
+ .bar,.barlab{display:none}
+ .steps>div{border-left:4px solid var(--c);padding:16px 0 16px 16px;margin-bottom:8px}
+ .plist{grid-template-columns:1fr}
+ .pcard{padding:24px}
+ .rlist li{grid-template-columns:96px 1fr}
+ .parts .w>div:first-child,.book .w>div:first-child{position:static}
+ .form{padding:20px}
+ .days{grid-template-columns:repeat(4,1fr)}
+ .chip{height:56px}
+ .times{grid-template-columns:repeat(2,1fr)}
+ .f2{grid-template-columns:1fr}
+ .sum .btn{width:100%}
+ .visit .w{grid-template-columns:1fr;gap:32px}
+ details p{padding-right:0}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="chk" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+ <symbol id="arr" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+ <symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+ <symbol id="redo" viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 14-5.3M20 4v4h-4M20 12a8 8 0 0 1-14 5.3M4 20v-4h4"/></symbol>
+</svg>
+
+<header>
+ <div class="w">
+  <a class="logo" href="#top" aria-label="늘임 스트레칭 하우스 처음으로">
+   <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="8" fill="#27241F"/><path d="M8 22c3-9 9-13 16-13" fill="none" stroke="#2F6B57" stroke-width="3" stroke-linecap="round"/><circle cx="8" cy="22" r="2.5" fill="#F9F6EF"/></svg>
+   <b>늘임</b><span>스트레칭 하우스</span>
+  </a>
+  <nav aria-label="주요 메뉴"><ul>
+   <li><a href="#flow">50분 흐름</a></li><li><a href="#parts">부위</a></li><li><a href="#price">가격</a></li><li><a href="#room">스튜디오</a></li><li><a href="#faq">묻는 것들</a></li>
+  </ul></nav>
+  <a class="btn btn-p" href="#book">예약하기</a>
+ </div>
+</header>
+
+<main id="top">
+<section class="hero">
+ <div class="w">
+  <div class="hhead">
+   <div>
+    <small>마포 · 트레이너 1명이 손님 1명만 보는 예약제</small>
+    <h1>매트에 누워 50분,<br>각도기로 재고 <em>손과 스트랩</em>으로<br>늘입니다</h1>
+   </div>
+   <div>
+    <p>혼자 하는 스트레칭에서 닿지 않던 범위를 트레이너가 팔다리를 잡아 천천히 늘여 드립니다. 첫 방문 때 어깨·고관절·허벅지 뒤쪽이 몇 도까지 움직이는지 재서 기록지에 남겨 둡니다.</p>
+    <div class="acts">
+     <a class="btn btn-p" href="#book">첫 방문 예약</a>
+     <a class="btn btn-s" href="#flow">50분 흐름 보기</a>
+    </div>
+   </div>
+  </div>
+
+  <div class="sheet wide" role="img" aria-label="첫 방문 가동 범위 기록지. 매트에 누운 사람이 스트랩으로 오른 다리를 들어 올렸고 고관절 각도 68도가 표시되어 있다">
+   <div class="sh-top"><b>가동 범위 기록지</b><span class="m">첫 방문 · 12.03 (목)</span></div>
+   <div class="body">
+   <svg class="diagram" viewBox="0 0 480 280" aria-hidden="true">
+    <defs>
+     <linearGradient id="mat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#DCCFB9"/><stop offset="1" stop-color="#C7B89F"/></linearGradient>
+     <linearGradient id="skin" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E2BC98"/><stop offset="1" stop-color="#C99A72"/></linearGradient>
+     <linearGradient id="leg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3D3933"/><stop offset="1" stop-color="#2B2824"/></linearGradient>
+     <linearGradient id="gTop" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9BA597"/><stop offset="1" stop-color="#7E8A7B"/></linearGradient>
+    </defs>
+    <!-- protractor -->
+    <line x1="250" y1="222" x2="404" y2="222" stroke="#22262A" stroke-opacity=".3" stroke-width="1.5"/>
+    <path d="M250 222 L390 222 A140 140 0 0 0 302.4 92.2 Z" fill="rgba(47,107,87,.12)"/>
+    <path d="M390 222 A140 140 0 0 0 274.3 84.1" fill="none" stroke="#22262A" stroke-opacity=".35" stroke-width="1.5" stroke-dasharray="3 5"/>
+    <g stroke="#22262A" stroke-opacity=".45" stroke-width="1.5">
+     <line x1="385.2" y1="185.8" x2="396.8" y2="182.7"/><line x1="371.2" y1="152" x2="381.6" y2="146"/><line x1="349" y1="123" x2="357.5" y2="114.5"/><line x1="320" y1="100.8" x2="326" y2="90.4"/>
+    </g>
+    <line x1="250" y1="222" x2="300.5" y2="97" stroke="#2F6B57" stroke-width="2" stroke-dasharray="6 4"/>
+    <text x="338" y="200" font-family="Gothic A1,sans-serif" font-size="34" font-weight="600" fill="#2F6B57">68°</text>
+    <!-- mat -->
+    <rect x="16" y="236" width="448" height="18" rx="6" fill="url(#mat)"/>
+    <rect x="16" y="252" width="448" height="6" rx="3" fill="#000" opacity=".06"/>
+    <!-- flat leg -->
+    <path d="M244 224 L428 228" stroke="url(#leg)" stroke-width="26" stroke-linecap="round"/>
+    <ellipse cx="444" cy="224" rx="9" ry="12" fill="url(#skin)"/>
+    <!-- raised leg (pivots at hip) -->
+    <path d="M248 216 L302 84" stroke="url(#leg)" stroke-width="26" stroke-linecap="round"/>
+    <path d="M294 74 q12 -18 22 -6 q4 8 -6 16 z" fill="url(#skin)"/>
+    <!-- torso: shoulder to hip -->
+    <path d="M84 216 C84 202 96 196 112 196 L236 200 C252 201 262 210 262 220 C262 231 252 236 238 236 L108 236 C94 236 84 230 84 216Z" fill="url(#gTop)"/>
+    <path d="M150 198 L150 236" stroke="#6E7C6B" stroke-width="2" opacity=".35"/>
+    <!-- neck + head -->
+    <rect x="70" y="206" width="22" height="16" rx="6" fill="url(#skin)"/>
+    <circle cx="60" cy="212" r="23" fill="url(#skin)"/>
+    <path d="M38 204 a23 23 0 0 1 40 -12 q-14 2 -22 10 q-10 6 -18 2z" fill="#2E2A26"/>
+    <circle cx="34" cy="212" r="9" fill="#2E2A26"/>
+    <!-- arm from shoulder holding strap -->
+    <path d="M110 206 L176 166" stroke="#8E9A8B" stroke-width="15" stroke-linecap="round"/>
+    <circle cx="182" cy="162" r="9" fill="url(#skin)"/>
+    <!-- strap: hand to foot -->
+    <path d="M184 160 L304 72" stroke="#2F6B57" stroke-width="6" stroke-linecap="round"/>
+    <path d="M296 76 q10 -12 20 -2" fill="none" stroke="#2F6B57" stroke-width="6" stroke-linecap="round"/>
+    <ellipse cx="150" cy="240" rx="110" ry="4" fill="#000" opacity=".06"/>
+   </svg>
+   <div>
+   <table>
+    <thead><tr><th>부위</th><th>왼쪽</th><th>오른쪽</th></tr></thead>
+    <tbody>
+     <tr><td>어깨 들어 올리기</td><td class="m">152°</td><td class="m">160°</td></tr>
+     <tr class="on"><td>누워서 다리 들기</td><td class="m">62°</td><td class="m">68°</td></tr>
+     <tr><td>등 비틀기</td><td class="m">38°</td><td class="m">41°</td></tr>
+     <tr><td>발목 젖히기</td><td class="m">14°</td><td class="m">17°</td></tr>
+    </tbody>
+   </table>
+   <div class="sh-foot"><svg class="i"><use href="#redo"/></svg>같은 자세로 마지막 5분에 한 번 더 잽니다</div>
+   </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="flow" id="flow">
+ <div class="w">
+  <div class="flow-head rv">
+   <div><p class="kick">50분 흐름</p><h2>시간표대로 움직이고,<br>늘이는 순서는 등부터</h2></div>
+   <p class="lead">큰 근육이 있는 등과 고관절에 시간을 가장 많이 씁니다. 매번 같은 순서로 하니 기록지의 숫자를 지난번과 나란히 놓고 볼 수 있습니다.</p>
+  </div>
+  <div class="bar rv" aria-hidden="true"><i style="flex:5;background:#B9AE9C"></i><i style="flex:10;background:#8E9A8B"></i><i style="flex:20;background:#2F6B57"></i><i style="flex:10;background:#B88B58"></i><i style="flex:5;background:#5D574E"></i></div>
+  <div class="barlab rv" aria-hidden="true"><span>0분</span><span>50분</span></div>
+  <div class="steps rv">
+   <div style="--c:#B9AE9C"><span class="t m">0–5분</span><b>상담과 측정</b><p>불편한 자세와 하루 앉는 시간을 묻고 네 부위를 잽니다.</p></div>
+   <div style="--c:#8E9A8B"><span class="t m">5–15분</span><b>등과 가슴</b><p>옆으로 누워 등을 비틀고, 폼롤러 위에서 가슴을 엽니다.</p></div>
+   <div style="--c:#2F6B57"><span class="t m">15–35분</span><b>고관절과 허벅지 뒤</b><p>스트랩을 발에 걸고 트레이너가 다리를 들어 각도를 조금씩 늘립니다. 가장 긴 구간입니다.</p></div>
+   <div style="--c:#B88B58"><span class="t m">35–45분</span><b>어깨와 목</b><p>엎드려 팔을 뒤로 당기고, 앉아서 목 옆을 늘입니다.</p></div>
+   <div style="--c:#5D574E"><span class="t m">45–50분</span><b>다시 재기</b><p>처음과 같은 자세로 재고 기록지에 적어 드립니다.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="parts" id="parts">
+ <div class="w">
+  <div class="rv">
+   <p class="kick">부위 고르기</p>
+   <h2>예약할 때 한 곳을<br>더 오래 봐 달라고<br>고를 수 있습니다</h2>
+   <p class="lead">고른 부위에 15분을 더 씁니다. 고르지 않으면 50분 흐름 그대로 진행합니다.</p>
+   <div class="part big" style="margin-top:40px">
+    <svg viewBox="0 0 96 96" aria-hidden="true"><path d="M20 76h56"/><path d="M30 76l16-40" /><path class="a" d="M46 36l10 -12"/><path d="M30 76c10 0 18-4 22-10"/><path class="a" d="M70 76a40 40 0 0 0-14-30" stroke-dasharray="3 5"/><circle cx="30" cy="76" r="3"/></svg>
+    <div><b>고관절과 허벅지 뒤</b><p>하루 여덟 시간 넘게 앉아 지내는 분께 맞춘 구간입니다. 누워서 다리 들기 각도를 기준으로 봅니다.</p><p class="sub">추가 15분 · 10,000원</p></div>
+   </div>
+  </div>
+  <div class="plist rv">
+   <div class="part">
+    <svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="14" r="6"/><path d="M28 20v20M28 26l-14-8M28 26l14 -14" /><path class="a" d="M42 12a20 20 0 0 1 4 10" stroke-dasharray="3 4"/></svg>
+    <b>어깨</b><p>팔을 귀 옆으로 올리는 범위를 잽니다.</p>
+   </div>
+   <div class="part">
+    <svg viewBox="0 0 56 56" aria-hidden="true"><path d="M6 44h44"/><circle cx="12" cy="34" r="5"/><path d="M18 36l20 -2"/><path d="M38 34l8 6"/><path d="M26 35l2 -12"/><path class="a" d="M20 16a14 14 0 0 1 18 2" stroke-dasharray="3 4"/><path class="a" d="M38 18l-1 -5M38 18l-5 1"/></svg>
+    <b>등과 허리</b><p>옆으로 누워 몸통을 비트는 각도를 봅니다.</p>
+   </div>
+   <div class="part">
+    <svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="16" r="7"/><path d="M28 23v18"/><path class="a" d="M36 10a12 12 0 0 1 4 10" stroke-dasharray="3 4"/><path d="M18 44h20"/></svg>
+    <b>목</b><p>고개를 옆으로 기울이는 범위를 좌우로 비교합니다.</p>
+   </div>
+   <div class="part">
+    <svg viewBox="0 0 56 56" aria-hidden="true"><path d="M20 10v28l16 6"/><path class="a" d="M20 38l18 -6" stroke-dasharray="3 4"/><path d="M14 46h30"/></svg>
+    <b>발목과 종아리</b><p>오래 서 있거나 걷는 일을 하는 분들이 고릅니다.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="price" id="price">
+ <div class="w">
+  <div class="rv"><p class="kick">가격</p><h2>한 번 받아 보고 정하셔도 됩니다</h2></div>
+  <div class="ptable rv">
+   <div class="pcard first">
+    <h3>첫 방문 50분</h3><p class="note">처음 한 번만 · 기록지 포함</p>
+    <p class="amt m">49,000<span>원</span></p><p class="per">이후 1회 가격은 65,000원</p>
+    <ul><li><svg class="i"><use href="#chk"/></svg>네 부위 가동 범위 측정</li><li><svg class="i"><use href="#chk"/></svg>운동복·양말 대여</li><li><svg class="i"><use href="#chk"/></svg>기록지 사진을 카카오톡으로 보내 드림</li></ul>
+    <a class="btn btn-p" href="#book">첫 방문 예약</a>
+   </div>
+   <div class="pcard">
+    <h3>1회 50분</h3><p class="note" style="color:var(--soft)">부위 추가 15분 +10,000원</p>
+    <p class="amt m">65,000<span>원</span></p><p class="per">예약 전날 21시까지 무료 변경</p>
+    <ul><li><svg class="i"><use href="#chk"/></svg>지난 기록지와 같은 순서로 진행</li><li><svg class="i"><use href="#chk"/></svg>마지막 5분 다시 재기</li></ul>
+    <a class="btn btn-s" href="#book">날짜 고르기</a>
+   </div>
+   <div class="pcard">
+    <h3>10회권</h3><p class="note" style="color:var(--soft)">사용 기간 6개월</p>
+    <p class="amt m">590,000<span>원</span></p><p class="per">1회 59,000원 · 가족과 나눠 쓰기 가능</p>
+    <ul><li><svg class="i"><use href="#chk"/></svg>5회마다 기록지 비교표 정리</li><li><svg class="i"><use href="#chk"/></svg>남은 회차 환불 규정 안내</li></ul>
+    <a class="btn btn-s" href="#book">상담 후 결제</a>
+   </div>
+  </div>
+  <p class="pnote rv">가격은 부가세 포함입니다. 결제는 방문 후 스튜디오에서 카드나 계좌이체로 합니다.</p>
+ </div>
+</section>
+
+<section class="room" id="room">
+ <div class="w">
+  <div class="plan rv">
+   <svg viewBox="0 0 560 340" role="img" aria-label="스튜디오 평면도. 입구 옆에 상담 테이블과 탈의실이 있고, 안쪽에 늑목과 매트가 놓인 1인실 세 칸이 나란히 있다">
+    <rect x="8" y="8" width="544" height="324" rx="6" fill="#F1EBDF" stroke="#27241F" stroke-width="4"/>
+    <!-- rooms -->
+    <g stroke="#27241F" stroke-width="3" fill="none"><line x1="8" y1="196" x2="300" y2="196"/><line x1="104" y1="8" x2="104" y2="196"/><line x1="202" y1="8" x2="202" y2="196"/><line x1="300" y1="8" x2="300" y2="332"/><line x1="300" y1="200" x2="552" y2="200"/></g>
+    <g fill="#F1EBDF"><rect x="40" y="190" width="40" height="12"/><rect x="138" y="190" width="40" height="12"/><rect x="236" y="190" width="40" height="12"/><rect x="294" y="248" width="12" height="44"/><rect x="420" y="326" width="72" height="12"/></g>
+    <!-- mats + wall bars -->
+    <g><rect x="24" y="64" width="64" height="112" rx="6" fill="#DCCFB9"/><rect x="122" y="64" width="64" height="112" rx="6" fill="#DCCFB9"/><rect x="220" y="64" width="64" height="112" rx="6" fill="#DCCFB9"/></g>
+    <g stroke="#B88B58" stroke-width="3"><path d="M28 20h56M28 28h56M28 36h56M28 44h56"/><path d="M126 20h56M126 28h56M126 36h56M126 44h56"/><path d="M224 20h56M224 28h56M224 36h56M224 44h56"/></g>
+    <g fill="none" stroke="#2F6B57" stroke-width="4" stroke-linecap="round"><path d="M40 160h32"/><path d="M138 160h32"/><path d="M236 160h32"/></g>
+    <!-- lounge -->
+    <circle cx="400" cy="100" r="36" fill="#DED5C5" stroke="#27241F" stroke-width="2"/>
+    <g fill="#C9BBA4"><circle cx="352" cy="100" r="12"/><circle cx="448" cy="100" r="12"/><circle cx="400" cy="52" r="12"/></g>
+    <rect x="320" y="216" width="104" height="96" rx="6" fill="#DED5C5" stroke="#27241F" stroke-width="2"/>
+    <rect x="440" y="216" width="96" height="40" rx="4" fill="#C9BBA4"/>
+    <path d="M500 166h40" stroke="#27241F" stroke-width="2"/>
+    <rect x="24" y="220" width="256" height="92" rx="6" fill="#E4DBCB"/>
+    <g fill="#B88B58"><rect x="40" y="236" width="56" height="12" rx="3"/><rect x="40" y="256" width="56" height="12" rx="3"/><rect x="40" y="276" width="56" height="12" rx="3"/></g>
+   </svg>
+   <div class="cap"><span><i style="background:#DCCFB9"></i>1인실 매트</span><span><i style="background:#B88B58"></i>늑목·선반</span><span><i style="background:#2F6B57"></i>스트랩</span></div>
+  </div>
+  <div class="rv">
+   <p class="kick">스튜디오</p>
+   <h2>방 세 칸, 문을 닫으면<br>트레이너와 둘만 있습니다</h2>
+   <ul class="rlist">
+    <li><b>1인실</b><span>각 방에 리넨 매트 하나와 늑목, 스트랩, 폼롤러가 있습니다.</span></li>
+    <li><b>탈의실</b><span>잠금 사물함과 드라이어가 있고, 샤워실은 없습니다.</span></li>
+    <li><b>대여</b><span>운동복 상하의와 미끄럼 방지 양말을 빌려 드립니다.</span></li>
+    <li><b>트레이너</b><span>세 명이 돌아가며 맡고, 원하면 같은 사람으로 고정합니다.</span></li>
+   </ul>
+  </div>
+ </div>
+</section>
+
+<section class="faq" id="faq">
+ <div class="w">
+  <div class="rv"><p class="kick">묻는 것들</p><h2>예약 전에 자주<br>받는 질문</h2><p class="lead">더 궁금한 건 카카오톡으로 남겨 주세요. 수업이 없는 시간에 답합니다.</p></div>
+  <div class="rv">
+   <details open><summary>병원에서 치료 중인 부위가 있어요<svg class="i"><use href="#plus"/></svg></summary><p>이곳은 치료가 아닌 스트레칭을 하는 곳입니다. 진료 중인 부위는 담당 의사와 먼저 상담해 주시고, 예약할 때 알려 주시면 그 부위는 빼고 진행합니다.</p></details>
+   <details><summary>아프면 어떻게 하나요<svg class="i"><use href="#plus"/></svg></summary><p>트레이너가 10단계 중 몇 정도로 당기는지 계속 묻습니다. 6을 넘기지 않는 것이 기준이고, 말씀하시면 바로 멈춥니다.</p></details>
+   <details><summary>무엇을 입고 가나요<svg class="i"><use href="#plus"/></svg></summary><p>편한 옷이면 되고, 청바지처럼 늘어나지 않는 옷이라면 대여복으로 갈아입으시면 됩니다.</p></details>
+   <details><summary>예약을 바꾸고 싶어요<svg class="i"><use href="#plus"/></svg></summary><p>예약 전날 21시까지는 무료로 바꿀 수 있습니다. 그 뒤에 바꾸시면 10회권에서 1회가 차감됩니다.</p></details>
+   <details><summary>주차가 되나요<svg class="i"><use href="#plus"/></svg></summary><p>건물 뒤편 주차장에 두 대까지 1시간 무료입니다. 미리 말씀해 주시면 자리를 잡아 둡니다.</p></details>
+  </div>
+ </div>
+</section>
+
+<section class="book" id="book">
+ <div class="w">
+  <div class="rv">
+   <p class="kick">예약</p>
+   <h2>날짜와 시간을<br>고르면 바로 잡힙니다</h2>
+   <p class="lead">예약이 잡히면 전날 저녁에 카카오톡으로 시간과 준비물을 한 번 더 알려 드립니다.</p>
+   <ol class="after">
+    <li><b>예약 요청</b><span>날짜·시간·부위를 골라 보내면 바로 자리가 잡힙니다</span></li>
+    <li><b>확정 메시지</b><span>30분 안에 카카오톡으로 확정 메시지를 보냅니다</span></li>
+    <li><b>전날 저녁</b><span>시간과 준비물, 주차 자리를 한 번 더 알려 드립니다</span></li>
+    <li><b>당일</b><span>10분 일찍 오시면 갈아입고 상담부터 시작합니다</span></li>
+   </ol>
+  </div>
+  <form class="form rv" id="bk" novalidate>
+   <div class="grp"><h3>날짜</h3><div class="days" id="days"></div></div>
+   <div class="grp"><h3>시간</h3><div class="times" id="times"></div></div>
+   <div class="grp f2">
+    <label class="fl">종류<select id="kind"><option value="첫 방문 50분 · 49,000원">첫 방문 50분 · 49,000원</option><option value="1회 50분 · 65,000원">1회 50분 · 65,000원</option><option value="10회권 상담">10회권 상담</option></select></label>
+    <label class="fl">더 오래 볼 부위<select id="part"><option>고르지 않음</option><option>고관절과 허벅지 뒤 (+15분)</option><option>어깨 (+15분)</option><option>등과 허리 (+15분)</option><option>목 (+15분)</option><option>발목과 종아리 (+15분)</option></select></label>
+   </div>
+   <div class="grp f2">
+    <label class="fl">이름<input id="nm" autocomplete="name" placeholder="홍길동"></label>
+    <label class="fl">연락처<input id="ph" inputmode="tel" autocomplete="tel" placeholder="000-0000-0000"></label>
+   </div>
+   <div class="sum">
+    <p id="sumtx">날짜와 시간을 골라 주세요</p>
+    <button class="btn btn-p" type="submit">예약 요청 보내기</button>
+   </div>
+   <p class="err" id="err" aria-live="polite"></p>
+   <div class="done" id="done" aria-live="polite"><b id="donet"></b><p>확인 후 카카오톡으로 예약 확정 메시지를 보내 드립니다. 이 화면은 예시라 실제로 전송되지는 않습니다.</p></div>
+  </form>
+ </div>
+</section>
+
+<section class="visit">
+ <div class="w">
+  <div><h3>오시는 길</h3><p>서울 마포구 ○○로 00, 3층</p><p class="s">○○역 2번 출구에서 걸어서 6분</p></div>
+  <div><h3>여는 시간</h3><p class="m">평일 07:00 – 22:00</p><p class="m">토·일 09:00 – 18:00</p><p class="s">마지막 예약은 마감 1시간 전</p></div>
+  <div><h3>연락</h3><p class="m">000-0000-0000</p><p>카카오톡 ID: example</p></div>
+ </div>
+</section>
+</main>
+<footer><div class="w"><span>늘임 스트레칭 하우스</span><span>사업자 정보 000-00-00000</span></div></footer>
+
+<script>
+(function(){
+ var dn=['일','월','화','수','목','금','토'];
+ var days=document.getElementById('days'),times=document.getElementById('times');
+ var sel={d:null,t:null};
+ var base=new Date(2026,11,1);
+ for(var i=0;i<8;i++){
+  var d=new Date(base);d.setDate(base.getDate()+i);
+  var b=document.createElement('button');b.type='button';b.className='chip';b.setAttribute('aria-pressed','false');
+  var lbl=(d.getMonth()+1)+'.'+String(d.getDate()).padStart(2,'0')+' ('+dn[d.getDay()]+')';
+  b.dataset.v=lbl;b.dataset.w=d.getDay();
+  b.innerHTML='<small>'+dn[d.getDay()]+'</small><b class="m">'+d.getDate()+'</b>';
+  if(i===3)b.disabled=true;
+  days.appendChild(b);
+ }
+ var slots=['07:00','08:00','12:00','13:00','18:00','19:00','20:00','21:00'];
+ function drawTimes(w){
+  times.innerHTML='';
+  slots.forEach(function(s,k){
+   var b=document.createElement('button');b.type='button';b.className='chip';b.setAttribute('aria-pressed','false');b.dataset.v=s;
+   b.innerHTML='<b class="m">'+s+'</b>';
+   var wk=(w==0||w==6);
+   if((wk&&(parseInt(s)<9||parseInt(s)>=17))||k===2||k===5)b.disabled=true;
+   times.appendChild(b);
+  });
+ }
+ drawTimes(2);
+ function pick(box,b,key){
+  if(!b||b.disabled)return;
+  box.querySelectorAll('.chip').forEach(function(c){c.setAttribute('aria-pressed','false')});
+  b.setAttribute('aria-pressed','true');sel[key]=b.dataset.v;
+  if(key==='d'){sel.t=null;drawTimes(+b.dataset.w)}
+  upd();
+ }
+ days.addEventListener('click',function(e){pick(days,e.target.closest('.chip'),'d')});
+ times.addEventListener('click',function(e){pick(times,e.target.closest('.chip'),'t')});
+ function upd(){
+  var t=document.getElementById('sumtx');
+  if(sel.d&&sel.t)t.innerHTML='<b>'+sel.d+' '+sel.t+'</b> · '+document.getElementById('kind').value;
+  else if(sel.d)t.textContent=sel.d+' · 시간을 골라 주세요';
+  else t.textContent='날짜와 시간을 골라 주세요';
+ }
+ document.getElementById('kind').addEventListener('change',upd);
+ document.getElementById('bk').addEventListener('submit',function(e){
+  e.preventDefault();var er=document.getElementById('err');
+  var nm=document.getElementById('nm').value.trim(),ph=document.getElementById('ph').value.trim();
+  if(!sel.d||!sel.t){er.textContent='날짜와 시간을 먼저 골라 주세요';return}
+  if(!nm||ph.replace(/\D/g,'').length<9){er.textContent='이름과 연락처를 적어 주세요';return}
+  er.textContent='';
+  document.getElementById('donet').textContent=nm+'님, '+sel.d+' '+sel.t+' 예약 요청을 받았습니다';
+  document.getElementById('done').classList.add('on');
+ });
+ var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.12}):null;
+ document.querySelectorAll('.rv').forEach(function(el){io?io.observe(el):el.classList.add('in')});
+})();
+</script>
+</body>
+</html>
