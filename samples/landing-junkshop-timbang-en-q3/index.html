@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Timbang Recyclables · Free scrap pickup this December</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+ --bg:#EEEBE3;--bg2:#E3DED2;--card:#F8F6F0;--ink:#22231F;--ink2:#4C4D45;--mute:#6E6F66;
+ --line:rgba(34,35,31,.16);--kraft:#B98F5A;--board:#2B302C;--chalk:#ECEDE6;
+ --acc:#2E7650;--acc-d:#245E40;--acc-l:#D8E8DD;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;background:var(--bg)}
+body{font-family:'Public Sans',sans-serif;color:var(--ink);background:var(--bg);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3,.disp{font-family:'Archivo',sans-serif;letter-spacing:-.015em}
+a{color:inherit}
+.wrap{max-width:1200px;margin:0 auto;padding:0 40px}
+.num{font-variant-numeric:tabular-nums}
+.top{border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:72px;gap:16px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo svg{width:30px;height:30px}
+.logo b{font-family:'Archivo',sans-serif;font-weight:700;font-size:21px}
+.logo span{font-size:14px;color:var(--mute)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 24px;border-radius:8px;font-family:'Archivo',sans-serif;font-size:16px;font-weight:600;text-decoration:none;border:0;cursor:pointer;transition:background-color .2s}
+.btn-p{background:var(--acc);color:#fff}
+.btn-p:hover{background:var(--acc-d)}
+.btn-s{background:transparent;color:var(--ink);border:1px solid rgba(34,35,31,.32)}
+.btn-s:hover{background:var(--bg2)}
+.btn-sm{height:40px;padding:0 16px;font-size:15px}
+.btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+/* hero */
+.hero{padding:56px 0 96px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:56px;align-items:center}
+.where{font-size:15px;font-weight:600;color:var(--ink2)}
+.hero h1{font-size:60px;line-height:1.08;font-weight:700;margin:16px 0 24px}
+.hero p.lead{font-size:19px;color:var(--ink2);max-width:540px}
+.offer{display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:center;margin-top:32px;padding:20px 24px;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:8px;max-width:540px}
+.offer b{font-family:'Archivo',sans-serif;font-size:36px;font-weight:700;line-height:1;color:var(--acc)}
+.offer b small{display:block;font-size:14px;font-weight:600;color:var(--ink2);margin-top:4px}
+.offer p{font-size:15px;color:var(--ink2)}
+.offer p strong{color:var(--ink);font-weight:600}
+.hero .acts{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap}
+.art{position:relative;aspect-ratio:5/6;border-radius:20px;overflow:hidden;background:#D9D3C4}
+.art svg{display:block;width:100%;height:100%}
+/* sections */
+section{padding:96px 0}
+.sh{max-width:720px;margin-bottom:40px}
+.sh h2{font-size:40px;line-height:1.15;font-weight:700}
+.sh p{font-size:17px;color:var(--ink2);margin-top:16px}
+.eb{display:block;font-size:14px;font-weight:600;color:var(--acc);margin-bottom:12px}
+/* rates */
+.rates{background:var(--board);color:var(--chalk)}
+.rates .eb{color:#9CCBAE}
+.rates .sh p{color:#BFC2B8}
+.rb{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:48px;align-items:start}
+.rtab{width:100%;border-collapse:collapse}
+.rtab th{text-align:left;font-size:13px;font-weight:600;color:#A6AA9F;padding:0 0 12px;border-bottom:1px solid rgba(236,237,230,.24)}
+.rtab th.p,.rtab td.p{text-align:right}
+.rtab td{padding:16px 0;border-bottom:1px dashed rgba(236,237,230,.22);font-size:17px;vertical-align:top}
+.rtab td small{display:block;font-size:14px;color:#A6AA9F;margin-top:2px}
+.rtab td.p{font-family:'Archivo',sans-serif;font-weight:600;font-size:22px;white-space:nowrap}
+.rtab td.p span{font-size:14px;font-weight:500;color:#A6AA9F;margin-left:4px}
+.rtab tr.hl td.p{color:#9CCBAE}
+.rnote{font-size:14px;color:#A6AA9F;margin-top:16px}
+.nottake{position:sticky;top:96px;background:rgba(236,237,230,.06);border:1px solid rgba(236,237,230,.16);border-radius:12px;padding:28px}
+.nottake h3{font-size:20px;font-weight:600;margin-bottom:12px}
+.nottake li{list-style:none;font-size:15px;color:#CFD2C8;padding:12px 0 12px 28px;border-top:1px solid rgba(236,237,230,.12);position:relative}
+.nottake li:first-child{border-top:0}
+.nottake li svg{position:absolute;left:0;top:15px;width:16px;height:16px;stroke:#D28A6E;fill:none;stroke-width:2;stroke-linecap:round}
+.nottake p{font-size:14px;color:#A6AA9F;margin-top:12px}
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;counter-reset:s}
+.step{counter-increment:s;padding-top:24px;border-top:2px solid var(--ink)}
+.step:before{content:counter(s);font-family:'Archivo',sans-serif;font-weight:700;font-size:15px;display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:50%;border:1.5px solid var(--ink);margin-bottom:16px}
+.step h3{font-size:21px;font-weight:600}
+.step p{font-size:16px;color:var(--ink2);margin-top:8px}
+/* sort */
+.sort{background:var(--bg2)}
+.sg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.sc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:24px;display:flex;flex-direction:column}
+.sc svg{width:56px;height:56px;margin-bottom:16px}
+.sc h3{font-size:18px;font-weight:600}
+.sc p{font-size:15px;color:var(--ink2);margin-top:8px}
+/* calc */
+.calc{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:32px;align-items:start}
+.cr{display:grid;grid-template-columns:minmax(0,1fr) 120px 112px;gap:16px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.cr label{font-size:16px;font-weight:500}
+.cr label small{display:block;font-size:14px;color:var(--mute);font-weight:400}
+.cr .in{display:flex;align-items:center;border:1px solid rgba(34,35,31,.3);border-radius:8px;background:#fff;height:44px;overflow:hidden}
+.cr input{width:100%;border:0;height:100%;font-family:inherit;font-size:16px;padding:0 8px 0 12px;background:transparent;color:var(--ink);text-align:right}
+.cr .in span{font-size:14px;color:var(--mute);padding-right:12px}
+.cr output{text-align:right;font-family:'Archivo',sans-serif;font-weight:600;font-size:17px}
+.tot{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:32px;position:sticky;top:24px}
+.tot small{font-size:14px;color:var(--mute)}
+.tot b{display:block;font-family:'Archivo',sans-serif;font-size:56px;font-weight:700;line-height:1.1;margin:8px 0}
+.tot .kg{font-size:16px;color:var(--ink2)}
+.tot .meter{height:8px;border-radius:4px;background:var(--bg2);margin:20px 0 8px;overflow:hidden}
+.tot .meter i{display:block;height:100%;width:0;background:var(--acc);transition:transform .3s;transform-origin:left}
+.tot .mt{font-size:14px;color:var(--ink2)}
+.tot p.fine{font-size:13px;color:var(--mute);margin-top:16px}
+/* form */
+.book{background:var(--card);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.bk{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:56px}
+.bk dl{display:grid;grid-template-columns:96px 1fr;gap:12px 16px;margin-top:32px;font-size:15px}
+.bk dt{color:var(--mute)}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.f{display:flex;flex-direction:column}
+.f.w{grid-column:1/-1}
+.f>label,.f>span.l{font-size:14px;font-weight:600;color:var(--ink2);margin-bottom:8px}
+input[type=text],input[type=tel],select{width:100%;height:48px;border:1px solid rgba(34,35,31,.28);border-radius:8px;background:#fff;font-family:inherit;font-size:16px;padding:0 16px;color:var(--ink)}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{position:relative}
+.opts.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.opts.g3 .opt span{width:100%}
+.opt input{position:absolute;opacity:0;width:1px;height:1px}
+.opt span{display:inline-flex;align-items:center;height:44px;padding:0 16px;border-radius:8px;border:1px solid rgba(34,35,31,.28);background:#fff;font-size:15px;cursor:pointer;transition:background-color .2s,border-color .2s}
+.opt input:checked+span{background:var(--acc-l);border-color:var(--acc);color:var(--acc-d);font-weight:600}
+.opt input:focus-visible+span,input:focus,select:focus,.btn:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+form .btn{grid-column:1/-1;height:52px}
+.done{grid-column:1/-1;display:none;background:var(--acc-l);color:var(--acc-d);border-radius:8px;padding:16px 20px;font-size:15px}
+.done.on{display:block}
+.err{grid-column:1/-1;font-size:14px;color:#9A3D22;display:none}
+.err.on{display:block}
+footer{padding:40px 0 48px;font-size:14px;color:var(--mute)}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.rv{opacity:0;transform:translateY(12px);transition:opacity .5s ease,transform .5s ease}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}*{transition:none!important}}
+@media(max-width:1024px){
+ .hero .wrap,.rb,.calc,.bk{grid-template-columns:1fr}
+ .hero h1{font-size:48px}
+ .art{aspect-ratio:4/3;max-width:640px}
+ .sg{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .tot{position:static}
+}
+@media(max-width:640px){
+ .wrap{padding:0 16px}
+ .top .wrap{height:64px}
+ .logo span{display:none}
+ .hero{padding:32px 0 64px}
+ .hero .wrap{gap:32px}
+ .hero h1{font-size:36px;margin:12px 0 16px}
+ .hero p.lead{font-size:17px}
+ .offer{grid-template-columns:1fr;gap:12px;padding:16px 20px}
+ .offer b{font-size:30px}
+ .hero .acts .btn{flex:1 1 100%}
+ .art{aspect-ratio:1/1}
+ section{padding:64px 0}
+ .sh h2{font-size:30px}
+ .sh p{font-size:16px}
+ .rtab td{font-size:16px}
+ .rtab td.p{font-size:19px}
+ .nottake{padding:20px}
+ .steps{grid-template-columns:1fr;gap:32px}
+ .sg{grid-template-columns:1fr}
+ .cr{grid-template-columns:minmax(0,1fr) 104px;gap:8px 12px}
+ .cr output{grid-column:2;font-size:15px}
+ .tot{padding:24px}
+ .tot b{font-size:44px}
+ form{grid-template-columns:1fr;gap:16px}
+ .opts.g3{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .nottake{position:static}
+}
+</style>
+</head>
+<body>
+<header class="top">
+ <div class="wrap">
+  <a class="logo" href="#" aria-label="Timbang Recyclables home">
+   <svg viewBox="0 0 30 30" aria-hidden="true"><path d="M15 2v5" stroke="#22231F" stroke-width="2.4" stroke-linecap="round"/><circle cx="15" cy="16" r="10" fill="#22231F"/><circle cx="15" cy="16" r="6.5" fill="#EEEBE3"/><path d="M15 16l3.5-3" stroke="#2E7650" stroke-width="2.2" stroke-linecap="round"/></svg>
+   <b>Timbang</b><span>Recyclables</span>
+  </a>
+  <a class="btn btn-p btn-sm" href="#book">Book a pickup</a>
+ </div>
+</header>
+
+<main>
+<section class="hero" style="padding-top:56px">
+ <div class="wrap">
+  <div>
+   <span class="where">Junk shop · San Isidro and nearby barangays</span>
+   <h1>Your scrap, weighed in front of you and paid on the spot</h1>
+   <p class="lead">We buy bottles, cans, cartons, old newspapers and metal by the kilo. Bring them to the shop, or let our kariton come to you. You watch the needle, we pay in cash or e-wallet before we leave.</p>
+   <div class="offer">
+    <b class="num">₱0<small>pickup fee</small></b>
+    <p><strong>December 1 to 31:</strong> free pickup at your gate for 30 kg and up. Below 30 kg, pickup is ₱50 or bring it in any time.</p>
+   </div>
+   <div class="acts"><a class="btn btn-p" href="#book">Book a free pickup <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn btn-s" href="#rates">See this week's rates</a></div>
+  </div>
+  <div class="art">
+   <svg viewBox="0 0 500 600" preserveAspectRatio="xMidYMid slice" role="img" aria-label="A round hanging spring scale on a wooden beam in a junk shop. Its dial reads about 12.4 kilograms. On its hook hangs a bundle of flattened brown cartons tied with plastic string. Behind it are white woven sacks full of crushed cans and a crate of green glass bottles.">
+    <defs>
+     <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CFC8B7"/><stop offset="1" stop-color="#BDB5A2"/></linearGradient>
+     <linearGradient id="beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8A6440"/><stop offset="1" stop-color="#5E4228"/></linearGradient>
+     <linearGradient id="case" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4A4F4A"/><stop offset=".5" stop-color="#2E322E"/><stop offset="1" stop-color="#1E211E"/></linearGradient>
+     <radialGradient id="face" cx=".45" cy=".4" r=".7"><stop offset="0" stop-color="#FBFAF4"/><stop offset="1" stop-color="#E4E1D6"/></radialGradient>
+     <linearGradient id="hook" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6B6E69"/><stop offset=".5" stop-color="#C9CCC5"/><stop offset="1" stop-color="#5A5D58"/></linearGradient>
+     <linearGradient id="card" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#A9804E"/><stop offset=".5" stop-color="#C79C66"/><stop offset="1" stop-color="#9E7646"/></linearGradient>
+     <linearGradient id="sack" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#DCD9CF"/><stop offset=".5" stop-color="#F3F1EA"/><stop offset="1" stop-color="#CFCBC0"/></linearGradient>
+     <linearGradient id="glass" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1F5A3B"/><stop offset=".35" stop-color="#4F9A70"/><stop offset="1" stop-color="#1B4E33"/></linearGradient>
+     <pattern id="weave" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M0 4h8M4 0v8" stroke="#BDB8AB" stroke-width="1" opacity=".6"/></pattern>
+     <radialGradient id="sh" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#22231F" stop-opacity=".35"/><stop offset="1" stop-color="#22231F" stop-opacity="0"/></radialGradient>
+    </defs>
+    <rect width="500" height="600" fill="url(#wall)"/>
+    <!-- corrugated wall lines -->
+    <g stroke="#B1A994" stroke-width="2" opacity=".55"><path d="M0 120h500M0 136h500M0 152h500M0 168h500M0 184h500M0 200h500M0 216h500M0 232h500M0 248h500M0 264h500M0 280h500M0 296h500M0 312h500M0 328h500M0 344h500M0 360h500M0 376h500M0 392h500"/></g>
+    <!-- floor -->
+    <rect y="470" width="500" height="130" fill="#8F8878"/>
+    <rect y="470" width="500" height="6" fill="#77705F"/>
+    <!-- sacks back right -->
+    <g transform="translate(300 330)">
+     <ellipse cx="90" cy="146" rx="110" ry="12" fill="url(#sh)"/>
+     <path d="M10 40c-6 30-4 70 4 104h150c8-34 10-74 4-104-20-16-40-22-80-22s-60 6-78 22z" fill="url(#sack)"/>
+     <path d="M10 40c-6 30-4 70 4 104h150c8-34 10-74 4-104-20-16-40-22-80-22s-60 6-78 22z" fill="url(#weave)"/>
+     <path d="M30 30c20-10 40-14 60-14s40 4 60 14" fill="none" stroke="#A9A496" stroke-width="2"/>
+     <g fill="#A8ADB0"><ellipse cx="60" cy="24" rx="16" ry="6" transform="rotate(-12 60 24)"/><ellipse cx="96" cy="18" rx="16" ry="6" transform="rotate(8 96 18)"/><ellipse cx="124" cy="26" rx="14" ry="5" transform="rotate(-4 124 26)"/></g>
+     <g fill="#C24A3A" opacity=".85"><rect x="52" y="20" width="10" height="5" transform="rotate(-12 60 24)"/></g>
+     <path d="M40 80h100M36 110h108" stroke="#2E7650" stroke-width="5" opacity=".5"/>
+    </g>
+    <!-- bottle crate bottom left -->
+    <g transform="translate(20 380)">
+     <ellipse cx="90" cy="96" rx="104" ry="10" fill="url(#sh)"/>
+     <g>
+      <path d="M22 4h14v20c6 6 8 12 8 20v40H14V44c0-8 2-14 8-20z" fill="url(#glass)"/>
+      <path d="M58 0h14v20c6 6 8 12 8 20v44H50V40c0-8 2-14 8-20z" fill="url(#glass)"/>
+      <path d="M94 6h14v20c6 6 8 12 8 20v38H86V46c0-8 2-14 8-20z" fill="url(#glass)"/>
+      <path d="M130 2h14v20c6 6 8 12 8 20v42h-30V42c0-8 2-14 8-20z" fill="url(#glass)"/>
+      <g fill="#fff" opacity=".22"><rect x="20" y="40" width="4" height="40" rx="2"/><rect x="56" y="36" width="4" height="44" rx="2"/><rect x="92" y="42" width="4" height="38" rx="2"/><rect x="128" y="38" width="4" height="42" rx="2"/></g>
+     </g>
+     <path d="M0 50h176v44H0z" fill="#6A7F5A"/>
+     <path d="M0 50h176v8H0z" fill="#7F946C"/>
+     <g fill="#55684A"><rect x="14" y="66" width="30" height="16" rx="4"/><rect x="58" y="66" width="30" height="16" rx="4"/><rect x="102" y="66" width="30" height="16" rx="4"/><rect x="146" y="66" width="20" height="16" rx="4"/></g>
+    </g>
+    <!-- beam -->
+    <rect x="0" y="34" width="500" height="44" fill="url(#beam)"/>
+    <g stroke="#4B331E" stroke-width="1.2" opacity=".5" fill="none"><path d="M20 46c60-4 120 2 180-2s140 4 280-2M10 64c80 2 160-4 240 0s150-2 240 2"/></g>
+    <!-- rope/chain to scale -->
+    <path d="M232 78h36v10h-36z" fill="#3A3A36"/>
+    <g fill="none" stroke="url(#hook)" stroke-width="5"><ellipse cx="250" cy="98" rx="7" ry="11"/><ellipse cx="250" cy="118" rx="7" ry="11"/></g>
+    <!-- scale -->
+    <g>
+     <circle cx="250" cy="226" r="98" fill="url(#case)"/>
+     <circle cx="250" cy="226" r="98" fill="none" stroke="#5B605A" stroke-width="2"/>
+     <path d="M236 128h28l-4 -6h-20z" fill="#3A3E3A"/>
+     <circle cx="250" cy="226" r="80" fill="url(#face)"/>
+     <g stroke="#22231F" stroke-linecap="round"><path d="M211.0 293.5L215.0 286.6" stroke-width="2"/><path d="M202.5 287.9L205.0 284.7" stroke-width="1.2"/><path d="M194.8 281.2L197.7 278.3" stroke-width="1.2"/><path d="M188.1 273.5L191.3 271.0" stroke-width="1.2"/><path d="M182.5 265.0L185.9 263.0" stroke-width="1.2"/><path d="M177.9 255.8L185.3 252.8" stroke-width="2"/><path d="M174.7 246.2L178.5 245.2" stroke-width="1.2"/><path d="M172.7 236.2L176.6 235.7" stroke-width="1.2"/><path d="M172.0 226.0L176.0 226.0" stroke-width="1.2"/><path d="M172.7 215.8L176.6 216.3" stroke-width="1.2"/><path d="M174.7 205.8L182.4 207.9" stroke-width="2"/><path d="M177.9 196.2L181.6 197.7" stroke-width="1.2"/><path d="M182.5 187.0L185.9 189.0" stroke-width="1.2"/><path d="M188.1 178.5L191.3 181.0" stroke-width="1.2"/><path d="M194.8 170.8L197.7 173.7" stroke-width="1.2"/><path d="M202.5 164.1L207.4 170.5" stroke-width="2"/><path d="M211.0 158.5L213.0 161.9" stroke-width="1.2"/><path d="M220.2 153.9L221.7 157.6" stroke-width="1.2"/><path d="M229.8 150.7L230.8 154.5" stroke-width="1.2"/><path d="M239.8 148.7L240.3 152.6" stroke-width="1.2"/><path d="M250.0 148.0L250.0 156.0" stroke-width="2"/><path d="M260.2 148.7L259.7 152.6" stroke-width="1.2"/><path d="M270.2 150.7L269.2 154.5" stroke-width="1.2"/><path d="M279.8 153.9L278.3 157.6" stroke-width="1.2"/><path d="M289.0 158.5L287.0 161.9" stroke-width="1.2"/><path d="M297.5 164.1L292.6 170.5" stroke-width="2"/><path d="M305.2 170.8L302.3 173.7" stroke-width="1.2"/><path d="M311.9 178.5L308.7 181.0" stroke-width="1.2"/><path d="M317.5 187.0L314.1 189.0" stroke-width="1.2"/><path d="M322.1 196.2L318.4 197.7" stroke-width="1.2"/><path d="M325.3 205.8L317.6 207.9" stroke-width="2"/><path d="M327.3 215.8L323.4 216.3" stroke-width="1.2"/><path d="M328.0 226.0L324.0 226.0" stroke-width="1.2"/><path d="M327.3 236.2L323.4 235.7" stroke-width="1.2"/><path d="M325.3 246.2L321.5 245.2" stroke-width="1.2"/><path d="M322.1 255.8L314.7 252.8" stroke-width="2"/><path d="M317.5 265.0L314.1 263.0" stroke-width="1.2"/><path d="M311.9 273.5L308.7 271.0" stroke-width="1.2"/><path d="M305.2 281.2L302.3 278.3" stroke-width="1.2"/><path d="M297.5 287.9L295.0 284.7" stroke-width="1.2"/><path d="M289.0 293.5L285.0 286.6" stroke-width="2"/></g>
+     <g font-family="Archivo" font-weight="600" font-size="13" fill="#22231F" text-anchor="middle"><text x="221.0" y="281.2">0</text><text x="196.4" y="253.2">5</text><text x="194.0" y="216.0">10</text><text x="214.7" y="185.0">15</text><text x="250.0" y="173.0">20</text><text x="285.3" y="185.0">25</text><text x="306.0" y="216.0">30</text><text x="303.6" y="253.2">35</text><text x="279.0" y="281.2">40</text></g>
+     <text x="250" y="268" text-anchor="middle" font-family="Archivo" font-weight="600" font-size="13" fill="#6E6F66">kg</text>
+     <!-- needle at ~12.4kg -->
+     <g transform="rotate(-57 250 226)">
+      <path d="M250 226L250 160" stroke="#B53B2A" stroke-width="3" stroke-linecap="round"/>
+      <path d="M250 226L250 240" stroke="#B53B2A" stroke-width="3" stroke-linecap="round"/>
+     </g>
+     <circle cx="250" cy="226" r="8" fill="#22231F"/>
+     <circle cx="250" cy="226" r="3" fill="#C9CCC5"/>
+     <path d="M196 180c16-22 40-34 66-36" stroke="#fff" stroke-width="6" opacity=".35" fill="none" stroke-linecap="round"/>
+     <!-- bottom hook -->
+     <rect x="244" y="320" width="12" height="18" fill="#3A3E3A"/>
+     <path d="M250 336v18c0 14-18 14-18 2" fill="none" stroke="url(#hook)" stroke-width="7" stroke-linecap="round"/>
+    </g>
+    <!-- string -->
+    <g fill="none" stroke="#3E6FB0" stroke-width="3" stroke-linecap="round">
+     <path d="M232 356L176 396M234 356L322 396"/>
+    </g>
+    <!-- carton bundle -->
+    <g>
+     <ellipse cx="250" cy="550" rx="120" ry="12" fill="url(#sh)"/>
+     <rect x="150" y="392" width="200" height="22" rx="2" fill="url(#card)"/>
+     <rect x="146" y="414" width="208" height="20" rx="2" fill="#B88D58"/>
+     <rect x="152" y="434" width="198" height="24" rx="2" fill="url(#card)"/>
+     <rect x="148" y="458" width="204" height="18" rx="2" fill="#A27A49"/>
+     <rect x="154" y="476" width="194" height="22" rx="2" fill="url(#card)"/>
+     <rect x="150" y="498" width="200" height="20" rx="2" fill="#B88D58"/>
+     <g stroke="#7E5C34" stroke-width="1.2" opacity=".6"><path d="M160 403h60M240 425h80M170 446h40M260 467h70M180 487h90M200 508h60"/></g>
+     <g fill="#8C673C" opacity=".5"><path d="M300 396l20 0 0 8-20 0z"/><path d="M190 480l30 0 0 6-30 0z"/></g>
+     <!-- printed marks -->
+     <g fill="none" stroke="#5F4526" stroke-width="1.5" opacity=".55"><path d="M286 440l10-6 10 6v12h-20z"/><path d="M182 502h24"/></g>
+     <!-- vertical strings around bundle -->
+     <path d="M190 392v126M310 392v126" stroke="#3E6FB0" stroke-width="3"/>
+     <path d="M146 455h208" stroke="#3E6FB0" stroke-width="3"/>
+     <path d="M190 392c0-6 4-8 10-8M310 392c0-6-4-8-10-8" stroke="#3E6FB0" stroke-width="3" fill="none"/>
+    </g>
+    <!-- weight tag -->
+    <g transform="translate(360 150) rotate(6)">
+     <rect x="0" y="0" width="104" height="60" rx="6" fill="#F8F6F0"/>
+     <circle cx="12" cy="30" r="4" fill="#CFC8B7"/>
+     <text x="58" y="26" text-anchor="middle" font-family="Public Sans" font-size="13" fill="#6E6F66">Cartons</text>
+     <text x="58" y="48" text-anchor="middle" font-family="Archivo" font-weight="700" font-size="19" fill="#22231F">12.4 kg</text>
+    </g>
+    <path d="M360 180c-30-10-40-30-48-60" stroke="#8A8574" stroke-width="1.2" fill="none"/>
+   </svg>
+  </div>
+ </div>
+</section>
+
+<section id="rates" class="rates">
+ <div class="wrap">
+  <div class="sh rv"><span class="eb">Buying rates</span><h2>What we pay this week</h2><p>Prices follow the big junk yards and change every Monday. The board at our gate always shows the same numbers as this page.</p></div>
+  <div class="rb">
+   <div class="rv">
+    <table class="rtab num">
+     <thead><tr><th>Item</th><th class="p">Per kilo</th></tr></thead>
+     <tbody>
+      <tr><td>Cartons and boxes<small>Flattened and dry</small></td><td class="p">₱4<span>/kg</span></td></tr>
+      <tr><td>Old newspapers<small>Tied in bundles</small></td><td class="p">₱7<span>/kg</span></td></tr>
+      <tr><td>White paper and notebooks<small>Remove plastic covers and spirals</small></td><td class="p">₱9<span>/kg</span></td></tr>
+      <tr><td>Plastic bottles (PET)<small>Empty, caps in a separate bag</small></td><td class="p">₱13<span>/kg</span></td></tr>
+      <tr><td>Hard plastic<small>Basins, chairs, pails</small></td><td class="p">₱8<span>/kg</span></td></tr>
+      <tr class="hl"><td>Aluminum cans<small>Crushed is fine</small></td><td class="p">₱58<span>/kg</span></td></tr>
+      <tr><td>Steel and iron scrap<small>Roofing, rebar, old frames</small></td><td class="p">₱12<span>/kg</span></td></tr>
+      <tr><td>Copper wire<small>Stripped, no insulation</small></td><td class="p">₱390<span>/kg</span></td></tr>
+      <tr><td>Glass bottles<small>Whole, per piece</small></td><td class="p">₱1<span>/pc</span></td></tr>
+     </tbody>
+    </table>
+    <p class="rnote">Rates as of Monday, December 7. We weigh on a calibrated hanging scale and round to the nearest 0.1 kg.</p>
+   </div>
+   <div class="nottake rv">
+    <h3>What we can't take</h3>
+    <ul>
+     <li><svg viewBox="0 0 16 16"><path d="M4 4l8 8M12 4l-8 8"/></svg>Wet or moldy paper and cartons</li>
+     <li><svg viewBox="0 0 16 16"><path d="M4 4l8 8M12 4l-8 8"/></svg>Containers with food or oil still inside</li>
+     <li><svg viewBox="0 0 16 16"><path d="M4 4l8 8M12 4l-8 8"/></svg>Broken glass and mirrors</li>
+     <li><svg viewBox="0 0 16 16"><path d="M4 4l8 8M12 4l-8 8"/></svg>Batteries, bulbs and paint cans</li>
+     <li><svg viewBox="0 0 16 16"><path d="M4 4l8 8M12 4l-8 8"/></svg>Anything with a barangay or company property mark</li>
+    </ul>
+    <p>Old phones and appliances: ask us and we'll tell you where they can go.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section>
+ <div class="wrap">
+  <div class="sh rv"><span class="eb">Free pickup</span><h2>How a pickup works</h2></div>
+  <div class="steps">
+   <div class="step rv"><h3>Book a day</h3><p>Fill in the form below or send a text. Tell us what you have and roughly how much. We reply the same day.</p></div>
+   <div class="step rv"><h3>We come with the scale</h3><p>Two of us arrive with the kariton and the hanging scale between 8 AM and 4 PM, Monday to Saturday.</p></div>
+   <div class="step rv"><h3>Watch it, get paid</h3><p>We weigh each kind separately at your gate, write it on a slip, and pay you before we load anything.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="sort">
+ <div class="wrap">
+  <div class="sh rv"><span class="eb">Before we come</span><h2>Sort it this way and the weighing takes ten minutes</h2></div>
+  <div class="sg">
+   <div class="sc rv">
+    <svg viewBox="0 0 56 56" aria-hidden="true"><rect x="8" y="14" width="40" height="8" rx="1" fill="#C79C66"/><rect x="6" y="22" width="44" height="8" rx="1" fill="#B88D58"/><rect x="9" y="30" width="38" height="8" rx="1" fill="#C79C66"/><rect x="7" y="38" width="42" height="8" rx="1" fill="#A27A49"/><path d="M20 14v32M36 14v32" stroke="#3E6FB0" stroke-width="2"/></svg>
+    <h3>Paper and cartons</h3><p>Flatten boxes and tie them flat. Keep newspapers apart from white paper, they have different prices.</p>
+   </div>
+   <div class="sc rv">
+    <svg viewBox="0 0 56 56" aria-hidden="true"><path d="M18 8h8v6c4 3 6 7 6 12v22H12V26c0-5 2-9 6-12z" fill="#D9E6EA" stroke="#7FA0AA" stroke-width="1.5"/><path d="M34 12h8v6c4 3 6 7 6 12v18H28V30c0-5 2-9 6-12z" fill="#E6EEF0" stroke="#7FA0AA" stroke-width="1.5"/><rect x="18" y="5" width="8" height="4" rx="1" fill="#2E7650"/><rect x="34" y="9" width="8" height="4" rx="1" fill="#C24A3A"/></svg>
+    <h3>Plastic bottles</h3><p>Empty and squash them. Put the caps in a separate small bag, we buy those too.</p>
+   </div>
+   <div class="sc rv">
+    <svg viewBox="0 0 56 56" aria-hidden="true"><path d="M14 18c0-4 4-6 10-6s10 2 10 6v24c0 4-4 6-10 6s-10-2-10-6z" fill="#B9BEC2"/><ellipse cx="24" cy="18" rx="10" ry="4" fill="#D8DCDF"/><path d="M14 28h20" stroke="#C24A3A" stroke-width="5"/><path d="M34 40c4-6 14-6 16 0-2 6-14 6-16 0z" fill="#A8ADB0"/><path d="M36 36c4-4 10-4 12 0" stroke="#8C9195" stroke-width="1.5" fill="none"/></svg>
+    <h3>Cans</h3><p>Aluminum cans in one sack, steel food tins in another. Crushing them is fine and saves space.</p>
+   </div>
+   <div class="sc rv">
+    <svg viewBox="0 0 56 56" aria-hidden="true"><path d="M10 40c8-20 16-28 36-28" stroke="#B5703C" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M10 46c10-18 20-26 36-24" stroke="#C98A4E" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M8 32c6-14 18-22 30-24" stroke="#9E5E2E" stroke-width="4" fill="none" stroke-linecap="round"/></svg>
+    <h3>Metal and wire</h3><p>Strip copper wire if you can. Stripped copper is paid at more than double the price of insulated wire.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section>
+ <div class="wrap">
+  <div class="sh rv"><span class="eb">Estimate</span><h2>How much is your pile worth?</h2><p>Type rough kilos for what you have. The total uses this week's rates.</p></div>
+  <div class="calc">
+   <div class="rv" id="calc">
+    <div class="cr"><label for="c1">Cartons<small>₱4 per kg</small></label><div class="in"><input id="c1" type="number" inputmode="decimal" min="0" value="20" data-r="4"><span>kg</span></div><output for="c1" class="num"></output></div>
+    <div class="cr"><label for="c2">Newspapers<small>₱7 per kg</small></label><div class="in"><input id="c2" type="number" inputmode="decimal" min="0" value="10" data-r="7"><span>kg</span></div><output for="c2" class="num"></output></div>
+    <div class="cr"><label for="c3">Plastic bottles<small>₱13 per kg</small></label><div class="in"><input id="c3" type="number" inputmode="decimal" min="0" value="6" data-r="13"><span>kg</span></div><output for="c3" class="num"></output></div>
+    <div class="cr"><label for="c4">Aluminum cans<small>₱58 per kg</small></label><div class="in"><input id="c4" type="number" inputmode="decimal" min="0" value="3" data-r="58"><span>kg</span></div><output for="c4" class="num"></output></div>
+    <div class="cr"><label for="c5">Steel scrap<small>₱12 per kg</small></label><div class="in"><input id="c5" type="number" inputmode="decimal" min="0" value="0" data-r="12"><span>kg</span></div><output for="c5" class="num"></output></div>
+   </div>
+   <div class="tot rv" aria-live="polite">
+    <small>Estimated payout</small>
+    <b class="num" id="tot">₱0</b>
+    <span class="kg num" id="kg">0 kg in total</span>
+    <div class="meter"><i id="mtr"></i></div>
+    <span class="mt" id="mt">30 kg gets a free pickup</span>
+    <p class="fine">Final amount depends on the actual weight at your gate.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="book" class="book">
+ <div class="wrap bk">
+  <div class="rv">
+   <span class="eb">Book a pickup</span>
+   <h2 style="font-size:40px;line-height:1.15;font-weight:700">Tell us where and when</h2>
+   <p style="font-size:17px;color:var(--ink2);margin-top:16px">We'll text you back the same day to confirm the time. You don't need to be exact with the kilos, a rough guess is enough.</p>
+   <dl class="num">
+    <dt>Shop</dt><dd>Purok 0, San Isidro (beside the basketball court)</dd>
+    <dt>Open</dt><dd>Monday to Saturday, 7 AM to 5 PM</dd>
+    <dt>Text</dt><dd>0900 000 0000</dd>
+    <dt>Chat page</dt><dd>Timbang Recyclables (example)</dd>
+   </dl>
+  </div>
+  <form id="f" class="rv" novalidate>
+   <div class="f"><label for="nm">Your name</label><input type="text" id="nm" autocomplete="name" placeholder="Name"></div>
+   <div class="f"><label for="ph">Mobile number</label><input type="tel" id="ph" placeholder="0900 000 0000"></div>
+   <div class="f"><label for="brgy">Barangay</label><select id="brgy"><option>San Isidro</option><option>Santa Lucia</option><option>Bagong Silang</option><option>Malinis</option><option>Other (we'll check)</option></select></div>
+   <div class="f"><label for="lm">Street or landmark</label><input type="text" id="lm" placeholder="e.g. green gate near the chapel"></div>
+   <div class="f w"><span class="l">What do you have?</span>
+    <div class="opts g3">
+     <label class="opt"><input type="checkbox" name="it" value="Cartons" checked><span>Cartons</span></label>
+     <label class="opt"><input type="checkbox" name="it" value="Newspapers"><span>Newspapers</span></label>
+     <label class="opt"><input type="checkbox" name="it" value="Bottles"><span>Plastic bottles</span></label>
+     <label class="opt"><input type="checkbox" name="it" value="Cans"><span>Cans</span></label>
+     <label class="opt"><input type="checkbox" name="it" value="Metal"><span>Metal and wire</span></label>
+     <label class="opt"><input type="checkbox" name="it" value="Glass"><span>Glass bottles</span></label>
+    </div>
+   </div>
+   <div class="f w"><span class="l">Roughly how much?</span>
+    <div class="opts">
+     <label class="opt"><input type="radio" name="amt" value="under 30 kg"><span>Under 30 kg</span></label>
+     <label class="opt"><input type="radio" name="amt" value="30 to 60 kg" checked><span>30 to 60 kg</span></label>
+     <label class="opt"><input type="radio" name="amt" value="60 to 150 kg"><span>60 to 150 kg</span></label>
+     <label class="opt"><input type="radio" name="amt" value="more than 150 kg"><span>More than 150 kg</span></label>
+    </div>
+   </div>
+   <div class="f w"><label for="day">Preferred day</label><select id="day"><option>Any weekday</option><option>Saturday</option><option>This week, as soon as possible</option><option>Next week</option></select></div>
+   <p class="err" id="err" role="alert"></p>
+   <button class="btn btn-p" type="submit">Book my pickup</button>
+   <p class="done" id="done" role="status"></p>
+  </form>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="wrap"><span>Timbang Recyclables · Purok 0, San Isidro</span><span class="num">Text 0900 000 0000 · Open Mon–Sat 7 AM–5 PM</span></div>
+</footer>
+
+<script>
+(function(){
+ var ins=document.querySelectorAll('#calc input');
+ function peso(n){return '₱'+Math.round(n).toLocaleString('en-PH');}
+ function calc(){var t=0,k=0;ins.forEach(function(i){var v=Math.max(0,parseFloat(i.value)||0),r=+i.dataset.r;k+=v;t+=v*r;i.closest('.cr').querySelector('output').textContent=peso(v*r);});
+  document.getElementById('tot').textContent=peso(t);
+  document.getElementById('kg').textContent=(Math.round(k*10)/10)+' kg in total';
+  document.getElementById('mtr').style.width='100%';document.getElementById('mtr').style.transform='scaleX('+Math.min(1,k/30)+')';
+  document.getElementById('mt').textContent=k>=30?'Free pickup for this load in December':'Add '+(Math.round((30-k)*10)/10)+' kg more for a free pickup';}
+ ins.forEach(function(i){i.addEventListener('input',calc)});calc();
+ document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();
+  var n=document.getElementById('nm').value.trim(),p=document.getElementById('ph').value.trim(),er=document.getElementById('err'),d=document.getElementById('done');
+  if(!n||!p){er.textContent='Please add your name and mobile number so we can confirm the time.';er.classList.add('on');d.classList.remove('on');return;}
+  er.classList.remove('on');
+  var items=[].map.call(document.querySelectorAll('input[name=it]:checked'),function(x){return x.value}).join(', ')||'mixed scrap';
+  var amt=(document.querySelector('input[name=amt]:checked')||{}).value||'';
+  d.textContent='Thanks, '+n+'. We got your pickup request for '+items.toLowerCase()+(amt?', '+amt:'')+' in '+document.getElementById('brgy').value+'. We’ll text '+p+' today to confirm the time.';d.classList.add('on');});
+ var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}})},{rootMargin:'0px 0px -8% 0px'}):null;
+ document.querySelectorAll('.rv').forEach(function(el){io?io.observe(el):el.classList.add('in')});
+})();
+</script>
+</body>
+</html>

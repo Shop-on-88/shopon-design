@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>너른들 몽골여행 · 게르에서 자는 소규모 여행</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+ --bg:#F4F0E6;--bg2:#EAE4D4;--card:#FBF8F1;--ink:#23261F;--ink2:#4F5446;--mute:#717563;
+ --line:rgba(35,38,31,.15);--grass:#6F7F3E;--dust:#C7B48A;--deep:#2C3326;
+ --acc:#2F67AE;--acc-d:#24528C;--acc-l:#DCE7F4;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;background:var(--bg)}
+body{font-family:'Noto Sans KR',sans-serif;color:var(--ink);background:var(--bg);font-size:16px;line-height:1.65;word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 40px}
+.num{font-variant-numeric:tabular-nums}
+.top{position:absolute;top:0;left:0;right:0;z-index:20}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:80px;gap:24px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo svg{width:36px;height:36px}
+.logo b{font-size:21px;font-weight:700;letter-spacing:-.02em}
+nav ul{display:flex;gap:32px;list-style:none}
+nav a{text-decoration:none;font-size:15px;font-weight:500;color:var(--ink2);padding:12px 0;transition:color .2s}
+nav a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 24px;border-radius:8px;font-size:16px;font-weight:600;text-decoration:none;border:0;cursor:pointer;font-family:inherit;transition:background-color .2s,border-color .2s}
+.btn-p{background:var(--acc);color:#fff}
+.btn-p:hover{background:var(--acc-d)}
+.btn-s{background:rgba(251,248,241,.7);color:var(--ink);border:1px solid rgba(35,38,31,.3)}
+.btn-s:hover{background:var(--card)}
+.btn-sm{height:40px;padding:0 16px;font-size:15px}
+.btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+/* hero */
+.hero{position:relative;height:760px;min-height:640px;overflow:hidden;background:#DCE3E2}
+.hero>svg{position:absolute;inset:0;width:100%;height:100%}
+.hero .copy{position:relative;z-index:2;padding-top:136px}
+.hero .copy .wrap>div{max-width:560px}
+.hero small{display:block;font-size:15px;font-weight:600;color:var(--ink2)}
+.hero h1{font-size:60px;line-height:1.2;font-weight:700;letter-spacing:-.035em;margin:16px 0 20px}
+.hero p{font-size:18px;color:var(--ink2);max-width:500px}
+.hero .acts{display:flex;gap:12px;margin-top:32px;flex-wrap:wrap}
+.facts{background:var(--deep);color:#E8E4D6}
+.facts .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.facts div{padding:24px 24px 24px 0}
+.facts div+div{padding-left:24px;border-left:1px solid rgba(232,228,214,.16)}
+.facts dt{font-size:13px;color:#B4B39F}
+.facts dd{font-size:17px;font-weight:600;margin-top:4px}
+/* section */
+section{padding:112px 0}
+.sh{display:flex;justify-content:space-between;align-items:flex-end;gap:48px;margin-bottom:48px}
+.sh h2{font-size:40px;font-weight:700;line-height:1.3;letter-spacing:-.03em}
+.sh p{font-size:17px;color:var(--ink2);max-width:480px}
+.eb{display:block;font-size:14px;font-weight:600;color:var(--grass);margin-bottom:12px}
+/* trips */
+.trips{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:24px}
+.trip{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.trip.main{grid-row:span 2}
+.trip .pic{aspect-ratio:16/9;background:#E5DBC3;overflow:hidden;min-height:0}
+.trip .pic svg{display:block;width:100%;height:100%}
+.trip .bd{padding:28px;display:flex;flex-direction:column;flex:1}
+.trip h3{font-size:24px;font-weight:700;letter-spacing:-.02em}
+.trip .meta{font-size:14px;color:var(--mute);margin-top:4px}
+.trip p{font-size:15px;color:var(--ink2);margin-top:12px}
+.trip .ft{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-top:auto;padding-top:24px}
+.trip .pr{font-size:14px;color:var(--mute)}
+.trip .pr b{display:block;font-size:24px;color:var(--ink);font-weight:700;letter-spacing:-.02em}
+.trip.sm{flex-direction:row}
+.trip.sm .pic{aspect-ratio:auto;width:42%;flex:none}
+.trip.sm .bd{padding:24px}
+.trip.sm h3{font-size:20px}
+.trip.sm .pr b{font-size:20px}
+.tag{display:inline-block;font-size:13px;font-weight:600;color:var(--grass);margin-bottom:8px}
+.lnk{font-size:15px;font-weight:600;color:var(--acc);text-decoration:none;white-space:nowrap;padding:12px 0}
+.lnk:hover{text-decoration:underline}
+/* route */
+.route{background:var(--bg2)}
+.rt{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px;align-items:start}
+.rmap{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;position:sticky;top:24px}
+.rmap svg{display:block;width:100%;height:auto}
+.rmap p{font-size:14px;color:var(--mute);margin-top:12px}
+.days{list-style:none;border-top:1px solid var(--line)}
+.days li{display:grid;grid-template-columns:72px minmax(0,1fr) 112px;gap:20px;padding:20px 0;border-bottom:1px solid var(--line);align-items:start}
+.days .d{font-size:14px;font-weight:700;color:var(--mute);padding-top:2px}
+.days b{font-size:17px;font-weight:700;display:block}
+.days span{font-size:15px;color:var(--ink2)}
+.days em{font-style:normal;font-size:14px;color:var(--mute);text-align:right;padding-top:2px}
+.days em i{font-style:normal;display:block;font-size:13px}
+.days li.hl b{color:var(--acc)}
+/* day */
+.dayline{position:relative;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:24px;padding-top:40px}
+.dayline:before{content:"";position:absolute;left:0;right:0;top:12px;height:2px;background:linear-gradient(90deg,#E3C27A 0%,#C7B48A 40%,#6F7F3E 70%,#2C3326 100%)}
+.dayline div{position:relative}
+.dayline div:before{content:"";position:absolute;top:-34px;left:0;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--ink)}
+.dayline time{font-size:14px;font-weight:700;color:var(--mute)}
+.dayline h4{font-size:18px;font-weight:700;margin-top:4px}
+.dayline p{font-size:15px;color:var(--ink2);margin-top:8px}
+/* incl */
+.incl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:32px}
+.box h3{font-size:20px;font-weight:700;margin-bottom:16px}
+.box ul{list-style:none}
+.box li{font-size:15px;color:var(--ink2);padding:12px 0 12px 28px;border-top:1px solid var(--line);position:relative}
+.box li:first-child{border-top:0}
+.box li svg{position:absolute;left:0;top:15px;width:16px;height:16px;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.yes svg{stroke:var(--grass)}
+.no svg{stroke:var(--mute)}
+/* dates */
+.dates{background:var(--deep);color:#ECE8DA}
+.dates .sh p{color:#C3C1AE}
+.dates .eb{color:#B9C27E}
+.dtab{display:flex;gap:8px;margin-bottom:24px;flex-wrap:wrap}
+.tb{height:44px;padding:0 20px;border-radius:8px;border:1px solid rgba(236,232,218,.28);background:transparent;color:#ECE8DA;font-family:inherit;font-size:15px;font-weight:600;cursor:pointer;transition:background-color .2s}
+.tb[aria-selected=true]{background:#ECE8DA;color:var(--deep);border-color:#ECE8DA}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:18px 16px;border-bottom:1px solid rgba(236,232,218,.14);font-size:16px}
+thead th{font-size:13px;font-weight:600;color:#A9A893}
+td.p,th.p{text-align:right}
+td.p{font-weight:600}
+.seat{display:inline-flex;align-items:center;gap:8px;font-size:14px}
+.seat i{display:flex;gap:3px}
+.seat i s{display:block;width:8px;height:14px;border-radius:2px;background:rgba(236,232,218,.22)}
+.seat i s.f{background:#ECE8DA}
+.pick{height:40px;padding:0 16px;border-radius:8px;border:1px solid rgba(236,232,218,.36);background:transparent;color:#ECE8DA;font-family:inherit;font-size:14px;font-weight:600;cursor:pointer;transition:background-color .2s}
+.pick:hover{background:rgba(236,232,218,.1)}
+.pick[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.pick:disabled{opacity:.4;cursor:not-allowed}
+.dnote{font-size:14px;color:#A9A893;margin-top:16px}
+/* pack */
+.pack{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px}
+.chk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 32px}
+.chk label{display:flex;gap:12px;align-items:flex-start;padding:16px 0;border-bottom:1px solid var(--line);cursor:pointer;font-size:16px}
+.chk input{appearance:none;flex:none;width:20px;height:20px;border:1.5px solid rgba(35,38,31,.4);border-radius:4px;margin-top:3px;background:var(--card);cursor:pointer;display:grid;place-items:center}
+.chk input:checked{background:var(--acc);border-color:var(--acc)}
+.chk input:checked:after{content:"";width:10px;height:6px;border-left:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(-45deg) translate(1px,-1px)}
+.chk small{display:block;font-size:14px;color:var(--mute)}
+.temp{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:28px;margin-top:24px}
+.temp h4{font-size:16px;font-weight:700;margin-bottom:16px}
+.tbar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.tbar div{border-radius:8px;padding:12px;background:var(--bg2)}
+.tbar b{display:block;font-size:20px}
+.tbar span{font-size:13px;color:var(--mute)}
+/* form */
+.ask{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px}
+.ask .side p{font-size:16px;color:var(--ink2);margin-top:16px}
+.ask .side dl{margin-top:32px;display:grid;grid-template-columns:80px 1fr;gap:12px 16px;font-size:15px}
+.ask .side dt{color:var(--mute)}
+form{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:40px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.f{display:flex;flex-direction:column}
+.f.w{grid-column:1/-1}
+label.l{font-size:14px;font-weight:600;color:var(--ink2);margin-bottom:8px}
+input[type=text],input[type=tel],select,textarea{width:100%;height:48px;border:1px solid rgba(35,38,31,.26);border-radius:8px;background:#fff;font-family:inherit;font-size:16px;padding:0 16px;color:var(--ink)}
+textarea{height:112px;padding:12px 16px;resize:vertical;line-height:1.6}
+input:focus,select:focus,textarea:focus,.btn:focus-visible,.pick:focus-visible,.tb:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+form .btn{grid-column:1/-1}
+.done{grid-column:1/-1;display:none;background:var(--acc-l);color:var(--acc-d);padding:16px 20px;border-radius:12px;font-size:15px}
+.done.on{display:block}
+/* faq */
+.faq{max-width:880px}
+details{border-bottom:1px solid var(--line)}
+details:first-of-type{border-top:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;padding:24px 40px 24px 0;font-size:18px;font-weight:600;position:relative}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"";position:absolute;right:8px;top:32px;width:10px;height:10px;border-right:2px solid var(--ink2);border-bottom:2px solid var(--ink2);transform:rotate(45deg);transition:transform .2s}
+details[open] summary:after{transform:rotate(-135deg);top:36px}
+details p{font-size:16px;color:var(--ink2);padding:0 40px 24px 0}
+footer{background:var(--deep);color:#B4B39F;padding:48px 0;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+footer b{color:#ECE8DA;font-size:16px;display:block;margin-bottom:8px}
+.rv{opacity:0;transform:translateY(12px);transition:opacity .5s ease,transform .5s ease}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}*{transition:none!important}}
+@media(max-width:1080px){
+ nav{display:none}
+ .hero h1{font-size:48px}
+ .trips,.rt,.pack,.ask{grid-template-columns:1fr}
+ .trip.main{grid-row:auto}
+ .rmap{position:static}
+ .dayline{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:48px}
+ .dayline:before{display:none}
+ .dayline div:before{top:-22px}
+}
+@media(max-width:720px){
+ .wrap{padding:0 16px}
+ .top .wrap{height:64px}
+ .hero{height:auto;min-height:0;background:var(--bg);display:flex;flex-direction:column}
+ .hero>svg{position:relative;display:block;height:320px;order:2}
+ .hero .copy{padding:88px 0 32px;background:linear-gradient(#DCE3E2,#F2EDDF)}
+ thead{display:none}
+ tbody tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:16px 0;border-bottom:1px solid rgba(236,232,218,.14)}
+ tbody td{border:0;padding:0}
+ tbody td:nth-child(1){grid-column:1;grid-row:1}
+ tbody td:nth-child(3){grid-column:1;grid-row:2}
+ tbody td:nth-child(4){grid-column:2;grid-row:1}
+ tbody td:nth-child(5){grid-column:2;grid-row:2}
+ tbody td br{display:none}
+ tbody td span[style]{margin-left:8px}
+ .hero h1{font-size:34px;margin:12px 0 16px}
+ .hero p{font-size:16px}
+ .hero .acts .btn{flex:1 1 140px}
+ .facts .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .facts div,.facts div+div{padding:16px 12px 16px 0;border-left:0}
+ .facts div:nth-child(even){padding-left:16px;border-left:1px solid rgba(232,228,214,.16)}
+ .facts div:nth-child(n+3){border-top:1px solid rgba(232,228,214,.16)}
+ .facts dd{font-size:15px}
+ section{padding:72px 0}
+ .sh{flex-direction:column;align-items:flex-start;gap:12px;margin-bottom:32px}
+ .sh h2{font-size:28px}
+ .sh p{font-size:16px}
+ .trip .bd{padding:20px}
+ .trip.sm{flex-direction:column}
+ .trip.sm .pic{width:100%;aspect-ratio:16/8}
+ .rmap svg text{font-size:19px}
+ .rmap svg text.n{font-size:19px}
+ .days li{grid-template-columns:56px minmax(0,1fr);gap:4px 12px}
+ .days em{grid-column:2;text-align:left}
+ .days em i{display:inline;margin-left:8px}
+ .dayline{grid-template-columns:1fr 1fr;gap:40px 16px}
+ .incl{grid-template-columns:1fr}
+ .box{padding:24px}
+ th,td{padding:14px 8px;font-size:15px}
+ .hide-m{display:none}
+ .chk{grid-template-columns:1fr}
+ form{grid-template-columns:1fr;padding:24px;gap:16px}
+ summary{font-size:16px}
+}
+</style>
+</head>
+<body>
+<header class="top">
+ <div class="wrap">
+  <a class="logo" href="#" aria-label="너른들 처음으로">
+   <svg viewBox="0 0 36 36" aria-hidden="true"><path d="M5 26c0-6 6-11 13-13 7 2 13 7 13 13z" fill="#23261F"/><path d="M5 26h26v4H5z" fill="#23261F"/><rect x="15" y="21" width="6" height="9" fill="#F4F0E6"/><path d="M18 13V7" stroke="#2F67AE" stroke-width="2" stroke-linecap="round"/></svg>
+   <b>너른들</b>
+  </a>
+  <nav aria-label="주 메뉴"><ul><li><a href="#trips">여행 일정</a></li><li><a href="#route">고비 8일</a></li><li><a href="#dates">출발일·요금</a></li><li><a href="#faq">자주 묻는 질문</a></li></ul></nav>
+  <a class="btn btn-p btn-sm" href="#ask">상담 신청</a>
+ </div>
+</header>
+
+<main>
+<section class="hero" style="padding:0">
+ <svg viewBox="0 0 1440 760" preserveAspectRatio="xMidYMax slice" role="img" aria-label="끝없는 초원 풍경. 낮게 깔린 지평선 위로 큰 하늘과 뭉게구름, 멀리 푸른 산줄기가 겹겹이 있고, 언덕 위 돌탑에 하늘색 천이 매여 있다. 오른쪽 아래 흰 게르 세 채에서 연기가 오르고, 바퀴 자국 난 흙길이 앞쪽에서 지평선까지 굽이져 이어지며, 왼쪽 멀리 말 떼가 풀을 뜯는다">
+  <defs>
+   <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B9CCD8"/><stop offset=".45" stop-color="#DCE3E2"/><stop offset=".72" stop-color="#F2EDDF"/></linearGradient>
+   <linearGradient id="m1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A7B4BC"/><stop offset="1" stop-color="#C5CCC6"/></linearGradient>
+   <linearGradient id="m2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8E9B8E"/><stop offset="1" stop-color="#A9AF96"/></linearGradient>
+   <linearGradient id="h1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A9A86A"/><stop offset="1" stop-color="#92975A"/></linearGradient>
+   <linearGradient id="h2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8C9750"/><stop offset="1" stop-color="#76843F"/></linearGradient>
+   <linearGradient id="h3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7A8A42"/><stop offset="1" stop-color="#5D6C30"/></linearGradient>
+   <linearGradient id="track" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C9B68C"/><stop offset="1" stop-color="#B49C6C"/></linearGradient>
+   <radialGradient id="sun" cx=".78" cy=".46" r=".5"><stop offset="0" stop-color="#FFF4DA" stop-opacity=".8"/><stop offset="1" stop-color="#FFF4DA" stop-opacity="0"/></radialGradient>
+   <linearGradient id="cloud" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".7" stop-color="#F3F1EA"/><stop offset="1" stop-color="#D9DCD8"/></linearGradient>
+   <linearGradient id="felt" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#E3DCCB"/><stop offset=".45" stop-color="#FBF8F0"/><stop offset="1" stop-color="#D6CDB8"/></linearGradient>
+   <linearGradient id="roof" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#D9D0BC"/><stop offset=".5" stop-color="#F6F2E8"/><stop offset="1" stop-color="#CCC2AC"/></linearGradient>
+   <filter id="blur" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="3"/></filter>
+  </defs>
+  <rect width="1440" height="760" fill="url(#sky)"/>
+  <rect width="1440" height="760" fill="url(#sun)"/>
+  <!-- clouds -->
+  <g opacity=".95">
+   <path d="M820 150c10-30 50-40 72-22 14-30 66-34 84-4 30-10 60 8 62 36H812c-6-4-4-8 8-10z" fill="url(#cloud)"/>
+   <path d="M1100 230c8-22 40-30 58-16 12-24 52-26 66-2 24-6 46 6 48 28h-180c-4-4-2-8 8-10z" fill="url(#cloud)" opacity=".9"/>
+   <path d="M1240 110c10-26 44-34 64-18 12-26 58-28 74-4 26-6 50 6 52 30h-198c-4-4-2-8 8-8z" fill="url(#cloud)" opacity=".85"/>
+   <path d="M700 310c6-16 30-22 44-12 10-16 40-18 50-2 18-4 34 4 36 20H696c-4-2-2-6 4-6z" fill="url(#cloud)" opacity=".8"/>
+  </g>
+  <!-- far mountains -->
+  <path d="M0 470L80 446L150 452L240 420L320 438L410 410L500 432L590 404L680 428L760 412L860 430L960 400L1060 424L1150 408L1260 432L1350 414L1440 428V500H0z" fill="url(#m1)"/>
+  <path d="M0 492L120 470L220 480L330 458L450 476L560 460L700 480L820 462L960 478L1080 456L1200 474L1320 462L1440 470V520H0z" fill="url(#m2)" opacity=".85"/>
+  <!-- horizon haze -->
+  <rect x="-60" y="480" width="1560" height="40" fill="#EDE8DA" opacity=".35" filter="url(#blur)"/>
+  <!-- rolling hills -->
+  <path d="M0 520C160 500 300 506 460 516S760 500 920 510 1240 498 1440 512V560H0z" fill="url(#h1)"/>
+  <path d="M0 556C200 536 380 548 560 552S900 534 1100 546 1340 540 1440 548V610H0z" fill="url(#h2)"/>
+  <!-- ovoo on hill -->
+  <g transform="translate(790 494)">
+   <path d="M-26 22L-16 4L-8 -6L0 -18L8 -6L16 4L26 22z" fill="#8C8778"/>
+   <g fill="#6E6A5E"><ellipse cx="-12" cy="16" rx="8" ry="5"/><ellipse cx="8" cy="12" rx="7" ry="4"/><ellipse cx="-2" cy="2" rx="6" ry="4"/><ellipse cx="14" cy="18" rx="7" ry="4"/></g>
+   <path d="M0 -18V-46" stroke="#5A4A36" stroke-width="2.5"/>
+   <path d="M0 -44C10 -40 18 -34 30 -36C24 -30 14 -30 4 -34" fill="#2F67AE"/>
+   <path d="M0 -36C8 -30 14 -24 24 -24C18 -20 10 -22 2 -28" fill="#5B8CCB"/>
+  </g>
+  <!-- horses far left -->
+  <g fill="#3E3428" transform="translate(640 532)">
+   <g><path d="M0 0c4-3 14-3 18-1l4-5 3 1-2 6c1 2 0 4-1 5v7h-2v-6h-14v6h-2v-7c-3-1-4-4-4-6z"/></g>
+   <g transform="translate(40 4) scale(.9)"><path d="M0 0c4-3 14-3 18-1l4 2 2 4-3 0-2-2c0 2-1 3-2 3v7h-2v-6h-12v6h-2v-7c-3-1-3-4-1-6z"/></g>
+   <g transform="translate(70 -2) scale(.8)" fill="#6B4E32"><path d="M0 0c4-3 14-3 18-1l4-5 3 1-2 6c1 2 0 4-1 5v7h-2v-6h-14v6h-2v-7c-3-1-4-4-4-6z"/></g>
+   <g transform="translate(98 6) scale(.75)" fill="#D8CDB8"><path d="M0 0c4-3 14-3 18-1l4 2 2 4-3 0-2-2c0 2-1 3-2 3v7h-2v-6h-12v6h-2v-7c-3-1-3-4-1-6z"/></g>
+  </g>
+  <!-- foreground -->
+  <path d="M0 600C240 584 520 592 760 596S1200 584 1440 590V760H0z" fill="url(#h3)"/>
+  <!-- track -->
+  <path d="M640 760C700 700 820 660 900 630S1010 590 1060 566C1080 556 1100 552 1120 548L1132 548C1112 554 1094 560 1076 570C1030 594 960 630 890 668S760 728 740 760z" fill="url(#track)" opacity=".85"/>
+  <g fill="none" stroke="#9C8458" stroke-width="3" opacity=".5" stroke-linecap="round"><path d="M676 760C740 704 840 664 910 636S1030 584 1124 548"/><path d="M712 760C770 710 860 672 930 644S1044 588 1128 548"/></g>
+  <!-- grass texture -->
+  <g stroke="#56652B" stroke-width="2" stroke-linecap="round" opacity=".55">
+   <path d="M40 700l4-14M48 702l-2-12M60 698l6-10M120 724l3-12M128 726l-4-12M210 690l4-12M218 692l-2-10M330 740l3-14M338 742l-4-12M420 706l5-12M520 744l3-12M528 746l-3-12M1180 720l4-14M1188 722l-3-12M1260 690l4-12M1320 740l4-14M1328 742l-3-12M1400 700l4-12M980 744l3-12M988 746l-4-12"/>
+  </g>
+  <g fill="#C9A548" opacity=".8"><circle cx="90" cy="690" r="3"/><circle cx="250" cy="720" r="2.5"/><circle cx="460" cy="698" r="3"/><circle cx="1220" cy="704" r="3"/><circle cx="1370" cy="724" r="2.5"/><circle cx="560" cy="716" r="2.5"/></g>
+  <!-- gers -->
+  <g transform="translate(1050 520)">
+   <!-- small far ger -->
+   <g transform="translate(150 0) scale(.62)">
+    <ellipse cx="60" cy="70" rx="72" ry="8" fill="#3E4A26" opacity=".35"/>
+    <path d="M0 30h120v40H0z" fill="url(#felt)"/>
+    <path d="M-4 32C20 10 40 2 60 0c20 2 40 10 64 32z" fill="url(#roof)"/>
+    <path d="M0 44h120M0 58h120" stroke="#B8AE98" stroke-width="2"/>
+    <rect x="48" y="40" width="24" height="30" fill="#C2582E"/>
+   </g>
+   <!-- main ger -->
+   <g transform="translate(0 20)">
+    <ellipse cx="80" cy="96" rx="100" ry="10" fill="#3E4A26" opacity=".4"/>
+    <path d="M0 40h160v56H0z" fill="url(#felt)"/>
+    <path d="M-6 44C26 14 54 2 80 0c26 2 54 14 86 44z" fill="url(#roof)"/>
+    <path d="M-6 44C26 14 54 2 80 0" fill="none" stroke="#B9AE96" stroke-width="1.5"/>
+    <path d="M0 58h160M0 78h160" stroke="#9C8E72" stroke-width="2.5"/>
+    <path d="M30 22l-6 22M56 8l-4 36M80 0v44M104 8l4 36M130 22l6 22" stroke="#C4B9A2" stroke-width="1.2"/>
+    <rect x="64" y="54" width="32" height="42" fill="#C2582E"/>
+    <path d="M80 54v42M66 64h28M66 80h28" stroke="#8E3A1C" stroke-width="1.5"/>
+    <rect x="70" y="58" width="8" height="4" fill="#E9B27A"/>
+    <rect x="104" y="-14" width="6" height="22" fill="#4A4540"/>
+    <path d="M107 -16c-6-14 10-20 2-34s8-22 4-36" fill="none" stroke="#F2F0EA" stroke-width="7" stroke-linecap="round" opacity=".55" filter="url(#blur)"/>
+   </g>
+   <!-- second ger -->
+   <g transform="translate(-110 46) scale(.8)">
+    <ellipse cx="80" cy="96" rx="100" ry="10" fill="#3E4A26" opacity=".4"/>
+    <path d="M0 40h160v56H0z" fill="url(#felt)"/>
+    <path d="M-6 44C26 14 54 2 80 0c26 2 54 14 86 44z" fill="url(#roof)"/>
+    <path d="M0 58h160M0 78h160" stroke="#9C8E72" stroke-width="2.5"/>
+    <rect x="64" y="54" width="32" height="42" fill="#C2582E"/>
+    <path d="M80 54v42" stroke="#8E3A1C" stroke-width="1.5"/>
+   </g>
+   <!-- van -->
+   <g transform="translate(210 92)">
+    <ellipse cx="44" cy="40" rx="54" ry="5" fill="#3E4A26" opacity=".4"/>
+    <path d="M4 10c0-6 4-10 10-10h52c10 0 16 8 20 18l2 14H4z" fill="#59684A"/>
+    <path d="M60 4h8c6 0 10 6 12 12H60z" fill="#C9D5D8"/>
+    <rect x="14" y="6" width="16" height="10" rx="2" fill="#C9D5D8"/><rect x="36" y="6" width="16" height="10" rx="2" fill="#C9D5D8"/>
+    <rect x="2" y="30" width="88" height="4" fill="#3A4430"/>
+    <circle cx="22" cy="36" r="8" fill="#2A2A28"/><circle cx="70" cy="36" r="8" fill="#2A2A28"/>
+    <circle cx="22" cy="36" r="3" fill="#8E8A80"/><circle cx="70" cy="36" r="3" fill="#8E8A80"/>
+   </g>
+  </g>
+ </svg>
+ <div class="copy">
+  <div class="wrap"><div>
+   <small>2027년 6~8월 출발 · 6~10명 소규모</small>
+   <h1>지평선을 보며<br>게르에서 자는 여름</h1>
+   <p>테를지, 홉스골, 고비 사막. 승합차 한 대에 한 팀만 타고 다닙니다. 한국어 가이드와 현지 기사, 요리사가 첫날부터 마지막 날까지 같이 움직입니다.</p>
+   <div class="acts"><a class="btn btn-p" href="#trips">일정 보기</a><a class="btn btn-s" href="#dates">출발일·남은 자리</a></div>
+  </div></div>
+ </div>
+</section>
+<div class="facts">
+ <dl class="wrap num">
+  <div><dt>출발</dt><dd>2027년 6월 ~ 8월</dd></div>
+  <div><dt>한 팀 인원</dt><dd>6~10명</dd></div>
+  <div><dt>숙소</dt><dd>게르 캠프 · 유목민 게르</dd></div>
+  <div><dt>가이드</dt><dd>한국어 가이드 동행</dd></div>
+ </dl>
+</div>
+
+<section id="trips">
+ <div class="wrap">
+  <div class="sh rv"><div><span class="eb">여행 일정</span><h2>초원, 호수, 사막.<br>세 가지 길</h2></div><p>처음이라면 테를지 4일, 몽골을 제대로 보고 싶다면 고비 8일을 권합니다. 세 일정 모두 울란바토르 왕복 항공이 포함됩니다.</p></div>
+  <div class="trips">
+   <article class="trip main rv">
+    <div class="pic"><svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice" role="img" aria-label="고비 사막의 모래 언덕. 해 질 녘 빛을 받은 높은 사구 능선이 겹치고, 능선 위를 낙타 두 마리가 걸어간다">
+     <defs><linearGradient id="gs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E9C99A"/><stop offset="1" stop-color="#F4E3C4"/></linearGradient><linearGradient id="gd1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#D9A464"/><stop offset="1" stop-color="#B97F45"/></linearGradient><linearGradient id="gd2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#E7B676"/><stop offset=".5" stop-color="#C98C4E"/><stop offset="1" stop-color="#A86E3A"/></linearGradient></defs>
+     <rect width="640" height="360" fill="url(#gs)"/>
+     <circle cx="470" cy="120" r="34" fill="#FBEFD6"/>
+     <path d="M0 220L120 170L240 200L360 150L470 196L640 160V360H0z" fill="#D6AF7E" opacity=".7"/>
+     <path d="M0 260C80 230 160 200 260 186C320 230 400 250 640 240V360H0z" fill="url(#gd2)"/>
+     <path d="M260 186C320 230 400 250 640 240V360H380C350 300 310 240 260 186z" fill="#A46B37" opacity=".45"/>
+     <path d="M0 320C140 290 260 280 380 300S560 320 640 300V360H0z" fill="url(#gd1)"/>
+     <g fill="#5A3E24" transform="translate(196 170)"><path d="M0 14c2-8 8-12 14-10 2-4 8-4 10 0 4-2 8 0 10 4l6-8 4 2-6 10v6h-2l-1 10h-2l-1-10H12l-1 10H9l-1-10C4 18 1 18 0 14z"/><g transform="translate(-34 8) scale(.8)"><path d="M0 14c2-8 8-12 14-10 2-4 8-4 10 0 4-2 8 0 10 4l6-8 4 2-6 10v6h-2l-1 10h-2l-1-10H12l-1 10H9l-1-10C4 18 1 18 0 14z"/></g></g>
+     <g stroke="#F6E2BE" stroke-width="1.5" opacity=".5" fill="none"><path d="M40 300c40-8 80-10 120-6M200 310c50-6 90-4 140 2M420 314c40-4 80-6 120-2"/></g>
+    </svg></div>
+    <div class="bd">
+     <span class="tag">가장 길고 가장 멀리</span>
+     <h3>고비 사막 8일</h3>
+     <p class="meta num">7박 · 게르 캠프 5박, 유목민 게르 1박, 호텔 1박 · 총 이동 약 1,700km</p>
+     <p>모래 언덕 홍고린엘스에 오르고, 붉은 절벽 바양작에서 해 지는 걸 봅니다. 하루 평균 4~5시간 승합차로 달리고, 저녁은 요리사가 캠프에서 차립니다.</p>
+     <div class="ft"><div class="pr num">1인 · 항공 포함<b>2,690,000원부터</b></div><a class="lnk" href="#route">날짜별 일정 →</a></div>
+    </div>
+   </article>
+   <article class="trip sm rv">
+    <div class="pic"><svg viewBox="0 0 260 260" preserveAspectRatio="xMidYMax slice" role="img" aria-label="홉스골 호수. 짙푸른 호수 너머로 낙엽송 숲 언덕이 있고, 물가에 작은 나무 배가 떠 있다"><defs><linearGradient id="ls" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C7D6DE"/><stop offset="1" stop-color="#E6ECE8"/></linearGradient><linearGradient id="lw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3C6E8E"/><stop offset="1" stop-color="#1F4C69"/></linearGradient></defs><rect width="260" height="260" fill="url(#ls)"/><path d="M0 130L50 100L100 118L160 92L220 112L260 100V150H0z" fill="#4E6A4A"/><g fill="#36513A"><path d="M20 140l8-26 8 26zM44 138l7-22 7 22zM180 136l8-26 8 26zM206 140l7-22 7 22zM230 138l8-24 8 24z"/></g><rect y="146" width="260" height="114" fill="url(#lw)"/><g stroke="#BFD5E2" stroke-width="1.5" opacity=".45"><path d="M20 176h40M110 196h60M40 226h50M180 214h50"/></g><path d="M120 190h44l-6 8h-32z" fill="#7A5634"/><path d="M142 190v-24l14 20z" fill="#EDE6D6"/></svg></div>
+    <div class="bd">
+     <span class="tag">물가에서 쉬는 일정</span>
+     <h3>홉스골 호수 7일</h3>
+     <p class="meta num">6박 · 국내선 왕복 포함</p>
+     <p>호숫가 캠프에 3박 머물며 말을 타고 순록 유목민 마을을 찾아갑니다.</p>
+     <div class="ft"><div class="pr num">1인 · 항공 포함<b>2,390,000원부터</b></div></div>
+    </div>
+   </article>
+   <article class="trip sm rv">
+    <div class="pic"><svg viewBox="0 0 260 260" preserveAspectRatio="xMidYMax slice" role="img" aria-label="테를지 국립공원의 둥근 화강암 바위산과 그 아래 초원에 서 있는 말 한 마리"><defs><linearGradient id="ts" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D3DEE0"/><stop offset="1" stop-color="#EEEBDD"/></linearGradient><linearGradient id="tr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#B7AE9C"/><stop offset="1" stop-color="#7F7768"/></linearGradient></defs><rect width="260" height="260" fill="url(#ts)"/><path d="M40 170c0-50 30-90 70-90s60 30 64 60c20-10 46 0 52 30z" fill="url(#tr)"/><path d="M90 100c10-6 24-8 34-2" stroke="#E2DCCD" stroke-width="3" fill="none" opacity=".6"/><path d="M0 168c60-10 140-12 260-4v96H0z" fill="#8C9750"/><path d="M0 200c80-8 160-6 260 0v60H0z" fill="#73823E"/><g fill="#5A4130" transform="translate(150 186)"><path d="M0 0c4-3 14-3 18-1l4-5 3 1-2 6c1 2 0 4-1 5v7h-2v-6h-14v6h-2v-7c-3-1-4-4-4-6z"/></g></svg></div>
+    <div class="bd">
+     <span class="tag">처음이라면</span>
+     <h3>테를지 4일</h3>
+     <p class="meta num">3박 · 울란바토르에서 2시간</p>
+     <p>짧은 휴가로 다녀오는 초원. 승마와 유목민 가정 방문이 들어 있습니다.</p>
+     <div class="ft"><div class="pr num">1인 · 항공 포함<b>1,290,000원부터</b></div></div>
+    </div>
+   </article>
+  </div>
+ </div>
+</section>
+
+<section id="route" class="route">
+ <div class="wrap">
+  <div class="sh rv"><div><span class="eb">고비 사막 8일</span><h2>날짜별 일정과 이동 거리</h2></div><p>비포장길이 길어 이동 시간을 미리 적어 둡니다. 날씨와 길 상태에 따라 순서가 바뀔 수 있습니다.</p></div>
+  <div class="rt">
+   <div class="rmap rv">
+    <svg viewBox="0 0 440 400" role="img" aria-label="고비 8일 이동 경로 약도. 울란바토르에서 남쪽으로 내려가 차강소브라가, 욜링암, 홍고린엘스, 바양작을 거쳐 북쪽 엘승타사르해를 지나 울란바토르로 돌아오는 고리 모양 경로">
+     <rect width="440" height="400" rx="8" fill="#F3EDDD"/>
+     <g fill="#E4D6B4" opacity=".8"><path d="M40 250c40-20 100-30 160-20s120 10 200 0v140H40z"/></g>
+     <g stroke="#CBBE9E" stroke-width="1" fill="none" opacity=".8"><path d="M40 260c60-14 120-16 180-8s110 8 180-4M40 290c60-12 130-12 190-4s100 6 170-2M40 320c70-10 130-8 190 0s100 4 170-4"/></g>
+     <path d="M250 60C262 110 268 140 300 170S330 230 290 270 180 320 120 300 70 240 110 190 180 130 200 100 236 60 250 60z" fill="none" stroke="#2F67AE" stroke-width="3" stroke-dasharray="1 8" stroke-linecap="round"/>
+     <g font-family="Noto Sans KR" font-size="14" fill="#23261F">
+      <circle cx="250" cy="60" r="8" fill="#23261F"/><text x="266" y="65" font-weight="700">울란바토르</text>
+      <circle cx="300" cy="170" r="6" fill="#FBF8F1" stroke="#23261F" stroke-width="2"/><text x="314" y="175">차강소브라가</text>
+      <circle cx="290" cy="270" r="6" fill="#FBF8F1" stroke="#23261F" stroke-width="2"/><text x="304" y="275">욜링암</text>
+      <circle cx="160" cy="312" r="7" fill="#2F67AE"/><text x="132" y="342" font-weight="700" fill="#24528C">홍고린엘스</text>
+      <circle cx="96" cy="230" r="6" fill="#FBF8F1" stroke="#23261F" stroke-width="2"/><text x="110" y="236">바양작</text>
+      <circle cx="196" cy="108" r="6" fill="#FBF8F1" stroke="#23261F" stroke-width="2"/><text x="184" y="100" text-anchor="end">엘승타사르해</text>
+     </g>
+     <g transform="translate(392 40)" stroke="#23261F" fill="none" stroke-width="1.5"><path d="M0 18V-2M-6 6L0 -2L6 6"/></g>
+     <text class="n" x="384" y="80" font-family="Noto Sans KR" font-size="14" fill="#717563">북</text>
+    </svg>
+    <p>약도는 위치 관계만 나타내며 실제 거리와 비율이 다릅니다.</p>
+   </div>
+   <ol class="days rv">
+    <li><span class="d num">1일</span><div><b>인천 출발, 울란바토르 도착</b><span>저녁 도착 후 시내 호텔. 가이드가 다음 날 짐 싸는 법을 알려 드립니다.</span></div><em class="num">항공 3시간 30분<i>호텔</i></em></li>
+    <li><span class="d num">2일</span><div><b>차강소브라가 하얀 절벽</b><span>포장도로가 끝나는 지점부터 초원길. 점심은 길가 유목민 게르에서.</span></div><em class="num">약 420km<i>게르 캠프</i></em></li>
+    <li><span class="d num">3일</span><div><b>욜링암 얼음 골짜기</b><span>여름에도 그늘에 얼음이 남아 있는 협곡을 1시간 걷습니다.</span></div><em class="num">약 280km<i>게르 캠프</i></em></li>
+    <li class="hl"><span class="d num">4일</span><div><b>홍고린엘스 모래 언덕</b><span>높이 약 300m 사구에 오르고, 낙타를 1시간 탑니다. 캠프에서 이틀 묵습니다.</span></div><em class="num">약 180km<i>게르 캠프</i></em></li>
+    <li><span class="d num">5일</span><div><b>사막에서 쉬는 날</b><span>오전은 자유, 오후에 사구에서 해넘이. 밤에는 별을 봅니다.</span></div><em class="num">이동 없음<i>게르 캠프</i></em></li>
+    <li><span class="d num">6일</span><div><b>바양작 붉은 절벽</b><span>공룡 화석이 처음 발견된 곳. 해 질 녘 절벽이 가장 붉습니다.</span></div><em class="num">약 150km<i>유목민 게르</i></em></li>
+    <li><span class="d num">7일</span><div><b>엘승타사르해 작은 사막</b><span>울란바토르로 올라가는 길에 하루 쉬어 가는 모래 언덕과 초원.</span></div><em class="num">약 400km<i>게르 캠프</i></em></li>
+    <li><span class="d num">8일</span><div><b>울란바토르, 인천 도착</b><span>오전 시장 구경 후 공항. 밤에 인천 도착.</span></div><em class="num">약 280km<i>기내</i></em></li>
+   </ol>
+  </div>
+ </div>
+</section>
+
+<section>
+ <div class="wrap">
+  <div class="sh rv"><div><span class="eb">게르에서의 하루</span><h2>해 뜰 때 일어나<br>별 보고 잡니다</h2></div><p>캠프 게르는 2~3인 1실, 침대와 난로가 있습니다. 샤워장과 화장실은 캠프 공용 건물에 있어요.</p></div>
+  <div class="dayline rv">
+   <div><time class="num">05:40</time><h4>해 뜨는 초원</h4><p>문만 열면 지평선입니다. 일찍 깬 사람은 언덕까지 걸어갑니다.</p></div>
+   <div><time class="num">08:00</time><h4>아침과 짐 싣기</h4><p>요리사가 차린 아침을 먹고 승합차 지붕에 짐을 묶습니다.</p></div>
+   <div><time class="num">09:00</time><h4>달리는 시간</h4><p>두 시간마다 쉬어 갑니다. 화장실은 대부분 자연입니다.</p></div>
+   <div><time class="num">13:00</time><h4>유목민 게르 점심</h4><p>수테차와 만두 호쇼르를 내주는 집에서 쉬어 갑니다.</p></div>
+   <div><time class="num">17:00</time><h4>캠프 도착</h4><p>승마나 산책, 낮잠. 저녁은 양고기 허르헉이나 한식입니다.</p></div>
+   <div><time class="num">22:30</time><h4>별 보는 시간</h4><p>달이 없는 밤이면 맨눈으로 은하수가 보입니다.</p></div>
+  </div>
+ </div>
+</section>
+
+<section style="padding-top:0">
+ <div class="wrap">
+  <div class="incl">
+   <div class="box yes rv"><h3>요금에 들어 있는 것</h3><ul>
+    <li><svg viewBox="0 0 16 16"><path d="M3 8.5l3 3 7-7"/></svg>인천–울란바토르 왕복 항공 (일반석, 수하물 23kg)</li>
+    <li><svg viewBox="0 0 16 16"><path d="M3 8.5l3 3 7-7"/></svg>전 일정 숙박과 식사 (첫날 저녁부터 마지막 날 아침까지)</li>
+    <li><svg viewBox="0 0 16 16"><path d="M3 8.5l3 3 7-7"/></svg>4륜 승합차와 현지 기사, 유류비</li>
+    <li><svg viewBox="0 0 16 16"><path d="M3 8.5l3 3 7-7"/></svg>한국어 가이드, 캠프 요리사</li>
+    <li><svg viewBox="0 0 16 16"><path d="M3 8.5l3 3 7-7"/></svg>승마 1회, 낙타 1회, 국립공원 입장료</li>
+    <li><svg viewBox="0 0 16 16"><path d="M3 8.5l3 3 7-7"/></svg>생수 하루 2리터, 여행자 보험</li>
+   </ul></div>
+   <div class="box no rv"><h3>따로 드는 것</h3><ul>
+    <li><svg viewBox="0 0 16 16"><path d="M4 4l8 8M12 4l-8 8"/></svg>1인실 추가 요금 (게르 1인 사용 시 1박 45,000원)</li>
+    <li><svg viewBox="0 0 16 16"><path d="M4 4l8 8M12 4l-8 8"/></svg>가이드·기사 팁 (권장 하루 1인 10달러)</li>
+    <li><svg viewBox="0 0 16 16"><path d="M4 4l8 8M12 4l-8 8"/></svg>캠프 샤워 온수 추가, 개인 음료와 주류</li>
+    <li><svg viewBox="0 0 16 16"><path d="M4 4l8 8M12 4l-8 8"/></svg>7~8월 성수기 항공 유류할증료 변동분</li>
+   </ul></div>
+  </div>
+ </div>
+</section>
+
+<section id="dates" class="dates">
+ <div class="wrap">
+  <div class="sh rv"><div><span class="eb">출발일 · 요금</span><h2>날짜를 고르면<br>남은 자리가 보입니다</h2></div><p>한 팀은 최대 10명입니다. 6명이 모이면 출발이 확정되고, 확정된 날짜는 따로 표시합니다.</p></div>
+  <div class="dtab" role="tablist" aria-label="일정 고르기">
+   <button class="tb" role="tab" aria-selected="true" data-k="gobi">고비 8일</button>
+   <button class="tb" role="tab" aria-selected="false" data-k="khov">홉스골 7일</button>
+   <button class="tb" role="tab" aria-selected="false" data-k="ter">테를지 4일</button>
+  </div>
+  <div class="rv" style="overflow-x:auto">
+   <table>
+    <thead><tr><th>출발일</th><th class="hide-m">돌아오는 날</th><th>남은 자리</th><th class="p">1인 요금</th><th class="p"><span class="hide-m">상담</span></th></tr></thead>
+    <tbody id="tbody" class="num"></tbody>
+   </table>
+  </div>
+  <p class="dnote">요금은 2인 1실 기준이며 항공 유류할증료는 2026년 11월 기준입니다.</p>
+ </div>
+</section>
+
+<section>
+ <div class="wrap pack">
+  <div class="rv">
+   <span class="eb">준비물</span>
+   <h2 style="font-size:40px;font-weight:700;line-height:1.3;letter-spacing:-.03em">여름이어도<br>밤에는 춥습니다</h2>
+   <div class="temp">
+    <h4>고비 7월 평균 기온</h4>
+    <div class="tbar num"><div><b>34℃</b><span>한낮 사막</span></div><div><b>18℃</b><span>해 질 녘</span></div><div><b>9℃</b><span>새벽</span></div></div>
+   </div>
+  </div>
+  <div class="rv">
+   <p style="font-size:16px;color:var(--ink2);margin-bottom:16px">챙긴 것을 눌러 표시해 보세요. 상담 때 전체 목록을 따로 보내 드립니다.</p>
+   <div class="chk">
+    <label><input type="checkbox"><span>경량 패딩이나 플리스<small>새벽과 밤용</small></span></label>
+    <label><input type="checkbox"><span>챙 넓은 모자와 선글라스<small>사막 한낮 햇빛</small></span></label>
+    <label><input type="checkbox"><span>물티슈 넉넉히<small>샤워 못 하는 날이 있습니다</small></span></label>
+    <label><input type="checkbox"><span>보조배터리 2개<small>전기는 저녁에만 들어옵니다</small></span></label>
+    <label><input type="checkbox"><span>헤드랜턴<small>밤에 화장실 갈 때</small></span></label>
+    <label><input type="checkbox"><span>멀미약과 상비약<small>비포장길이 깁니다</small></span></label>
+    <label><input type="checkbox"><span>달러 소액권<small>시골은 카드가 안 됩니다</small></span></label>
+    <label><input type="checkbox"><span>여권 사본 1장<small>원본과 따로 보관</small></span></label>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="ask" style="padding-top:0">
+ <div class="wrap ask">
+  <div class="side rv">
+   <span class="eb">상담 신청</span>
+   <h2 style="font-size:40px;font-weight:700;line-height:1.3;letter-spacing:-.03em">몇 명이 언제 가실지<br>알려 주세요</h2>
+   <p>남은 자리와 일행 구성에 맞는 일정을 하루 안에 전화나 카카오톡으로 안내합니다. 친구끼리 6명 이상이면 단독 출발도 가능합니다.</p>
+   <dl class="num"><dt>전화</dt><dd>000-0000-0000</dd><dt>카카오톡</dt><dd>ID: example</dd><dt>상담 시간</dt><dd>평일 10:00~19:00</dd></dl>
+  </div>
+  <form id="f" class="rv" novalidate>
+   <div class="f"><label class="l" for="nm">이름</label><input type="text" id="nm" autocomplete="name" placeholder="이름"></div>
+   <div class="f"><label class="l" for="ph">연락처</label><input type="tel" id="ph" placeholder="000-0000-0000"></div>
+   <div class="f"><label class="l" for="trip">관심 일정</label><select id="trip"><option>고비 사막 8일</option><option>홉스골 호수 7일</option><option>테를지 4일</option><option>아직 모르겠어요</option></select></div>
+   <div class="f"><label class="l" for="ppl">인원</label><select id="ppl"><option>1명</option><option selected>2명</option><option>3~5명</option><option>6명 이상 (단독 출발)</option></select></div>
+   <div class="f w"><label class="l" for="dt">희망 출발일</label><input type="text" id="dt" placeholder="예: 7월 중순"></div>
+   <div class="f w"><label class="l" for="msg">궁금한 점</label><textarea id="msg" placeholder="부모님과 함께 가도 괜찮은지, 승마 경험이 없어도 되는지 등"></textarea></div>
+   <button class="btn btn-p" type="submit">상담 신청하기</button>
+   <p class="done" id="done" role="status"></p>
+  </form>
+ </div>
+</section>
+
+<section id="faq" style="padding-top:0">
+ <div class="wrap">
+  <div class="sh rv"><div><span class="eb">자주 묻는 질문</span><h2>떠나기 전에 많이 묻는 것</h2></div></div>
+  <div class="faq rv">
+   <details open><summary>게르에서 씻을 수 있나요?</summary><p>게르 캠프에는 공용 샤워장이 있고 온수가 나옵니다. 유목민 게르에서 묵는 하루는 샤워 시설이 없어 물티슈와 세숫물로 씻습니다.</p></details>
+   <details><summary>승마를 한 번도 안 해 봤어요.</summary><p>현지 마부가 말을 끌어 주며 천천히 걷는 코스입니다. 원하지 않으면 그 시간에 캠프에서 쉬셔도 됩니다.</p></details>
+   <details><summary>60대 부모님과 가도 괜찮을까요?</summary><p>테를지 4일이나 홉스골 7일을 권합니다. 고비 8일은 하루 이동이 길어 허리가 불편하신 분께는 부담이 될 수 있습니다.</p></details>
+   <details><summary>몽골은 비자가 필요한가요?</summary><p>비자와 입국 조건은 해마다 바뀔 수 있어, 예약하신 분께 출발 한 달 전 최신 기준으로 다시 안내해 드립니다.</p></details>
+   <details><summary>휴대폰은 터지나요?</summary><p>도시와 큰 마을 근처에서는 됩니다. 사막 한가운데서는 하루 정도 연락이 안 될 수 있어 가족에게 미리 알려 두시는 게 좋습니다.</p></details>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="wrap">
+  <div><b>너른들 몽골여행</b>관광사업자 등록번호 제0000-000000호 · 서울 ○○구 ○○로 00</div>
+  <div class="num">000-0000-0000 · 카카오톡 ID: example</div>
+ </div>
+</footer>
+
+<script>
+(function(){
+ var hs=document.querySelector('.hero>svg'),mq=matchMedia('(max-width:720px)');function hp(){hs.setAttribute('preserveAspectRatio',mq.matches?'xMaxYMax slice':'xMidYMax slice');}hp();mq.addEventListener&&mq.addEventListener('change',hp);
+ var data={
+  gobi:[['6월 14일 (월)','6월 21일 (월)',4,'2,690,000원',0],['6월 28일 (월)','7월 5일 (월)',7,'2,690,000원',0],['7월 12일 (월)','7월 19일 (월)',2,'2,990,000원',1],['7월 26일 (월)','8월 2일 (월)',0,'2,990,000원',1],['8월 9일 (월)','8월 16일 (월)',6,'2,890,000원',0],['8월 23일 (월)','8월 30일 (월)',9,'2,690,000원',0]],
+  khov:[['6월 20일 (일)','6월 26일 (토)',8,'2,390,000원',0],['7월 4일 (일)','7월 10일 (토)',3,'2,590,000원',1],['7월 18일 (일)','7월 24일 (토)',5,'2,590,000원',0],['8월 1일 (일)','8월 7일 (토)',10,'2,490,000원',0]],
+  ter:[['6월 3일 (목)','6월 6일 (일)',6,'1,290,000원',0],['6월 17일 (목)','6월 20일 (일)',1,'1,290,000원',1],['7월 15일 (목)','7월 18일 (일)',4,'1,490,000원',1],['8월 12일 (목)','8월 15일 (일)',7,'1,390,000원',0]]
+ };
+ var names={gobi:'고비 사막 8일',khov:'홉스골 호수 7일',ter:'테를지 4일'},cur='gobi',tb=document.getElementById('tbody');
+ function seats(n){var s='';for(var i=0;i<10;i++)s+='<s class="'+(i<10-n?'f':'')+'"></s>';return s;}
+ function draw(){
+  tb.innerHTML=data[cur].map(function(r,i){
+   var left=r[2]===0?'마감':r[2]+'자리';
+   return '<tr><td><b style="font-weight:600">'+r[0]+'</b>'+(r[4]?'<br><span style="font-size:13px;color:#B9C27E">출발 확정</span>':'')+'</td><td class="hide-m">'+r[1]+'</td><td><span class="seat"><i aria-hidden="true">'+seats(r[2])+'</i>'+left+'</span></td><td class="p">'+r[3]+'</td><td class="p"><button class="pick" type="button" data-i="'+i+'" aria-pressed="false"'+(r[2]===0?' disabled':'')+'>'+(r[2]===0?'마감':'이 날짜로')+'</button></td></tr>';
+  }).join('');
+ }
+ draw();
+ document.querySelector('.dtab').addEventListener('click',function(e){var b=e.target.closest('.tb');if(!b)return;[].forEach.call(this.children,function(c){c.setAttribute('aria-selected',c===b?'true':'false')});cur=b.dataset.k;draw();});
+ tb.addEventListener('click',function(e){var b=e.target.closest('.pick');if(!b||b.disabled)return;[].forEach.call(tb.querySelectorAll('.pick'),function(c){c.setAttribute('aria-pressed',c===b?'true':'false')});var r=data[cur][+b.dataset.i];document.getElementById('dt').value=r[0]+' 출발';var sel=document.getElementById('trip');sel.value=names[cur];document.getElementById('ask').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});});
+ document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();var d=document.getElementById('done'),n=document.getElementById('nm').value.trim();if(!n){d.textContent='이름을 적어 주세요.';d.classList.add('on');document.getElementById('nm').focus();return;}d.textContent=n+'님, '+document.getElementById('trip').value+' 상담 신청을 받았습니다. 하루 안에 연락드릴게요.';d.classList.add('on');});
+ var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}})},{rootMargin:'0px 0px -8% 0px'}):null;
+ document.querySelectorAll('.rv').forEach(function(el){io?io.observe(el):el.classList.add('in')});
+})();
+</script>
+</body>
+</html>
