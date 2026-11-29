@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>놋메 방짜유기 · 메로 두드려 만든 수저와 주발</title>
+<meta name="description" content="놋쇠를 달궈 메로 두드려 만드는 방짜 수저·주발·반상기 공방 쇼핑몰, 오래 쓴 유기 광내기">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;600;700&family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ash:#DDD7CC; --ash2:#E8E3DA; --paper:#F3F0EA; --ink:#2A241D; --ink2:#463D33; --muted:#625849;
+  --line:rgba(42,36,29,.18); --verd:#2F6F64; --verd-d:#245950; --brass:#B88A3A; --char:#24201B;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--ash);scroll-behavior:smooth}
+body{font-family:'IBM Plex Sans KR',sans-serif;font-size:16px;line-height:1.65;color:var(--ink);background:var(--ash);word-break:keep-all;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{font-family:'Noto Serif KR',serif;font-weight:600;line-height:1.3}
+h2{font-size:clamp(28px,3.2vw,40px)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 40px}
+.kick{font-size:15px;color:var(--muted);margin-bottom:12px;font-weight:500}
+.kick b{color:var(--verd);font-weight:600;margin-right:8px;font-variant-numeric:tabular-nums}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 24px;border-radius:6px;font:inherit;font-weight:600;font-size:16px;text-decoration:none;border:0;cursor:pointer;transition:background-color .2s}
+.btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.btn-v{background:var(--verd);color:#F3F0EA}
+.btn-v:hover{background:var(--verd-d)}
+.link{font-weight:600;text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px;display:inline-flex;align-items:center;min-height:44px}
+
+header{border-bottom:1px solid var(--line);background:var(--ash);position:sticky;top:0;z-index:20}
+.nav{display:flex;align-items:center;height:72px;gap:40px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;margin-right:auto}
+.logo svg{width:32px;height:32px}
+.logo b{font-family:'Noto Serif KR',serif;font-size:22px;font-weight:700}
+.logo span{font-size:13px;color:var(--muted);border-left:1px solid var(--line);padding-left:12px}
+.nav ul{display:flex;gap:32px;list-style:none}
+.nav ul a{text-decoration:none;font-size:15px;color:var(--ink2);padding:12px 0}
+.nav ul a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:6px}
+.cart{display:flex;align-items:center;gap:8px;font-size:15px;text-decoration:none;min-height:44px}
+.cart svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6}
+.cart i{font-style:normal;min-width:24px;height:24px;border-radius:12px;background:var(--ink);color:var(--paper);font-size:13px;display:inline-flex;align-items:center;justify-content:center;font-variant-numeric:tabular-nums}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);min-height:640px;border-bottom:1px solid var(--line)}
+.hero-art{background:var(--char);position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.hero-art svg{width:100%;height:100%;max-height:720px;display:block}
+.hero-art figcaption{position:absolute;left:40px;bottom:32px;color:#C9BFAE;font-size:14px;display:flex;gap:24px;flex-wrap:wrap}
+.hero-art figcaption span{display:flex;gap:8px;align-items:center}
+.hero-art figcaption span:before{content:"";width:16px;height:1px;background:#C9BFAE}
+.hero-txt{padding:72px 56px 56px;display:flex;flex-direction:column;justify-content:center}
+.hero h1{font-size:clamp(34px,3.6vw,50px);line-height:1.28}
+.hero .lead{margin-top:24px;font-size:17px;color:var(--ink2);line-height:1.8}
+.hero .acts{display:flex;align-items:center;gap:24px;margin-top:32px;flex-wrap:wrap}
+.spec{margin-top:48px;border-top:1px solid var(--line)}
+.spec div{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}
+.spec dt{color:var(--muted)}
+.spec dd{font-weight:500;font-variant-numeric:tabular-nums;text-align:right}
+
+/* products */
+.shop{padding:96px 0}
+.shop-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:40px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tabs button{height:44px;padding:0 16px;border-radius:6px;border:1px solid var(--line);background:transparent;font:inherit;font-size:15px;color:var(--ink2);cursor:pointer}
+.tabs button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.card{background:var(--paper);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;border:1px solid rgba(42,36,29,.08)}
+.card .pic{background:var(--ash2);aspect-ratio:4/3;display:flex;align-items:center;justify-content:center}
+.card .pic svg{width:80%;height:auto}
+.card .body{padding:20px;display:flex;flex-direction:column;gap:4px;flex:1}
+.card h3{font-size:19px}
+.card p{font-size:14px;color:var(--muted)}
+.card .row{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:16px}
+.price{font-family:'Noto Serif KR',serif;font-weight:600;font-size:19px;font-variant-numeric:tabular-nums}
+.add{width:44px;height:44px;border-radius:6px;border:1px solid var(--line);background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--ink);transition:background-color .2s,color .2s}
+.add:hover{background:var(--ink);color:var(--paper)}
+.add svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+.card.big{grid-column:span 2;grid-row:span 2}
+.card.big .pic{aspect-ratio:auto;flex:1;min-height:320px}
+.card.big .pic svg{width:86%}
+.card.big .body{flex:none}
+.card.big h3{font-size:26px}
+.card.big .price{font-size:26px}
+.card.big p{font-size:15px}
+.card[hidden]{display:none}
+
+/* hammer section */
+.forge{background:var(--char);color:#E9E2D5;padding:96px 0}
+.forge .kick{color:#B9AE9C}
+.forge .kick b{color:#7FB5A9}
+.forge-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:64px;align-items:center}
+.forge p.lead{color:#C9BFAE;margin-top:16px;font-size:17px}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.cmp{border:1px solid rgba(233,226,213,.2);border-radius:12px;padding:24px}
+.cmp h3{font-size:20px;margin-bottom:4px}
+.cmp small{font-size:14px;color:#B9AE9C}
+.cmp svg{width:100%;height:auto;margin:20px 0}
+.cmp ul{list-style:none;font-size:15px;color:#D7CEBF}
+.cmp li{padding:8px 0;border-top:1px solid rgba(233,226,213,.14)}
+.cmp.on{border-color:#7FB5A9}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:72px;border-top:1px solid rgba(233,226,213,.2)}
+.steps div{padding:24px 24px 0 0}
+.steps div+div{padding-left:24px;border-left:1px solid rgba(233,226,213,.2)}
+.steps b{font-family:'Noto Serif KR',serif;font-size:15px;color:#7FB5A9;font-variant-numeric:tabular-nums}
+.steps h3{font-size:19px;margin:8px 0}
+.steps p{font-size:15px;color:#C9BFAE}
+
+/* polish service */
+.polish{padding:96px 0}
+.polish-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;align-items:start}
+.polish p.lead{color:var(--ink2);margin-top:16px;font-size:17px}
+.before{display:flex;gap:16px;margin-top:32px;align-items:center}
+.before figure{flex:1;text-align:center}
+.before svg{width:100%;height:auto;max-width:200px}
+.before figcaption{font-size:14px;color:var(--muted);margin-top:8px}
+.before .arr{width:32px;height:32px;fill:none;stroke:var(--ink);stroke-width:1.6;flex:none}
+table{width:100%;border-collapse:collapse;font-size:16px}
+caption{text-align:left;font-family:'Noto Serif KR',serif;font-weight:600;font-size:20px;padding-bottom:16px}
+th,td{padding:16px 0;border-bottom:1px solid var(--line);text-align:left}
+th{font-weight:500}
+td{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+td small{display:block;font-weight:400;font-size:13px;color:var(--muted)}
+.ptable{background:var(--paper);border-radius:12px;padding:32px}
+.ptable .foot{font-size:14px;color:var(--muted);margin-top:16px}
+
+/* care */
+.care{border-top:1px solid var(--line);padding:80px 0}
+.care-grid{display:grid;grid-template-columns:minmax(0,4fr) repeat(3,minmax(0,3fr));gap:32px}
+.care-grid div h3{font-size:18px;margin:16px 0 8px}
+.care-grid div p{font-size:15px;color:var(--ink2)}
+.care-grid svg{width:40px;height:40px;fill:none;stroke:var(--ink);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+
+/* order form */
+.order{background:var(--ash2);padding:96px 0}
+.order-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:64px}
+.order .lead{color:var(--ink2);margin-top:16px}
+.order dl{margin-top:32px;display:grid;grid-template-columns:88px 1fr;gap:12px 16px;font-size:15px}
+.order dt{font-weight:600}
+.order dd{color:var(--ink2)}
+form{background:var(--paper);border-radius:12px;padding:32px;border:1px solid rgba(42,36,29,.1)}
+.fs{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.fs label{display:flex;flex-direction:column;gap:8px;font-size:14px;font-weight:600}
+.fs .full{grid-column:1/-1}
+.fs label,.fs > div{min-width:0}
+.fs input,.fs select,.fs textarea{width:100%;min-width:0}
+.fs input,.fs select,.fs textarea{border:1px solid rgba(42,36,29,.28);border-radius:6px;padding:0 12px;height:48px;font:inherit;font-size:16px;font-weight:400;background:#fff;color:var(--ink)}
+.fs textarea{height:96px;padding:12px;resize:vertical}
+.fs input:focus,.fs select:focus,.fs textarea:focus{outline:2px solid var(--verd);outline-offset:1px}
+.radio{display:flex;gap:8px;flex-wrap:wrap}
+.radio label{flex-direction:row;align-items:center;gap:8px;height:44px;padding:0 16px;border:1px solid rgba(42,36,29,.28);border-radius:6px;font-weight:400;font-size:15px;cursor:pointer;background:#fff}
+.radio input{accent-color:var(--verd);width:16px;height:16px}
+.radio label:has(input:checked){border-color:var(--verd);box-shadow:inset 0 0 0 1px var(--verd)}
+form .btn{width:100%;margin-top:24px}
+.msg{display:none;margin-top:16px;padding:16px;border-radius:6px;background:#E2ECE8;color:#1F4A43;font-size:15px}
+.msg.show{display:block}
+
+footer{background:var(--char);color:#B9AE9C;font-size:14px;padding:48px 0}
+.ft{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+footer b{font-family:'Noto Serif KR',serif;color:#E9E2D5;font-size:20px;display:block;margin-bottom:8px}
+
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,16px);background:var(--ink);color:var(--paper);padding:12px 20px;border-radius:6px;font-size:15px;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:30}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.rv{opacity:0;transform:translateY(12px);transition:opacity .6s,transform .6s}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.toast{transition:none}html{scroll-behavior:auto}}
+
+@media(max-width:1080px){
+  .nav ul{display:none}
+  .hero{grid-template-columns:1fr}
+  .hero-art{min-height:420px}
+  .hero-txt{padding:48px 40px}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .forge-grid,.polish-grid,.order-grid{grid-template-columns:1fr;gap:40px}
+  .steps{grid-template-columns:1fr 1fr}
+  .steps div:nth-child(3){padding-left:0;border-left:0}
+  .care-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:640px){
+  .wrap{padding:0 20px}
+  .nav{height:64px;gap:16px}
+  .logo span{display:none}
+  .cart span{display:none}
+  .hero-art{min-height:300px}
+  .hero-art figcaption{left:20px;bottom:16px;gap:12px;font-size:13px}
+  .hero-txt{padding:40px 20px}
+  .shop,.forge,.polish,.order{padding:64px 0}
+  .shop-head{flex-direction:column;align-items:start}
+  .grid{grid-template-columns:1fr 1fr;gap:12px}
+  .card .body{padding:16px}
+  .card h3{font-size:17px}
+  .card p{font-size:13px}
+  .price{font-size:17px}
+  .card.big{grid-column:span 2;grid-row:auto}
+  .card.big .pic{min-height:220px}
+  .card.big h3,.card.big .price{font-size:22px}
+  .compare{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr;margin-top:48px}
+  .steps div,.steps div+div{padding:20px 0 0;border-left:0}
+  .steps div+div{border-top:1px solid rgba(233,226,213,.2);margin-top:20px}
+  .ptable,form{padding:24px 20px}
+  .care{padding:64px 0}
+  .care-grid{grid-template-columns:1fr}
+  .fs{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="g2" x1="0" x2="1"><stop offset="0" stop-color="#7A5622"/><stop offset=".3" stop-color="#E2BE72"/><stop offset=".55" stop-color="#B88A3A"/><stop offset="1" stop-color="#6A4A1C"/></linearGradient></defs></svg>
+<header>
+ <div class="wrap nav">
+  <a class="logo" href="#top" aria-label="놋메 방짜유기 처음으로">
+   <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 14h24c0 8-5.4 13-12 13S4 22 4 14Z" fill="#2A241D"/><rect x="13" y="4" width="6" height="7" rx="1.5" fill="#2F6F64"/></svg>
+   <b>놋메</b><span>방짜유기 공방</span>
+  </a>
+  <ul>
+   <li><a href="#shop">유기</a></li>
+   <li><a href="#forge">방짜란</a></li>
+   <li><a href="#polish">광내기</a></li>
+   <li><a href="#order">주문·문의</a></li>
+  </ul>
+  <a class="cart" href="#order"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h3l2 11h11l2-8H7.2"/><circle cx="9.5" cy="20" r="1.3"/><circle cx="17.5" cy="20" r="1.3"/></svg><span>장바구니</span><i id="count">0</i></a>
+ </div>
+</header>
+
+<main id="top">
+<section class="hero">
+ <figure class="hero-art">
+  <svg viewBox="0 0 760 640" preserveAspectRatio="xMidYMid slice" role="img" aria-label="먹색 바탕 위 짙은 나무 소반에 놓인 방짜 주발 한 벌. 뚜껑이 비스듬히 들려 있어 안쪽이 보이고, 금빛 표면에 메로 두드린 자국이 촘촘히 남아 있다. 옆에는 방짜 숟가락과 젓가락 한 벌이 놓여 있다.">
+   <defs>
+    <linearGradient id="gold" x1="0" x2="1"><stop offset="0" stop-color="#6E4D1D"/><stop offset=".18" stop-color="#B88A3A"/><stop offset=".36" stop-color="#E9C77A"/><stop offset=".5" stop-color="#C99A48"/><stop offset=".72" stop-color="#9A7030"/><stop offset=".88" stop-color="#C79A4C"/><stop offset="1" stop-color="#5E4119"/></linearGradient>
+    <linearGradient id="goldIn" x1="0" x2="1"><stop offset="0" stop-color="#E4C27C"/><stop offset=".5" stop-color="#9C7232"/><stop offset="1" stop-color="#D2A85A"/></linearGradient>
+    <linearGradient id="goldV" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".18"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".32"/></linearGradient>
+    <linearGradient id="wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4A3424"/><stop offset="1" stop-color="#2E2017"/></linearGradient>
+    <radialGradient id="sh" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#000" stop-opacity=".55"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+    <pattern id="ham" width="22" height="14" patternUnits="userSpaceOnUse"><path d="M1 10q10-8 20 0" fill="none" stroke="#FFF2CF" stroke-opacity=".28" stroke-width="1.2"/><path d="M12 3q8-5 16 0M-10 3q8-5 16 0" fill="none" stroke="#3B2810" stroke-opacity=".22" stroke-width="1.2"/></pattern>
+    <clipPath id="bowlClip"><path d="M180 360 C186 470 270 540 380 544 C490 540 574 470 580 360Z"/></clipPath>
+    <clipPath id="lidClip"><path d="M-170 0 C-160 -70 -90 -112 0 -114 C90 -112 160 -70 170 0Z"/></clipPath>
+   </defs>
+   <rect width="760" height="640" fill="#24201B"/>
+   <!-- soban top -->
+   <path d="M0 470 L760 430 L760 640 L0 640Z" fill="url(#wood)"/>
+   <path d="M0 470 L760 430" stroke="#6A4D35" stroke-width="3"/>
+   <g stroke="#3A291C" stroke-width="1.5" fill="none" opacity=".8"><path d="M0 520 C200 506 420 498 760 470"/><path d="M0 566 C240 548 500 540 760 512"/><path d="M0 612 C260 596 520 586 760 560"/></g>
+   <!-- shadow -->
+   <ellipse cx="390" cy="548" rx="260" ry="34" fill="url(#sh)"/>
+   <!-- bowl body -->
+   <path d="M180 360 C186 470 270 540 380 544 C490 540 574 470 580 360Z" fill="url(#gold)"/>
+   <g clip-path="url(#bowlClip)"><rect x="170" y="350" width="420" height="200" fill="url(#ham)"/><rect x="170" y="350" width="420" height="200" fill="url(#goldV)"/></g>
+   <path d="M262 380 C270 450 300 500 340 524" stroke="#FFF1C8" stroke-opacity=".45" stroke-width="6" fill="none" stroke-linecap="round"/>
+   <ellipse cx="380" cy="546" rx="90" ry="10" fill="#4A3214"/>
+   <!-- bowl rim / inside -->
+   <ellipse cx="380" cy="360" rx="200" ry="44" fill="url(#goldIn)"/>
+   <ellipse cx="380" cy="364" rx="186" ry="36" fill="#7E5A24"/>
+   <ellipse cx="380" cy="368" rx="170" ry="28" fill="#5E4219"/>
+   <path d="M230 366 q150 -40 300 -6" stroke="#E9C77A" stroke-opacity=".5" stroke-width="3" fill="none"/>
+   <!-- lid, lifted and tilted -->
+   <g transform="translate(432 250) rotate(-14)">
+    <ellipse cx="0" cy="6" rx="172" ry="30" fill="#5A3F18"/>
+    <path d="M-170 0 C-160 -70 -90 -112 0 -114 C90 -112 160 -70 170 0Z" fill="url(#gold)"/>
+    <g clip-path="url(#lidClip)"><rect x="-180" y="-120" width="360" height="124" fill="url(#ham)"/><rect x="-180" y="-120" width="360" height="124" fill="url(#goldV)"/></g>
+    <ellipse cx="0" cy="0" rx="170" ry="22" fill="none" stroke="#E8C67C" stroke-width="3"/>
+    <rect x="-28" y="-150" width="56" height="40" rx="8" fill="url(#gold)"/>
+    <ellipse cx="0" cy="-150" rx="28" ry="8" fill="#E7C57C"/>
+    <path d="M-100 -60 C-70 -92 -30 -104 10 -106" stroke="#FFF1C8" stroke-opacity=".55" stroke-width="5" fill="none" stroke-linecap="round"/>
+   </g>
+   <!-- spoon and chopsticks -->
+   <g transform="translate(600 520) rotate(-8)">
+    <ellipse cx="0" cy="0" rx="40" ry="20" fill="url(#gold)"/>
+    <ellipse cx="0" cy="-2" rx="32" ry="14" fill="#8F6628"/>
+    <ellipse cx="-8" cy="-6" rx="12" ry="4" fill="#F1D79A" opacity=".6"/>
+    <path d="M38 -4 L170 -26 L172 -18 L40 6Z" fill="url(#gold)"/>
+   </g>
+   <g transform="translate(560 586) rotate(-8)">
+    <path d="M0 0 L230 -8 L230 -2 L0 6Z" fill="url(#gold)"/>
+    <path d="M0 16 L230 10 L230 16 L0 22Z" fill="url(#gold)"/>
+   </g>
+  </svg>
+  <figcaption><span>주발 지름 13cm</span><span>메 자국을 남긴 겉면</span></figcaption>
+ </figure>
+ <div class="hero-txt">
+  <p class="kick">놋쇠를 달궈 두드리는 방짜유기 공방</p>
+  <h1>한 벌의 주발에 메질 3천 번</h1>
+  <p class="lead">구리 78, 주석 22로 녹인 놋쇠 덩이를 불에 달궜다 식혔다 하며 메로 두드려 늘입니다. 틀에 붓는 주물 유기보다 얇고 단단해서, 떨어뜨려도 잘 깨지지 않고 대를 물려 씁니다.</p>
+  <div class="acts">
+   <a class="btn btn-v" href="#shop">유기 둘러보기 <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+   <a class="link" href="#polish">쓰던 유기 광내기</a>
+  </div>
+  <dl class="spec">
+   <div><dt>합금</dt><dd>구리 78 : 주석 22</dd></div>
+   <div><dt>주발 한 벌 만드는 데</dt><dd>꼬박 이틀</dd></div>
+   <div><dt>배송</dt><dd>주문 후 7~10일, 볏짚 포장</dd></div>
+  </dl>
+ </div>
+</section>
+
+<section class="shop" id="shop">
+ <div class="wrap">
+  <div class="shop-head">
+   <div><p class="kick"><b>01</b>유기</p><h2>밥상에 오르는 것부터</h2></div>
+   <div class="tabs" role="group" aria-label="종류">
+    <button type="button" aria-pressed="true" data-f="all">전체</button>
+    <button type="button" aria-pressed="false" data-f="bap">그릇</button>
+    <button type="button" aria-pressed="false" data-f="su">수저</button>
+   </div>
+  </div>
+  <div class="grid">
+   <article class="card big rv" data-k="bap">
+    <div class="pic"><svg viewBox="0 0 400 260" aria-hidden="true">
+     <ellipse cx="200" cy="232" rx="180" ry="16" fill="#000" opacity=".12"/>
+     <path d="M40 150 C44 200 80 226 120 228 C160 226 196 200 200 150Z" fill="url(#g2)"/><ellipse cx="120" cy="150" rx="80" ry="16" fill="#C79A4C"/><ellipse cx="120" cy="152" rx="70" ry="11" fill="#7E5A24"/>
+     <path d="M70 110 C74 70 100 52 120 52 C140 52 166 70 170 110Z" fill="url(#g2)" transform="translate(150 20)"/><ellipse cx="270" cy="130" rx="50" ry="9" fill="#E2BE72"/><rect x="258" y="62" width="24" height="14" rx="4" fill="url(#g2)"/>
+     <path d="M230 186 C232 214 252 228 290 228 C328 228 348 214 350 186Z" fill="url(#g2)"/><ellipse cx="290" cy="186" rx="60" ry="11" fill="#C79A4C"/><ellipse cx="290" cy="188" rx="52" ry="7" fill="#7E5A24"/>
+     <path d="M150 210 C151 222 160 228 176 228 C192 228 201 222 202 210Z" fill="url(#g2)"/><ellipse cx="176" cy="210" rx="26" ry="6" fill="#C79A4C"/>
+    </svg></div>
+    <div class="body">
+     <h3>방짜 반상기 1인 한 벌</h3>
+     <p>뚜껑 있는 주발과 대접, 탕기, 종지 넷. 처음 들이신다면 한 사람 몫부터 시작하시길 권합니다.</p>
+     <div class="row"><span class="price">480,000원</span><button class="add" type="button" aria-label="방짜 반상기 1인 한 벌 장바구니에 담기"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button></div>
+    </div>
+   </article>
+   <article class="card rv" data-k="su">
+    <div class="pic"><svg viewBox="0 0 200 150" aria-hidden="true"><g transform="rotate(-20 100 75)"><ellipse cx="54" cy="76" rx="22" ry="12" fill="url(#g2)"/><ellipse cx="54" cy="75" rx="17" ry="8" fill="#8F6628"/><path d="M74 72 L176 64 L176 70 L76 80Z" fill="url(#g2)"/><path d="M40 100 L178 92 L178 96 L40 104Z" fill="url(#g2)"/><path d="M40 110 L178 104 L178 108 L40 114Z" fill="url(#g2)"/></g></svg></div>
+    <div class="body"><h3>방짜 수저 한 벌</h3><p>숟가락 21cm, 젓가락 22cm</p><div class="row"><span class="price">68,000원</span><button class="add" type="button" aria-label="방짜 수저 한 벌 담기"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button></div></div>
+   </article>
+   <article class="card rv" data-k="bap">
+    <div class="pic"><svg viewBox="0 0 200 150" aria-hidden="true"><ellipse cx="100" cy="128" rx="80" ry="8" fill="#000" opacity=".1"/><path d="M28 64 C32 108 64 126 100 126 C136 126 168 108 172 64Z" fill="url(#g2)"/><ellipse cx="100" cy="64" rx="72" ry="14" fill="#C79A4C"/><ellipse cx="100" cy="66" rx="64" ry="10" fill="#7E5A24"/></svg></div>
+    <div class="body"><h3>방짜 대접</h3><p>지름 17cm, 국수·탕용</p><div class="row"><span class="price">156,000원</span><button class="add" type="button" aria-label="방짜 대접 담기"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button></div></div>
+   </article>
+   <article class="card rv" data-k="su">
+    <div class="pic"><svg viewBox="0 0 200 150" aria-hidden="true"><g transform="rotate(-16 100 75)"><ellipse cx="62" cy="76" rx="16" ry="9" fill="url(#g2)"/><ellipse cx="62" cy="75" rx="12" ry="6" fill="#8F6628"/><path d="M76 73 L150 68 L150 73 L77 79Z" fill="url(#g2)"/><path d="M52 100 L154 94 L154 97 L52 102Z" fill="url(#g2)"/><path d="M52 108 L154 104 L154 107 L52 110Z" fill="url(#g2)"/></g></svg></div>
+    <div class="body"><h3>어린이 수저 한 벌</h3><p>숟가락 16cm, 이름 각인 가능</p><div class="row"><span class="price">52,000원</span><button class="add" type="button" aria-label="어린이 수저 한 벌 담기"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button></div></div>
+   </article>
+   <article class="card rv" data-k="bap">
+    <div class="pic"><svg viewBox="0 0 200 150" aria-hidden="true"><ellipse cx="100" cy="110" rx="84" ry="18" fill="#000" opacity=".1"/><ellipse cx="100" cy="98" rx="84" ry="22" fill="url(#g2)"/><ellipse cx="100" cy="96" rx="68" ry="15" fill="#A47A36"/><ellipse cx="86" cy="92" rx="22" ry="4" fill="#F1D79A" opacity=".5"/></svg></div>
+    <div class="body"><h3>방짜 접시 두 장</h3><p>지름 18cm, 전·떡 담는 평접시</p><div class="row"><span class="price">132,000원</span><button class="add" type="button" aria-label="방짜 접시 두 장 담기"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button></div></div>
+   </article>
+  </div>
+ </div>
+</section>
+
+<section class="forge" id="forge">
+ <div class="wrap">
+  <div class="forge-grid">
+   <div>
+    <p class="kick"><b>02</b>방짜란</p>
+    <h2>붓지 않고 두드려서 만듭니다</h2>
+    <p class="lead">같은 놋쇠라도 틀에 부어 굳히면 속에 기포가 남아 두껍게 만들어야 합니다. 방짜는 달군 쇠를 여러 번 두드려 결을 촘촘하게 만들기 때문에 1.2mm 두께로도 버팁니다.</p>
+   </div>
+   <div class="compare">
+    <div class="cmp on rv">
+     <h3>방짜 (단조)</h3><small>놋메에서 만드는 방식</small>
+     <svg viewBox="0 0 260 90" aria-hidden="true"><path d="M10 20 C20 70 70 84 130 84 C190 84 240 70 250 20" fill="none" stroke="#E2BE72" stroke-width="4"/><g stroke="#E2BE72" stroke-opacity=".5" stroke-width="1"><path d="M30 46l6-4M60 66l6-4M100 78l6-3M150 78l6-2M196 66l6-3M226 46l6-4"/></g><text x="130" y="60" fill="#E2D9C8" font-size="17" text-anchor="middle" font-family="IBM Plex Sans KR">두께 1.2mm</text></svg>
+     <ul><li>떨어뜨려도 깨지지 않고 찌그러짐</li><li>찌그러진 곳은 다시 두드려 폅니다</li><li>두드리면 맑게 오래 울립니다</li></ul>
+    </div>
+    <div class="cmp rv">
+     <h3>주물</h3><small>틀에 부어 굳히는 방식</small>
+     <svg viewBox="0 0 260 90" aria-hidden="true"><path d="M10 20 C20 70 70 84 130 84 C190 84 240 70 250 20" fill="none" stroke="#8A7F6F" stroke-width="12"/><g fill="#24201B"><circle cx="60" cy="64" r="2"/><circle cx="120" cy="80" r="2"/><circle cx="190" cy="72" r="2"/></g><text x="130" y="56" fill="#E2D9C8" font-size="17" text-anchor="middle" font-family="IBM Plex Sans KR">두께 3mm 이상</text></svg>
+     <ul><li>모양을 자유롭게 낼 수 있음</li><li>떨어뜨리면 금이 갈 수 있음</li><li>값이 방짜의 절반 안팎</li></ul>
+    </div>
+   </div>
+  </div>
+  <div class="steps">
+   <div class="rv"><b>1일차 오전</b><h3>녹여 붓기</h3><p>구리와 주석을 1,200도에서 녹여 둥근 놋 덩이(바둑)를 만듭니다.</p></div>
+   <div class="rv"><b>1일차 오후</b><h3>달궈 두드리기</h3><p>덩이를 붉게 달궈 서너 명이 돌아가며 메질합니다. 식으면 다시 화덕에.</p></div>
+   <div class="rv"><b>2일차 오전</b><h3>담금질</h3><p>모양이 잡히면 달군 채 찬물에 담가 단단하게 굳힙니다.</p></div>
+   <div class="rv"><b>2일차 오후</b><h3>깎고 닦기</h3><p>겉의 검은 막을 가질로 깎아 내고, 볏짚 재로 닦아 금빛을 냅니다.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="polish" id="polish">
+ <div class="wrap polish-grid">
+  <div>
+   <p class="kick"><b>03</b>광내기</p>
+   <h2>까맣게 변한 유기, 보내 주세요</h2>
+   <p class="lead">어머니가 쓰시던 제기, 이사 때 나온 수저도 받습니다. 공방에서 다시 깎고 닦아 처음 빛으로 돌려 보내 드립니다. 찌그러진 곳은 메로 펴고, 다른 공방 유기도 받습니다.</p>
+   <div class="before">
+    <figure><svg viewBox="0 0 200 130" aria-hidden="true"><path d="M30 40 C34 90 66 112 100 112 C134 112 166 90 170 40Z" fill="#5C4A33"/><ellipse cx="100" cy="40" rx="70" ry="13" fill="#6E5A40"/><ellipse cx="100" cy="42" rx="62" ry="9" fill="#3E3122"/><g fill="#3A2E20" opacity=".7"><circle cx="70" cy="76" r="8"/><circle cx="120" cy="90" r="10"/><circle cx="146" cy="64" r="6"/></g></svg><figcaption>맡기실 때</figcaption></figure>
+    <svg class="arr" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 16h22M19 9l7 7-7 7"/></svg>
+    <figure><svg viewBox="0 0 200 130" aria-hidden="true"><path d="M30 40 C34 90 66 112 100 112 C134 112 166 90 170 40Z" fill="url(#g2)"/><ellipse cx="100" cy="40" rx="70" ry="13" fill="#C79A4C"/><ellipse cx="100" cy="42" rx="62" ry="9" fill="#7E5A24"/><path d="M60 54 C64 80 76 96 92 104" stroke="#FFF1C8" stroke-opacity=".5" stroke-width="5" fill="none" stroke-linecap="round"/></svg><figcaption>돌려받으실 때</figcaption></figure>
+   </div>
+  </div>
+  <div class="ptable rv">
+   <table>
+    <caption>광내기 값</caption>
+    <tr><th>수저 한 벌</th><td>12,000원</td></tr>
+    <tr><th>주발·대접 (뚜껑 포함)</th><td>28,000원</td></tr>
+    <tr><th>접시·종지</th><td>15,000원</td></tr>
+    <tr><th>제기 (한 점)</th><td>32,000원<small>모양에 따라 달라집니다</small></td></tr>
+    <tr><th>찌그러짐 펴기</th><td>10,000원부터</td></tr>
+   </table>
+   <p class="foot">택배로 보내시면 받은 날로부터 2주 안에 돌려 드립니다. 돌려 보내는 택배비는 공방이 냅니다.</p>
+  </div>
+ </div>
+</section>
+
+<section class="care">
+ <div class="wrap care-grid">
+  <div><p class="kick"><b>04</b>쓰는 법</p><h2 style="font-size:28px">매일 써야 덜 변합니다</h2></div>
+  <div class="rv"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 18h24c0 8-5 14-12 14S8 26 8 18Z"/><path d="M14 10q2-3 0-6M20 10q2-3 0-6M26 10q2-3 0-6"/></svg><h3>쓰고 바로 씻기</h3><p>주방 세제와 부드러운 수세미로 씻고, 마른 행주로 물기를 닦아 둡니다.</p></div>
+  <div class="rv"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M10 30c4-12 8-18 10-22 2 4 6 10 10 22"/><path d="M14 30h12"/></svg><h3>색이 변하면 재</h3><p>볏짚 재나 기와 가루를 묻힌 천으로 문지르면 금빛이 돌아옵니다.</p></div>
+  <div class="rv"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="8" y="8" width="24" height="24" rx="4"/><path d="M14 14l12 12M26 14L14 26"/></svg><h3>식기세척기는 피하기</h3><p>세척제가 표면을 얼룩지게 합니다. 전자레인지에도 넣지 않습니다.</p></div>
+ </div>
+</section>
+
+<section class="order" id="order">
+ <div class="wrap order-grid">
+  <div>
+   <p class="kick"><b>05</b>주문·문의</p>
+   <h2>주문하시거나 광내기를 맡기세요</h2>
+   <p class="lead">남겨 주신 연락처로 하루 안에 확인 문자를 드립니다. 각인 글자와 받으실 날짜는 그때 다시 여쭙니다.</p>
+   <dl>
+    <dt>공방</dt><dd>경기도 안성시 ○○면 ○○로 00</dd>
+    <dt>방문</dt><dd>토요일 10:00 – 16:00, 미리 연락 주세요</dd>
+    <dt>전화</dt><dd>000-0000-0000</dd>
+    <dt>메일</dt><dd>hello@example.com</dd>
+   </dl>
+  </div>
+  <form id="orderForm" novalidate>
+   <div class="fs">
+    <div class="full"><label>무엇을 하실지</label>
+     <div class="radio" style="margin-top:8px">
+      <label><input type="radio" name="kind" value="주문" checked>새 유기 주문</label>
+      <label><input type="radio" name="kind" value="광내기">광내기 맡기기</label>
+      <label><input type="radio" name="kind" value="각인">이름 각인</label>
+     </div>
+    </div>
+    <label>이름<input name="name" autocomplete="name" placeholder="홍길동"></label>
+    <label>연락처<input name="tel" type="tel" placeholder="000-0000-0000"></label>
+    <label class="full">품목<select name="item"><option>방짜 반상기 1인 한 벌</option><option>방짜 수저 한 벌</option><option>방짜 대접</option><option>어린이 수저 한 벌</option><option>방짜 접시 두 장</option><option>광내기 (품목을 아래에 적어 주세요)</option></select></label>
+    <label class="full">남기실 말<textarea name="memo" placeholder="수량, 각인 글자, 광내기 맡기실 물건 등"></textarea></label>
+   </div>
+   <button class="btn btn-v" type="submit">보내기</button>
+   <p class="msg" id="msg" role="status"></p>
+  </form>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="wrap ft">
+  <div><b>놋메</b>방짜유기 공방 · 수저 · 반상기 · 광내기</div>
+  <div>경기도 안성시 ○○면 ○○로 00 · 000-0000-0000<br>사업자 정보는 주문 확인 문자에 함께 안내합니다</div>
+ </div>
+</footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+  var n=0,c=document.getElementById('count'),t=document.getElementById('toast'),tm;
+  document.querySelectorAll('.add').forEach(function(b){b.addEventListener('click',function(){
+    n++;c.textContent=n;var name=b.closest('.card').querySelector('h3').textContent;
+    t.textContent=name+'을(를) 장바구니에 담았습니다';t.classList.add('show');clearTimeout(tm);tm=setTimeout(function(){t.classList.remove('show')},2200);
+  })});
+  var tabs=document.querySelectorAll('.tabs button');
+  tabs.forEach(function(b){b.addEventListener('click',function(){
+    tabs.forEach(function(x){x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true');
+    var f=b.dataset.f;document.querySelectorAll('.card').forEach(function(cd){cd.hidden=!(f==='all'||cd.dataset.k===f)});
+  })});
+  var f=document.getElementById('orderForm'),m=document.getElementById('msg');
+  f.addEventListener('submit',function(e){e.preventDefault();
+    var k=f.querySelector('input[name=kind]:checked').value,nm=f.name.value.trim()||'고객';
+    m.textContent=nm+'님의 '+k+' 문의를 받았습니다. 하루 안에 문자로 연락드리겠습니다.';m.classList.add('show');});
+  if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.1});document.querySelectorAll('.rv').forEach(function(el){io.observe(el)})}else document.querySelectorAll('.rv').forEach(function(el){el.classList.add('in')});
+})();
+</script>
+</body>
+</html>

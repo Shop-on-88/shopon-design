@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>돌확 옹심이 · 강원 평창 감자옹심이와 메밀칼국수</title>
+<meta name="description" content="아침마다 감자를 강판에 갈아 짜고 가라앉혀 손으로 빚는 감자옹심이·메밀칼국수 집">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F1EADB; --paper:#FAF6EC; --ink:#33261B; --ink2:#4A3B2E; --muted:#6B5A49;
+  --line:rgba(51,38,27,.16); --soil:#3B2C20; --soil2:#4A392B; --cream:#F4ECDC;
+  --ochre:#B98318; --ochre-d:#9C6C10; --stone:#B7AE9F;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg);scroll-behavior:smooth}
+body{font-family:'Noto Sans KR',sans-serif;font-size:16px;line-height:1.65;color:var(--ink);background:var(--bg);word-break:keep-all;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit}
+.serif{font-family:'Gowun Batang',serif}
+.wrap{max-width:1200px;margin:0 auto;padding:0 40px}
+h1,h2,h3{font-family:'Gowun Batang',serif;font-weight:700;line-height:1.3}
+h2{font-size:clamp(28px,3.4vw,40px)}
+.eyebrow{font-size:15px;font-weight:600;color:var(--ochre-d);display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.eyebrow:before{content:"";width:24px;height:2px;background:var(--ochre)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 24px;border-radius:8px;font-weight:600;font-size:16px;text-decoration:none;border:0;cursor:pointer;font-family:inherit;transition:background-color .2s,color .2s}
+.btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.btn-main{background:var(--ochre);color:#24180D}
+.btn-main:hover{background:#A87512}
+.btn-line{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.btn-line:hover{background:rgba(51,38,27,.06)}
+
+/* header */
+header{position:sticky;top:0;z-index:20;background:rgba(241,234,219,.96);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:72px;gap:24px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+.logo svg{width:36px;height:36px}
+.logo b{font-family:'Gowun Batang',serif;font-size:22px;font-weight:700;letter-spacing:.02em}
+.logo small{display:block;font-size:12px;color:var(--muted);line-height:1.2;margin-top:2px}
+.nav ul{display:flex;gap:32px;list-style:none}
+.nav ul a{text-decoration:none;font-size:15px;font-weight:500;color:var(--ink2);padding:12px 0}
+.nav ul a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:6px;text-decoration-color:var(--ochre)}
+.nav .btn{height:40px;padding:0 16px;font-size:15px}
+
+/* hero */
+.hero{padding:56px 0 80px}
+.hero-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:40px;align-items:center}
+.hero h1{font-size:clamp(36px,4.6vw,58px);line-height:1.22;letter-spacing:-.01em}
+.hero h1 em{font-style:normal;background:linear-gradient(transparent 68%,rgba(185,131,24,.32) 68%)}
+.hero .lead{font-size:18px;color:var(--ink2);margin-top:24px;max-width:500px;line-height:1.75}
+.hero .acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.hero .facts{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:0;margin-top:40px;border-top:1px solid var(--line)}
+.hero .facts div{padding:16px 24px 0 0;margin-right:24px}
+.hero .facts div+div{padding-left:24px;border-left:1px solid var(--line)}
+.hero .facts b{display:block;font-family:'Gowun Batang',serif;font-size:22px;font-variant-numeric:tabular-nums}
+.hero .facts span{font-size:14px;color:var(--muted)}
+.hero-art{position:relative}
+.hero-art svg{display:block;width:100%;height:auto}
+.tag{position:absolute;font-size:14px;color:var(--ink2);display:flex;align-items:center;gap:8px;white-space:nowrap}
+.tag:before{content:"";width:32px;height:1px;background:var(--ink2)}
+.tag.r{flex-direction:row-reverse}
+.tag.r:before{}
+
+/* process */
+.process{background:var(--soil);color:var(--cream);padding:96px 0}
+.process .eyebrow{color:#D7A645}
+.process .eyebrow:before{background:#D7A645}
+.process-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:end;margin-bottom:56px}
+.process-head p{color:#D9CDB8;font-size:17px;max-width:460px}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid rgba(244,236,220,.22)}
+.step{padding:32px 24px 8px 0}
+.step+.step{padding-left:24px;border-left:1px solid rgba(244,236,220,.22)}
+.step time{font-family:'Gowun Batang',serif;font-size:28px;color:#E7C27A;font-variant-numeric:tabular-nums;display:block}
+.step svg{width:96px;height:72px;margin:20px 0 16px;display:block;fill:none;stroke:#F4ECDC;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.step h3{font-size:21px;margin-bottom:8px}
+.step p{font-size:15px;color:#D9CDB8;line-height:1.7}
+
+/* menu */
+.menu{padding:96px 0}
+.menu-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:40px}
+.menu-head p{color:var(--muted);max-width:420px;font-size:15px}
+.menu-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px}
+.signature{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:32px;display:grid;grid-template-rows:auto 1fr auto}
+.signature .top{display:flex;justify-content:space-between;align-items:start;gap:16px}
+.signature small{font-size:14px;color:var(--ochre-d);font-weight:600}
+.signature h3{font-size:32px;margin-top:4px}
+.price{font-family:'Gowun Batang',serif;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.signature .price{font-size:30px}
+.signature svg{width:100%;height:auto;margin:16px 0}
+.caps{display:grid;grid-template-columns:1fr 1.2fr 1fr;text-align:center;font-size:14px;color:var(--muted);margin:-8px 0 24px;gap:8px}
+.signature p{color:var(--ink2);font-size:16px}
+.signature ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.signature li{font-size:14px;padding:4px 12px;border-radius:6px;background:#EFE5D1;color:var(--ink2)}
+.list{display:flex;flex-direction:column}
+.item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 24px;padding:20px 0;border-bottom:1px solid var(--line)}
+.item:first-child{padding-top:0}
+.item h3{font-size:20px}
+.item .price{font-size:20px}
+.item p{grid-column:1/-1;font-size:15px;color:var(--muted)}
+.note{margin-top:20px;font-size:14px;color:var(--muted);display:flex;gap:8px;align-items:start}
+.note svg{flex:none;width:16px;height:16px;margin-top:3px;fill:none;stroke:currentColor;stroke-width:1.8}
+
+/* potato season */
+.season{padding:0 0 96px}
+.season-box{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:48px;display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:48px;align-items:center}
+.season-box p{color:var(--ink2);margin-top:16px}
+.months{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px}
+.months div{text-align:center}
+.months i{display:block;height:56px;border-radius:6px;background:#E3D8C2}
+.months i.new{background:var(--ochre)}
+.months i.store{background:#8A7A64}
+.months span{display:block;font-size:13px;color:var(--muted);margin-top:8px;font-variant-numeric:tabular-nums}
+.legend{display:flex;gap:24px;flex-wrap:wrap;margin-top:24px;font-size:14px;color:var(--ink2)}
+.legend span{display:flex;align-items:center;gap:8px}
+.legend i{width:16px;height:16px;border-radius:4px}
+.legend p{margin:0;font-size:14px;color:var(--muted)}
+
+/* takeout */
+.takeout{padding:96px 0;border-top:1px solid var(--line)}
+.take-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:24px;margin-top:40px}
+.pack{border:1px solid var(--line);border-radius:12px;padding:24px;background:var(--bg)}
+.pack.main{background:var(--paper)}
+.pack svg{width:72px;height:56px;fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round;display:block;margin-bottom:16px}
+.pack h3{font-size:20px}
+.pack .price{font-size:22px;margin-top:8px;display:block}
+.pack p{font-size:15px;color:var(--muted);margin-top:8px}
+.ship{margin-top:24px;display:flex;flex-wrap:wrap;gap:8px 32px;font-size:15px;color:var(--ink2)}
+.ship span b{font-weight:600}
+
+/* visit */
+.visit{background:#E6DCC8;padding:96px 0}
+.visit-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:start}
+.info dl{display:grid;grid-template-columns:96px 1fr;gap:16px 24px;margin-top:32px}
+.info dt{font-weight:600;font-size:15px}
+.info dd{font-size:15px;color:var(--ink2)}
+.form{background:var(--paper);border-radius:16px;padding:32px;border:1px solid var(--line)}
+.form h3{font-size:24px}
+.form > p{font-size:15px;color:var(--muted);margin-top:4px}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}
+.fields label{display:flex;flex-direction:column;gap:8px;font-size:14px;font-weight:600}
+.fields .full{grid-column:1/-1}
+.fields input,.fields select{height:48px;border:1px solid rgba(51,38,27,.28);border-radius:8px;padding:0 12px;font:inherit;font-weight:400;font-size:16px;background:#fff;color:var(--ink)}
+.fields input:focus,.fields select:focus{outline:2px solid var(--ochre);outline-offset:1px}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.seg button{height:44px;min-width:64px;padding:0 16px;border-radius:8px;border:1px solid rgba(51,38,27,.28);background:#fff;font:inherit;font-size:15px;cursor:pointer;color:var(--ink)}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--cream);border-color:var(--ink)}
+.form .btn{width:100%;margin-top:24px}
+.done{display:none;margin-top:16px;padding:16px;border-radius:8px;background:#EFE5D1;font-size:15px}
+.done.show{display:block}
+
+.nw{white-space:nowrap}
+footer{background:var(--soil);color:#D9CDB8;padding:48px 0 40px;font-size:14px}
+.foot{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+footer b{font-family:'Gowun Batang',serif;font-size:20px;color:var(--cream);display:block;margin-bottom:8px}
+
+.rv{opacity:0;transform:translateY(12px);transition:opacity .6s ease,transform .6s ease}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+
+@media(max-width:1020px){
+  .nav ul{display:none}
+  .hero-grid,.process-head,.menu-grid,.season-box,.visit-grid{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr 1fr}
+  .step:nth-child(3){padding-left:0;border-left:0}
+  .step:nth-child(n+3){border-top:1px solid rgba(244,236,220,.22);margin-top:24px}
+  .take-grid{grid-template-columns:1fr}
+}
+@media(max-width:620px){
+  .wrap{padding:0 20px}
+  .nav{height:64px}
+  .logo small{display:none}
+  .hero{padding:32px 0 64px}
+  .hero .lead{font-size:17px}
+  .hero .facts{grid-template-columns:1fr 1fr 1fr}
+  .hero .facts div{padding:12px 8px 0 0;margin-right:8px}
+  .hero .facts div+div{padding-left:12px}
+  .hero .facts b{font-size:19px}
+  .hero .facts span{font-size:13px}
+  .tag{display:none}
+  .process,.menu,.takeout,.visit{padding:64px 0}
+  .steps{grid-template-columns:1fr}
+  .step,.step+.step{padding:24px 0 0;border-left:0}
+  .step+.step{border-top:1px solid rgba(244,236,220,.22);margin-top:24px}
+  .menu-head{flex-direction:column;align-items:start}
+  .signature{padding:24px}
+  .signature h3{font-size:26px}.signature .price{font-size:24px}
+  .season{padding-bottom:64px}
+  .season-box{padding:24px;gap:24px}
+  .months{grid-template-columns:repeat(6,minmax(0,1fr));row-gap:12px}
+  .months span{font-size:13px}
+  .caps{font-size:13px}
+  .months i{height:40px}
+  .fields{grid-template-columns:1fr}
+  .form{padding:24px}
+  .info dl{grid-template-columns:80px 1fr}
+}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap nav">
+  <a class="logo" href="#top" aria-label="돌확 옹심이 처음으로">
+   <svg viewBox="0 0 36 36" aria-hidden="true"><path d="M5 17c0-7 6-12 13-12s13 5 13 12c0 8-6 14-13 14S5 25 5 17Z" fill="#33261B"/><path d="M11 17c0-3.6 3.2-6.4 7-6.4s7 2.8 7 6.4" fill="none" stroke="#F1EADB" stroke-width="2" stroke-linecap="round"/><circle cx="18" cy="20" r="3" fill="#B98318"/></svg>
+   <span><b>돌확 옹심이</b><small>감자옹심이 · 메밀칼국수</small></span>
+  </a>
+  <ul>
+   <li><a href="#how">만드는 순서</a></li>
+   <li><a href="#menu">차림표</a></li>
+   <li><a href="#takeout">포장·택배</a></li>
+   <li><a href="#visit">찾아오는 길</a></li>
+  </ul>
+  <a class="btn btn-main" href="#visit">자리 맡기</a>
+ </div>
+</header>
+
+<main id="top">
+<section class="hero">
+ <div class="wrap hero-grid">
+  <div>
+   <p class="eyebrow">강원 평창 · 국숫집 돌확</p>
+   <h1>아침마다 감자 40kg을 <em>강판에 갈아</em> 옹심이를 빚습니다</h1>
+   <p class="lead">간 감자를 무명 주머니로 짜고, 물에 가라앉은 앙금을 건더기와 다시 섞어 손으로 동그랗게 빚습니다. 멸치와 다시마로 우린 국물에 넣어 쫀득해질 때까지만 끓여 냅니다.</p>
+   <div class="acts">
+    <a class="btn btn-main" href="#menu">차림표 보기 <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <a class="btn btn-line" href="#takeout">냉동 옹심이 택배</a>
+   </div>
+   <div class="facts">
+    <div><b>11:00</b><span>문 여는 시간</span></div>
+    <div><b>19:30</b><span>마지막 주문</span></div>
+    <div><b>화요일</b><span>쉬는 날</span></div>
+   </div>
+  </div>
+  <div class="hero-art">
+   <svg viewBox="0 0 700 600" role="img" aria-label="갈색 유약 사발에 담긴 감자옹심이 한 그릇. 맑은 갈색 국물 위로 하얀 옹심이 열두 알과 애호박, 김 가루, 깨가 올라가 있고, 뒤쪽에는 양철 강판 위에 반쯤 간 감자와 간 감자 더미, 앞쪽에는 흙 묻은 감자 두 알이 놓여 있다.">
+    <defs>
+     <radialGradient id="broth" cx="45%" cy="40%" r="70%"><stop offset="0" stop-color="#D6B27A"/><stop offset=".6" stop-color="#B98D55"/><stop offset="1" stop-color="#8A6235"/></radialGradient>
+     <linearGradient id="glaze" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#3A2618"/><stop offset=".28" stop-color="#6B4428"/><stop offset=".45" stop-color="#7E5432"/><stop offset=".75" stop-color="#4A2F1C"/><stop offset="1" stop-color="#2C1C11"/></linearGradient>
+     <linearGradient id="glazeV" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".35"/></linearGradient>
+     <radialGradient id="ong" cx="38%" cy="32%" r="70%"><stop offset="0" stop-color="#FFFDF6"/><stop offset=".55" stop-color="#EFE6D2"/><stop offset="1" stop-color="#CDBB98"/></radialGradient>
+     <linearGradient id="tin" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#D9D6CE"/><stop offset=".45" stop-color="#A9A69E"/><stop offset=".7" stop-color="#C9C6BD"/><stop offset="1" stop-color="#8E8B83"/></linearGradient>
+     <radialGradient id="potSkin" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#C39467"/><stop offset=".6" stop-color="#9A6C45"/><stop offset="1" stop-color="#6E4A2D"/></radialGradient>
+     <radialGradient id="potCut" cx="45%" cy="40%" r="65%"><stop offset="0" stop-color="#FBF0C9"/><stop offset="1" stop-color="#E5CF8E"/></radialGradient>
+     <radialGradient id="pulp" cx="45%" cy="35%" r="70%"><stop offset="0" stop-color="#FAF2DA"/><stop offset="1" stop-color="#D9C79C"/></radialGradient>
+     <radialGradient id="shadow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#3B2C20" stop-opacity=".34"/><stop offset="1" stop-color="#3B2C20" stop-opacity="0"/></radialGradient>
+     <radialGradient id="zuc" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#F2EDC8"/><stop offset=".7" stop-color="#D9DB9C"/><stop offset="1" stop-color="#7E9A45"/></radialGradient>
+     <pattern id="holes" width="18" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(-14)"><ellipse cx="6" cy="6" rx="3.4" ry="2.2" fill="#5E5B55"/><path d="M3 4.8q3-2.6 6 0" stroke="#F2F0EA" stroke-width="1.1" fill="none"/><ellipse cx="15" cy="14" rx="3.4" ry="2.2" fill="#5E5B55"/><path d="M12 12.8q3-2.6 6 0" stroke="#F2F0EA" stroke-width="1.1" fill="none"/></pattern>
+    </defs>
+    <!-- grater, back right -->
+    <g transform="translate(372 36) rotate(14)">
+     <rect x="0" y="0" width="210" height="300" rx="14" fill="url(#tin)"/>
+     <rect x="16" y="22" width="178" height="252" rx="6" fill="url(#holes)" opacity=".9"/>
+     <rect x="0" y="0" width="210" height="300" rx="14" fill="none" stroke="#7D7A72" stroke-width="3"/>
+     <path d="M70 0 C70 -46 140 -46 140 0" fill="none" stroke="#8E8B83" stroke-width="12" stroke-linecap="round"/>
+     <path d="M70 0 C70 -40 140 -40 140 0" fill="none" stroke="#C9C6BD" stroke-width="4" stroke-linecap="round"/>
+    </g>
+    <!-- half potato on grater -->
+    <g transform="translate(486 168) rotate(-18)">
+     <ellipse cx="0" cy="0" rx="62" ry="46" fill="url(#potSkin)"/>
+     <ellipse cx="-6" cy="-6" rx="52" ry="36" fill="url(#potCut)"/>
+     <path d="M-44 -10 q20 -4 40 2 q20 4 40 -2" stroke="#EDDCA6" stroke-width="2" fill="none"/>
+     <path d="M-40 6 q22 -3 42 2 q18 3 36 -1" stroke="#EDDCA6" stroke-width="2" fill="none"/>
+     <circle cx="44" cy="22" r="3" fill="#5A3A22"/><circle cx="-40" cy="30" r="2.4" fill="#5A3A22"/>
+    </g>
+    <!-- grated pulp pile, right of bowl -->
+    <g transform="translate(150 150)">
+    <ellipse cx="460" cy="320" rx="70" ry="14" fill="#3B2C20" opacity=".16"/>
+    <path d="M396 318 c4 -26 30 -40 54 -36 c18 -16 50 -8 58 12 c22 4 30 22 20 34 c-36 10 -104 10 -132 -10Z" fill="url(#pulp)"/>
+    <g fill="#E3D3A8"><circle cx="430" cy="300" r="3"/><circle cx="458" cy="292" r="2.6"/><circle cx="486" cy="298" r="3"/><circle cx="510" cy="312" r="2.4"/><circle cx="446" cy="316" r="2.6"/><circle cx="478" cy="318" r="3"/></g>
+    </g>
+    <!-- bowl shadow -->
+    <ellipse cx="300" cy="520" rx="270" ry="50" fill="url(#shadow)"/>
+    <!-- bowl -->
+    <path d="M62 330 C70 452 168 528 300 532 C432 528 530 452 538 330Z" fill="url(#glaze)"/>
+    <path d="M62 330 C70 452 168 528 300 532 C432 528 530 452 538 330Z" fill="url(#glazeV)"/>
+    <path d="M110 380 C130 440 180 486 236 506" stroke="#A7784C" stroke-width="5" stroke-linecap="round" opacity=".5" fill="none"/>
+    <ellipse cx="300" cy="530" rx="78" ry="12" fill="#2A1A10"/>
+    <ellipse cx="300" cy="330" rx="240" ry="76" fill="#5C3B23"/>
+    <ellipse cx="300" cy="330" rx="240" ry="76" fill="none" stroke="#8E6440" stroke-width="5"/>
+    <ellipse cx="300" cy="334" rx="222" ry="66" fill="url(#broth)"/>
+    <path d="M110 318 q60 -40 150 -42" stroke="#E8CB98" stroke-width="3" fill="none" opacity=".6" stroke-linecap="round"/>
+    <!-- ongsimi -->
+    <g>
+     <ellipse cx="190" cy="326" rx="30" ry="21" fill="url(#ong)"/>
+     <ellipse cx="248" cy="302" rx="28" ry="19" fill="url(#ong)"/>
+     <ellipse cx="300" cy="330" rx="32" ry="22" fill="url(#ong)"/>
+     <ellipse cx="354" cy="306" rx="27" ry="18" fill="url(#ong)"/>
+     <ellipse cx="410" cy="330" rx="30" ry="20" fill="url(#ong)"/>
+     <ellipse cx="236" cy="356" rx="29" ry="19" fill="url(#ong)"/>
+     <ellipse cx="350" cy="362" rx="31" ry="20" fill="url(#ong)"/>
+     <ellipse cx="146" cy="352" rx="24" ry="16" fill="url(#ong)"/>
+     <ellipse cx="452" cy="358" rx="25" ry="16" fill="url(#ong)"/>
+     <ellipse cx="294" cy="282" rx="22" ry="14" fill="url(#ong)"/>
+     <ellipse cx="420" cy="294" rx="21" ry="13" fill="url(#ong)"/>
+     <ellipse cx="292" cy="378" rx="26" ry="15" fill="url(#ong)"/>
+    </g>
+    <g fill="#fff" opacity=".7"><ellipse cx="182" cy="318" rx="8" ry="4"/><ellipse cx="292" cy="320" rx="9" ry="4"/><ellipse cx="404" cy="322" rx="8" ry="4"/><ellipse cx="344" cy="354" rx="8" ry="4"/><ellipse cx="242" cy="295" rx="7" ry="3"/></g>
+    <!-- zucchini half moons -->
+    <g>
+     <path d="M206 288 a20 20 0 0 1 40 0Z" fill="url(#zuc)" transform="rotate(-20 226 288)"/>
+     <path d="M376 342 a19 19 0 0 1 38 0Z" fill="url(#zuc)" transform="rotate(16 395 342)"/>
+     <path d="M168 374 a17 17 0 0 1 34 0Z" fill="url(#zuc)" transform="rotate(8 185 374)"/>
+     <path d="M322 270 a16 16 0 0 1 32 0Z" fill="url(#zuc)" transform="rotate(-6 338 270)"/>
+    </g>
+    <!-- gim and sesame, scallion -->
+    <g fill="#1F2A1C">
+     <rect x="268" y="320" width="22" height="4" rx="1" transform="rotate(-24 279 322)"/>
+     <rect x="300" y="312" width="18" height="4" rx="1" transform="rotate(12 309 314)"/>
+     <rect x="284" y="338" width="20" height="4" rx="1" transform="rotate(40 294 340)"/>
+     <rect x="312" y="332" width="16" height="3" rx="1" transform="rotate(-50 320 333)"/>
+     <rect x="262" y="306" width="14" height="3" rx="1" transform="rotate(64 269 307)"/>
+    </g>
+    <g fill="#F6EED6"><circle cx="258" cy="330" r="2"/><circle cx="326" cy="318" r="2"/><circle cx="276" cy="350" r="2"/><circle cx="318" cy="348" r="2"/><circle cx="230" cy="320" r="1.8"/><circle cx="372" cy="328" r="1.8"/></g>
+    <g fill="none" stroke="#6E9A3E" stroke-width="3"><circle cx="384" cy="380" r="5"/><circle cx="214" cy="344" r="4"/><circle cx="436" cy="316" r="4"/></g>
+    <!-- whole potatoes front left -->
+    <g transform="translate(84 520) rotate(-12)">
+     <ellipse cx="0" cy="0" rx="58" ry="40" fill="url(#potSkin)"/>
+     <circle cx="-22" cy="-10" r="3" fill="#5A3A22"/><circle cx="18" cy="12" r="2.6" fill="#5A3A22"/><circle cx="30" cy="-16" r="2.2" fill="#5A3A22"/>
+     <g fill="#5B3F27" opacity=".5"><circle cx="-4" cy="20" r="1.6"/><circle cx="8" cy="24" r="1.2"/><circle cx="-30" cy="14" r="1.4"/></g>
+    </g>
+    <g transform="translate(176 566) rotate(10)">
+     <ellipse cx="0" cy="0" rx="44" ry="28" fill="url(#potSkin)"/>
+     <circle cx="-14" cy="-6" r="2.6" fill="#5A3A22"/><circle cx="16" cy="6" r="2.2" fill="#5A3A22"/>
+    </g>
+   </svg>
+   <span class="tag r" style="left:0;top:33%">애호박 · 김 가루 · 깨</span>
+   <span class="tag" style="right:0;top:85%">강판에 간 감자</span>
+  </div>
+ </div>
+</section>
+
+<section class="process" id="how">
+ <div class="wrap">
+  <div class="process-head">
+   <div><p class="eyebrow">문 열기 전 네 시간</p><h2>옹심이 한 알이 그릇에 오르기까지</h2></div>
+   <p>감자는 갈아 두면 금방 색이 변해서 그날 쓸 만큼만 아침에 갑니다. 그래서 문 여는 시간보다 손이 먼저 바쁩니다.</p>
+  </div>
+  <div class="steps">
+   <div class="step rv">
+    <time>07:00</time>
+    <svg viewBox="0 0 96 72" aria-hidden="true"><rect x="14" y="10" width="40" height="56" rx="4"/><path d="M22 22h4M32 22h4M42 22h4M22 32h4M32 32h4M42 32h4M22 42h4M32 42h4M42 42h4M22 52h4M32 52h4M42 52h4"/><ellipse cx="70" cy="34" rx="16" ry="12"/><path d="M58 38c6 2 14 2 22-2"/></svg>
+    <h3>강판에 갈기</h3>
+    <p>껍질 벗긴 감자 40kg을 양철 강판에 갑니다. 기계로 갈면 너무 고와져서 씹는 맛이 없어집니다.</p>
+   </div>
+   <div class="step rv">
+    <time>07:40</time>
+    <svg viewBox="0 0 96 72" aria-hidden="true"><path d="M30 8c-4 10-8 22-6 34 2 12 10 18 20 18s18-6 20-18c2-12-2-24-6-34"/><path d="M28 8h40"/><path d="M42 62v4M50 62v6M46 66v4"/><path d="M14 70h68"/></svg>
+    <h3>무명 주머니로 짜기</h3>
+    <p>간 감자를 주머니에 담아 꼭 짭니다. 짜낸 물은 버리지 않고 함지에 받아 둡니다.</p>
+   </div>
+   <div class="step rv">
+    <time>08:30</time>
+    <svg viewBox="0 0 96 72" aria-hidden="true"><path d="M10 22h76l-8 40H18Z"/><path d="M22 52h52"/><path d="M24 58h48" stroke-dasharray="3 4"/><path d="M30 34q6-4 12 0t12 0 12 0"/></svg>
+    <h3>앙금 가라앉히기</h3>
+    <p>한 시간쯤 두면 바닥에 하얀 전분이 가라앉습니다. 윗물만 따라 내고 앙금을 건더기에 섞습니다.</p>
+   </div>
+   <div class="step rv">
+    <time>10:00</time>
+    <svg viewBox="0 0 96 72" aria-hidden="true"><path d="M12 44c8-10 20-14 30-10l10 4"/><path d="M84 44c-8-10-20-14-30-10"/><ellipse cx="48" cy="44" rx="10" ry="8"/><circle cx="24" cy="62" r="5"/><circle cx="40" cy="64" r="5"/><circle cx="56" cy="62" r="5"/><circle cx="72" cy="64" r="5"/></svg>
+    <h3>손으로 빚기</h3>
+    <p>소금 한 꼬집만 넣고 새알만 하게 빚습니다. 하루 600알쯤 빚고, 다 나가면 그날은 일찍 닫습니다.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="menu" id="menu">
+ <div class="wrap">
+  <div class="menu-head">
+   <div><p class="eyebrow">차림표</p><h2>옹심이, 메밀, 그리고 감자</h2></div>
+   <p>국물은 멸치·다시마·무로 우리고, 메밀면은 메밀 70%로 주문 받은 뒤 뽑습니다.</p>
+  </div>
+  <div class="menu-grid">
+   <article class="signature rv">
+    <div class="top">
+     <div><small>처음 오셨다면</small><h3>감자옹심이</h3></div>
+     <span class="price">10,000원</span>
+    </div>
+    <svg viewBox="0 0 520 170" aria-hidden="true">
+     <defs><radialGradient id="o2" cx="38%" cy="32%" r="70%"><stop offset="0" stop-color="#FFFDF6"/><stop offset=".6" stop-color="#EDE3CC"/><stop offset="1" stop-color="#C9B690"/></radialGradient></defs>
+     <g transform="translate(40 70)">
+      <ellipse cx="40" cy="40" rx="40" ry="32" fill="url(#o2)"/>
+      <ellipse cx="30" cy="30" rx="10" ry="5" fill="#fff" opacity=".7"/>
+     </g>
+     <path d="M140 110h40" stroke="#B7AE9F" stroke-width="2" stroke-dasharray="4 6"/>
+     <g transform="translate(196 54)">
+      <ellipse cx="56" cy="56" rx="56" ry="46" fill="url(#o2)"/>
+      <path d="M20 60q36 -18 72 0" stroke="#CDBB98" stroke-width="2" fill="none"/>
+      <ellipse cx="40" cy="40" rx="14" ry="7" fill="#fff" opacity=".7"/>
+     </g>
+     <path d="M326 110h40" stroke="#B7AE9F" stroke-width="2" stroke-dasharray="4 6"/>
+     <g transform="translate(380 80)">
+      <ellipse cx="50" cy="36" rx="56" ry="20" fill="#B98D55"/>
+      <ellipse cx="34" cy="32" rx="18" ry="12" fill="url(#o2)"/><ellipse cx="66" cy="38" rx="17" ry="11" fill="url(#o2)"/><ellipse cx="50" cy="26" rx="13" ry="8" fill="url(#o2)"/>
+     </g>
+
+    </svg>
+    <div class="caps"><span>빚은 그대로</span><span>단면, 건더기가 씹히게</span><span>국물에서 7분</span></div>
+    <p>옹심이 열네 알에 애호박, 김 가루를 올립니다. 겉은 매끈하고 속은 간 감자 건더기가 씹힙니다. 보리밥 한 숟갈과 열무김치가 같이 나갑니다.</p>
+    <ul><li>한 그릇 옹심이 14알</li><li>곱빼기 +2,000원</li><li>들깨 국물로 변경 +1,000원</li></ul>
+   </article>
+   <div class="list">
+    <div class="item rv"><h3>옹심이 메밀칼국수</h3><span class="price">11,000원</span><p>옹심이 여덟 알과 메밀칼국수를 한 그릇에. 두 가지를 다 맛보고 싶을 때</p></div>
+    <div class="item rv"><h3>메밀칼국수</h3><span class="price">9,000원</span><p>칼로 썬 메밀면, 국물이 조금 탁하고 구수합니다</p></div>
+    <div class="item rv"><h3>감자전 두 장</h3><span class="price">12,000원</span><p>강판에 간 감자만으로 부칩니다. 밀가루를 섞지 않아 가장자리가 바삭합니다</p></div>
+    <div class="item rv"><h3>메밀전병</h3><span class="price">10,000원</span><p>얇은 메밀 반죽에 김치·두부 소를 말았습니다. 네 줄</p></div>
+    <div class="item rv"><h3>감자떡 열 개 (포장)</h3><span class="price">8,000원</span><p>감자 앙금 반죽에 강낭콩 소. 계산대에서 따로 주문해 주세요</p></div>
+    <p class="note"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.5"/><path d="M8 5v4M8 11v.5"/></svg>옹심이는 하루 600알만 빚어서 오후 늦게는 메밀칼국수만 남을 때가 있습니다.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="season">
+ <div class="wrap">
+  <div class="season-box rv">
+   <div>
+    <p class="eyebrow">어떤 감자를 쓰는지</p>
+    <h2>여름엔 햇감자, 겨울엔 움에서 꺼낸 감자</h2>
+    <p>6월부터 10월까지는 근처 고랭지 밭에서 캔 햇감자를 쓰고, 11월부터는 가을에 캐서 흙 움에 묻어 둔 감자를 꺼내 씁니다. 저장 감자는 전분이 더 많아 옹심이가 조금 더 쫀득합니다.</p>
+   </div>
+   <div>
+    <div class="months" role="img" aria-label="월별 감자: 6월부터 10월까지 햇감자, 11월부터 5월까지 저장 감자">
+     <div><i class="store"></i><span>1월</span></div><div><i class="store"></i><span>2월</span></div><div><i class="store"></i><span>3월</span></div><div><i class="store"></i><span>4월</span></div><div><i class="store"></i><span>5월</span></div><div><i class="new"></i><span>6월</span></div><div><i class="new"></i><span>7월</span></div><div><i class="new"></i><span>8월</span></div><div><i class="new"></i><span>9월</span></div><div><i class="new"></i><span>10월</span></div><div><i class="store"></i><span>11월</span></div><div><i class="store"></i><span>12월</span></div>
+    </div>
+    <div class="legend"><span><i style="background:var(--ochre)"></i>햇감자 (수미)</span><span><i style="background:#8A7A64"></i>움 저장 감자</span><p>지금은 움 저장 감자를 씁니다</p></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="takeout" id="takeout">
+ <div class="wrap">
+  <p class="eyebrow">포장·택배</p>
+  <h2>집에서 끓이는 냉동 생옹심이</h2>
+  <div class="take-grid">
+   <div class="pack main rv">
+    <svg viewBox="0 0 72 56" aria-hidden="true"><rect x="6" y="14" width="60" height="36" rx="4"/><path d="M6 24h60"/><circle cx="24" cy="38" r="5"/><circle cx="38" cy="38" r="5"/><circle cx="52" cy="38" r="5"/><path d="M26 8l10 6 10-6"/></svg>
+    <h3>생옹심이 1kg</h3><span class="price">14,000원</span>
+    <p>빚자마자 얼린 옹심이 약 60알, 두 사람이 두 번 먹을 양입니다.</p>
+   </div>
+   <div class="pack rv">
+    <svg viewBox="0 0 72 56" aria-hidden="true"><rect x="6" y="14" width="34" height="36" rx="4"/><path d="M46 18h20v32H46z"/><path d="M50 26h12M50 32h12"/><circle cx="18" cy="32" r="4"/><circle cx="28" cy="36" r="4"/></svg>
+    <h3>옹심이 + 육수 세트</h3><span class="price">22,000원</span>
+    <p>생옹심이 1kg에 멸치·다시마 육수 두 봉. 끓는 육수에 넣고 7분이면 됩니다.</p>
+   </div>
+   <div class="pack rv">
+    <svg viewBox="0 0 72 56" aria-hidden="true"><path d="M8 44c10-8 20-24 28-24s18 16 28 24"/><path d="M8 44h56"/><circle cx="26" cy="32" r="2"/><circle cx="44" cy="30" r="2"/></svg>
+    <h3>감자떡 30개</h3><span class="price">21,000원</span>
+    <p>얼린 채로 보내 드립니다. 찜기에 10분 쪄서 드세요.</p>
+   </div>
+  </div>
+  <div class="ship"><span><b>발송</b> 월·수요일 아이스박스</span><span><b>택배비</b> 4,000원, 4만 원 이상 무료</span><span><b>주문</b> 전화 또는 문자 <span class="nw">000-0000-0000</span></span></div>
+ </div>
+</section>
+
+<section class="visit" id="visit">
+ <div class="wrap visit-grid">
+  <div class="info">
+   <p class="eyebrow">찾아오는 길</p>
+   <h2>다리 건너 첫 번째 기와집</h2>
+   <dl>
+    <dt>주소</dt><dd>강원특별자치도 평창군 <span class="nw">○○면 ○○길 00</span></dd>
+    <dt>영업</dt><dd>11:00 – 20:00 (마지막 주문 19:30)<br>화요일 쉼, 옹심이가 다 나가면 일찍 닫습니다</dd>
+    <dt>자리</dt><dd>4인 식탁 다섯, 좌식 방 하나 (최대 12명)</dd>
+    <dt>주차</dt><dd>가게 앞 마당 6대</dd>
+    <dt>전화</dt><dd>000-0000-0000</dd>
+   </dl>
+  </div>
+  <form class="form" id="bookForm" novalidate>
+   <h3>자리 맡기</h3>
+   <p>점심 12시 전후는 기다릴 수 있어요. 가실 시간을 남겨 주시면 자리를 비워 둡니다.</p>
+   <div class="fields">
+    <label>이름<input type="text" name="name" autocomplete="name" placeholder="홍길동"></label>
+    <label>연락처<input type="tel" name="tel" placeholder="000-0000-0000"></label>
+    <label>날짜<select name="date"><option>오늘</option><option>내일</option><option>모레</option><option>이번 주 토요일</option><option>이번 주 일요일</option></select></label>
+    <label>시간<select name="time"><option>11:00</option><option>11:30</option><option selected>12:00</option><option>12:30</option><option>13:00</option><option>17:30</option><option>18:00</option><option>18:30</option></select></label>
+    <div class="full"><label style="margin-bottom:8px">인원</label>
+     <div class="seg" role="group" aria-label="인원">
+      <button type="button" aria-pressed="false">1명</button><button type="button" aria-pressed="true">2명</button><button type="button" aria-pressed="false">3명</button><button type="button" aria-pressed="false">4명</button><button type="button" aria-pressed="false">5명 이상</button>
+     </div>
+    </div>
+   </div>
+   <button class="btn btn-main" type="submit">이 시간으로 맡기기</button>
+   <p class="done" id="done" role="status"></p>
+  </form>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="wrap foot">
+  <div><b>돌확 옹심이</b>감자옹심이 · 메밀칼국수 · 감자전</div>
+  <div>강원특별자치도 평창군 <span class="nw">○○면 ○○길 00</span> · <span class="nw">000-0000-0000</span><br>사업자 정보는 매장에 게시되어 있습니다</div>
+ </div>
+</footer>
+
+<script>
+(function(){
+  var seg=document.querySelectorAll('.seg button');
+  seg.forEach(function(b){b.addEventListener('click',function(){seg.forEach(function(x){x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true')})});
+  var f=document.getElementById('bookForm'),d=document.getElementById('done');
+  f.addEventListener('submit',function(e){e.preventDefault();
+    var n=f.name.value.trim()||'손님',dt=f.date.value,t=f.time.value,p=document.querySelector('.seg [aria-pressed="true"]').textContent;
+    d.textContent=n+'님, '+dt+' '+t+' '+p+' 자리를 비워 두겠습니다. 10분 넘게 늦으시면 전화 주세요.';d.classList.add('show');});
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+    document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});
+  } else document.querySelectorAll('.rv').forEach(function(el){el.classList.add('in')});
+})();
+</script>
+</body>
+</html>
