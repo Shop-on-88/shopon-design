@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kambyo Moto Works · Holiday ride-home check</title>
+<meta name="description" content="Free 12-point safety check for scooters and underbones before you ride home for the holidays. Oil change and chain adjust package ₱450 until January 15.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chivo:wght@400;500;600;700&family=Sometype+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#EFE6C8;      /* canary job-order paper */
+  --sheet:#F7F0D9;
+  --rule:#CFC199;
+  --ink:#26357A;        /* carbon-copy blue */
+  --ink-2:#4A5694;
+  --text:#1D2547;
+  --muted:#545A78;
+  --carbon:#1A2140;
+  --carbon-2:#252D52;
+  --amber:#E8A317;      /* turn-signal amber */
+  --mono:'Sometype Mono',ui-monospace,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--paper);scroll-behavior:smooth}
+body{font-family:'Chivo',system-ui,sans-serif;font-size:16px;line-height:1.6;color:var(--text);background:var(--paper);-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit}
+img,svg{display:block;max-width:100%}
+.wrap{max-width:1200px;margin:0 auto;padding:0 40px}
+.mono{font-family:var(--mono)}
+.tab{font-variant-numeric:tabular-nums}
+
+/* header */
+.top{border-bottom:1px solid var(--rule)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;height:72px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand svg{width:36px;height:36px}
+.brand b{font-weight:700;font-size:18px;letter-spacing:-.01em;color:var(--ink)}
+.brand span{display:block;font-family:var(--mono);font-size:12px;color:var(--muted);line-height:1.2}
+.nav{display:flex;align-items:center;gap:32px}
+.nav a{font-size:15px;text-decoration:none;color:var(--muted)}
+.nav a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 24px;border-radius:8px;font:600 16px/1 'Chivo',sans-serif;text-decoration:none;border:0;cursor:pointer;transition:background-color .15s,color .15s}
+.btn-amber{background:var(--amber);color:var(--carbon)}
+.btn-amber:hover{background:#F0B43A}
+.btn-sm{height:40px;padding:0 16px;font-size:15px}
+.btn-line{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.btn-line:hover{background:rgba(38,53,122,.08)}
+.link{font-weight:500;color:var(--ink);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1.5px}
+
+/* hero: job-order sheet on carbon */
+.top{background:var(--carbon);border-bottom:0}
+.top .brand b{color:#F4EEDB}
+.top .brand span{color:#AEB4D6}
+.top .nav a:not(.btn){color:#C9CBDA}
+.top .nav a:not(.btn):hover{color:#fff}
+.hero{background:linear-gradient(var(--carbon) 0 58%,var(--paper) 58%);padding:32px 0 0}
+.hero+.sec{padding-top:112px}
+.jo{background:var(--sheet);border-radius:6px;box-shadow:0 2px 0 rgba(26,33,64,.08),0 16px 32px -24px rgba(26,33,64,.45);position:relative}
+.jo-head{display:grid;grid-template-columns:1fr 1.6fr 1.1fr 1.2fr;border-bottom:1.5px solid var(--ink)}
+.jo-head div{padding:16px 24px;border-left:1px solid var(--rule);min-width:0}
+.jo-head div:first-child{border-left:0}
+.jo-head span{display:block;font-family:var(--mono);font-size:12px;color:var(--muted)}
+.jo-head b{display:block;font-family:var(--mono);font-weight:600;font-size:15px;color:var(--ink);margin-top:2px}
+.jo-body{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px;align-items:center;padding:48px 40px 40px 48px;background-image:linear-gradient(rgba(38,53,122,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(38,53,122,.06) 1px,transparent 1px);background-size:24px 24px;background-position:-1px -1px}
+h1{font-weight:700;font-size:clamp(36px,4vw,54px);line-height:1.08;letter-spacing:-.02em;color:var(--carbon)}
+.lead{font-size:18px;color:var(--muted);margin-top:24px;max-width:460px}
+.lead strong{color:var(--text);font-weight:600}
+.hero-cta{display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px;margin-top:32px}
+.diagram{min-width:0}
+.jo-stub{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:2px dashed var(--rule);position:relative}
+.jo-stub:before,.jo-stub:after{content:"";position:absolute;top:-13px;width:24px;height:24px;border-radius:50%;background:var(--paper)}
+.jo-stub:before{left:-12px}.jo-stub:after{right:-12px}
+.jo-stub div{padding:20px 24px 24px 48px;display:flex;align-items:baseline;gap:16px}
+.jo-stub div+div{border-left:1px solid var(--rule);padding-left:24px}
+.jo-stub b{font-family:var(--mono);font-weight:600;font-size:24px;color:var(--ink);white-space:nowrap}
+.jo-stub span{font-size:14px;color:var(--muted);line-height:1.4}
+.sheet-head{display:flex;justify-content:space-between;gap:16px;padding:16px 24px;border-bottom:1px dashed var(--rule);font-family:var(--mono);font-size:13px;color:var(--ink-2)}
+.sheet-head b{font-weight:600;color:var(--ink)}
+
+/* section shared */
+section{scroll-margin-top:24px}
+.sec{padding:112px 0}
+.sec-head{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:56px;align-items:end;margin-bottom:56px}
+.kicker{font-family:var(--mono);font-size:14px;color:var(--ink-2);margin-bottom:12px}
+h2{font-weight:700;font-size:clamp(30px,3.2vw,42px);line-height:1.15;letter-spacing:-.015em;color:var(--carbon)}
+.sec-head p{color:var(--muted);font-size:17px;max-width:560px}
+
+/* 12 points */
+.points{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:2px solid var(--ink);border-bottom:1px solid var(--rule)}
+.grp{padding:24px 24px 32px 0}
+.grp+.grp{padding-left:24px;border-left:1px solid var(--rule)}
+.grp h3{font-family:var(--mono);font-weight:600;font-size:14px;color:var(--ink);margin-bottom:20px}
+.grp ol{list-style:none;display:grid;gap:20px}
+.grp li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px}
+.grp li .num{width:28px;height:28px;border-radius:50%;border:1.5px solid var(--ink);display:grid;place-items:center;font-family:var(--mono);font-size:13px;font-weight:600;color:var(--ink);background:var(--sheet)}
+.grp li b{display:block;font-weight:600;font-size:16px;line-height:1.35;color:var(--text)}
+.grp li span{display:block;font-size:14px;color:var(--muted);margin-top:4px;line-height:1.5}
+.note{display:flex;gap:12px;align-items:flex-start;margin-top:32px;font-size:15px;color:var(--muted);max-width:720px}
+.note svg{flex:none;margin-top:2px}
+
+/* packages */
+.pk{background:var(--sheet);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.table{border:1.5px solid var(--ink);border-radius:4px;background:#FBF6E4;overflow:hidden}
+.trow{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,2fr) 160px;gap:24px;padding:24px 28px;border-top:1px solid var(--rule);align-items:start}
+.trow:first-child{border-top:0}
+.thead{padding:12px 28px;background:rgba(38,53,122,.06);font-family:var(--mono);font-size:13px;color:var(--ink-2);border-bottom:1px solid var(--rule)}
+.trow h3{font-weight:600;font-size:20px;line-height:1.3;color:var(--carbon)}
+.trow h3 small{display:block;font-family:var(--mono);font-weight:400;font-size:13px;color:var(--muted);margin-top:4px}
+.trow ul{list-style:none;display:grid;gap:8px;font-size:15px;color:var(--text)}
+.trow li{display:grid;grid-template-columns:16px minmax(0,1fr);gap:10px;align-items:start}
+.trow li:before{content:"";width:12px;height:12px;margin-top:5px;border:1.5px solid var(--ink);border-radius:2px;background:linear-gradient(135deg,transparent 45%,var(--ink) 45%,var(--ink) 58%,transparent 58%)}
+.price{text-align:right;font-family:var(--mono);font-weight:600;font-size:28px;color:var(--carbon);line-height:1.1}
+.price small{display:block;font-weight:400;font-size:13px;color:var(--muted);margin-top:8px;line-height:1.4}
+.trow.feat{background:#FFF8E2;box-shadow:inset 4px 0 0 var(--amber)}
+.price.free{color:var(--ink)}
+.pk-foot{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin-top:40px}
+.pk-foot div{border-top:1px solid var(--rule);padding-top:16px}
+.pk-foot b{display:block;font-weight:600;font-size:16px;color:var(--carbon);margin-bottom:4px}
+.pk-foot p{font-size:15px;color:var(--muted)}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;position:relative}
+.ruler{grid-column:1/-1;height:40px;margin-bottom:32px;position:relative}
+.ruler svg{width:100%;height:40px}
+.step{padding-right:40px}
+.step .t{font-family:var(--mono);font-size:14px;color:var(--ink-2)}
+.step h3{font-weight:600;font-size:22px;color:var(--carbon);margin:8px 0 12px;line-height:1.3}
+.step p{font-size:16px;color:var(--muted)}
+
+/* form */
+.book{background:var(--carbon);color:#E9E3CF}
+.book .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:64px;align-items:start}
+.book h2{color:#F4EEDB}
+.book .kicker{color:#AEB4D6}
+.book-info p{color:#C3C3CF;font-size:17px;margin-top:20px;max-width:420px}
+.slots-left{margin-top:40px;border-top:1px solid #39416A;padding-top:24px;display:grid;gap:16px}
+.slots-left div{display:flex;justify-content:space-between;gap:16px;font-size:15px;color:#C3C3CF;border-bottom:1px dashed #39416A;padding-bottom:16px}
+.slots-left b{font-family:var(--mono);font-weight:500;color:#F4EEDB}
+form{background:var(--carbon-2);border:1px solid #39416A;border-radius:12px;padding:32px}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.field{display:grid;gap:8px;margin-bottom:20px}
+.field label,.legend{font-size:14px;font-weight:500;color:#D9D4C2}
+.field input,.field select,.field textarea{width:100%;height:48px;padding:0 14px;border-radius:8px;border:1px solid #4A5280;background:#1A2140;color:#F4EEDB;font:400 16px 'Chivo',sans-serif}
+.field textarea{height:88px;padding:12px 14px;resize:vertical}
+.field select{font-family:var(--mono);font-size:15px;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23D9D4C2' stroke-width='1.6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center}
+.field input::placeholder,.field textarea::placeholder{color:#8F94B0}
+.field input:focus,.field select:focus,.field textarea:focus,.slot input:focus-visible+span{outline:2px solid var(--amber);outline-offset:1px}
+input[type=date]{color-scheme:dark}
+.slots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:8px 0 20px}
+.slot input{position:absolute;opacity:0;pointer-events:none}
+.slot span{display:grid;place-items:center;height:48px;border-radius:8px;border:1px solid #4A5280;font-family:var(--mono);font-size:15px;color:#D9D4C2;cursor:pointer;transition:background-color .15s,border-color .15s}
+.slot span:hover{border-color:#8F94B0}
+.slot input:checked+span{background:var(--amber);border-color:var(--amber);color:var(--carbon);font-weight:600}
+.err{font-size:14px;color:#F3B9A8;min-height:20px;margin-bottom:12px}
+.form-foot{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.form-foot small{font-size:13px;color:#A6A9C0;max-width:280px}
+.done{display:none;background:var(--sheet);color:var(--text);border-radius:12px;padding:32px;border:1px solid var(--rule)}
+.done.show{display:block;animation:rise .35s ease-out}
+.done .sheet-head{padding:0 0 16px;margin-bottom:20px}
+.done h3{font-weight:700;font-size:24px;color:var(--carbon);line-height:1.3}
+.done dl{display:grid;grid-template-columns:120px minmax(0,1fr);gap:8px 16px;margin:20px 0 24px;font-size:15px}
+.done dt{font-family:var(--mono);font-size:13px;color:var(--muted);padding-top:2px}
+.done dd{color:var(--text);font-weight:500;overflow-wrap:anywhere}
+.done p{font-size:15px;color:var(--muted)}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* faq */
+.faq .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:56px}
+details{border-top:1px solid var(--rule)}
+details:last-child{border-bottom:1px solid var(--rule)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:24px;align-items:center;padding:20px 0;min-height:64px;font-weight:600;font-size:18px;color:var(--carbon)}
+summary::-webkit-details-marker{display:none}
+summary svg{flex:none;transition:transform .2s}
+details[open] summary svg{transform:rotate(45deg)}
+details p{padding:0 48px 24px 0;color:var(--muted);font-size:16px}
+
+/* footer */
+footer{border-top:2px solid var(--ink);padding:56px 0 40px}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:40px}
+footer h4{font-family:var(--mono);font-weight:600;font-size:13px;color:var(--ink-2);margin-bottom:12px}
+footer p{font-size:15px;color:var(--muted)}
+footer .brand{margin-bottom:16px}
+.fine{grid-column:1/-1;border-top:1px solid var(--rule);padding-top:20px;margin-top:8px;font-family:var(--mono);font-size:12px;color:var(--muted)}
+
+/* mobile bar */
+.mbar{display:none}
+
+@media (max-width:1080px){
+  .jo-body{grid-template-columns:1fr;gap:32px}
+  .sec-head,.book .wrap,.faq .wrap{grid-template-columns:1fr;gap:40px}
+  .jo-head{grid-template-columns:1fr 1fr}
+  .jo-head div:nth-child(3){border-left:0}
+  .jo-head div:nth-child(n+3){border-top:1px solid var(--rule)}
+  .points{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .grp:nth-child(3){padding-left:0;border-left:0}
+  .grp:nth-child(n+3){border-top:1px solid var(--rule)}
+  .lead{max-width:600px}
+}
+@media (max-width:720px){
+  .wrap{padding:0 20px}
+  .nav a:not(.btn){display:none}
+  .top .wrap{height:64px}
+  .hero+.sec{padding-top:80px}
+  .hero{padding:16px 0 0;background:linear-gradient(var(--carbon) 0 40%,var(--paper) 40%)}
+  .jo-head div{padding:12px 16px}
+  .jo-head b{font-size:14px}
+  .jo-body{padding:32px 20px 24px}
+  h1{font-size:34px}
+  .lead{font-size:17px}
+  .co circle{r:26px}
+  .co text{font-size:30px}
+  .jo-stub{grid-template-columns:1fr}
+  .jo-stub div,.jo-stub div+div{padding:16px 20px;border-left:0}
+  .jo-stub div+div{border-top:1px solid var(--rule)}
+  .jo-stub b{font-size:20px;min-width:88px}
+  .brand span{display:none}
+  .brand b{font-size:16px}
+  .btn-sm{white-space:nowrap}
+  .sec{padding:80px 0}
+  .sec-head{margin-bottom:40px;gap:16px}
+  .points{grid-template-columns:1fr}
+  .grp,.grp+.grp{padding:24px 0 28px;border-left:0}
+  .grp+.grp{border-top:1px solid var(--rule)}
+  .trow{grid-template-columns:1fr;gap:16px;padding:24px 20px}
+  .thead{display:none}
+  .price{text-align:left;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+  .price small{margin-top:0}
+  .pk-foot{grid-template-columns:1fr;gap:20px}
+  .steps{grid-template-columns:1fr;gap:32px}
+  .ruler{display:none}
+  .step{padding:0 0 0 20px;border-left:2px solid var(--ink)}
+  form,.done{padding:24px 20px}
+  .frow{grid-template-columns:1fr;gap:0}
+  .slots{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .form-foot .btn{width:100%}
+  .done dl{grid-template-columns:1fr;gap:2px}
+  .done dd{margin-bottom:8px}
+  details p{padding-right:0}
+  footer .wrap{grid-template-columns:1fr 1fr;gap:32px 24px}
+  footer .wrap>div:first-child{grid-column:1/-1}
+  body{padding-bottom:80px}
+  .mbar{display:flex;transform:translateY(110%);visibility:hidden;transition:transform .25s ease-out,visibility .25s;position:fixed;left:0;right:0;bottom:0;z-index:20;gap:12px;align-items:center;justify-content:space-between;padding:12px 20px;background:var(--carbon);border-top:1px solid #39416A}
+  .mbar.on{transform:none;visibility:visible}
+  .mbar span{font-size:14px;color:#D9D4C2;line-height:1.3}
+  .mbar b{display:block;font-family:var(--mono);color:#F4EEDB;font-size:15px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#">
+      <svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="16.5" fill="none" stroke="#F4EEDB" stroke-width="2"/><circle cx="18" cy="18" r="5" fill="none" stroke="#F4EEDB" stroke-width="2"/><path d="M18 4v6M18 26v6M4 18h6M26 18h6M8.1 8.1l4.2 4.2M23.7 23.7l4.2 4.2M27.9 8.1l-4.2 4.2M12.3 23.7l-4.2 4.2" stroke="#F4EEDB" stroke-width="2"/></svg>
+      <div><b>Kambyo Moto Works</b><span>Scooter &amp; underbone service</span></div>
+    </a>
+    <nav class="nav">
+      <a href="#points">12 points</a>
+      <a href="#packages">Packages</a>
+      <a href="#faq">FAQ</a>
+      <a class="btn btn-amber btn-sm" href="#book">Book a slot</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="wrap">
+    <div class="jo">
+      <div class="jo-head tab">
+        <div><span>Job order</span><b>No. KMW-1201</b></div>
+        <div><span>Service</span><b>Holiday ride-home check</b></div>
+        <div><span>Valid</span><b>Dec 1 – Jan 15</b></div>
+        <div><span>Bay</span><b>Walk-in or by slot</b></div>
+      </div>
+      <div class="jo-body">
+        <div class="jo-copy">
+          <h1>A 12-point check before you ride home to the province.</h1>
+          <p class="lead">Bring your scooter or underbone in before the long ride. We check brakes, tires, drive and lights for free. Add an oil change and chain adjust for <strong>₱450</strong>.</p>
+          <div class="hero-cta">
+            <a class="btn btn-amber" href="#book">Book a slot</a>
+            <a class="link" href="#points">See the 12 points</a>
+          </div>
+        </div>
+        <div class="diagram">
+<svg viewBox="0 0 720 460" role="img" aria-labelledby="dgt">
+<title id="dgt">Side view of a scooter with numbered check points 1 to 12</title>
+<defs>
+  <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#26357A" stroke-width="1" opacity=".35"/></pattern>
+  <radialGradient id="tire" cx=".5" cy=".45" r=".55"><stop offset=".62" stop-color="#2B3157"/><stop offset=".9" stop-color="#1A2140"/><stop offset="1" stop-color="#11162E"/></radialGradient>
+  <radialGradient id="rim" cx=".42" cy=".38" r=".7"><stop offset="0" stop-color="#FBF6E4"/><stop offset=".7" stop-color="#DCD3B5"/><stop offset="1" stop-color="#B9B095"/></radialGradient>
+  <linearGradient id="panel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E4E7F1"/><stop offset="1" stop-color="#B7BEDA"/></linearGradient>
+  <linearGradient id="seat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3A4270"/><stop offset="1" stop-color="#1D2547"/></linearGradient>
+  <linearGradient id="case" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E5E0CE"/><stop offset="1" stop-color="#A9A491"/></linearGradient>
+  <linearGradient id="chrome" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8C93B8"/><stop offset=".5" stop-color="#D6DAE8"/><stop offset="1" stop-color="#7F87AE"/></linearGradient>
+  <linearGradient id="lamp" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFF6D8"/><stop offset="1" stop-color="#E9DDB2"/></linearGradient>
+  <filter id="soft" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="5"/></filter>
+</defs>
+
+<!-- ground -->
+<ellipse cx="385" cy="394" rx="250" ry="8" fill="#1A2140" opacity=".16" filter="url(#soft)"/>
+<line x1="80" y1="392" x2="680" y2="392" stroke="#26357A" stroke-width="1.5"/>
+<rect x="80" y="392" width="600" height="8" fill="url(#hatch)"/>
+
+<!-- swingarm (behind wheel) -->
+<path d="M240 330 L300 322 L304 346 L244 344 Z" fill="#B9B4A0" stroke="#26357A" stroke-width="2"/>
+<!-- rear wheel -->
+<g>
+  <circle cx="210" cy="336" r="56" fill="url(#tire)" stroke="#11162E" stroke-width="2"/>
+  <circle cx="210" cy="336" r="40" fill="url(#rim)" stroke="#26357A" stroke-width="2"/>
+  <g stroke="#26357A" stroke-width="2.5"><line x1="210" y1="300" x2="210" y2="314"/><line x1="241" y1="318" x2="229" y2="325"/><line x1="241" y1="354" x2="229" y2="347"/><line x1="179" y1="354" x2="191" y2="347"/><line x1="179" y1="318" x2="191" y2="325"/></g>
+  <circle cx="210" cy="336" r="22" fill="#CFC9B2" stroke="#26357A" stroke-width="2"/>
+  <circle cx="210" cy="336" r="14" fill="none" stroke="#26357A" stroke-width="1" opacity=".6"/>
+  <path d="M210 336 L188 350" stroke="#26357A" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="210" cy="336" r="5" fill="#26357A"/>
+</g>
+
+<!-- rear shock -->
+<g>
+  <line x1="152" y1="262" x2="198" y2="328" stroke="url(#chrome)" stroke-width="8" stroke-linecap="round"/>
+  <path d="M156 276 l14 -9 M161 284 l14 -9 M167 292 l14 -9 M172 300 l14 -9 M178 308 l14 -9" stroke="#26357A" stroke-width="2.5" stroke-linecap="round"/>
+  <circle cx="152" cy="262" r="5" fill="#F7F0D9" stroke="#26357A" stroke-width="2"/>
+  <circle cx="198" cy="328" r="5" fill="#F7F0D9" stroke="#26357A" stroke-width="2"/>
+</g>
+
+<!-- engine unit + swingarm -->
+<path d="M286 300 L366 304 C384 306 392 320 386 334 L372 356 C364 366 348 368 334 364 L288 352 C272 348 264 334 268 320 Z" fill="url(#case)" stroke="#26357A" stroke-width="2"/>
+<circle cx="308" cy="334" r="16" fill="#DCD6C0" stroke="#26357A" stroke-width="2"/>
+<circle cx="308" cy="334" r="5" fill="#26357A"/>
+<path d="M296 334 C296 324 320 324 320 334" fill="none" stroke="#26357A" stroke-width="1" stroke-dasharray="3 3"/>
+
+<!-- muffler -->
+<path d="M340 364 C330 374 300 372 264 368" fill="none" stroke="#26357A" stroke-width="6" stroke-linecap="round"/>
+<path d="M268 356 L148 352 C136 352 128 360 130 368 C132 376 140 380 150 380 L268 378 C276 378 282 372 282 366 C282 360 276 356 268 356 Z" fill="url(#chrome)" stroke="#26357A" stroke-width="2"/>
+<path d="M150 360 L260 362" stroke="#F7F0D9" stroke-width="2" opacity=".7"/>
+<rect x="120" y="360" width="14" height="12" rx="3" fill="#7F87AE" stroke="#26357A" stroke-width="2"/>
+
+<!-- body: one continuous outline (rear body, floor, leg shield) -->
+<path d="M92 244 C96 228 112 222 132 222 L372 218 C392 218 400 232 400 250 L398 294 L468 294 C476 294 480 288 481 280 L490 196 C492 178 502 164 518 158 L534 152 C546 149 552 158 550 168 L538 262 C536 280 526 300 508 312 L486 324 L394 324 C374 324 358 316 350 304 L302 300 C294 270 256 248 210 248 C170 248 140 264 128 286 L114 270 C100 266 92 256 92 244 Z" fill="url(#panel)" stroke="#26357A" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M398 302 L480 302" stroke="#26357A" stroke-width="1" opacity=".5"/>
+<g stroke="#26357A" stroke-width="1.5" opacity=".55"><line x1="408" y1="298" x2="408" y2="294"/><line x1="420" y1="298" x2="420" y2="294"/><line x1="432" y1="298" x2="432" y2="294"/><line x1="444" y1="298" x2="444" y2="294"/><line x1="456" y1="298" x2="456" y2="294"/></g>
+<path d="M150 262 C190 254 300 252 380 256" fill="none" stroke="#26357A" stroke-width="1" opacity=".45"/>
+<path d="M500 200 C510 186 524 178 540 176" fill="none" stroke="#26357A" stroke-width="1" opacity=".45"/>
+<!-- battery under floor (ghost) -->
+<rect x="410" y="304" width="46" height="16" rx="2" fill="none" stroke="#26357A" stroke-width="1.5" stroke-dasharray="4 3"/>
+<path d="M418 304 v-3 h6 v3 M442 304 v-3 h6 v3" fill="none" stroke="#26357A" stroke-width="1.5"/>
+
+<!-- tail light + grab rail -->
+<path d="M90 236 L106 230 L108 258 L92 260 C88 252 88 244 90 236 Z" fill="#E7DCCB" stroke="#26357A" stroke-width="2"/>
+<path d="M90 250 L107 248" stroke="#E8A317" stroke-width="4"/>
+<path d="M118 222 C122 206 140 200 168 202" fill="none" stroke="#26357A" stroke-width="5" stroke-linecap="round"/>
+
+<!-- seat -->
+<path d="M138 222 C142 202 168 194 212 194 L340 190 C366 190 382 200 388 219 Z" fill="url(#seat)" stroke="#1A2140" stroke-width="2"/>
+<path d="M158 208 C190 202 300 199 370 203" fill="none" stroke="#5A628F" stroke-width="1.5"/>
+
+<!-- front wheel -->
+<g>
+  <circle cx="560" cy="336" r="56" fill="url(#tire)" stroke="#11162E" stroke-width="2"/>
+  <circle cx="560" cy="336" r="40" fill="url(#rim)" stroke="#26357A" stroke-width="2"/>
+  <circle cx="560" cy="336" r="27" fill="#E5E0CD" stroke="#26357A" stroke-width="1.5"/>
+  <g fill="#26357A" opacity=".55"><circle cx="560" cy="318" r="2.5"/><circle cx="576" cy="327" r="2.5"/><circle cx="576" cy="345" r="2.5"/><circle cx="560" cy="354" r="2.5"/><circle cx="544" cy="345" r="2.5"/><circle cx="544" cy="327" r="2.5"/></g>
+  <circle cx="560" cy="336" r="9" fill="#CFC9B2" stroke="#26357A" stroke-width="1.5"/>
+  <circle cx="560" cy="336" r="3.5" fill="#26357A"/>
+  <!-- caliper -->
+  <path d="M572 360 C582 354 588 346 590 336 L580 334 C578 342 574 348 566 352 Z" fill="#E8A317" stroke="#1A2140" stroke-width="1.5"/>
+  <!-- valve stem -->
+  <line x1="598" y1="326" x2="589" y2="328" stroke="#26357A" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="589" cy="328" r="2" fill="#26357A"/>
+  <!-- tread -->
+  <g stroke="#5A628F" stroke-width="2"><line x1="536" y1="386" x2="539" y2="379"/><line x1="550" y1="390" x2="551" y2="382"/><line x1="566" y1="390" x2="565" y2="382"/><line x1="580" y1="386" x2="577" y2="379"/></g>
+</g>
+
+<!-- front fender -->
+<path d="M504 316 C514 266 596 254 626 300 L616 306 C590 270 526 278 514 320 Z" fill="url(#panel)" stroke="#26357A" stroke-width="2"/>
+
+<!-- front fork -->
+<line x1="527" y1="262" x2="543" y2="298" stroke="#8C93B8" stroke-width="10" stroke-linecap="round"/>
+<line x1="541" y1="294" x2="560" y2="336" stroke="url(#chrome)" stroke-width="15" stroke-linecap="round"/>
+<line x1="541" y1="294" x2="560" y2="336" stroke="#26357A" stroke-width="1.5" opacity=".6"/>
+
+<circle cx="560" cy="336" r="6" fill="#CFC9B2" stroke="#26357A" stroke-width="2"/>
+<!-- headset cowl, headlight, bar, mirror -->
+<path d="M496 128 C506 112 540 106 566 116 L576 128 C580 138 574 148 562 150 L522 156 C504 158 490 144 496 128 Z" fill="url(#panel)" stroke="#26357A" stroke-width="2.5"/>
+<path d="M560 118 L578 128 L574 146 L558 148 Z" fill="url(#lamp)" stroke="#26357A" stroke-width="1.5"/>
+<rect x="540" y="150" width="16" height="8" rx="3" fill="#E8A317" stroke="#1A2140" stroke-width="1.5"/>
+<line x1="498" y1="130" x2="474" y2="134" stroke="#1D2547" stroke-width="11" stroke-linecap="round"/>
+<path d="M494 140 C484 148 474 150 464 148" fill="none" stroke="#26357A" stroke-width="3" stroke-linecap="round"/>
+<line x1="516" y1="114" x2="522" y2="80" stroke="#26357A" stroke-width="3"/>
+<ellipse cx="526" cy="72" rx="15" ry="9" fill="#E4E7F1" stroke="#26357A" stroke-width="2"/>
+
+<!-- callout leaders -->
+<g stroke="#26357A" stroke-width="1.25" fill="none">
+  <path d="M582 352 L646 384"/>
+  <path d="M210 336 L152 418"/>
+  <path d="M466 148 L410 104"/>
+  <path d="M572 390 L612 424"/>
+  <path d="M598 326 L646 300"/>
+  <path d="M550 164 L646 172"/>
+  <path d="M308 334 L312 418"/>
+  <path d="M170 292 L80 296"/>
+  <path d="M474 130 L468 50"/>
+  <path d="M576 134 L646 108"/>
+  <path d="M92 244 L58 204"/>
+  <path d="M433 320 L436 418"/>
+</g>
+<g fill="#26357A"><circle cx="582" cy="352" r="3"/><circle cx="210" cy="336" r="3"/><circle cx="466" cy="148" r="3"/><circle cx="572" cy="390" r="3"/><circle cx="598" cy="326" r="3"/><circle cx="550" cy="164" r="3"/><circle cx="308" cy="334" r="3"/><circle cx="170" cy="292" r="3"/><circle cx="474" cy="130" r="3"/><circle cx="576" cy="134" r="3"/><circle cx="92" cy="244" r="3"/><circle cx="433" cy="320" r="3"/></g>
+<g class="co" font-family="Sometype Mono, monospace" font-size="15" font-weight="600" text-anchor="middle">
+  <g><circle cx="660" cy="390" r="16" fill="#F7F0D9" stroke="#26357A" stroke-width="1.75"/><text x="660" y="390" fill="#26357A" dominant-baseline="central">1</text></g>
+  <g><circle cx="146" cy="430" r="16" fill="#F7F0D9" stroke="#26357A" stroke-width="1.75"/><text x="146" y="430" fill="#26357A" dominant-baseline="central">2</text></g>
+  <g><circle cx="398" cy="94" r="16" fill="#F7F0D9" stroke="#26357A" stroke-width="1.75"/><text x="398" y="94" fill="#26357A" dominant-baseline="central">3</text></g>
+  <g><circle cx="622" cy="432" r="16" fill="#F7F0D9" stroke="#26357A" stroke-width="1.75"/><text x="622" y="432" fill="#26357A" dominant-baseline="central">4</text></g>
+  <g><circle cx="660" cy="292" r="16" fill="#F7F0D9" stroke="#26357A" stroke-width="1.75"/><text x="660" y="292" fill="#26357A" dominant-baseline="central">5</text></g>
+  <g><circle cx="662" cy="174" r="16" fill="#F7F0D9" stroke="#26357A" stroke-width="1.75"/><text x="662" y="174" fill="#26357A" dominant-baseline="central">6</text></g>
+  <g><circle cx="312" cy="432" r="16" fill="#F7F0D9" stroke="#26357A" stroke-width="1.75"/><text x="312" y="432" fill="#26357A" dominant-baseline="central">7</text></g>
+  <g><circle cx="64" cy="296" r="16" fill="#F7F0D9" stroke="#26357A" stroke-width="1.75"/><text x="64" y="296" fill="#26357A" dominant-baseline="central">8</text></g>
+  <g><circle cx="468" cy="34" r="16" fill="#F7F0D9" stroke="#26357A" stroke-width="1.75"/><text x="468" y="34" fill="#26357A" dominant-baseline="central">9</text></g>
+  <g><circle cx="662" cy="102" r="16" fill="#E8A317" stroke="#1A2140" stroke-width="1.75"/><text x="662" y="102" fill="#1A2140" dominant-baseline="central">10</text></g>
+  <g><circle cx="48" cy="192" r="16" fill="#F7F0D9" stroke="#26357A" stroke-width="1.75"/><text x="48" y="192" fill="#26357A" dominant-baseline="central">11</text></g>
+  <g><circle cx="436" cy="432" r="16" fill="#F7F0D9" stroke="#26357A" stroke-width="1.75"/><text x="436" y="432" fill="#26357A" dominant-baseline="central">12</text></g>
+</g>
+</svg>
+        </div>
+      </div>
+      <div class="jo-stub tab">
+        <div><b>₱0</b><span>12-point check, no purchase needed</span></div>
+        <div><b>~40 min</b><span>while you wait at the counter</span></div>
+        <div><b>₱450</b><span>oil + chain, underbone · scooter ₱550</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="points">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><p class="kicker">What we check</p><h2>Twelve points, ticked off on your job order.</h2></div>
+      <p>The numbers match the diagram above. You get the carbon copy with each point marked OK, adjusted, or worn, so you know what the bike needs before the trip.</p>
+    </div>
+    <div class="points">
+      <div class="grp">
+        <h3>Stopping</h3>
+        <ol>
+          <li><span class="num">1</span><div><b>Front brake pads &amp; disc</b><span>Pad thickness, disc wear, caliper bolts</span></div></li>
+          <li><span class="num">2</span><div><b>Rear brake shoe or pad</b><span>Lining left, drum or disc condition</span></div></li>
+          <li><span class="num">3</span><div><b>Levers, cable &amp; fluid</b><span>Free play, fluid level, cable fraying</span></div></li>
+        </ol>
+      </div>
+      <div class="grp">
+        <h3>Rolling</h3>
+        <ol>
+          <li><span class="num">4</span><div><b>Tire tread &amp; sidewall</b><span>Tread depth, cracks, nails, bulges</span></div></li>
+          <li><span class="num">5</span><div><b>Tire pressure &amp; valve</b><span>Set for rider plus passenger and bags</span></div></li>
+          <li><span class="num">6</span><div><b>Steering &amp; wheel bearings</b><span>Wobble, notchy steering, side play</span></div></li>
+        </ol>
+      </div>
+      <div class="grp">
+        <h3>Drive</h3>
+        <ol>
+          <li><span class="num">7</span><div><b>Chain or CVT belt</b><span>Chain slack and links, or belt wear</span></div></li>
+          <li><span class="num">8</span><div><b>Shocks &amp; mounts</b><span>Oil seepage, rebound, loose bolts</span></div></li>
+          <li><span class="num">9</span><div><b>Throttle &amp; clutch cable</b><span>Snaps back, no sticking, free play</span></div></li>
+        </ol>
+      </div>
+      <div class="grp">
+        <h3>Electrical</h3>
+        <ol>
+          <li><span class="num">10</span><div><b>Headlight high &amp; low</b><span>Both beams, aim for night riding</span></div></li>
+          <li><span class="num">11</span><div><b>Signals, brake light &amp; horn</b><span>All four signals, stop lamp, horn</span></div></li>
+          <li><span class="num">12</span><div><b>Battery &amp; charging</b><span>Resting voltage and charging at idle</span></div></li>
+        </ol>
+      </div>
+    </div>
+    <p class="note"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.5" fill="none" stroke="#26357A" stroke-width="1.6"/><path d="M10 9v5M10 6v.5" stroke="#26357A" stroke-width="1.8" stroke-linecap="round"/></svg>If we find a worn part, we write the price on the job order first. Nothing is replaced until you say yes.</p>
+  </div>
+</section>
+
+<section class="sec pk" id="packages">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><p class="kicker">Packages until Jan 15</p><h2>The check is free. Oil and chain are ₱450.</h2></div>
+      <p>Prices include labor and standard parts for 110–155cc scooters and underbones. Bigger bikes are quoted at the counter.</p>
+    </div>
+    <div class="table">
+      <div class="trow thead"><span>Package</span><span>What's done</span><span style="text-align:right">Price</span></div>
+      <div class="trow">
+        <h3>12-point check<small>about 20 min</small></h3>
+        <ul><li>All 12 points on the job order</li><li>Tire pressure set for the trip</li><li>Carbon copy for you to keep</li></ul>
+        <p class="price free tab">₱0<small>no purchase needed</small></p>
+      </div>
+      <div class="trow feat">
+        <h3>Ride-home package · underbone<small>about 40 min</small></h3>
+        <ul><li>12-point check</li><li>Engine oil change, 1L 10W-40</li><li>Chain clean, lube and slack adjust</li></ul>
+        <p class="price tab">₱450<small>regular ₱600</small></p>
+      </div>
+      <div class="trow">
+        <h3>Ride-home package · scooter<small>about 45 min</small></h3>
+        <ul><li>12-point check</li><li>Engine oil 0.8L and gear oil change</li><li>CVT air filter blow-out and belt look</li></ul>
+        <p class="price tab">₱550<small>regular ₱720</small></p>
+      </div>
+    </div>
+    <div class="pk-foot">
+      <div><b>Parts quoted first</b><p>Brake pads, bulbs or a battery are priced on the job order before we touch them.</p></div>
+      <div><b>Your old oil, shown</b><p>We drain into a clear tray so you can see what came out.</p></div>
+      <div><b>One bike per slot</b><p>Each slot is one mechanic, one bike. No queue jumping.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="how">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><p class="kicker">How it works</p><h2>Book, ride in, ride home.</h2></div>
+      <p>Pick a slot below. We hold it for 15 minutes past the time. Walk-ins are fine when a bay is free.</p>
+    </div>
+    <div class="steps">
+      <div class="ruler" aria-hidden="true">
+        <svg viewBox="0 0 1120 40" preserveAspectRatio="none">
+          <line x1="0" y1="20" x2="1120" y2="20" stroke="#26357A" stroke-width="2"/>
+          <g stroke="#26357A" stroke-width="1.5">
+            <line x1="1" y1="8" x2="1" y2="32"/><line x1="373" y1="8" x2="373" y2="32"/><line x1="746" y1="8" x2="746" y2="32"/><line x1="1119" y1="8" x2="1119" y2="32"/>
+            <line x1="93" y1="14" x2="93" y2="26"/><line x1="186" y1="14" x2="186" y2="26"/><line x1="280" y1="14" x2="280" y2="26"/>
+            <line x1="466" y1="14" x2="466" y2="26"/><line x1="560" y1="14" x2="560" y2="26"/><line x1="653" y1="14" x2="653" y2="26"/>
+            <line x1="840" y1="14" x2="840" y2="26"/><line x1="933" y1="14" x2="933" y2="26"/><line x1="1026" y1="14" x2="1026" y2="26"/>
+          </g>
+          <rect x="746" y="16" width="373" height="8" fill="#E8A317"/>
+        </svg>
+      </div>
+      <div class="step"><p class="t tab">Before · 1 min</p><h3>Pick a slot</h3><p>Choose a date and one of four daily times. We text a confirmation to your mobile.</p></div>
+      <div class="step"><p class="t tab">At the shop · ~40 min</p><h3>Ride in and wait</h3><p>Coffee and a bench under the fan. You can watch the work from the counter.</p></div>
+      <div class="step"><p class="t tab">After · on the road</p><h3>Ride home with the copy</h3><p>Keep the job order in your compartment. Show it if you come back after the trip.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec book" id="book">
+  <div class="wrap">
+    <div class="book-info">
+      <p class="kicker">Book a slot</p>
+      <h2>Reserve your check before the December rush.</h2>
+      <p>Slots open Monday to Saturday. Tell us the bike so we have the right oil and parts on the bench.</p>
+      <div class="slots-left tab">
+        <div><span>Daily slots</span><b>8:00 · 10:00 · 1:00 · 3:00</b></div>
+        <div><span>Offer ends</span><b>January 15</b></div>
+        <div><span>Closed</span><b>Sundays, Dec 25, Jan 1</b></div>
+      </div>
+    </div>
+    <div>
+      <form id="bk" novalidate>
+        <div class="frow">
+          <div class="field"><label for="nm">Name</label><input id="nm" name="nm" autocomplete="name" placeholder="Juan Dela Cruz"></div>
+          <div class="field"><label for="mb">Mobile number</label><input id="mb" name="mb" inputmode="tel" autocomplete="tel" placeholder="0900-000-0000"></div>
+        </div>
+        <div class="frow">
+          <div class="field"><label for="tp">Bike type</label>
+            <select id="tp" name="tp"><option value="">Choose one</option><option>Underbone</option><option>Scooter</option><option>Manual 125–155cc</option><option>Other</option></select></div>
+          <div class="field"><label for="md">Model and year</label><input id="md" name="md" placeholder="e.g. 125cc scooter, 2021"></div>
+        </div>
+        <div class="field"><label for="dt">Preferred date</label><input id="dt" name="dt" type="date"></div>
+        <p class="legend" id="slotlbl">Time slot</p>
+        <div class="slots" role="radiogroup" aria-labelledby="slotlbl">
+          <label class="slot"><input type="radio" name="sl" value="8:00 AM"><span>8:00</span></label>
+          <label class="slot"><input type="radio" name="sl" value="10:00 AM"><span>10:00</span></label>
+          <label class="slot"><input type="radio" name="sl" value="1:00 PM"><span>1:00</span></label>
+          <label class="slot"><input type="radio" name="sl" value="3:00 PM"><span>3:00</span></label>
+        </div>
+        <div class="field"><label for="pk">Package</label>
+          <select id="pk" name="pk"><option value="Check only · ₱0">Check only · ₱0</option><option value="Underbone · ₱450" selected>Underbone · ₱450</option><option value="Scooter · ₱550">Scooter · ₱550</option></select></div>
+        <p class="err" id="err" aria-live="polite"></p>
+        <div class="form-foot">
+          <small>This sends a slot request. We confirm by text within shop hours.</small>
+          <button class="btn btn-amber" type="submit">Request this slot</button>
+        </div>
+      </form>
+      <div class="done" id="done" role="status" aria-live="polite">
+        <div class="sheet-head"><span><b>Slot request</b> · received</span><span class="tab" id="jo">No. KMW-1207</span></div>
+        <h3>We have your request. See you at the shop.</h3>
+        <dl class="tab">
+          <dt>Name</dt><dd id="o-nm"></dd>
+          <dt>Bike</dt><dd id="o-bk"></dd>
+          <dt>Date &amp; time</dt><dd id="o-dt"></dd>
+          <dt>Package</dt><dd id="o-pk"></dd>
+        </dl>
+        <p>A text confirmation goes to <span id="o-mb" style="white-space:nowrap"></span>. Need to move it? Reply to that text with a new time.</p>
+        <p style="margin-top:20px"><button class="btn btn-line btn-sm" type="button" id="again">Book another bike</button></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec faq" id="faq">
+  <div class="wrap">
+    <div><p class="kicker">Questions</p><h2>Before you ride in</h2></div>
+    <div>
+      <details open><summary>Is the 12-point check really free?<svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v14M3 10h14" stroke="#26357A" stroke-width="2"/></svg></summary><p>Yes, until January 15. You leave with the job order whether or not you buy anything.</p></details>
+      <details><summary>Can I bring my own oil?<svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v14M3 10h14" stroke="#26357A" stroke-width="2"/></svg></summary><p>You can. The oil change labor is ₱150 with your own oil, and the chain service stays included in the check.</p></details>
+      <details><summary>What if you find something worn?<svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v14M3 10h14" stroke="#26357A" stroke-width="2"/></svg></summary><p>We mark it on the job order with the part price and labor. You decide on the spot, or ride out and come back later.</p></details>
+      <details><summary>Do you work on big bikes?<svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v14M3 10h14" stroke="#26357A" stroke-width="2"/></svg></summary><p>The packages cover 110–155cc. For larger bikes, message us the model and we quote before you come in.</p></details>
+      <details><summary>How do I pay?<svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v14M3 10h14" stroke="#26357A" stroke-width="2"/></svg></summary><p>Cash or e-wallet transfer at the counter after the work is done.</p></details>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <a class="brand" href="#"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="16.5" fill="none" stroke="#26357A" stroke-width="2"/><circle cx="18" cy="18" r="5" fill="none" stroke="#26357A" stroke-width="2"/><path d="M18 4v6M18 26v6M4 18h6M26 18h6M8.1 8.1l4.2 4.2M23.7 23.7l4.2 4.2M27.9 8.1l-4.2 4.2M12.3 23.7l-4.2 4.2" stroke="#26357A" stroke-width="2"/></svg><div><b>Kambyo Moto Works</b><span>Scooter &amp; underbone service</span></div></a>
+      <p>Neighborhood repair bay for daily riders.</p>
+    </div>
+    <div><h4>Visit</h4><p>Unit 0, Sample Street<br>Barangay Example, City</p></div>
+    <div><h4>Hours</h4><p class="tab">Mon–Sat 8:00–6:00<br>Sunday closed</p></div>
+    <div><h4>Contact</h4><p class="tab">0900-000-0000<br>Messenger: example</p></div>
+    <p class="fine">Holiday ride-home offer valid Dec 1 – Jan 15 for 110–155cc scooters and underbones.</p>
+  </div>
+</footer>
+
+<div class="mbar"><span>Free 12-point check<b>until Jan 15</b></span><a class="btn btn-amber btn-sm" href="#book">Book a slot</a></div>
+
+<script>
+(function(){
+  var f=document.getElementById('bk'),d=document.getElementById('done'),e=document.getElementById('err');
+  var dt=document.getElementById('dt');
+  var tp=document.getElementById('tp'),pk=document.getElementById('pk');
+  tp.addEventListener('change',function(){if(pk.selectedIndex===0)return;pk.value=tp.value==='Scooter'?'Scooter · ₱550':'Underbone · ₱450';});
+  var t=new Date();t.setDate(t.getDate()+1);dt.min=t.toISOString().slice(0,10);
+  function v(id){return document.getElementById(id).value.trim();}
+  f.addEventListener('submit',function(ev){
+    ev.preventDefault();
+    var sl=f.querySelector('input[name=sl]:checked');
+    var miss=[];
+    if(!v('nm'))miss.push('name');
+    if(!/[0-9]{7,}/.test(v('mb').replace(/[^0-9]/g,'')))miss.push('mobile number');
+    if(!v('tp'))miss.push('bike type');
+    if(!v('dt'))miss.push('date');
+    if(!sl)miss.push('time slot');
+    if(miss.length){e.textContent='Please add your '+miss.join(', ')+'.';return;}
+    e.textContent='';
+    var day=new Date(v('dt')+'T00:00:00');
+    var ds=isNaN(day)?v('dt'):day.toLocaleDateString('en-PH',{weekday:'short',month:'short',day:'numeric'});
+    document.getElementById('o-nm').textContent=v('nm');
+    document.getElementById('o-bk').textContent=v('tp')+(v('md')?' · '+v('md'):'');
+    document.getElementById('o-dt').textContent=ds+', '+sl.value;
+    document.getElementById('o-pk').textContent=pk.selectedIndex===0?'12-point check only · ₱0':'Ride-home package · '+v('pk');
+    document.getElementById('o-mb').textContent=v('mb');
+    document.getElementById('jo').textContent='No. KMW-'+(1200+Math.floor(Math.random()*90)+10);
+    f.style.display='none';d.classList.add('show');
+    d.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'});
+  });
+  var mb=document.querySelector('.mbar'),bk=document.getElementById('book');
+  function tick(){var r=bk.getBoundingClientRect();mb.classList.toggle('on',scrollY>560&&(r.top>innerHeight||r.bottom<0));}
+  addEventListener('scroll',tick,{passive:true});tick();
+  document.getElementById('again').addEventListener('click',function(){
+    f.reset();d.classList.remove('show');f.style.display='';
+  });
+})();
+</script>
+</body>
+</html>
