@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>한줄말이 김밥 · 아침 밥 지어 바로 마는 김밥집</title>
+<meta name="description" content="매일 아침 6시 반에 지은 밥으로 주문 받는 자리에서 한 줄씩 마는 동네 김밥 전문점">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --rice:#F6F2E7; --rice2:#EDE6D4; --paper:#FBF9F3;
+  --nori:#1C2620; --nori2:#26332A; --nori3:#33443A;
+  --ink:#1F2822; --ink2:#3A433C; --muted:#5B6158;
+  --line:rgba(31,40,34,.14); --line-d:rgba(246,242,231,.16);
+  --yellow:#F2C230; --yellow-d:#DDAA14;
+  --bamboo:#C8A867; --onnori:#E9E4D6; --onnori2:#B9BBAE;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--rice);scroll-behavior:smooth}
+body{font-family:'Noto Sans KR',sans-serif;font-size:16px;line-height:1.65;color:var(--ink);background:var(--rice);word-break:keep-all;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:1200px;margin:0 auto;padding:0 40px}
+h1,h2,h3,.dh{font-family:'Do Hyeon',sans-serif;font-weight:400;line-height:1.25;letter-spacing:-.005em}
+h2{font-size:clamp(30px,3.6vw,44px)}
+.num{font-variant-numeric:tabular-nums}
+.label{font-size:15px;font-weight:600;color:var(--muted);margin-bottom:12px;display:block}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 24px;border-radius:8px;font-weight:600;font-size:16px;text-decoration:none;border:0;cursor:pointer;font-family:inherit;transition:background-color .2s,color .2s}
+.btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.btn-main{background:var(--yellow);color:var(--nori)}
+.btn-main:hover{background:var(--yellow-d)}
+.btn-line{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.btn-line:hover{background:rgba(31,40,34,.06)}
+
+/* header */
+header{position:sticky;top:0;z-index:20;background:rgba(246,242,231,.96);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:72px;gap:24px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+.logo svg{width:36px;height:36px;flex:none}
+.logo b{font-family:'Do Hyeon',sans-serif;font-weight:400;font-size:26px;line-height:1}
+.nav ul{display:flex;gap:32px;list-style:none}
+.nav ul a{text-decoration:none;font-size:15px;font-weight:500;color:var(--ink2);padding:12px 0}
+.nav ul a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:6px;text-decoration-color:var(--yellow-d)}
+.nav .btn{height:40px;padding:0 16px;font-size:15px}
+
+/* hero: full-bleed nori band, picture left */
+.hero{background:var(--nori);color:var(--onnori);overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:56px;align-items:center;min-height:620px}
+.hero-art{margin-left:calc(-1 * max(40px, (100vw - 1120px) / 2));align-self:stretch;position:relative}
+.hero-art svg{display:block;width:100%;height:100%;object-fit:cover}
+.hero-text{padding:64px 0}
+.hero .where{font-size:15px;color:var(--onnori2);font-weight:500;margin-bottom:20px}
+.hero h1{font-size:clamp(38px,4vw,56px);line-height:1.18;color:#FBF8EE}
+.hero h1 span{color:var(--yellow)}
+.hero .lead{font-size:17px;color:var(--onnori2);margin-top:24px;line-height:1.8}
+.hero .acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.hero .btn-line{color:#FBF8EE;box-shadow:inset 0 0 0 1.5px rgba(251,248,238,.55)}
+.hero .btn-line:hover{background:rgba(251,248,238,.08)}
+.strip{background:var(--bamboo);color:var(--nori)}
+.strip .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px 40px;min-height:64px;padding-top:12px;padding-bottom:12px;font-size:15px;font-weight:500}
+.strip b{font-family:'Do Hyeon',sans-serif;font-weight:400;font-size:24px;margin-right:8px}
+.strip .cap{margin-left:auto;font-size:14px;color:#4A3F22}
+
+/* inside */
+.inside{padding:96px 0;background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.inside-grid{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:64px;align-items:center}
+.inside .art svg{display:block;width:100%;max-width:560px;height:auto;margin:0 auto}
+.inside h2{margin-bottom:16px}
+.inside .intro{color:var(--ink2);font-size:17px;max-width:460px}
+.parts{list-style:none;margin-top:32px;display:grid;grid-template-columns:1fr 1fr;gap:0 32px}
+.parts li{display:grid;grid-template-columns:32px 1fr;gap:12px;padding:12px 0;border-top:1px solid var(--line);align-items:start}
+.parts li b{display:block;font-weight:600;font-size:16px}
+.parts li span{font-size:14px;color:var(--muted);line-height:1.55}
+.parts .n{width:28px;height:28px;border-radius:50%;background:var(--nori);color:var(--onnori);font-size:13px;font-weight:600;display:flex;align-items:center;justify-content:center;margin-top:2px}
+
+/* menu */
+.menu{padding:96px 0}
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:32px;margin-bottom:40px}
+.sec-head p{color:var(--muted);max-width:420px;font-size:15px}
+.menu-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px;align-items:start}
+.feature{background:var(--nori);color:var(--onnori);border-radius:20px;padding:32px;position:relative;overflow:hidden}
+.feature svg{display:block;width:72%;max-width:300px;height:auto;margin:8px auto 24px}
+.feature .tagline{font-size:14px;color:var(--onnori2)}
+.feature h3{font-size:36px;margin-top:4px;color:#FBF8EE}
+.feature p{font-size:15px;color:var(--onnori2);margin-top:8px;line-height:1.7}
+.feature .price{display:flex;align-items:baseline;justify-content:space-between;margin-top:24px;padding-top:20px;border-top:1px solid var(--line-d)}
+.feature .price b{font-family:'Do Hyeon',sans-serif;font-weight:400;font-size:40px;color:var(--yellow)}
+.feature .price span{font-size:14px;color:var(--onnori2)}
+.list{list-style:none}
+.list li{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:20px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line)}
+.list li:first-child{border-top:1px solid var(--line)}
+.list svg{width:64px;height:64px;display:block}
+.list b{font-size:18px;font-weight:600;display:block}
+.list span{font-size:14px;color:var(--muted);display:block;line-height:1.55}
+.list em{font-style:normal;font-family:'Do Hyeon',sans-serif;font-size:24px;white-space:nowrap}
+.side{display:flex;flex-wrap:wrap;gap:8px 32px;margin-top:20px;font-size:15px;color:var(--ink2)}
+.side b{font-weight:600}
+
+/* morning */
+.morning{padding:96px 0;background:var(--rice2)}
+.morning h2{max-width:560px}
+.times{display:grid;grid-template-columns:repeat(5,1fr);margin-top:48px;position:relative}
+.times:before{content:"";position:absolute;left:0;right:0;top:15px;height:2px;background:var(--ink)}
+.times div{position:relative;padding-right:24px}
+.times i{display:block;width:32px;height:32px;border-radius:50%;background:var(--rice2);border:2px solid var(--ink);position:relative}
+.times div.now i{background:var(--yellow);}
+.times b{display:block;font-family:'Do Hyeon',sans-serif;font-weight:400;font-size:32px;margin-top:20px}
+.times strong{display:block;font-weight:600;font-size:16px;margin-top:4px}
+.times span{display:block;font-size:14px;color:var(--muted);margin-top:4px;line-height:1.6}
+.morning .note{margin-top:40px;font-size:15px;color:var(--ink2);padding-top:20px;border-top:1px solid var(--line);max-width:760px}
+
+/* order */
+.order{padding:96px 0;background:var(--nori);color:var(--onnori)}
+.order-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:64px;align-items:start}
+.order h2{color:#FBF8EE}
+.order .intro{color:var(--onnori2);margin-top:16px;max-width:440px}
+.rules{list-style:none;margin-top:32px}
+.rules li{padding:16px 0;border-top:1px solid var(--line-d);display:grid;grid-template-columns:120px 1fr;gap:16px;font-size:15px}
+.rules li b{font-weight:600;color:#FBF8EE}
+.rules li span{color:var(--onnori2)}
+form.calc{background:var(--nori2);border:1px solid var(--line-d);border-radius:20px;padding:32px}
+.calc .row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.calc label{display:block;font-size:14px;font-weight:500;color:var(--onnori);margin-bottom:8px}
+.calc .f{margin-bottom:20px}
+.calc select,.calc input{width:100%;height:48px;border-radius:8px;border:1px solid rgba(246,242,231,.24);background:var(--nori);color:#FBF8EE;font-family:inherit;font-size:16px;padding:0 12px}
+.calc select:focus,.calc input:focus{outline:2px solid var(--yellow);outline-offset:1px}
+.stepper{display:grid;grid-template-columns:48px 1fr 48px;border:1px solid rgba(246,242,231,.24);border-radius:8px;overflow:hidden}
+.stepper button{background:var(--nori);color:#FBF8EE;border:0;font-size:22px;cursor:pointer;height:48px;font-family:inherit}
+.stepper button:hover{background:var(--nori3)}
+.stepper input{border:0;border-radius:0;text-align:center;border-left:1px solid rgba(246,242,231,.24);border-right:1px solid rgba(246,242,231,.24)}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.seg label{margin:0;display:flex;align-items:center;gap:12px;min-height:48px;padding:8px 12px;border-radius:8px;border:1px solid rgba(246,242,231,.24);cursor:pointer;font-size:14px;line-height:1.4}
+.seg input{width:18px;height:18px;flex:none;accent-color:var(--yellow)}
+.seg label:has(input:checked){border-color:var(--yellow);background:rgba(242,194,48,.08)}
+.total{display:flex;justify-content:space-between;align-items:baseline;padding:20px 0;margin:8px 0 20px;border-top:1px solid var(--line-d);border-bottom:1px solid var(--line-d)}
+.total span{font-size:15px;color:var(--onnori2)}
+.total b{font-family:'Do Hyeon',sans-serif;font-weight:400;font-size:40px;color:var(--yellow)}
+.calc .btn{width:100%}
+.calc .hint{font-size:13px;color:var(--onnori2);margin-top:12px}
+.done{display:none;margin-top:16px;padding:16px;border-radius:8px;background:rgba(242,194,48,.1);border:1px solid rgba(242,194,48,.4);font-size:15px;color:#FBF8EE}
+.done.on{display:block}
+
+/* keep */
+.keep{padding:96px 0}
+.keep-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:40px}
+.keep-grid div{padding-top:24px;border-top:2px solid var(--ink)}
+.keep-grid svg{width:40px;height:40px;fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.keep-grid h3{font-size:24px;margin:16px 0 8px}
+.keep-grid p{font-size:15px;color:var(--ink2)}
+
+/* visit */
+.visit{padding:0 0 96px}
+.visit-box{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);border:1px solid var(--line);border-radius:20px;overflow:hidden;background:var(--paper)}
+.map{background:var(--rice2);position:relative;min-height:360px}
+.map svg{position:absolute;inset:0;width:100%;height:100%}
+.visit-info{padding:40px}
+.visit-info h2{font-size:34px;margin-bottom:24px}
+.visit-info dl{display:grid;grid-template-columns:96px 1fr;gap:12px 16px;font-size:15px}
+.visit-info dt{color:var(--muted)}
+.visit-info dd{color:var(--ink);font-weight:500}
+.visit-info .btn{margin-top:32px}
+
+footer{background:var(--nori);color:var(--onnori2);padding:40px 0;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+footer b{color:var(--onnori);font-family:'Do Hyeon',sans-serif;font-weight:400;font-size:22px}
+
+.rv{opacity:0;transform:translateY(12px);transition:opacity .5s ease,transform .5s ease}
+.rv.in{opacity:1;transform:none}
+
+@media(max-width:1000px){
+  .nav ul{display:none}
+  .hero-grid{grid-template-columns:1fr;gap:0;min-height:0}
+  .hero-art{margin:0 -40px;aspect-ratio:9/8}
+  .strip .cap{display:none}
+  .inside-grid,.menu-grid,.order-grid,.visit-box{grid-template-columns:1fr}
+  .inside .art{order:-1}
+  .times{grid-template-columns:1fr;gap:0}
+  .times:before{left:15px;right:auto;top:0;bottom:0;width:2px;height:auto}
+  .times div{display:grid;grid-template-columns:32px 1fr;column-gap:20px;padding:0 0 24px}
+  .times i{grid-row:span 4}
+  .times b{margin-top:-4px;font-size:28px}
+  .keep-grid{grid-template-columns:1fr;gap:24px}
+}
+@media(max-width:620px){
+  .wrap{padding:0 16px}
+  .hero-text{padding:40px 0 48px}
+  .strip .wrap{gap:4px 24px}
+  .strip b{font-size:20px}
+  .nav .btn{display:none}
+  .inside,.menu,.morning,.order,.keep{padding:64px 0}
+  .visit{padding:0 0 64px}
+  .parts{grid-template-columns:1fr}
+  .sec-head{flex-direction:column;align-items:start;gap:12px}
+  .feature{padding:24px}
+  .list li{grid-template-columns:48px minmax(0,1fr) auto;gap:12px}
+  .list svg{width:48px;height:48px}
+  .list b{font-size:16px}
+  .list em{font-size:20px}
+  form.calc{padding:20px}
+  .calc .row{grid-template-columns:1fr;gap:0}
+  .seg{grid-template-columns:1fr}
+  .rules li{grid-template-columns:1fr;gap:4px}
+  .visit-info{padding:24px}
+  .map{min-height:240px}
+  .hero-art{margin:0 -16px}
+}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="wrap nav">
+  <a class="logo" href="#top" aria-label="한줄말이 김밥 처음으로">
+   <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#1C2620"/><circle cx="20" cy="20" r="14" fill="#F6F2E7"/><rect x="15" y="14" width="10" height="7" rx="1.5" fill="#F2C230"/><rect x="13" y="22" width="7" height="4" rx="1" fill="#3F7A35"/><rect x="21" y="22" width="7" height="4" rx="1" fill="#1C2620"/></svg>
+   <b>한줄말이 김밥</b>
+  </a>
+  <ul>
+   <li><a href="#inside">한 줄에 들어가는 것</a></li>
+   <li><a href="#menu">메뉴</a></li>
+   <li><a href="#morning">아침 시간표</a></li>
+   <li><a href="#order">단체 주문</a></li>
+   <li><a href="#visit">오시는 길</a></li>
+  </ul>
+  <a class="btn btn-line" href="#order">단체 주문 계산</a>
+ </div>
+</header>
+
+<main id="top">
+<section class="hero">
+ <div class="wrap hero-grid">
+  <div class="hero-art">
+   <svg id="heroSvg" viewBox="0 0 720 640" preserveAspectRatio="xMidYMid slice" role="img" aria-label="대나무 김발 위에 김밥 한 줄과 썰어 놓은 김밥 단면 다섯 개">
+    <defs>
+     <linearGradient id="slat" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#E1C88E"/><stop offset=".45" stop-color="#CBAA68"/><stop offset="1" stop-color="#9C7C42"/>
+     </linearGradient>
+     <linearGradient id="roll" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3A4A3E"/><stop offset=".22" stop-color="#26332A"/><stop offset=".6" stop-color="#151D17"/><stop offset="1" stop-color="#0D120E"/>
+     </linearGradient>
+     <linearGradient id="rollShine" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0"/><stop offset=".3" stop-color="#FFFFFF" stop-opacity=".18"/><stop offset=".7" stop-color="#FFFFFF" stop-opacity=".1"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+     </linearGradient>
+     <radialGradient id="matShade" cx=".5" cy=".45" r=".7">
+      <stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".45"/>
+     </radialGradient>
+     <filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="8"/></filter>
+     <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .16 0"/><feComposite in2="SourceGraphic" operator="in"/></filter>
+    </defs>
+    <rect width="720" height="640" fill="#1C2620"/>
+    <!-- bamboo mat -->
+    <g transform="translate(336 330) rotate(-8) translate(-330 -300)">
+     <rect x="-6" y="6" width="672" height="600" rx="10" fill="#000" opacity=".35" filter="url(#soft)"/>
+     <g id="slats"></g>
+     <g stroke="#E8DCC0" stroke-width="2.4" opacity=".75" fill="none">
+      <path d="M96 -6 V606"/><path d="M560 -6 V606"/>
+     </g>
+     <rect x="0" y="0" width="660" height="600" fill="url(#matShade)" opacity=".7"/>
+    </g>
+    <!-- whole roll -->
+    <g transform="translate(70 170) rotate(-8)">
+     <ellipse cx="250" cy="96" rx="250" ry="26" fill="#000" opacity=".45" filter="url(#soft)"/>
+     <rect x="0" y="0" width="470" height="92" rx="46" fill="url(#roll)"/>
+     <rect x="16" y="10" width="440" height="22" rx="11" fill="url(#rollShine)"/>
+     <g id="sesame"></g>
+     <path d="M30 70 C140 78 300 80 450 70" stroke="#0A0E0B" stroke-width="2" fill="none" opacity=".6"/>
+     <g id="rollEnd"></g>
+    </g>
+    <!-- slices -->
+    <g id="heroSlices"></g>
+   </svg>
+  </div>
+  <div class="hero-text">
+   <p class="where">시장 입구 첫 번째 가게 · 매일 아침 6시 반 문 엶</p>
+   <h1>김발 위에서<br>한 줄씩,<br><span>아침 밥</span>으로 맙니다</h1>
+   <p class="lead">밥은 아침에 한 솥, 점심 전에 한 솥 짓고 참기름과 소금만 넣습니다. 단무지를 뺀 속재료는 그날 새벽 5시 반부터 볶고 부칩니다. 주문을 받으면 그 자리에서 맙니다.</p>
+   <div class="acts">
+    <a class="btn btn-main" href="#menu">메뉴와 가격 보기 <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <a class="btn btn-line" href="#order">10줄 이상 주문</a>
+   </div>
+  </div>
+ </div>
+</section>
+<div class="strip">
+ <div class="wrap"><span><b class="num">06:50</b>첫 줄</span><span><b class="num">3,500원</b>기본 김밥</span><span><b class="num">10줄부터</b>전날 예약</span><span class="cap">오늘 아침 7시 김발 위 · 기본·참치마요·소고기 우엉·멸치 땡초</span></div>
+</div>
+
+<section class="inside" id="inside">
+ <div class="wrap inside-grid">
+  <div class="art rv">
+   <svg id="bigSlice" viewBox="0 0 560 560" role="img" aria-label="기본 김밥 단면 확대 그림, 속재료마다 번호"></svg>
+  </div>
+  <div class="rv">
+   <span class="label">기본 김밥 한 줄에 들어가는 것</span>
+   <h2>김 한 장 반, 밥 한 공기,<br>속재료 일곱 가지</h2>
+   <p class="intro">김은 두 번 구워 바삭할 때 쓰고, 밥은 식혀서 손바닥 두께로 얇게 폅니다. 속은 끝까지 같은 양이 들어가도록 김발 끝에서 끝까지 한 줄로 놓습니다.</p>
+   <ol class="parts">
+    <li><span class="n">1</span><div><b>단무지</b><span>치자 물 들인 것, 손가락 굵기</span></div></li>
+    <li><span class="n">2</span><div><b>계란 지단</b><span>새벽에 두껍게 부쳐 길게 썲</span></div></li>
+    <li><span class="n">3</span><div><b>시금치</b><span>데쳐서 참기름, 소금</span></div></li>
+    <li><span class="n">4</span><div><b>당근</b><span>채 썰어 소금 넣고 볶음</span></div></li>
+    <li><span class="n">5</span><div><b>우엉 조림</b><span>간장과 조청으로 졸임</span></div></li>
+    <li><span class="n">6</span><div><b>어묵 볶음</b><span>길게 잘라 간장에 볶음</span></div></li>
+    <li><span class="n">7</span><div><b>햄</b><span>한 번 구워 기름 뺌</span></div></li>
+    <li><span class="n">8</span><div><b>밥과 김</b><span>참기름, 소금, 통깨</span></div></li>
+   </ol>
+  </div>
+ </div>
+</section>
+
+<section class="menu" id="menu">
+ <div class="wrap">
+  <div class="sec-head rv">
+   <div><span class="label">메뉴</span><h2>오늘 마는 김밥 여덟 가지</h2></div>
+   <p>모든 김밥은 썰어서 은박에 싸 드립니다. 통으로 원하시면 말씀해 주세요. 재료가 떨어진 김밥은 그날 다시 말지 않습니다.</p>
+  </div>
+  <div class="menu-grid">
+   <article class="feature rv">
+    <p class="tagline">처음 오셨다면</p>
+    <h3>기본 김밥</h3>
+    <svg id="featSlice" viewBox="0 0 300 300" aria-hidden="true"></svg>
+    <p>위에 그린 일곱 가지가 다 들어가는 김밥입니다. 아침 첫 솥 밥으로 마는 줄이 하루 중 제일 많습니다.</p>
+    <div class="price"><b class="num">3,500원</b><span>한 줄 10조각</span></div>
+   </article>
+   <div class="rv">
+    <ul class="list" id="menuList"></ul>
+    <div class="side"><span><b>곁들임</b> 어묵국 한 컵 1,500원</span><span>열무김치 한 통 3,000원</span><span>단무지 더 드림, 말씀만 하세요</span></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="morning" id="morning">
+ <div class="wrap">
+  <span class="label rv">아침 시간표</span>
+  <h2 class="rv">출근길에 들르시면 이 시각에 이렇게 돌아갑니다</h2>
+  <div class="times rv">
+   <div><i></i><b class="num">05:40</b><strong>쌀 씻어 불리기</strong><span>아침 솥 쌀 8kg</span></div>
+   <div><i></i><b class="num">06:30</b><strong>문 열고 밥 뜸 들이기</strong><span>속재료 볶기, 지단 부치기</span></div>
+   <div class="now"><i></i><b class="num">06:50</b><strong>첫 줄 말기</strong><span>기다리시는 분 순서대로</span></div>
+   <div><i></i><b class="num">11:20</b><strong>점심 솥 밥</strong><span>단체 주문은 이 밥으로</span></div>
+   <div><i></i><b class="num">15:00</b><strong>재료 다 쓰면 마감</strong><span>빠르면 오후 2시</span></div>
+  </div>
+  <p class="note rv">오전 7시 반부터 8시 반 사이가 가장 붐빕니다. 미리 전화로 줄 수와 이름만 남겨 주시면 도착 시각에 맞춰 말아 은박에 싸 두겠습니다.</p>
+ </div>
+</section>
+
+<section class="order" id="order">
+ <div class="wrap order-grid">
+  <div class="rv">
+   <span class="label" style="color:var(--onnori2)">단체 주문</span>
+   <h2>소풍, 야유회, 회의 도시락<br>10줄부터 미리 말아 둡니다</h2>
+   <p class="intro">줄 수와 종류, 받으실 시각을 고르면 금액이 바로 나옵니다. 문의를 남기시면 가게에서 전화로 다시 확인한 뒤 주문이 확정됩니다.</p>
+   <ul class="rules">
+    <li><b>10~29줄</b><span>받는 날 전날 오후 6시까지</span></li>
+    <li><b>30줄 이상</b><span>이틀 전까지, 오전 6시부터 받을 수 있어요</span></li>
+    <li><b>종이 도시락</b><span>한 줄씩 썰어 담고 단무지, 젓가락 넣음 · 줄당 500원</span></li>
+    <li><b>받는 방법</b><span>가게에서 찾아가기, 시장 반경 1km 안은 20줄부터 배달</span></li>
+   </ul>
+  </div>
+  <form class="calc rv" id="calc" novalidate>
+   <div class="f">
+    <label for="kind">김밥 종류</label>
+    <select id="kind">
+     <option value="3500">기본 김밥 · 3,500원</option>
+     <option value="4500">참치마요 김밥 · 4,500원</option>
+     <option value="4500">멸치 땡초 김밥 · 4,500원</option>
+     <option value="5000">소고기 우엉 김밥 · 5,000원</option>
+     <option value="4300">김치 볶음 김밥 · 4,300원</option>
+     <option value="4800">계란말이 김밥 · 4,800원</option>
+    </select>
+   </div>
+   <div class="row">
+    <div class="f">
+     <label for="qty">줄 수</label>
+     <div class="stepper"><button type="button" id="minus" aria-label="한 줄 빼기">−</button><input id="qty" type="number" inputmode="numeric" min="10" max="200" value="20" aria-label="줄 수"><button type="button" id="plus" aria-label="한 줄 더하기">+</button></div>
+    </div>
+    <div class="f">
+     <label for="when">받는 날</label>
+     <input id="when" type="date">
+    </div>
+   </div>
+   <div class="f">
+    <label>담는 방법</label>
+    <div class="seg">
+     <label><input type="radio" name="pack" value="0" checked>은박 한 줄씩 싸기<br>추가 금액 없음</label>
+     <label><input type="radio" name="pack" value="500">종이 도시락에 담기<br>줄당 500원</label>
+    </div>
+   </div>
+   <div class="row">
+    <div class="f"><label for="nm">이름</label><input id="nm" type="text" placeholder="홍길동" autocomplete="name"></div>
+    <div class="f"><label for="ph">연락처</label><input id="ph" type="tel" placeholder="000-0000-0000" autocomplete="tel"></div>
+   </div>
+   <div class="total"><span id="sum">기본 김밥 20줄 · 은박</span><b class="num" id="tot">70,000원</b></div>
+   <button class="btn btn-main" type="submit">이 내용으로 주문 문의 남기기</button>
+   <p class="hint">문의만 남는 단계예요. 결제는 찾아가실 때 가게에서 합니다.</p>
+   <div class="done" id="done" role="status"></div>
+  </form>
+ </div>
+</section>
+
+<section class="keep" id="keep">
+ <div class="wrap">
+  <span class="label rv">받아 가신 뒤에</span>
+  <h2 class="rv">김밥은 당일에, 밥이 굳기 전에 드세요</h2>
+  <div class="keep-grid">
+   <div class="rv">
+    <svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="15"/><path d="M20 11v9l6 4"/></svg>
+    <h3>말고 나서 반나절 안에</h3>
+    <p>참기름 밥은 시간이 지나면 굳습니다. 아침에 사 가신 김밥은 점심 전에 드시는 게 가장 맛있습니다.</p>
+   </div>
+   <div class="rv">
+    <svg viewBox="0 0 40 40"><path d="M17 23V8a3 3 0 0 1 6 0v15a6 6 0 1 1-6 0z"/><path d="M20 15v11"/><path d="M28 10h5M28 15h4"/></svg>
+    <h3>여름엔 서늘한 곳에</h3>
+    <p>더운 날 차 안이나 햇볕 드는 곳에 두지 마세요. 단체 주문은 받는 시각에 맞춰 말아 드립니다.</p>
+   </div>
+   <div class="rv">
+    <svg viewBox="0 0 40 40"><ellipse cx="17" cy="22" rx="12" ry="9"/><path d="M28 19l9-4"/><path d="M12 21c2-2 6-2 8 0"/></svg>
+    <h3>남으면 계란물에</h3>
+    <p>다음 날 남은 김밥은 계란물을 입혀 기름 두른 팬에 부치면 밥이 다시 부드러워집니다.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="visit" id="visit">
+ <div class="wrap">
+  <div class="visit-box rv">
+   <div class="map">
+    <svg viewBox="0 0 600 400" preserveAspectRatio="xMidYMid slice" aria-label="가게 위치 약도">
+     <rect width="600" height="400" fill="#EDE6D4"/>
+     <g fill="#E2D9C3"><rect x="20" y="20" width="170" height="120" rx="6"/><rect x="20" y="200" width="170" height="180" rx="6"/><rect x="270" y="20" width="120" height="120" rx="6"/><rect x="430" y="20" width="150" height="120" rx="6"/><rect x="430" y="200" width="150" height="180" rx="6"/></g>
+     <rect x="270" y="200" width="120" height="180" rx="6" fill="#D6CCB2"/>
+     <path d="M0 170 H600 M230 0 V400 M410 0 V400" stroke="#FBF9F3" stroke-width="28"/>
+     <path d="M0 170 H600" stroke="#C9BFA6" stroke-width="2" stroke-dasharray="10 10"/>
+     <g fill="#5B6158" font-family="Noto Sans KR" font-size="22" font-weight="500"><text x="276" y="300">시장 골목</text><text x="40" y="132">큰길</text><text x="440" y="96">버스 정류장</text></g>
+     <rect x="264" y="206" width="56" height="44" rx="6" fill="#1C2620"/>
+     <rect x="276" y="216" width="32" height="24" rx="4" fill="#F2C230"/>
+     <path d="M292 250 v16" stroke="#1C2620" stroke-width="3"/>
+     <text x="330" y="236" fill="#1F2822" font-family="Do Hyeon" font-size="26">한줄말이</text>
+    </svg>
+   </div>
+   <div class="visit-info">
+    <h2>시장 입구에서 첫 번째 가게</h2>
+    <dl>
+     <dt>주소</dt><dd>OO시 OO구 OO시장길 00, 1층</dd>
+     <dt>여는 시간</dt><dd>월~토 06:30 ~ 15:00 (재료 소진 시 마감)</dd>
+     <dt>쉬는 날</dt><dd>매주 일요일, 명절 당일</dd>
+     <dt>전화 주문</dt><dd class="num">000-0000-0000</dd>
+     <dt>주차</dt><dd>시장 공영주차장 이용</dd>
+    </dl>
+    <a class="btn btn-line" href="#order">단체 주문 계산하기</a>
+   </div>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="wrap"><div><b>한줄말이 김밥</b><p style="margin-top:8px">아침 밥으로 한 줄씩 마는 김밥집</p></div><p>OO시 OO구 OO시장길 00 · 000-0000-0000</p></div>
+</footer>
+
+<script>
+(function(){
+ var NS='http://www.w3.org/2000/svg';
+ function rng(seed){var s=seed>>>0||1;return function(){s=(s*1664525+1013904223)>>>0;return s/4294967296}}
+ function el(tag,attrs){var e=document.createElementNS(NS,tag);for(var k in attrs)e.setAttribute(k,attrs[k]);return e}
+
+ /* filling pieces drawn in unit space (slice radius = 100) */
+ function piece(type,R){
+  var s='';
+  switch(type){
+   case 'danmuji': s='<rect x="-20" y="-15" width="40" height="30" rx="4" fill="#E9B92A"/><rect x="-17" y="-12" width="34" height="14" rx="3" fill="#F6D457"/><rect x="-17" y="4" width="34" height="2" fill="#D6A21E" opacity=".6"/>';break;
+   case 'egg': s='<rect x="-24" y="-11" width="48" height="22" rx="3" fill="#F2CF63"/><rect x="-24" y="-11" width="48" height="6" rx="3" fill="#FAE3A0"/><rect x="-22" y="6" width="44" height="3" fill="#E0B445" opacity=".7"/>';break;
+   case 'carrot': s='<rect x="-20" y="-11" width="40" height="7" rx="3" fill="#E06A28"/><rect x="-16" y="-3" width="36" height="7" rx="3" fill="#EB7F35"/><rect x="-22" y="5" width="38" height="7" rx="3" fill="#D9601F"/>';break;
+   case 'spinach': for(var i=0;i<9;i++){var a=R()*360,x=(R()-.5)*30,y=(R()-.5)*22;s+='<ellipse cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" rx="'+(7+R()*6).toFixed(1)+'" ry="'+(3+R()*2.5).toFixed(1)+'" transform="rotate('+a.toFixed(0)+' '+x.toFixed(1)+' '+y.toFixed(1)+')" fill="'+['#2C6329','#3C7A33','#4E8E3D','#25561F'][i%4]+'"/>'}s+='<path d="M-14 -4 q10 6 26 2" stroke="#1D4318" stroke-width="1.6" fill="none"/>';break;
+   case 'burdock': s='<rect x="-19" y="-9" width="38" height="8" rx="3" fill="#6B4224"/><rect x="-17" y="1" width="36" height="8" rx="3" fill="#7C4F2C"/><path d="M-15 -6h30M-13 4h28" stroke="#9C6D44" stroke-width="1.2"/>';break;
+   case 'fishcake': s='<rect x="-21" y="-8" width="42" height="16" rx="4" fill="#C58E52"/><rect x="-19" y="-6" width="38" height="5" rx="2" fill="#DDAE74"/><rect x="-21" y="4" width="42" height="4" rx="2" fill="#A5713C"/>';break;
+   case 'ham': s='<rect x="-19" y="-10" width="38" height="20" rx="3" fill="#E08C84"/><rect x="-19" y="-10" width="38" height="5" rx="3" fill="#EDA9A1"/><circle cx="-6" cy="3" r="1.6" fill="#F3C1BA"/><circle cx="8" cy="-1" r="1.3" fill="#F3C1BA"/>';break;
+   case 'tuna': s='<path d="M-26 -6 C-20 -20 4 -22 18 -14 C30 -6 28 12 14 16 C-2 22 -24 16 -28 4 Z" fill="#D8C3A1"/><path d="M-18 -2 c6 -6 14 -6 20 -2 M-6 8 c6 -4 12 -4 18 0" stroke="#B9A07A" stroke-width="2" fill="none"/><path d="M-22 6 C-10 14 8 14 20 6" stroke="#FBF6E8" stroke-width="5" fill="none" stroke-linecap="round"/>';break;
+   case 'anchovy': for(var j=0;j<5;j++){var ax=(R()-.5)*30,ay=(R()-.5)*20,ar=R()*180;s+='<path d="M'+(ax-8).toFixed(1)+' '+ay.toFixed(1)+' q8 -5 16 0" transform="rotate('+ar.toFixed(0)+' '+ax.toFixed(1)+' '+ay.toFixed(1)+')" stroke="#8E8A7C" stroke-width="3.2" fill="none" stroke-linecap="round"/>'}s+='<circle cx="-8" cy="8" r="5" fill="none" stroke="#3E7A2E" stroke-width="3"/><circle cx="10" cy="-6" r="4" fill="none" stroke="#3E7A2E" stroke-width="2.6"/><circle cx="10" cy="-6" r="1.2" fill="#E9E1C8"/>';break;
+   case 'beef': for(var k=0;k<10;k++){var bx=(R()-.5)*32,by=(R()-.5)*22;s+='<circle cx="'+bx.toFixed(1)+'" cy="'+by.toFixed(1)+'" r="'+(3+R()*3.5).toFixed(1)+'" fill="'+['#5A3420','#6E432A','#4A2A18'][k%3]+'"/>'}break;
+   case 'kimchi': s='<path d="M-22 -10 q11 -6 22 0 t22 0 v8 q-11 -6 -22 0 t-22 0z" fill="#C4422C"/><path d="M-20 2 q10 -5 20 0 t20 0 v8 q-10 -5 -20 0 t-20 0z" fill="#D8573A"/><path d="M-14 -6 h10 M4 6 h10" stroke="#EE8C68" stroke-width="2"/>';break;
+   case 'pickle': s='<rect x="-14" y="-10" width="28" height="20" rx="4" fill="#8AA83E"/><rect x="-11" y="-7" width="22" height="7" rx="2" fill="#AFC765"/>';break;
+  }
+  return s;
+ }
+ var LAYOUTS={
+  basic:[['egg',-36,-38,1,-4],['danmuji',2,-40,1,3],['carrot',38,-30,.9,8],['spinach',-40,2,1.15,0],['burdock',0,-6,1,-3],['fishcake',38,8,.95,6],['ham',-12,30,1,-2],['spinach',24,38,.85,30]],
+  tuna:[['egg',-36,-38,1,-4],['danmuji',2,-40,1,3],['carrot',38,-28,.9,8],['tuna',-8,10,1.45,0],['spinach',34,30,1,20],['burdock',-36,30,.85,6]],
+  anchovy:[['egg',-34,-38,1,-6],['danmuji',4,-40,1,3],['anchovy',-4,4,1.5,0],['spinach',36,-6,.95,40],['carrot',-36,26,.9,4],['burdock',26,32,.9,-8]],
+  beef:[['egg',-34,-38,1,-5],['danmuji',4,-40,1,4],['beef',-6,4,1.5,0],['burdock',36,-8,1,70],['burdock',-36,-4,1,-70],['spinach',8,38,1,10],['carrot',-26,34,.8,-6]],
+  kimchi:[['egg',-34,-36,1,-6],['danmuji',4,-40,1,3],['kimchi',-4,0,1.4,4],['spinach',34,-12,.9,30],['ham',-34,30,.9,4],['kimchi',22,34,.9,-8]],
+  roll:[['danmuji',-14,-28,1,0],['spinach',22,-20,1,10],['carrot',-28,10,.95,-6],['burdock',14,12,.95,8],['fishcake',-2,38,.95,2]],
+  mini:[['danmuji',-14,-14,1.25,0],['spinach',22,10,1.3,0],['carrot',-14,26,1.1,0]],
+  pickle:[['egg',-34,-38,1,-4],['danmuji',2,-40,1,3],['pickle',36,-20,1.1,6],['spinach',-36,4,1.1,0],['fishcake',8,0,1,-6],['ham',-12,32,1,0],['carrot',30,30,.9,10]]
+ };
+ function sliceSVG(cx,cy,r,layout,rot,seed,opts){
+  opts=opts||{};var R=rng(seed),k=r/100,o='';
+  o+='<g transform="translate('+cx+' '+cy+') rotate('+(rot||0)+') scale('+k+')">';
+  if(opts.shadow)o+='<ellipse cx="6" cy="12" rx="104" ry="100" fill="#000" opacity=".38" filter="url(#soft)"/>';
+  if(opts.eggWrap){o+='<circle r="100" fill="#EDC456"/><circle r="100" fill="none" stroke="#D9A936" stroke-width="3"/><circle r="92" fill="#F7DC86"/><circle r="86" fill="#1A231D"/>';}
+  else{o+='<ellipse rx="100" ry="97" fill="#18211B"/><ellipse rx="100" ry="97" fill="none" stroke="#2E3D33" stroke-width="2"/>';}
+  var inner=opts.eggWrap?82:92;
+  o+='<circle r="'+inner+'" fill="#F4EFE3"/>';
+  var n=opts.lite?70:(r>150?520:170);
+  for(var i=0;i<n;i++){var a=R()*Math.PI*2,d=Math.sqrt(R())*inner*.96,x=Math.cos(a)*d,y=Math.sin(a)*d;if(Math.hypot(x,y)<inner*.62&&R()<.8)continue;o+='<ellipse cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" rx="6.2" ry="3.2" transform="rotate('+(R()*180).toFixed(0)+' '+x.toFixed(1)+' '+y.toFixed(1)+')" fill="'+(R()<.5?'#FFFFFF':'#FBF8F0')+'" stroke="#DCD3BF" stroke-width=".7"/>'}
+  for(var s=0;s<8;s++){var sa=R()*Math.PI*2,sd=inner*(.66+R()*.28);o+='<ellipse cx="'+(Math.cos(sa)*sd).toFixed(1)+'" cy="'+(Math.sin(sa)*sd).toFixed(1)+'" rx="2.6" ry="1.4" fill="#C9A35A" transform="rotate('+(R()*180).toFixed(0)+')"/>'}
+  o+='<path d="M'+(-inner*.55)+' '+(-inner*.58)+' A'+(inner*.82)+' '+(inner*.82)+' 0 0 1 '+(inner*.66)+' '+(-inner*.42)+'" stroke="#18211B" stroke-width="2.4" fill="none" opacity=".55"/>';
+  var L=LAYOUTS[layout];o+='<g transform="scale(1.18)">';
+  for(var p=0;p<L.length;p++){var q=L[p];o+='<g transform="translate('+q[1]+' '+q[2]+') rotate('+q[4]+') scale('+q[3]+')">'+piece(q[0],R)+'</g>'}o+='</g>';
+  if(opts.nums){var pos=[[-36,-38],[2,-40],[-40,2],[38,-30],[0,-6],[38,8],[-12,30],[0,74]],
+    ord=[1,0,2,3,4,5,6,7];
+   for(var m=0;m<pos.length;m++){var pp=pos[ord[m]];o+='<g transform="translate('+(m==7?pp[0]:pp[0]*1.18)+' '+(m==7?pp[1]:pp[1]*1.18)+')"><circle r="9.5" fill="#1C2620" stroke="#FBF9F3" stroke-width="1.6"/><text y="4" text-anchor="middle" font-family="Noto Sans KR" font-weight="700" font-size="11" fill="#FBF9F3">'+(m+1)+'</text></g>'}}
+  o+='<ellipse rx="100" ry="97" fill="none" stroke="#000" stroke-opacity=".25" stroke-width="1"/>';
+  o+='</g>';return o;
+ }
+
+ /* hero: mat slats */
+ var slats='';for(var i=0;i<24;i++){var y=i*25;slats+='<rect x="0" y="'+y+'" width="660" height="22" rx="10" fill="url(#slat)"/><rect x="0" y="'+(y+3)+'" width="660" height="3" rx="1.5" fill="#F2E2B6" opacity=".55"/>';}
+ document.getElementById('slats').innerHTML=slats;
+ var R0=rng(7),ses='';for(var s2=0;s2<46;s2++){var x=20+R0()*430,y=10+R0()*34;ses+='<ellipse cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" rx="3.4" ry="1.7" transform="rotate('+(R0()*180).toFixed(0)+' '+x.toFixed(1)+' '+y.toFixed(1)+')" fill="#E7D9B4" opacity="'+(.6+R0()*.4).toFixed(2)+'"/>'}
+ document.getElementById('sesame').innerHTML=ses;
+ document.getElementById('rollEnd').innerHTML='<g transform="translate(470 46) scale(.25 1)">'+sliceSVG(0,0,46,'basic',0,11,{lite:true})+'</g>';
+ var hs='';
+ hs+=sliceSVG(214,402,70,'tuna',-12,21,{shadow:true});
+ hs+=sliceSVG(372,392,72,'basic',6,22,{shadow:true});
+ hs+=sliceSVG(530,372,70,'beef',-20,23,{shadow:true});
+ hs+=sliceSVG(300,530,78,'basic',14,24,{shadow:true});
+ hs+=sliceSVG(470,522,76,'anchovy',-4,25,{shadow:true});
+ document.getElementById('heroSlices').innerHTML=hs;
+
+ /* big labeled slice */
+ document.getElementById('bigSlice').innerHTML='<defs><filter id="soft2" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="10"/></filter></defs><ellipse cx="290" cy="300" rx="236" ry="224" fill="#1C2620" opacity=".16" filter="url(#soft2)"/>'+sliceSVG(280,280,232,'basic',0,31,{nums:true});
+ document.getElementById('featSlice').innerHTML=sliceSVG(150,150,140,'basic',8,41,{});
+
+ var items=[
+  ['tuna','참치마요 김밥','기름 뺀 참치에 마요네즈, 깻잎 한 장','4,500원',51,{}],
+  ['anchovy','멸치 땡초 김밥','볶은 잔멸치와 청양고추, 매운 편','4,500원',52,{}],
+  ['beef','소고기 우엉 김밥','간장에 볶은 다진 소고기, 우엉 두 줄','5,000원',53,{}],
+  ['kimchi','김치 볶음 김밥','익은 김치를 들기름에 볶아 넣음','4,300원',54,{}],
+  ['basic','계란말이 김밥','기본 김밥을 계란물에 한 번 더 말아 부침','4,800원',55,{eggWrap:true}],
+  ['pickle','오이 김밥','여름엔 오이, 겨울엔 오이 피클로','4,000원',56,{}],
+  ['mini','꼬마 김밥 6개','단무지, 시금치, 당근만, 겨자 간장','4,000원',57,{lite:true}]
+ ];
+ var ul=document.getElementById('menuList'),html='';
+ items.forEach(function(it){html+='<li><svg viewBox="0 0 64 64" aria-hidden="true">'+sliceSVG(32,32,30,it[0],(it[4]*37)%40-20,it[4],it[5])+'</svg><div><b>'+it[1]+'</b><span>'+it[2]+'</span></div><em class="num">'+it[3]+'</em></li>'});
+ ul.innerHTML=html;
+
+ /* calc */
+ var kind=document.getElementById('kind'),qty=document.getElementById('qty'),tot=document.getElementById('tot'),sum=document.getElementById('sum'),when=document.getElementById('when');
+ var d=new Date();d.setDate(d.getDate()+2);when.value=d.toISOString().slice(0,10);
+ function upd(){var q=Math.max(10,Math.min(200,parseInt(qty.value,10)||10));var p=parseInt(kind.value,10);var pk=parseInt(document.querySelector('input[name=pack]:checked').value,10);var t=q*(p+pk);
+  tot.textContent=t.toLocaleString('ko-KR')+'원';sum.textContent=kind.options[kind.selectedIndex].text.split(' · ')[0]+' '+q+'줄 · '+(pk?'종이 도시락':'은박');}
+ document.getElementById('minus').onclick=function(){qty.value=Math.max(10,(parseInt(qty.value,10)||10)-1);upd()};
+ document.getElementById('plus').onclick=function(){qty.value=Math.min(200,(parseInt(qty.value,10)||10)+1);upd()};
+ [kind,qty].forEach(function(x){x.addEventListener('input',upd)});
+ document.querySelectorAll('input[name=pack]').forEach(function(x){x.addEventListener('change',upd)});
+ document.getElementById('calc').addEventListener('submit',function(e){e.preventDefault();var dn=document.getElementById('done');var nm=document.getElementById('nm').value.trim()||'주문하신 분';
+  dn.textContent=nm+'님, '+sum.textContent+' '+tot.textContent+' 문의가 남았습니다. 가게에서 전화로 받는 시각을 확인해 드릴게요.';dn.classList.add('on')});
+ upd();
+
+ /* reveal */
+ var rv=document.querySelectorAll('.rv');
+ if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});rv.forEach(function(x){io.observe(x)})}else{rv.forEach(function(x){x.classList.add('in')})}
+})();
+</script>
+</body>
+</html>

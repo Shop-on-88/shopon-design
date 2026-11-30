@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>참나무골 표고농원 · 원목에서 키운 생표고와 건표고</title>
+<meta name="description" content="강원 산골 참나무 원목에서 키운 표고를 딴 날 선별해 보내는 농원 직판 쇼핑몰">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@700&family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#25211D; --bg2:#2F2A25; --bg3:#3B342E;
+  --cream:#EEE5D3; --cream2:#C7BCA8; --cream3:#A79C8A;
+  --kraft:#E8DDC8; --kraft2:#DCCEB3; --ink:#2A231D; --ink2:#463B31; --muted:#685A4C;
+  --moss:#A9B44A; --moss-d:#919C36; --moss-ink:#5D6A1E;
+  --line:rgba(238,229,211,.14); --line-k:rgba(42,35,29,.16);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg);scroll-behavior:smooth}
+body{font-family:'Noto Sans KR',sans-serif;font-size:16px;line-height:1.65;color:var(--cream);background:var(--bg);word-break:keep-all;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:1200px;margin:0 auto;padding:0 40px}
+h1,h2,h3,.my{font-family:'Nanum Myeongjo',serif;font-weight:700;line-height:1.32;letter-spacing:-.01em}
+h2{font-size:clamp(28px,3.4vw,42px)}
+.num{font-variant-numeric:tabular-nums}
+.label{font-size:15px;font-weight:600;color:var(--cream3);margin-bottom:12px;display:block}
+.light .label{color:var(--muted)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 24px;border-radius:8px;font-weight:600;font-size:16px;text-decoration:none;border:0;cursor:pointer;font-family:inherit;transition:background-color .2s,color .2s}
+.btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.btn-main{background:var(--moss);color:#1E1F10}
+.btn-main:hover{background:var(--moss-d)}
+.btn-line{background:transparent;color:var(--cream);box-shadow:inset 0 0 0 1.5px rgba(238,229,211,.6)}
+.btn-line:hover{background:rgba(238,229,211,.08)}
+
+header{position:sticky;top:0;z-index:30;background:rgba(37,33,29,.96);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:72px;gap:24px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+.logo svg{width:38px;height:38px;flex:none}
+.logo b{font-family:"Nanum Myeongjo",serif;font-size:21px;display:block;line-height:1.2;white-space:nowrap}
+.logo small{font-size:12px;color:var(--cream3);display:block;line-height:1.3}
+.nav ul{display:flex;gap:32px;list-style:none}
+.nav ul a{text-decoration:none;font-size:15px;font-weight:500;color:var(--cream2);padding:12px 0}
+.nav ul a:hover{color:var(--cream);text-decoration:underline;text-underline-offset:6px;text-decoration-color:var(--moss)}
+.cartbtn{display:flex;align-items:center;gap:8px;height:44px;padding:0 16px;border-radius:8px;border:1px solid rgba(238,229,211,.3);background:transparent;color:var(--cream);font:inherit;font-size:15px;cursor:pointer}
+.cartbtn:hover{background:rgba(238,229,211,.08)}
+.cartbtn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.cartbtn b{min-width:24px;height:24px;border-radius:12px;background:var(--moss);color:#1E1F10;font-size:13px;display:inline-flex;align-items:center;justify-content:center;padding:0 6px}
+
+/* hero */
+.hero{position:relative;padding:56px 0 0;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px;align-items:end;position:relative}
+.hero-text{padding-bottom:96px}
+.hero .place{font-size:15px;color:var(--cream3);margin-bottom:20px}
+.hero h1{font-size:clamp(38px,4.6vw,60px);line-height:1.26}
+.hero .lead{font-size:18px;color:var(--cream2);margin-top:24px;max-width:470px;line-height:1.8}
+.hero .acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.hero dl{display:flex;gap:32px;margin-top:40px;padding-top:24px;border-top:1px solid var(--line)}
+.hero dt{font-size:13px;color:var(--cream3)}
+.hero dd{font-family:'Nanum Myeongjo',serif;font-size:24px;color:var(--cream)}
+.hero-art{margin-right:-180px}
+.hero-art svg{display:block;width:100%;height:auto}
+
+/* notice band */
+.band{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.band .wrap{display:grid;grid-template-columns:auto 1fr auto;gap:32px;align-items:center;padding-top:24px;padding-bottom:24px}
+.band .d{font-family:'Nanum Myeongjo',serif;font-size:20px;color:var(--moss)}
+.band p{font-size:15px;color:var(--cream2)}
+.band p b{color:var(--cream);font-weight:600}
+.band a{font-size:15px;color:var(--cream);text-underline-offset:4px}
+
+/* products */
+.light{background:var(--kraft);color:var(--ink)}
+.products{padding:96px 0}
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:32px;margin-bottom:40px}
+.sec-head p{color:var(--muted);max-width:400px;font-size:15px}
+.pgrid{display:grid;grid-template-columns:repeat(12,1fr);gap:24px}
+.card{background:#F4EDE0;border:1px solid var(--line-k);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.card .pic{background:#E2D5BC;aspect-ratio:4/3;position:relative}
+.card .pic svg{position:absolute;inset:0;width:100%;height:100%}
+.card .body{padding:20px 24px 24px;display:flex;flex-direction:column;gap:4px;flex:1}
+.card .kind{font-size:13px;color:var(--muted);font-weight:500}
+.card h3{font-size:22px;color:var(--ink)}
+.card p{font-size:14px;color:var(--ink2);line-height:1.6}
+.card .buy{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:auto;padding-top:16px}
+.card .price{font-size:22px;font-weight:700;color:var(--ink)}
+.card .price small{font-size:13px;font-weight:500;color:var(--muted);margin-left:4px}
+.add{height:44px;padding:0 16px;border-radius:8px;border:1.5px solid var(--ink);background:transparent;font:inherit;font-size:15px;font-weight:600;color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+.add:hover{background:var(--ink);color:var(--kraft)}
+.add.ok{background:var(--moss-ink);border-color:var(--moss-ink);color:#F4EDE0}
+.add svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.c-big{grid-column:span 7;grid-row:span 2}
+.c-big .pic{aspect-ratio:auto;flex:1;min-height:420px}
+.c-big .body{flex:none}
+.c-big h3{font-size:30px}
+.c-big p{font-size:15px}
+.c-sm{grid-column:span 5}
+.c-third{grid-column:span 4}
+.c-big .weights{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.weights button{height:40px;padding:0 16px;border-radius:8px;border:1px solid var(--line-k);background:transparent;font:inherit;font-size:14px;color:var(--ink2);cursor:pointer}
+.weights button[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:var(--kraft)}
+
+/* grades */
+.grades{padding:96px 0}
+.grades .intro{color:var(--cream2);max-width:560px;margin-top:16px}
+.ggrid{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:48px;border-top:1px solid var(--line)}
+.ggrid>div{padding:32px 32px 0 0}
+.ggrid>div+div{padding-left:32px;border-left:1px solid var(--line)}
+.ggrid svg{width:180px;height:180px;display:block}
+.ggrid h3{font-size:26px;margin-top:20px}
+.ggrid h3 span{font-family:'Noto Sans KR',sans-serif;font-size:14px;font-weight:500;color:var(--cream3);margin-left:8px}
+.ggrid p{font-size:15px;color:var(--cream2);margin-top:8px}
+
+/* years */
+.years{padding:96px 0;background:var(--bg2);border-top:1px solid var(--line)}
+.ygrid{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:64px}
+.ygrid .intro{color:var(--cream2);margin-top:16px}
+.steps{list-style:none;counter-reset:s}
+.steps li{display:grid;grid-template-columns:120px 1fr;gap:24px;padding:24px 0;border-top:1px solid var(--line)}
+.steps li:last-child{border-bottom:1px solid var(--line)}
+.steps .when{font-family:'Nanum Myeongjo',serif;font-size:20px;color:var(--cream)}
+.steps .when small{display:block;font-family:'Noto Sans KR',sans-serif;font-size:13px;color:var(--cream3);margin-top:4px}
+.steps b{display:block;font-size:17px;font-weight:600}
+.steps span{display:block;font-size:15px;color:var(--cream2);margin-top:4px}
+.steps li.harvest .when{color:var(--moss)}
+
+/* care */
+.care{padding:96px 0}
+.care-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:40px}
+.care-grid article{background:#F4EDE0;border:1px solid var(--line-k);border-radius:16px;padding:28px}
+.care-grid svg{width:36px;height:36px;fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.care-grid h3{font-size:22px;margin:16px 0 12px}
+.care-grid ol{padding-left:20px;font-size:15px;color:var(--ink2)}
+.care-grid li+li{margin-top:8px}
+
+/* ship */
+.ship{padding:96px 0}
+.ship-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:64px}
+.ship table{width:100%;border-collapse:collapse;font-size:15px;margin-top:24px}
+.ship th,.ship td{text-align:left;padding:16px 0;border-top:1px solid var(--line);vertical-align:top}
+.ship th{font-weight:500;color:var(--cream3);width:120px}
+.ship td{color:var(--cream)}
+details{border-top:1px solid var(--line)}
+details:last-of-type{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;padding:20px 40px 20px 0;font-size:17px;font-weight:600;position:relative}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"";position:absolute;right:8px;top:28px;width:10px;height:10px;border-right:2px solid var(--cream2);border-bottom:2px solid var(--cream2);transform:rotate(45deg);transition:transform .2s}
+details[open] summary:after{transform:rotate(-135deg);top:32px}
+details p{padding:0 0 20px;font-size:15px;color:var(--cream2)}
+
+footer{border-top:1px solid var(--line);padding:40px 0 48px;font-size:14px;color:var(--cream3)}
+footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+footer b{font-family:'Nanum Myeongjo',serif;color:var(--cream);font-size:20px}
+
+/* cart drawer */
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(400px,100%);background:var(--kraft);color:var(--ink);z-index:50;transform:translateX(100%);transition:transform .3s ease;display:flex;flex-direction:column;box-shadow:-1px 0 0 var(--line-k)}
+.drawer.on{transform:none}
+.drawer header{position:static;background:transparent;border-bottom:1px solid var(--line-k);display:flex;justify-content:space-between;align-items:center;padding:20px 24px}
+.drawer header b{font-family:'Nanum Myeongjo',serif;font-size:22px}
+.drawer .x{width:44px;height:44px;border:0;background:transparent;cursor:pointer;color:var(--ink)}
+.drawer .x svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.drawer ul{list-style:none;padding:8px 24px;flex:1;overflow:auto}
+.drawer li{display:flex;justify-content:space-between;gap:12px;padding:16px 0;border-bottom:1px solid var(--line-k);font-size:15px}
+.drawer li span{color:var(--muted)}
+.drawer .empty{color:var(--muted);font-size:15px;padding:24px 0}
+.drawer .foot{padding:24px;border-top:1px solid var(--line-k)}
+.drawer .sum{display:flex;justify-content:space-between;font-size:15px;color:var(--ink2);margin-bottom:8px}
+.drawer .sum b{font-size:22px;color:var(--ink)}
+.drawer .foot .btn{width:100%;margin-top:16px;background:var(--ink);color:var(--kraft)}
+.drawer .foot .btn:hover{background:#15110E}
+.drawer .foot small{display:block;font-size:13px;color:var(--muted);margin-top:12px}
+.scrim{position:fixed;inset:0;background:rgba(20,17,14,.5);z-index:40;opacity:0;pointer-events:none;transition:opacity .3s}
+.scrim.on{opacity:1;pointer-events:auto}
+
+.rv{opacity:0;transform:translateY(12px);transition:opacity .5s ease,transform .5s ease}
+.rv.in{opacity:1;transform:none}
+
+@media(max-width:1000px){
+  .nav ul{display:none}
+  .hero-grid{grid-template-columns:1fr}
+  .hero-text{padding-bottom:0}
+  .hero-art{margin:0 -40px}
+  .c-big,.c-sm,.c-third{grid-column:span 12;grid-row:auto}
+  .c-big .pic{min-height:0;aspect-ratio:4/3;flex:none}
+  .ggrid{grid-template-columns:1fr}
+  .ggrid>div,.ggrid>div+div{padding:32px 0;border-left:0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:140px 1fr;gap:24px;align-items:center}
+  .ggrid svg{width:140px;height:140px}
+  .ggrid h3{margin-top:0}
+  .ygrid,.ship-grid{grid-template-columns:1fr;gap:40px}
+  .care-grid{grid-template-columns:1fr}
+  .band .wrap{grid-template-columns:1fr;gap:8px}
+}
+@media(max-width:620px){
+  .wrap{padding:0 16px}
+  .hero{padding-top:32px}
+  .hero-art{margin:0 -16px}
+  .hero .lead{font-size:17px}
+  .hero dl{gap:20px}
+  .hero dd{font-size:20px}
+  .logo small{display:none}
+  .cartbtn .ct{display:none}
+  .cartbtn{padding:0 12px;min-width:44px}
+  .logo b{font-size:19px}
+  .products,.grades,.years,.care,.ship{padding:64px 0}
+  .sec-head{flex-direction:column;align-items:start;gap:12px}
+  .card .body{padding:16px 20px 20px}
+  .c-big h3{font-size:26px}
+  .ggrid>div,.ggrid>div+div{grid-template-columns:96px 1fr;gap:16px}
+  .ggrid svg{width:96px;height:96px}
+  .steps li{grid-template-columns:1fr;gap:8px}
+}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.drawer,.scrim{transition:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="wrap nav">
+  <a class="logo" href="#top" aria-label="참나무골 표고농원 처음으로">
+   <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M5 22 C5 11 13 6 20 6 C27 6 35 11 35 22 Z" fill="#A9B44A"/><path d="M15 22 h10 l-1.5 12 h-7 z" fill="#EEE5D3"/></svg>
+   <span><b>참나무골 표고농원</b><small>원목 재배 · 농원 직송</small></span>
+  </a>
+  <ul>
+   <li><a href="#products">상품</a></li>
+   <li><a href="#grades">화고와 동고</a></li>
+   <li><a href="#years">원목 2년</a></li>
+   <li><a href="#care">손질과 보관</a></li>
+   <li><a href="#ship">배송</a></li>
+  </ul>
+  <button class="cartbtn" id="openCart" type="button" aria-label="장바구니 열기"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1.4 11.2a2 2 0 0 1-2 1.8H8.4a2 2 0 0 1-2-1.8z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg><span class="ct">장바구니</span> <b id="cnt">0</b></button>
+ </div>
+</header>
+
+<main id="top">
+<section class="hero">
+ <div class="wrap hero-grid">
+  <div class="hero-text">
+   <p class="place">강원도 OO군 참나무골 산비탈, 해발 480m</p>
+   <h1>참나무 원목에서<br>두 해를 기다려<br>딴 표고입니다</h1>
+   <p class="lead">산에서 베어 온 참나무에 구멍을 뚫어 종균을 넣고, 그늘에 두 해 눕히고 세워 두면 봄과 가을에 표고가 올라옵니다. 딴 날 선별해 생표고는 다음 날 받으시도록, 나머지는 열풍에 이틀 말려 보냅니다.</p>
+   <div class="acts">
+    <a class="btn btn-main" href="#products">표고 고르기 <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <a class="btn btn-line" href="#years">원목에서 자라는 과정</a>
+   </div>
+   <dl>
+    <div><dt>세워 둔 원목</dt><dd class="num">3,200본</dd></div>
+    <div><dt>접종에서 첫 수확</dt><dd>두 해</dd></div>
+    <div><dt>출하하는 날</dt><dd>화 · 금</dd></div>
+   </dl>
+  </div>
+  <div class="hero-art">
+   <svg id="heroSvg" viewBox="0 0 860 640" role="img" aria-label="이끼 낀 참나무 원목 단면과 껍질에서 자라 나온 표고버섯 여러 송이"></svg>
+  </div>
+ </div>
+</section>
+
+<div class="band">
+ <div class="wrap">
+  <span class="d">11월 마지막 주</span>
+  <p>가을 수확이 이번 주로 끝납니다. <b>생표고는 12월 11일 금요일 출하분까지</b> 주문을 받고, 그 뒤로는 건표고만 보냅니다.</p>
+  <a href="#ship">출하 일정 보기</a>
+ </div>
+</div>
+
+<section class="products light" id="products">
+ <div class="wrap">
+  <div class="sec-head rv">
+   <div><span class="label">상품</span><h2>딴 날 고른 표고, 다섯 가지</h2></div>
+   <p>모든 상품은 농원에서 직접 담아 크라프트 상자로 보냅니다. 3만 원 이상이면 배송비가 없습니다.</p>
+  </div>
+  <div class="pgrid">
+   <article class="card c-big rv">
+    <div class="pic"><svg id="p-hwago" viewBox="0 0 700 520" preserveAspectRatio="xMidYMid slice" aria-label="대나무 채반 위에 놓인 거북등처럼 하얗게 갈라진 건표고 화고"></svg></div>
+    <div class="body">
+     <span class="kind">건표고 · 겨울 화고</span>
+     <h3>화고 통표고</h3>
+     <p>추운 날 천천히 자라 갓 위가 거북등처럼 하얗게 갈라진 표고만 골랐습니다. 갓이 두껍고 단단해서 불리면 쫄깃합니다. 통째로 조림, 잡채, 떡국 고명에 씁니다.</p>
+     <div class="weights" role="group" aria-label="중량 선택">
+      <button type="button" aria-pressed="true" data-w="200g" data-p="32000">200g</button>
+      <button type="button" aria-pressed="false" data-w="400g" data-p="61000">400g</button>
+     </div>
+     <div class="buy"><span class="price num" id="hwP">32,000원<small>200g</small></span><button class="add" type="button" data-name="화고 통표고" data-id="hw"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>담기</button></div>
+    </div>
+   </article>
+   <article class="card c-sm rv">
+    <div class="pic"><svg id="p-fresh" viewBox="0 0 500 375" preserveAspectRatio="xMidYMid slice" aria-label="크라프트 상자에 담긴 갓이 둥근 생표고"></svg></div>
+    <div class="body">
+     <span class="kind">생표고 · 12월 11일 출하분까지</span>
+     <h3>가을 생표고 1kg</h3>
+     <p>딴 다음 날 도착합니다. 크기를 섞어 담았습니다.</p>
+     <div class="buy"><span class="price num">24,000원<small>1kg</small></span><button class="add" type="button" data-name="가을 생표고 1kg" data-id="fr" data-p="24000"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>담기</button></div>
+    </div>
+   </article>
+   <article class="card c-sm rv">
+    <div class="pic"><svg id="p-slice" viewBox="0 0 500 375" preserveAspectRatio="xMidYMid slice" aria-label="얇게 썰어 말린 표고 조각이 담긴 지퍼 봉투"></svg></div>
+    <div class="body">
+     <span class="kind">건표고 · 동고 슬라이스</span>
+     <h3>썬 표고 300g</h3>
+     <p>5mm로 썰어 말렸습니다. 국물과 볶음밥에 바로 넣습니다.</p>
+     <div class="buy"><span class="price num">21,000원<small>300g</small></span><button class="add" type="button" data-name="썬 표고 300g" data-id="sl" data-p="21000"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>담기</button></div>
+    </div>
+   </article>
+   <article class="card c-third rv">
+    <div class="pic"><svg id="p-powder" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-label="갈색 표고 가루가 담긴 유리병과 나무 숟가락"></svg></div>
+    <div class="body">
+     <span class="kind">건표고 가루</span>
+     <h3>표고 가루 150g</h3>
+     <p>기둥까지 곱게 갈았습니다. 된장국 한 숟가락.</p>
+     <div class="buy"><span class="price num">12,000원<small>150g</small></span><button class="add" type="button" data-name="표고 가루 150g" data-id="pw" data-p="12000"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>담기</button></div>
+    </div>
+   </article>
+   <article class="card c-third rv">
+    <div class="pic"><svg id="p-gift" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-label="이끼색 띠지를 두른 크라프트 선물 상자"></svg></div>
+    <div class="body">
+     <span class="kind">명절 선물</span>
+     <h3>원목 표고 선물 상자</h3>
+     <p>화고 200g, 썬 표고 150g, 가루 100g을 한 상자에.</p>
+     <div class="buy"><span class="price num">58,000원<small>상자</small></span><button class="add" type="button" data-name="원목 표고 선물 상자" data-id="gf" data-p="58000"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>담기</button></div>
+    </div>
+   </article>
+   <article class="card c-third rv">
+    <div class="pic"><svg id="p-stem" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-label="말린 표고 기둥 한 묶음"></svg></div>
+    <div class="body">
+     <span class="kind">국물용</span>
+     <h3>말린 표고 기둥 200g</h3>
+     <p>갓을 떼고 남은 기둥만 모았습니다. 육수 낼 때.</p>
+     <div class="buy"><span class="price num">7,000원<small>200g</small></span><button class="add" type="button" data-name="말린 표고 기둥 200g" data-id="st" data-p="7000"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>담기</button></div>
+    </div>
+   </article>
+  </div>
+ </div>
+</section>
+
+<section class="grades" id="grades">
+ <div class="wrap">
+  <span class="label rv">화고와 동고</span>
+  <h2 class="rv">같은 원목에서 나도<br>날씨에 따라 갓이 다릅니다</h2>
+  <p class="intro rv">표고는 자랄 때의 기온과 습도에 따라 갓 모양이 달라지고, 그 모양으로 이름을 나눕니다. 농원에서는 딴 날 갓을 하나씩 보고 세 가지로 가릅니다.</p>
+  <div class="ggrid">
+   <div class="rv"><svg id="g1" viewBox="0 0 180 180" aria-hidden="true"></svg><div><h3>화고<span>꽃 핀 듯 갈라진 갓</span></h3><p>춥고 건조한 날 천천히 자라 갓 표면이 하얗게 터집니다. 가장 두껍고 단단합니다.</p></div></div>
+   <div class="rv"><svg id="g2" viewBox="0 0 180 180" aria-hidden="true"></svg><div><h3>동고<span>둥글게 오므린 갓</span></h3><p>갓이 피기 전에 따서 가장자리가 안으로 말려 있습니다. 썰어 말리기에 좋습니다.</p></div></div>
+   <div class="rv"><svg id="g3" viewBox="0 0 180 180" aria-hidden="true"></svg><div><h3>향신<span>넓게 핀 갓</span></h3><p>갓이 활짝 펴진 뒤 딴 것입니다. 얇고 향이 진해서 가루와 육수용으로 씁니다.</p></div></div>
+  </div>
+ </div>
+</section>
+
+<section class="years" id="years">
+ <div class="wrap ygrid">
+  <div class="rv">
+   <span class="label">원목 2년</span>
+   <h2>베어 온 날부터<br>첫 표고까지</h2>
+   <p class="intro">한 번 종균을 넣은 원목은 네다섯 해 동안 봄가을마다 표고를 냅니다. 그 사이 원목은 조금씩 가벼워지고, 다 쓴 원목은 겨울 장작이 됩니다.</p>
+  </div>
+  <ol class="steps rv">
+   <li><div class="when">첫해 2월<small>겨울 끝</small></div><div><b>참나무 베어 1m로 자르기</b><span>물이 오르기 전에 베어 껍질이 단단히 붙어 있을 때 씁니다.</span></div></li>
+   <li><div class="when">첫해 3월<small>종균 넣기</small></div><div><b>구멍 뚫고 종균, 밀랍으로 막기</b><span>원목 한 본에 구멍 40~50개를 뚫어 종균을 넣고 밀랍을 녹여 덮습니다.</span></div></li>
+   <li><div class="when">첫해 여름<small>눕혀 두기</small></div><div><b>숲 그늘에 우물 정(井) 자로 쌓기</b><span>균사가 나무 속으로 퍼지는 동안 차광망 아래에서 비와 바람을 맞힙니다.</span></div></li>
+   <li><div class="when">이듬해 봄<small>세우기</small></div><div><b>원목을 비스듬히 세워 줄 맞추기</b><span>나무 끝에 하얀 균사 무늬가 보이면 세워 버섯이 올라올 자리를 만듭니다.</span></div></li>
+   <li class="harvest"><div class="when">이듬해 가을<small>첫 수확</small></div><div><b>표고가 껍질을 뚫고 올라옴</b><span>갓이 70~80% 피었을 때 하나씩 손으로 비틀어 땁니다. 지금이 그 계절입니다.</span></div></li>
+  </ol>
+ </div>
+</section>
+
+<section class="care light" id="care">
+ <div class="wrap">
+  <span class="label rv">손질과 보관</span>
+  <h2 class="rv">받으신 날 이렇게 해 두세요</h2>
+  <div class="care-grid">
+   <article class="rv">
+    <svg viewBox="0 0 36 36"><path d="M4 20 C4 11 10 7 18 7 C26 7 32 11 32 20 Z"/><path d="M14 20h8l-1 10h-6z"/></svg>
+    <h3>생표고</h3>
+    <ol><li>물에 씻지 말고 젖은 행주로 갓을 닦습니다.</li><li>갓이 아래로 가게 키친타월을 깐 통에 담습니다.</li><li>냉장고에서 닷새 안에 드세요. 남으면 썰어서 얼립니다.</li></ol>
+   </article>
+   <article class="rv">
+    <svg viewBox="0 0 36 36"><path d="M6 14h24l-2 16H8z"/><path d="M6 14c4-3 8 3 12 0s8 3 12 0"/></svg>
+    <h3>건표고 불리기</h3>
+    <ol><li>찬물에 갓이 아래로 가게 담가 반나절 둡니다.</li><li>급할 땐 미지근한 물에 설탕 한 꼬집, 한 시간.</li><li>불린 물은 버리지 말고 국물에 씁니다.</li></ol>
+   </article>
+   <article class="rv">
+    <svg viewBox="0 0 36 36"><rect x="9" y="6" width="18" height="24" rx="3"/><path d="M9 12h18M14 18h8M14 23h8"/></svg>
+    <h3>건표고 보관</h3>
+    <ol><li>지퍼를 꼭 닫아 볕 들지 않는 서늘한 곳에 둡니다.</li><li>여름 장마철엔 냉동실에 넣어 두세요.</li><li>뜯은 가루는 석 달 안에 쓰는 게 좋습니다.</li></ol>
+   </article>
+  </div>
+ </div>
+</section>
+
+<section class="ship" id="ship">
+ <div class="wrap ship-grid">
+  <div class="rv">
+   <span class="label">배송</span>
+   <h2>화요일과 금요일,<br>딴 날 보냅니다</h2>
+   <table>
+    <tr><th>출하일</th><td>매주 화 · 금 오전 수확, 오후 택배 발송 (다음 날 도착)</td></tr>
+    <tr><th>주문 마감</th><td>출하 전날 오후 6시까지 들어온 주문</td></tr>
+    <tr><th>배송비</th><td class="num">3,500원 · 3만 원 이상 무료 · <span style="white-space:nowrap">제주·섬 3,000원 추가</span></td></tr>
+    <tr><th>문의</th><td class="num">000-0000-0000 · 카카오톡 ID: example</td></tr>
+   </table>
+  </div>
+  <div class="rv">
+   <span class="label">자주 묻는 것</span>
+   <details open><summary>생표고는 언제까지 살 수 있나요?</summary><p>가을 수확은 12월 둘째 주에 끝납니다. 봄 생표고는 4월 중순부터 다시 보냅니다. 건표고는 일 년 내내 있습니다.</p></details>
+   <details><summary>생표고 크기를 고를 수 있나요?</summary><p>1kg 상자는 큰 것과 작은 것을 섞어 담습니다. 큰 것만 원하시면 주문 메모에 적어 주세요. 그날 수확량에 따라 연락드립니다.</p></details>
+   <details><summary>건표고 갓 뒤가 노란 건 괜찮나요?</summary><p>열풍에 말리면서 주름이 연한 노란색으로 변하는 것은 자연스러운 색입니다. 검게 변했거나 눅눅하면 바꿔 드립니다.</p></details>
+   <details><summary>선물 상자에 메시지를 넣을 수 있나요?</summary><p>주문 메모에 쓰신 글을 한지 카드에 손글씨로 옮겨 넣어 드립니다. 50자 안쪽으로 적어 주세요.</p></details>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="wrap"><div><b>참나무골 표고농원</b><p style="margin-top:8px">강원도 OO군 OO면 참나무골길 00</p></div><p>대표 전화 000-0000-0000 · 통신판매업 신고 제0000-강원OO-0000호</p></div>
+</footer>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="장바구니">
+ <header><b>장바구니</b><button class="x" id="closeCart" type="button" aria-label="닫기"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>
+ <ul id="cartList"><li class="empty">아직 담은 표고가 없습니다.</li></ul>
+ <div class="foot">
+  <div class="sum"><span>상품</span><span id="sub" class="num">0원</span></div>
+  <div class="sum"><span>배송비</span><span id="shipfee" class="num">0원</span></div>
+  <div class="sum"><span>합계</span><b id="total" class="num">0원</b></div>
+  <button class="btn" type="button" id="checkout">주문서 쓰기</button>
+  <small id="cartNote">3만 원 이상이면 배송비가 없습니다.</small>
+ </div>
+</aside>
+
+<script>
+(function(){
+ function rng(seed){var s=seed>>>0||1;return function(){s=(s*1664525+1013904223)>>>0;return s/4294967296}}
+ var uid=0;
+ /* top-view cap. type: hwago | donggo | hyangsin */
+ function capTop(cx,cy,r,type,seed,rot){
+  var R=rng(seed),id='ct'+(uid++),o='';
+  var c1=type==='hyangsin'?'#8A5E3A':'#6E4529',c2=type==='hyangsin'?'#5E3B22':'#43291A',rim=type==='donggo'?'#E6D3AF':'#B88C5E';
+  o+='<defs><radialGradient id="'+id+'" cx=".42" cy=".38" r=".7"><stop offset="0" stop-color="'+c1+'"/><stop offset=".75" stop-color="'+c2+'"/><stop offset="1" stop-color="#2E1C11"/></radialGradient></defs>';
+  o+='<g transform="translate('+cx+' '+cy+') rotate('+(rot||0)+')">';
+  // wobbly outline
+  var pts=[],n=28;for(var i=0;i<n;i++){var a=i/n*Math.PI*2,rr=r*(1+(R()-.5)*.06);pts.push([Math.cos(a)*rr,Math.sin(a)*rr*.96])}
+  var d='M'+pts.map(function(p){return p[0].toFixed(1)+' '+p[1].toFixed(1)}).join(' L')+'Z';
+  o+='<path d="'+d+'" fill="#1C120B" opacity=".35" transform="translate('+(r*.06)+' '+(r*.1)+')"/>';
+  if(type==='donggo'){o+='<path d="'+d+'" fill="'+rim+'"/><path d="'+d+'" fill="url(#'+id+')" transform="scale(.86)"/>';}
+  else o+='<path d="'+d+'" fill="url(#'+id+')"/>';
+  if(type==='hwago'){
+   var cid='cc'+(uid++),dens=.42+R()*.3;o+='<clipPath id="'+cid+'"><path d="'+d+'"/></clipPath>';
+   o+='<path d="'+d+'" fill="url(#'+id+')"/><g clip-path="url(#'+cid+')" stroke="#EFE3C8" stroke-linecap="round" stroke-linejoin="round" fill="none">';
+   var st=r*.36,P=[],cols=0;
+   for(var gy=-r*1.2,ri=0;gy<=r*1.2;gy+=st*.87,ri++){var row=[];for(var gx=-r*1.2+(ri%2?st/2:0);gx<=r*1.2;gx+=st){row.push([gx+(R()-.5)*st*.6,gy+(R()-.5)*st*.6])}P.push(row)}
+   function seg(p1,p2){var dd=Math.hypot((p1[0]+p2[0])/2,(p1[1]+p2[1])/2);if(dd>r*.98)return;var keep=dd<r*.35?dens*.7:dens;if(R()>keep)return;
+    var mx=(p1[0]+p2[0])/2+(R()-.5)*st*.25,my=(p1[1]+p2[1])/2+(R()-.5)*st*.25,w=(r*(.01+R()*.018)*(1.25-dd/r*.5)).toFixed(2);
+    o+='<path d="M'+p1[0].toFixed(1)+' '+p1[1].toFixed(1)+' Q'+mx.toFixed(1)+' '+my.toFixed(1)+' '+p2[0].toFixed(1)+' '+p2[1].toFixed(1)+'" stroke-width="'+w+'"/>'}
+   for(var i2=0;i2<P.length;i2++)for(var j2=0;j2<P[i2].length;j2++){var q=P[i2][j2];if(P[i2][j2+1])seg(q,P[i2][j2+1]);if(P[i2+1]){var k2=i2%2?j2+1:j2;if(P[i2+1][k2])seg(q,P[i2+1][k2]);if(P[i2+1][k2-1]&&R()<.5)seg(q,P[i2+1][k2-1])}}
+   o+='</g><path d="'+d+'" fill="none" stroke="#C9A877" stroke-width="'+(r*.035).toFixed(1)+'" opacity=".8"/>';
+  } else if(type==='donggo'){
+   for(var q=0;q<14;q++){var a3=R()*Math.PI*2,d3=R()*r*.7;o+='<ellipse cx="'+(Math.cos(a3)*d3).toFixed(1)+'" cy="'+(Math.sin(a3)*d3).toFixed(1)+'" rx="'+(r*.06).toFixed(1)+'" ry="'+(r*.025).toFixed(1)+'" fill="#E8D8B8" opacity=".55" transform="rotate('+(R()*180).toFixed(0)+')"/>'}
+  } else {
+   for(var z=0;z<40;z++){var a4=z/40*Math.PI*2;o+='<path d="M'+(Math.cos(a4)*r*.25).toFixed(1)+' '+(Math.sin(a4)*r*.25).toFixed(1)+' L'+(Math.cos(a4)*r*.95).toFixed(1)+' '+(Math.sin(a4)*r*.92).toFixed(1)+'" stroke="#2E1C11" stroke-width="'+(r*.012).toFixed(2)+'" opacity=".35"/>'}
+   for(var w=0;w<10;w++){var a5=R()*Math.PI*2,d5=r*(.3+R()*.5);o+='<ellipse cx="'+(Math.cos(a5)*d5).toFixed(1)+'" cy="'+(Math.sin(a5)*d5).toFixed(1)+'" rx="'+(r*.05).toFixed(1)+'" ry="'+(r*.02).toFixed(1)+'" fill="#D7C29C" opacity=".5"/>'}
+  }
+  o+='<ellipse cx="'+(-r*.28)+'" cy="'+(-r*.3)+'" rx="'+(r*.35)+'" ry="'+(r*.2)+'" fill="#fff" opacity=".07" transform="rotate(-30 '+(-r*.28)+' '+(-r*.3)+')"/>';
+  o+='</g>';return o;
+ }
+ /* side view mushroom growing; base at (x,y), angle deg (0 = up) */
+ function mush(x,y,s,ang,seed,crack){
+  var R=rng(seed),id='mg'+(uid++),o='';
+  o+='<defs><linearGradient id="'+id+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7A4E2E"/><stop offset=".6" stop-color="#5A3720"/><stop offset="1" stop-color="#3F2616"/></linearGradient></defs>';
+  o+='<g transform="translate('+x+' '+y+') rotate('+ang+') scale('+s+')">';
+  o+='<path d="M-9 0 C-10 -14 -8 -26 -6 -34 L6 -34 C8 -26 10 -14 9 0 Z" fill="#E7DAC0"/><path d="M2 -34 C4 -24 5 -12 4 0" stroke="#C9B793" stroke-width="2" fill="none"/>';
+  o+='<path d="M-46 -34 C-44 -28 44 -28 46 -34 C40 -40 -40 -40 -46 -34Z" fill="#EADCBD"/>';
+  for(var g=-40;g<=40;g+=5)o+='<path d="M'+g+' -33 L0 -30" stroke="#CDB98F" stroke-width=".9"/>';
+  o+='<path d="M-48 -35 C-50 -58 -30 -76 0 -76 C30 -76 50 -58 48 -35 C30 -40 -30 -40 -48 -35Z" fill="url(#'+id+')"/>';
+  o+='<path d="M-48 -35 C-30 -40 30 -40 48 -35" stroke="#C99B66" stroke-width="2.4" fill="none"/>';
+  o+='<path d="M-34 -58 C-24 -70 -6 -73 8 -72" stroke="#B07E52" stroke-width="5" stroke-linecap="round" fill="none" opacity=".35"/>';
+  if(crack){for(var c=0;c<22;c++){var cx=(R()-.5)*70,cy=-46-R()*22;var lim=Math.sqrt(Math.max(0,1-Math.pow((cy+38)/38,2)))*40;if(Math.abs(cx)>lim-8||cy<-70)continue;o+='<path d="M'+(cx-4).toFixed(1)+' '+cy.toFixed(1)+' l'+(2+R()*3).toFixed(1)+' '+(-2-R()*2).toFixed(1)+' l'+(3+R()*3).toFixed(1)+' '+(1+R()*2).toFixed(1)+' l'+(-1-R()*2).toFixed(1)+' '+(2+R()*2).toFixed(1)+'z" fill="#E9DABC" opacity=".9"/>'}}
+  else{for(var f=0;f<7;f++){o+='<ellipse cx="'+((R()-.5)*60).toFixed(1)+'" cy="'+(-48-R()*20).toFixed(1)+'" rx="3" ry="1.4" fill="#E2CFA8" opacity=".6"/>'}}
+  o+='</g>';return o;
+ }
+
+ /* HERO */
+ (function(){
+  var R=rng(3),o='';
+  o+='<defs><linearGradient id="bark" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6B6157"/><stop offset=".35" stop-color="#4E463E"/><stop offset=".8" stop-color="#2F2924"/><stop offset="1" stop-color="#211C18"/></linearGradient>'
+   +'<radialGradient id="endg" cx=".45" cy=".45" r=".6"><stop offset="0" stop-color="#C98A4B"/><stop offset=".55" stop-color="#D9A56A"/><stop offset=".9" stop-color="#C08850"/><stop offset="1" stop-color="#8D5F35"/></radialGradient>'
+   +'<radialGradient id="glow" cx=".6" cy=".55" r=".5"><stop offset="0" stop-color="#3A342D"/><stop offset="1" stop-color="#25211D" stop-opacity="0"/></radialGradient>'
+   +'<filter id="blur8" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="10"/></filter>'
+   +'<filter id="nz"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2" seed="9"/><feColorMatrix values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .22 0"/><feComposite in2="SourceGraphic" operator="in"/></filter></defs>';
+  o+='<rect width="860" height="640" fill="url(#glow)"/>';
+  // forest floor
+  o+='<defs><linearGradient id="floor" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1E1A17" stop-opacity="0"/><stop offset=".25" stop-color="#1E1A17"/></linearGradient></defs><path d="M0 560 C200 540 500 548 860 530 V640 H0Z" fill="url(#floor)"/>';
+  for(var l=0;l<26;l++){var lx=R()*860,ly=556+R()*70;o+='<ellipse cx="'+lx.toFixed(0)+'" cy="'+ly.toFixed(0)+'" rx="'+(10+R()*10).toFixed(0)+'" ry="'+(3+R()*3).toFixed(0)+'" fill="'+['#5A3E26','#6E4C2C','#4A3826','#7C5A34'][l%4]+'" opacity=".7" transform="rotate('+((R()-.5)*40).toFixed(0)+' '+lx.toFixed(0)+' '+ly.toFixed(0)+')"/>'}
+  // second log behind
+  o+='<g transform="translate(470 230) rotate(-14)"><rect x="0" y="0" width="420" height="110" rx="10" fill="#2E2823"/><rect x="0" y="0" width="420" height="30" fill="#3E362F" rx="10"/></g>';
+  // main log
+  o+='<g transform="translate(70 300) rotate(-14)">';
+  o+='<ellipse cx="380" cy="230" rx="380" ry="30" fill="#000" opacity=".5" filter="url(#blur8)"/>';
+  o+='<rect x="40" y="0" width="760" height="220" rx="16" fill="url(#bark)"/>';
+  for(var b=0;b<38;b++){var by=6+R()*208,bx=60+R()*120,bw=200+R()*500;o+='<path d="M'+bx.toFixed(0)+' '+by.toFixed(0)+' q'+(bw/2).toFixed(0)+' '+((R()-.5)*8).toFixed(1)+' '+bw.toFixed(0)+' '+((R()-.5)*4).toFixed(1)+'" stroke="'+(R()<.5?'#211C18':'#7A6F63')+'" stroke-width="'+(1+R()*2.2).toFixed(1)+'" fill="none" opacity="'+(.35+R()*.4).toFixed(2)+'"/>'}
+  // lenticels
+  for(var t=0;t<40;t++){o+='<ellipse cx="'+(80+R()*700).toFixed(0)+'" cy="'+(10+R()*200).toFixed(0)+'" rx="'+(4+R()*5).toFixed(1)+'" ry="1.4" fill="#8C8174" opacity=".55"/>'}
+  // wax plugs
+  var plugs=[[200,60],[330,150],[450,40],[560,130],[690,70],[260,180],[620,190]];
+  plugs.forEach(function(p){o+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="9" fill="#1C1713"/><circle cx="'+p[0]+'" cy="'+p[1]+'" r="7" fill="#C9A85E" opacity=".75"/>'});
+  // moss
+  for(var m=0;m<26;m++){var mx=140+R()*300,my=168+R()*44;o+='<ellipse cx="'+mx.toFixed(0)+'" cy="'+my.toFixed(0)+'" rx="'+(6+R()*12).toFixed(1)+'" ry="'+(3+R()*5).toFixed(1)+'" transform="rotate('+((R()-.5)*30).toFixed(0)+' '+mx.toFixed(0)+' '+my.toFixed(0)+')" fill="'+['#5C6630','#6B7438','#4E5829'][m%3]+'" opacity="'+(.45+R()*.3).toFixed(2)+'"/>'}
+  for(var m2=0;m2<12;m2++){var mx2=580+R()*160,my2=190+R()*26;o+='<ellipse cx="'+mx2.toFixed(0)+'" cy="'+my2.toFixed(0)+'" rx="'+(5+R()*9).toFixed(1)+'" ry="'+(2+R()*4).toFixed(1)+'" fill="'+['#5C6630','#6B7438','#4E5829'][m2%3]+'" opacity=".55"/>'}
+  // cut end
+  o+='<ellipse cx="44" cy="110" rx="58" ry="110" fill="#3A2F26"/>';
+  o+='<ellipse cx="50" cy="110" rx="52" ry="104" fill="url(#endg)"/>';
+  for(var rg=1;rg<9;rg++){o+='<ellipse cx="'+(50+rg*.4)+'" cy="110" rx="'+(52-rg*5.6)+'" ry="'+(104-rg*11.4)+'" fill="none" stroke="#9E6C3C" stroke-width="'+(rg%3?1:1.8)+'" opacity=".55"/>'}
+  o+='<path d="M50 110 L92 70 M50 110 L20 40" stroke="#6E4524" stroke-width="2" opacity=".6"/>';
+  o+='<ellipse cx="50" cy="110" rx="52" ry="104" fill="none" stroke="#E9C894" stroke-width="2" opacity=".5"/>';
+  // white mycelium specks on end
+  for(var wsp=0;wsp<16;wsp++){var a=R()*Math.PI*2,dd=.55+R()*.35;o+='<circle cx="'+(50+Math.cos(a)*52*dd).toFixed(1)+'" cy="'+(110+Math.sin(a)*104*dd).toFixed(1)+'" r="'+(1.5+R()*2).toFixed(1)+'" fill="#F3EAD6" opacity=".7"/>'}
+  // mushrooms on top/side of log
+  o+=mush(250,14,1.25,-8,11,true);
+  o+=mush(380,8,1.55,4,12,true);
+  o+=mush(520,18,1.05,12,13,false);
+  o+=mush(640,10,1.35,-4,14,true);
+  o+=mush(735,30,.85,22,15,false);
+  o+=mush(320,40,.7,-30,17,false);
+  o+='</g>';
+  // fallen mushroom top view in front
+  o+=capTop(640,560,46,'hwago',21,10);
+  o+=capTop(730,590,30,'donggo',22,-20);
+  document.getElementById('heroSvg').innerHTML=o;
+ })();
+
+ /* products */
+ (function(){
+  // hwago on bamboo tray
+  var R=rng(30),o='<defs><linearGradient id="tray" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#D8BE84"/><stop offset="1" stop-color="#B49455"/></linearGradient></defs><rect width="700" height="520" fill="#DCCDB0"/>';
+  o+='<circle cx="350" cy="270" r="300" fill="#000" opacity=".12" transform="translate(10 16)"/><circle cx="350" cy="270" r="300" fill="url(#tray)"/>';
+  for(var i=0;i<30;i++){o+='<path d="M'+(50+i*20)+' -40 V580" stroke="#8C6E38" stroke-width="1.6" opacity=".45"/>'}
+  for(var j=0;j<30;j++){o+='<path d="M-40 '+(j*20)+' H740" stroke="#F1DFAE" stroke-width="1" opacity=".35"/>'}
+  o+='<circle cx="350" cy="270" r="300" fill="none" stroke="#8C6E38" stroke-width="14"/><circle cx="350" cy="270" r="300" fill="none" stroke="#C9AA6A" stroke-width="5"/>';
+  var caps=[[210,180,92],[400,150,80],[540,260,70],[180,370,74],[350,330,104],[470,440,66]];
+  caps.forEach(function(c,k){o+=capTop(c[0],c[1],c[2],'hwago',100+k,k*31)});
+  document.getElementById('p-hwago').innerHTML=o;
+
+  // fresh in kraft box
+  var R2=rng(40),f='<defs><linearGradient id="kb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C9A673"/><stop offset="1" stop-color="#A9844F"/></linearGradient></defs><rect width="500" height="375" fill="#E2D5BC"/>';
+  f+='<rect x="40" y="70" width="420" height="260" rx="6" fill="#000" opacity=".14" transform="translate(8 10)"/><rect x="40" y="70" width="420" height="260" rx="6" fill="url(#kb)"/><rect x="58" y="88" width="384" height="224" rx="3" fill="#8E6B3E"/>';
+  var fc=[[120,150,46],[210,140,52],[305,150,48],[395,150,40],[150,250,50],[250,240,56],[350,250,50],[420,250,36],[90,230,30]];
+  fc.forEach(function(c,k){f+=capTop(c[0],c[1],c[2],k%3==1?'hyangsin':'donggo',200+k,k*40)});
+  f+='<g transform="translate(300 300) rotate(-4)"><rect x="0" y="0" width="140" height="44" rx="2" fill="#F4EDE0"/><text x="16" y="28" font-family="Noto Sans KR" font-size="17" font-weight="700" fill="#5D6A1E">생표고 1kg</text></g>';
+  document.getElementById('p-fresh').innerHTML=f;
+
+  // slices in bag
+  var R3=rng(50),s='<rect width="500" height="375" fill="#E2D5BC"/>';
+  s+='<path d="M150 40 H350 L370 340 H130 Z" fill="#000" opacity=".12" transform="translate(8 8)"/><path d="M150 40 H350 L370 340 H130 Z" fill="#F2ECDF" opacity=".95"/><rect x="150" y="40" width="200" height="16" fill="#D9CDB4"/><rect x="150" y="60" width="200" height="3" fill="#BFB196"/>';
+  for(var k=0;k<22;k++){var x=180+R3()*150,y=140+R3()*170,a=R3()*360;s+='<g transform="translate('+x.toFixed(0)+' '+y.toFixed(0)+') rotate('+a.toFixed(0)+') scale(1.35)"><path d="M-22 2 C-22 -14 22 -14 22 2 L19 2 C18 -9 -18 -9 -19 2Z" fill="#5E3B22"/><path d="M-19 2 C-18 -9 18 -9 19 2 L5 3 V15 H-5 V3Z" fill="#EAD9B4"/><path d="M-12 0 L-4 -5 M0 1 V-6 M12 0 L4 -5" stroke="#CDB68A" stroke-width="1"/></g>'}
+  s+='<rect x="180" y="84" width="140" height="32" rx="3" fill="#2A231D"/><text x="250" y="106" text-anchor="middle" font-family="Noto Sans KR" font-size="15" font-weight="600" fill="#EEE5D3">썬 표고 300g</text>';
+  s+='<g transform="translate(400 300)">'+''+'</g>';
+  for(var k2=0;k2<5;k2++){var x2=60+R3()*60,y2=250+R3()*80;s+='<g transform="translate('+x2.toFixed(0)+' '+y2.toFixed(0)+') rotate('+(R3()*360).toFixed(0)+')"><path d="M-22 2 C-22 -14 22 -14 22 2 L19 2 C18 -9 -18 -9 -19 2Z" fill="#5E3B22"/><path d="M-19 2 C-18 -9 18 -9 19 2 L5 3 V15 H-5 V3Z" fill="#EAD9B4"/><path d="M-12 0 L-4 -5 M0 1 V-6 M12 0 L4 -5" stroke="#CDB68A" stroke-width="1"/></g>'}
+  document.getElementById('p-slice').innerHTML=s;
+
+  // powder jar
+  var p='<rect width="400" height="300" fill="#E2D5BC"/><ellipse cx="190" cy="262" rx="90" ry="12" fill="#000" opacity=".14"/>';
+  p+='<rect x="120" y="70" width="140" height="190" rx="18" fill="#F3EEE4" opacity=".55"/><rect x="128" y="120" width="124" height="134" rx="12" fill="#8C6440"/><path d="M128 124 q31 -10 62 0 t62 0" fill="#A27650"/>';
+  for(var q=0;q<40;q++){p+='<circle cx="'+(134+((q*37)%114))+'" cy="'+(132+((q*53)%116))+'" r="1.4" fill="#B48A60" opacity=".7"/>'}
+  p+='<rect x="114" y="50" width="152" height="30" rx="6" fill="#5D6A1E"/><rect x="114" y="70" width="152" height="6" fill="#4A5517"/><rect x="132" y="150" width="116" height="52" rx="2" fill="#F4EDE0"/><text x="190" y="182" text-anchor="middle" font-family="Nanum Myeongjo" font-weight="700" font-size="18" fill="#2A231D">표고 가루</text>';
+  p+='<g transform="translate(300 240) rotate(-28)"><rect x="-6" y="-110" width="12" height="100" rx="5" fill="#B88A55"/><ellipse cx="0" cy="-2" rx="20" ry="14" fill="#B88A55"/><ellipse cx="0" cy="-4" rx="14" ry="9" fill="#8C6440"/></g>';
+  document.getElementById('p-powder').innerHTML=p;
+
+  // gift box
+  var g='<rect width="400" height="300" fill="#E2D5BC"/><path d="M70 120 L200 80 L330 120 L330 230 L200 270 L70 230Z" fill="#000" opacity=".12" transform="translate(6 8)"/>';
+  g+='<path d="M70 120 L200 160 L200 270 L70 230Z" fill="#B8935E"/><path d="M200 160 L330 120 L330 230 L200 270Z" fill="#A27E4A"/><path d="M70 120 L200 80 L330 120 L200 160Z" fill="#CFAE79"/>';
+  g+='<path d="M120 105 L250 145 L250 255 L240 258 L240 148 L110 108Z" fill="#5D6A1E"/><path d="M110 108 L240 148 L250 145 L120 105Z" fill="#76852C"/>';
+  g+='<g transform="translate(262 150) skewY(-17)"><rect x="0" y="12" width="56" height="70" fill="#F4EDE0"/><text x="28" y="40" text-anchor="middle" font-family="Nanum Myeongjo" font-weight="700" font-size="14" fill="#2A231D">참나무골</text><text x="28" y="62" text-anchor="middle" font-family="Noto Sans KR" font-size="12" fill="#685A4C">원목 표고</text></g>';
+  document.getElementById('p-gift').innerHTML=g;
+
+  // stems bundle
+  var R4=rng(70),st='<rect width="400" height="300" fill="#E2D5BC"/><ellipse cx="200" cy="236" rx="140" ry="16" fill="#000" opacity=".12"/>';
+  for(var z=0;z<26;z++){var y0=110+R4()*110,x0=80+R4()*40,len=180+R4()*60,ang=(R4()-.5)*16;st+='<g transform="rotate('+ang.toFixed(1)+' 200 170)"><path d="M'+x0.toFixed(0)+' '+y0.toFixed(0)+' q'+(len/2).toFixed(0)+' '+((R4()-.5)*16).toFixed(0)+' '+len.toFixed(0)+' '+((R4()-.5)*10).toFixed(0)+'" stroke="'+['#D9C49B','#C7AE80','#E4D3AF','#B89C6C'][z%4]+'" stroke-width="'+(8+R4()*5).toFixed(1)+'" stroke-linecap="round" fill="none"/></g>'}
+  st+='<rect x="186" y="96" width="22" height="140" rx="4" fill="#5D6A1E" transform="rotate(4 197 166)"/>';
+  document.getElementById('p-stem').innerHTML=st;
+
+  // grade icons
+  document.getElementById('g1').innerHTML=capTop(90,90,76,'hwago',301,0);
+  document.getElementById('g2').innerHTML=capTop(90,90,70,'donggo',302,0);
+  document.getElementById('g3').innerHTML=capTop(90,90,80,'hyangsin',303,0);
+ })();
+
+ /* cart */
+ var cart={},cnt=document.getElementById('cnt'),list=document.getElementById('cartList');
+ var hwSel={w:'200g',p:32000};
+ document.querySelectorAll('.weights button').forEach(function(b){b.addEventListener('click',function(){document.querySelectorAll('.weights button').forEach(function(x){x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true');hwSel={w:b.dataset.w,p:+b.dataset.p};document.getElementById('hwP').innerHTML=hwSel.p.toLocaleString('ko-KR')+'원<small>'+hwSel.w+'</small>'})});
+ function render(){var keys=Object.keys(cart),n=0,sub=0,h='';keys.forEach(function(k){var it=cart[k];n+=it.q;sub+=it.q*it.p;h+='<li><div>'+it.name+'<br><span>'+it.q+'개 · '+(it.p).toLocaleString('ko-KR')+'원</span></div><b class="num">'+(it.q*it.p).toLocaleString('ko-KR')+'원</b></li>'});
+  list.innerHTML=h||'<li class="empty">아직 담은 표고가 없습니다.</li>';cnt.textContent=n;var fee=sub===0||sub>=30000?0:3500;
+  document.getElementById('sub').textContent=sub.toLocaleString('ko-KR')+'원';document.getElementById('shipfee').textContent=fee.toLocaleString('ko-KR')+'원';document.getElementById('total').textContent=(sub+fee).toLocaleString('ko-KR')+'원';
+  document.getElementById('cartNote').textContent=sub>0&&sub<30000?(30000-sub).toLocaleString('ko-KR')+'원 더 담으시면 배송비가 없습니다.':'3만 원 이상이면 배송비가 없습니다.';}
+ document.querySelectorAll('.add').forEach(function(b){b.addEventListener('click',function(){var id=b.dataset.id,name=b.dataset.name,p=+b.dataset.p;if(id==='hw'){id='hw'+hwSel.w;name=name+' '+hwSel.w;p=hwSel.p}
+  cart[id]=cart[id]||{name:name,p:p,q:0};cart[id].q++;render();b.classList.add('ok');var old=b.innerHTML;b.innerHTML='<svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>담김';setTimeout(function(){b.classList.remove('ok');b.innerHTML=old},1400)})});
+ var dr=document.getElementById('drawer'),sc=document.getElementById('scrim');
+ function open(){dr.classList.add('on');sc.classList.add('on')}function close(){dr.classList.remove('on');sc.classList.remove('on')}
+ document.getElementById('openCart').onclick=open;document.getElementById('closeCart').onclick=close;sc.onclick=close;
+ document.getElementById('checkout').onclick=function(){if(!Object.keys(cart).length)return;document.getElementById('cartNote').textContent='주문서 단계는 예시 화면입니다. 실제 주문은 000-0000-0000으로 받습니다.'};
+ render();
+
+ var rv=document.querySelectorAll('.rv');
+ if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.1});rv.forEach(function(x){io.observe(x)})}else{rv.forEach(function(x){x.classList.add('in')})}
+})();
+</script>
+</body>
+</html>
