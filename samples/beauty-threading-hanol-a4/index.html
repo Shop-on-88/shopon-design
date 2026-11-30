@@ -1,0 +1,1003 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>한올 스레딩 · 면실로 정리하는 1인 예약제 스레딩 바</title>
+<meta name="description" content="한올 스레딩 — 면실 한 가닥으로 눈썹·인중·얼굴 잔털을 정리하는 1인 예약제 스레딩 바. 왁스와 면도기 없이 실만 씁니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F2ECE0;--paper:#FAF6EE;--band:#E9E1D1;--band2:#DFD4C0;
+  --ink:#33261D;--ink2:#4C3B2F;--muted:#67554A;--wood:#B07F4F;--woodd:#7A532F;--woodl:#D9BB93;
+  --line:rgba(51,38,29,.14);--line2:rgba(51,38,29,.28);
+  --red:#A8372B;--redd:#8E2C22;--redl:rgba(168,55,43,.08);
+  --dark:#2C2119;--dark2:#3A2D23;--onDark:#F3EDE2;--onDark2:#CDBFAE;
+  --serif:'Gowun Batang',serif;--sans:'Noto Sans KR',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:var(--sans);font-size:16px;line-height:1.7;background:var(--bg);color:var(--ink);word-break:keep-all;overflow-wrap:break-word;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+svg{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit;color:inherit}
+.wrap{max-width:1200px;margin:0 auto;padding:0 40px}
+.num{font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1}
+.label{display:flex;align-items:center;gap:12px;font-size:14px;font-weight:500;color:var(--woodd);letter-spacing:.01em}
+.label::before{content:"";width:28px;height:0;border-top:1.5px solid currentColor}
+.h2{font-family:var(--serif);font-weight:700;font-size:clamp(28px,3.4vw,44px);line-height:1.32;letter-spacing:-.02em;margin-top:16px}
+.lead{color:var(--muted);margin-top:16px;max-width:560px;font-size:17px}
+section{position:relative}
+.sec{padding:112px 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 24px;border-radius:8px;font-weight:700;font-size:16px;border:0;cursor:pointer;transition:background-color .2s,color .2s;white-space:nowrap}
+.btn-red{background:var(--red);color:#FFF8F2}
+.btn-red:hover{background:var(--redd)}
+.btn svg{width:18px;height:18px}
+.tlink{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:500;color:var(--ink);border-bottom:1px solid var(--line2);transition:border-color .2s}
+.tlink:hover{border-color:var(--ink)}
+.tlink svg{width:16px;height:16px}
+.ico{fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.reveal{opacity:0;transform:translateY(12px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+
+/* header */
+header{position:sticky;top:0;z-index:50;background:rgba(242,236,224,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:72px;gap:24px}
+.mark{display:flex;align-items:center;gap:12px}
+.mark svg{width:32px;height:32px;color:var(--ink)}
+.mark b{font-family:var(--serif);font-weight:700;font-size:22px;letter-spacing:-.02em;line-height:1}
+.mark span{display:block;font-size:12px;color:var(--muted);margin-top:4px;line-height:1}
+.menu{display:flex;gap:32px;font-size:15px;font-weight:500}
+.menu a{padding:8px 0;color:var(--ink2);transition:color .2s}
+.menu a:hover{color:var(--ink)}
+.nav .btn{height:44px;padding:0 20px;font-size:15px}
+
+/* hero */
+.hero{padding:40px 0 96px;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);gap:24px;align-items:center}
+.hero-copy{padding:48px 0}
+.hero h1 span{white-space:nowrap}
+.hero h1{font-family:var(--serif);font-weight:700;font-size:clamp(40px,4.2vw,60px);line-height:1.22;letter-spacing:-.03em;margin-top:24px}
+.hero-sub{font-size:17px;color:var(--muted);margin-top:24px;max-width:440px}
+.hero-cta{display:flex;align-items:center;gap:24px;margin-top:40px;flex-wrap:wrap}
+.hero-info{display:grid;grid-template-columns:auto auto;gap:24px 40px;margin-top:56px;padding-top:24px;border-top:1px solid var(--line);max-width:460px}
+.hero-info dt{font-size:13px;color:var(--muted)}
+.hero-info dd{font-size:15px;font-weight:500;margin-top:4px}
+.hero-art{position:relative;margin-right:-40px}
+.hero-art svg{width:100%;height:auto}
+
+/* brow picker */
+.picker{background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.picker-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:64px;align-items:start}
+.shapes{display:grid;grid-template-columns:1fr;gap:8px;margin-top:40px;max-width:420px}
+.shape{display:grid;grid-template-columns:72px 1fr auto;align-items:center;gap:16px;min-height:64px;padding:8px 16px 8px 8px;border-radius:12px;border:1px solid var(--line);background:transparent;cursor:pointer;text-align:left;transition:border-color .2s,background-color .2s}
+.shape:hover{border-color:var(--line2);background:rgba(233,225,209,.5)}
+.shape svg{width:72px;height:40px;color:var(--ink2)}
+.shape b{font-family:var(--serif);font-size:18px;font-weight:700}
+.shape small{font-size:13px;color:var(--muted);display:block;line-height:1.4}
+.shape i{width:20px;height:20px;border-radius:50%;border:1.5px solid var(--line2);position:relative}
+.shape[aria-pressed="true"]{border-color:var(--red);background:var(--redl)}
+.shape[aria-pressed="true"] i{border-color:var(--red)}
+.shape[aria-pressed="true"] i::after{content:"";position:absolute;inset:4px;border-radius:50%;background:var(--red)}
+.board{position:relative;border-radius:16px;background:var(--band);padding:24px;border:1px solid var(--line)}
+.board-sheet{position:relative;border-radius:8px;overflow:hidden;background:#FCFAF5;box-shadow:0 1px 0 rgba(51,38,29,.06),0 12px 24px -16px rgba(51,38,29,.35)}
+.board-sheet svg{width:100%;height:auto}
+.board-cap{display:grid;grid-template-columns:auto 1fr;gap:4px 24px;margin-top:24px;padding:0 8px}
+.board-cap h3{font-family:var(--serif);font-size:24px;font-weight:700;grid-row:span 2;line-height:1.3;min-width:96px}
+.board-cap p{color:var(--ink2)}
+.board-cap p.fit{color:var(--muted);font-size:14px}
+.board-marks{display:flex;justify-content:space-between;padding:12px 8px 0;font-size:13px;color:var(--muted)}
+
+/* method (dark) */
+.method{background:var(--dark);color:var(--onDark)}
+.method .label{color:var(--woodl)}
+.method .lead{color:var(--onDark2)}
+.method-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:64px;align-items:center;margin-top:56px}
+.diagram{position:relative;border-radius:20px;background:var(--dark2);padding:24px;border:1px solid rgba(243,237,226,.08)}
+.diagram svg{width:100%;height:auto}
+.steps3{list-style:none;display:grid;gap:24px;margin-top:24px;padding:0 8px 8px}
+.steps3 li{display:grid;grid-template-columns:32px 1fr;gap:16px;align-items:start}
+.steps3 li span{width:32px;height:32px;border-radius:50%;border:1px solid rgba(243,237,226,.35);display:grid;place-items:center;font-size:14px;font-weight:500}
+.steps3 li p{color:var(--onDark2);font-size:15px}
+.steps3 li b{color:var(--onDark);font-weight:500;display:block;font-size:16px}
+.spec{position:relative;background:#E7DCC7;color:var(--ink);border-radius:12px;padding:32px 32px 32px 104px;box-shadow:0 16px 32px -20px rgba(0,0,0,.6)}
+.spec::before,.spec::after{content:"";position:absolute;left:40px;width:24px;height:12px;background:var(--dark);border-radius:0 0 12px 12px;top:0}
+.spec::after{top:auto;bottom:0;border-radius:12px 12px 0 0}
+.spec .wind{position:absolute;left:32px;top:24px;bottom:24px;width:40px}
+.spec h3{font-family:var(--serif);font-size:22px;font-weight:700;line-height:1.35}
+.spec dl{display:grid;grid-template-columns:auto 1fr;gap:12px 24px;margin-top:24px;font-size:15px}
+.spec dt{color:#5E4B3E}
+.spec dd{font-weight:500}
+.spec p{margin-top:24px;padding-top:16px;border-top:1px dashed rgba(51,38,29,.3);font-size:14px;color:#5E4B3E}
+.method-note{margin-top:32px;color:var(--onDark2);font-size:15px;max-width:420px}
+
+/* menu */
+.menu-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:64px;margin-top:56px;align-items:start}
+.feature{position:relative;background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:40px;overflow:hidden}
+.feature .tag{font-size:14px;color:var(--muted)}
+.feature h3{font-family:var(--serif);font-size:32px;font-weight:700;margin-top:8px;line-height:1.3}
+.feature .price{display:flex;align-items:baseline;gap:16px;margin-top:24px}
+.feature .price strong{font-family:var(--serif);font-size:64px;font-weight:700;line-height:1;color:var(--red);letter-spacing:-.02em}
+.feature .price span{font-size:18px;font-weight:500}
+.feature .time{display:inline-flex;align-items:center;gap:8px;margin-top:16px;font-size:15px;color:var(--ink2)}
+.feature .time svg{width:20px;height:20px}
+.feature p.d{margin-top:24px;color:var(--ink2);max-width:360px}
+.feature ul{list-style:none;margin-top:24px;display:grid;gap:8px;font-size:15px;color:var(--ink2)}
+.feature li{display:flex;gap:12px;align-items:flex-start}
+.feature li::before{content:"";flex:none;width:12px;height:0;border-top:1.5px solid var(--wood);margin-top:12px}
+.feature .feat-art{position:absolute;right:32px;top:40px;width:180px}
+.plist{border-top:1.5px solid var(--ink)}
+.prow{display:grid;grid-template-columns:1fr auto;gap:4px 24px;padding:20px 0;border-bottom:1px solid var(--line)}
+.prow h4{font-family:var(--serif);font-size:20px;font-weight:700;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.prow h4 small{font-family:var(--sans);font-size:13px;font-weight:400;color:var(--muted)}
+.prow .pp{font-size:20px;font-weight:500;text-align:right}
+.prow p{font-size:14px;color:var(--muted);grid-column:1/-1}
+.prow.combo{background:var(--band);margin:0 -16px;padding:20px 16px;border-radius:12px;border-bottom:0;margin-top:12px}
+.pnote{margin-top:24px;font-size:14px;color:var(--muted);display:flex;gap:8px;align-items:flex-start}
+.pnote svg{width:18px;height:18px;flex:none;margin-top:4px}
+
+/* steps */
+.flow{background:var(--band)}
+.flow-head{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;flex-wrap:wrap}
+.track{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:64px}
+.track::before{content:"";position:absolute;left:28px;right:28px;top:28px;border-top:1.5px dashed var(--line2)}
+.step{position:relative}
+.step .disc{position:relative;width:56px;height:56px;border-radius:50%;background:var(--paper);border:1px solid var(--line2);display:grid;place-items:center;color:var(--ink)}
+.step .disc svg{width:28px;height:28px}
+.step .t{display:block;margin-top:24px;font-size:13px;color:var(--woodd);font-weight:500}
+.step h3{font-family:var(--serif);font-size:21px;font-weight:700;margin-top:4px;line-height:1.4}
+.step p{margin-top:8px;color:var(--ink2);font-size:15px}
+
+/* faq */
+.faq-grid{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);gap:64px}
+.faq-side{position:sticky;top:120px;align-self:start}
+.mirror{margin-top:40px;width:200px}
+details{border-bottom:1px solid var(--line)}
+details:first-child{border-top:1.5px solid var(--ink)}
+summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:24px;min-height:72px;padding:16px 0;cursor:pointer;font-family:var(--serif);font-size:19px;font-weight:700;line-height:1.45}
+summary::-webkit-details-marker{display:none}
+summary .pm{flex:none;width:32px;height:32px;border-radius:50%;border:1px solid var(--line2);display:grid;place-items:center;transition:transform .25s}
+summary .pm svg{width:14px;height:14px}
+details[open] summary .pm{transform:rotate(45deg)}
+details .ans{padding:0 56px 24px 0;color:var(--ink2)}
+
+/* booking */
+.book{background:var(--paper);border-top:1px solid var(--line)}
+.book-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:40px;margin-top:56px;align-items:start}
+.fset{border:0;padding:0 0 40px;margin:0 0 40px;border-bottom:1px solid var(--line)}
+.fset:last-child{border-bottom:0;margin-bottom:0;padding-bottom:0}
+.fset legend{display:flex;align-items:baseline;gap:12px;font-family:var(--serif);font-size:20px;font-weight:700;margin-bottom:20px}
+.fset legend span{font-family:var(--sans);font-size:13px;font-weight:500;color:var(--woodd)}
+.svc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.svc label,.days label,.slots label{cursor:pointer;position:relative}
+.svc input,.days input,.slots input{position:absolute;opacity:0;width:1px;height:1px}
+.svc .c{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:56px;padding:12px 16px;border-radius:8px;border:1px solid var(--line2);background:var(--bg);transition:border-color .2s,background-color .2s}
+.svc .c b{font-weight:500}
+.svc .c small{display:block;font-size:13px;color:var(--muted);line-height:1.3}
+.svc .c em{font-style:normal;font-weight:500;font-size:15px}
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+.days .c{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:72px;border-radius:8px;border:1px solid var(--line2);background:var(--bg);transition:border-color .2s,background-color .2s}
+.days .c small{font-size:13px;color:var(--muted)}
+.days .c b{font-size:20px;font-weight:500;line-height:1.3}
+.days .off .c{opacity:.5;cursor:not-allowed;border-style:dashed}
+.slots{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.slots .c{display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:8px;border:1px solid var(--line2);background:var(--bg);font-size:15px;font-weight:500;transition:border-color .2s,background-color .2s}
+.slots .taken .c{color:#76665A;text-decoration:line-through;background:transparent;cursor:not-allowed;border-color:var(--line)}
+.svc label:hover .c,.days label:not(.off):hover .c,.slots label:not(.taken):hover .c{border-color:var(--ink2)}
+.svc input:checked+.c,.days input:checked+.c,.slots input:checked+.c{border-color:var(--red);background:var(--redl);box-shadow:inset 0 0 0 1px var(--red)}
+.days input:checked+.c b,.slots input:checked+.c{color:var(--red)}
+.svc input:focus-visible+.c,.days input:focus-visible+.c,.slots input:focus-visible+.c{outline:2px solid var(--ink);outline-offset:2px}
+.slot-hint{margin-top:12px;font-size:14px;color:var(--muted)}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.field label{display:block;font-size:14px;font-weight:500;margin-bottom:8px}
+.field input{width:100%;height:48px;padding:0 16px;border-radius:8px;border:1px solid var(--line2);background:var(--bg);font-size:16px}
+.field input:focus{outline:2px solid var(--ink);outline-offset:1px}
+.field .err{display:none;font-size:13px;color:var(--redd);margin-top:4px}
+.field.bad input{border-color:var(--red)}
+.field.bad .err{display:block}
+.summary{position:sticky;top:104px;background:var(--bg);border:1px solid var(--line2);border-radius:16px;padding:32px}
+.summary h3{font-family:var(--serif);font-size:20px;font-weight:700}
+.summary dl{margin-top:20px;display:grid;gap:0}
+.summary .r{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px dashed var(--line2);font-size:15px}
+.summary .r dt{color:var(--muted)}
+.summary .r dd{font-weight:500;text-align:right}
+.summary .tot{display:flex;justify-content:space-between;align-items:baseline;margin-top:20px}
+.summary .tot b{font-size:24px;font-weight:700}
+.summary .btn{width:100%;margin-top:24px}
+.summary .fine{margin-top:16px;font-size:13px;color:var(--muted);line-height:1.6}
+.formerr{display:none;margin-top:12px;font-size:14px;color:var(--redd)}
+.formerr.on{display:block}
+.done{display:none;text-align:left}
+.done.on{display:block}
+.done .knot{width:72px;height:48px;color:var(--red)}
+.done h3{font-family:var(--serif);font-size:26px;font-weight:700;margin-top:16px;line-height:1.35}
+.done p{margin-top:12px;color:var(--ink2)}
+.done .tk{margin-top:24px;padding:20px;border-radius:12px;background:var(--band);display:grid;gap:8px;font-size:15px}
+.done .tk div{display:flex;justify-content:space-between;gap:16px}
+.done .tk span{color:var(--muted)}
+.done button{margin-top:24px;background:none;border:0;cursor:pointer}
+
+/* visit */
+.visit-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:64px;margin-top:56px;align-items:center}
+.map{border-radius:20px;overflow:hidden;border:1px solid var(--line);background:#EDE6D8}
+.map svg{width:100%;height:auto}
+.info{display:grid;gap:0}
+.info .row{display:grid;grid-template-columns:24px 88px 1fr;gap:16px;padding:20px 0;border-bottom:1px solid var(--line);align-items:start}
+.info .row:first-child{border-top:1.5px solid var(--ink)}
+.info .row svg{width:22px;height:22px;margin-top:2px;color:var(--ink2)}
+.info .row b{font-weight:500;font-size:15px;color:var(--muted)}
+.info .row p{font-size:16px}
+.info .row p small{display:block;font-size:14px;color:var(--muted)}
+
+footer{background:var(--dark);color:var(--onDark2);padding:64px 0 48px;font-size:14px}
+.foot{display:flex;justify-content:space-between;gap:40px;flex-wrap:wrap;align-items:flex-start}
+footer .mark svg{color:var(--onDark)}
+footer .mark b{color:var(--onDark)}
+footer .mark span{color:var(--onDark2)}
+.foot ul{list-style:none;display:grid;gap:4px}
+.foot-bottom{margin-top:48px;padding-top:24px;border-top:1px solid rgba(243,237,226,.12);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+@media (max-width:1080px){
+  .menu{display:none}
+  .wrap{padding:0 32px}
+  .hero-art{margin-right:-32px}
+  .picker-grid,.method-grid,.menu-grid,.faq-grid,.book-grid,.visit-grid{gap:40px}
+}
+@media (max-width:900px){
+  .hero-grid,.picker-grid,.method-grid,.menu-grid,.faq-grid,.book-grid,.visit-grid{grid-template-columns:1fr}
+  .hero-copy{padding:32px 0 0}
+  .hero-art{margin:0 -16px}
+  .faq-side{position:static}
+  .mirror{display:none}
+  .summary{position:static}
+  .shapes{max-width:none;grid-template-columns:1fr 1fr}
+  .track{grid-template-columns:1fr 1fr;row-gap:48px}
+  .track::before{display:none}
+}
+@media (max-width:640px){
+  .wrap{padding:0 16px}
+  .sec{padding:72px 0}
+  .nav{height:64px}
+  .mark b{font-size:20px}
+  .hero{padding:16px 0 56px}
+  .hero h1{font-size:40px}
+  .hero-sub{font-size:16px}
+  .hero-cta{gap:16px}
+  .hero-info{grid-template-columns:1fr;gap:16px;margin-top:40px}
+  .hero-art{margin:8px -16px 0}
+  .lead{font-size:16px}
+  .shapes{grid-template-columns:1fr}
+  .board{padding:12px}
+  .board-cap{grid-template-columns:1fr;padding:0 4px}
+  .board-cap h3{grid-row:auto}
+  .diagram{padding:12px}
+  .spec{padding:24px 20px 24px 80px}
+  .spec::before,.spec::after{left:28px}
+  .spec .wind{left:20px;width:36px}
+  .spec dl{grid-template-columns:1fr;gap:0}
+  .spec dd{margin-bottom:12px}
+  .feature{padding:28px 24px}
+  .feature .feat-art{width:120px;right:16px;top:24px}
+  .feature .price strong{font-size:52px}
+  .track{grid-template-columns:1fr;row-gap:32px}
+  .step{display:grid;grid-template-columns:56px 1fr;gap:0 20px}
+  .step .t{margin-top:0}
+  .step .disc{grid-row:span 3}
+  summary{font-size:17px}
+  details .ans{padding-right:0}
+  .svc{grid-template-columns:1fr}
+  .days{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .slots{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .fields{grid-template-columns:1fr}
+  .summary{padding:24px 20px}
+  .info .row{grid-template-columns:24px 1fr;gap:4px 16px}
+  .info .row p{grid-column:2}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none;transition:none}
+  *{transition:none!important}
+}
+</style>
+</head>
+<body>
+
+<!-- symbol defs -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-spool" viewBox="0 0 32 32"><g class="ico"><path d="M8 5h14M8 27h14"/><path d="M10 5v22M20 5v22"/><path d="M10 10h10M10 14h10M10 18h10M10 22h10"/><path d="M20 12c4 0 6 3 6 7s-2 8-5 8"/></g></symbol>
+    <symbol id="i-arrow" viewBox="0 0 20 20"><g class="ico"><path d="M4 10h12M11 5l5 5-5 5"/></g></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><g class="ico"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></g></symbol>
+    <symbol id="i-mirror" viewBox="0 0 28 28"><g class="ico"><ellipse cx="14" cy="10.5" rx="7" ry="7.5"/><path d="M11 6.5c-1.2.9-2 2.3-2 4"/><path d="M14 18v7M11.5 25h5"/></g></symbol>
+    <symbol id="i-thread" viewBox="0 0 28 28"><g class="ico"><path d="M4 7l8 6.5M4 21l8-6.5"/><path d="M12 13.5c1 .5 2 .5 3 0s2-.5 3 0"/><path d="M12 14.5c1-.5 2-.5 3 0s2 .5 3 0"/><path d="M18 13.5l6-6.5M18 14.5l6 6.5"/></g></symbol>
+    <symbol id="i-scissors" viewBox="0 0 28 28"><g class="ico"><circle cx="7.5" cy="20.5" r="3"/><circle cx="20.5" cy="20.5" r="3"/><path d="M9.5 18.3L19 5M18.5 18.3L9 5"/></g></symbol>
+    <symbol id="i-gel" viewBox="0 0 28 28"><g class="ico"><path d="M9 11h10v12a2 2 0 0 1-2 2h-6a2 2 0 0 1-2-2z"/><path d="M11 11V8h6v3"/><path d="M12 8V5h4v3"/><path d="M12 17c1 1 3 1 4 0"/></g></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><g class="ico"><path d="M12 21s-6.5-6.2-6.5-11a6.5 6.5 0 0 1 13 0c0 4.8-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></g></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><g class="ico"><path d="M7 3.5h3l1.5 4.5-2 1.5a10 10 0 0 0 5 5l1.5-2 4.5 1.5v3a2 2 0 0 1-2 2A15.5 15.5 0 0 1 5 5.5a2 2 0 0 1 2-2z"/></g></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><g class="ico"><path d="M12 4.5c-4.7 0-8.5 3-8.5 6.7 0 2.3 1.5 4.3 3.7 5.5L6.5 20l4-2.2c.5.1 1 .1 1.5.1 4.7 0 8.5-3 8.5-6.7S16.7 4.5 12 4.5z"/></g></symbol>
+    <symbol id="i-plus" viewBox="0 0 14 14"><g class="ico"><path d="M7 1.5v11M1.5 7h11"/></g></symbol>
+    <symbol id="i-note" viewBox="0 0 20 20"><g class="ico"><circle cx="10" cy="10" r="7.5"/><path d="M10 9v5M10 6.2v.1"/></g></symbol>
+  </defs>
+</svg>
+
+<header>
+  <div class="wrap nav">
+    <a href="#top" class="mark" aria-label="한올 스레딩 처음으로">
+      <svg aria-hidden="true"><use href="#i-spool"/></svg>
+      <div><b>한올 스레딩</b><span>면실 스레딩 바</span></div>
+    </a>
+    <nav class="menu" aria-label="주 메뉴">
+      <a href="#shape">눈썹 모양</a>
+      <a href="#method">실을 쓰는 방식</a>
+      <a href="#price">메뉴·가격</a>
+      <a href="#faq">처음 오시는 분</a>
+      <a href="#visit">오시는 길</a>
+    </nav>
+    <a href="#book" class="btn btn-red">예약하기</a>
+  </div>
+</header>
+
+<main id="top">
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="label">성수 · 1인 예약제 스레딩 바</p>
+      <h1><span>실 한 가닥으로</span><br><span>눈썹 결을 한 줄씩</span></h1>
+      <p class="hero-sub">왁스나 면도기 대신 면실만 씁니다. 거울 앞에서 연필로 모양을 먼저 그려 보고, 꼬인 실로 결 밖의 털을 한 줄씩 정리합니다. 한 번에 한 분만 받습니다.</p>
+      <div class="hero-cta">
+        <a href="#book" class="btn btn-red">예약하기 <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a href="#price" class="tlink">메뉴와 가격 보기</a>
+      </div>
+      <dl class="hero-info">
+        <div><dt>눈썹 정리</dt><dd class="num">15분 · 18,000원</dd></div>
+        <div><dt>여는 시간</dt><dd class="num">화–일 11:00–20:00</dd></div>
+      </dl>
+    </div>
+
+    <div class="hero-art">
+      <svg viewBox="0 30 720 620" role="img" aria-label="트레이싱지 위 연필 눈썹 스케치에 X자로 꼬인 흰 면실 고리가 걸려 있고, 옆에 실이 감긴 나무 실패와 빨간 실이 감긴 견본 카드가 놓여 있다">
+        <defs>
+          <filter id="soft" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#3A2A1E" flood-opacity=".16"/></filter>
+          <filter id="tight" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="2" dy="4" stdDeviation="2.5" flood-color="#3A2A1E" flood-opacity=".22"/></filter>
+          <filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="4" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 .32  0 0 0 0 .25  0 0 0 0 .18  0 0 0 .07 0"/><feComposite in2="SourceGraphic" operator="in"/></filter>
+          <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#CDBFA8" stroke-width=".8"/></pattern>
+          <linearGradient id="woodSide" x1="0" x2="1"><stop offset="0" stop-color="#8A5B32"/><stop offset=".35" stop-color="#C08D5B"/><stop offset=".6" stop-color="#B07C4B"/><stop offset="1" stop-color="#7A4E2A"/></linearGradient>
+          <radialGradient id="woodTop" cx=".45" cy=".4" r=".7"><stop offset="0" stop-color="#D9AE7D"/><stop offset=".7" stop-color="#C2905E"/><stop offset="1" stop-color="#A97748"/></radialGradient>
+          <linearGradient id="wound" x1="0" x2="1"><stop offset="0" stop-color="#D8CDBA"/><stop offset=".22" stop-color="#F7F2E8"/><stop offset=".45" stop-color="#FFFDF8"/><stop offset=".8" stop-color="#EAE1D1"/><stop offset="1" stop-color="#C9BCA6"/></linearGradient>
+          <linearGradient id="kraft" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#DCC8A6"/><stop offset="1" stop-color="#CBB38D"/></linearGradient>
+          <linearGradient id="redWind" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B9473A"/><stop offset=".5" stop-color="#A8372B"/><stop offset="1" stop-color="#86281F"/></linearGradient>
+          <linearGradient id="pencilBody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D8B384"/><stop offset=".45" stop-color="#C49A68"/><stop offset=".55" stop-color="#B18553"/><stop offset="1" stop-color="#9A6E40"/></linearGradient>
+          <linearGradient id="pinShaft" x1="0" x2="1"><stop offset="0" stop-color="#9A9088"/><stop offset=".5" stop-color="#E6E0D8"/><stop offset="1" stop-color="#8A8078"/></linearGradient>
+          <radialGradient id="pinHeadA" cx=".35" cy=".35" r=".7"><stop offset="0" stop-color="#7A6253"/><stop offset="1" stop-color="#2E211A"/></radialGradient>
+          <radialGradient id="pinHeadB" cx=".35" cy=".35" r=".7"><stop offset="0" stop-color="#E2C49B"/><stop offset="1" stop-color="#9C6E42"/></radialGradient>
+          <clipPath id="heroClip"><path id="heroBrowPath" d="M86 188 Q70 168 86 150 C200 120 330 100 410 110 C470 118 510 140 528 160 C470 140 410 134 350 138 C260 144 170 168 86 188Z"/></clipPath>
+        </defs>
+
+        <!-- grid underlay sheet -->
+        <g transform="rotate(4 330 260)" filter="url(#soft)">
+          <rect x="96" y="44" width="500" height="420" rx="4" fill="#F5EFE3"/>
+          <rect x="96" y="44" width="500" height="420" rx="4" fill="url(#grid)" opacity=".7"/>
+        </g>
+
+        <!-- tracing paper -->
+        <g transform="rotate(-3 300 250)">
+          <g filter="url(#soft)">
+            <rect x="28" y="72" width="540" height="372" rx="3" fill="#FDFBF6" opacity=".84"/>
+          </g>
+          <rect x="28" y="72" width="540" height="372" rx="3" fill="#FFFFFF" filter="url(#grain)"/>
+          <rect x="28.5" y="72.5" width="539" height="371" rx="3" fill="none" stroke="#3A2A1E" stroke-opacity=".07"/>
+          <!-- tape -->
+          <rect x="56" y="58" width="84" height="26" fill="#D7B88E" opacity=".55" transform="rotate(-8 98 71)"/>
+          <rect x="470" y="60" width="84" height="26" fill="#D7B88E" opacity=".5" transform="rotate(7 512 73)"/>
+          <!-- pencil guides -->
+          <g stroke="#6A5A4E" fill="none" stroke-linecap="round">
+            <path d="M112 404 L128 206" stroke-width=".8" opacity=".25"/>
+            <path d="M112 404 L420 166" stroke-width=".8" opacity=".2"/>
+            <path d="M112 404 L540 228" stroke-width=".8" opacity=".2"/>
+            <path d="M70 300 H548" stroke-width=".8" stroke-dasharray="3 6" opacity=".35"/>
+            <path d="M120 196 l8 8 M128 196 l-8 8" stroke-width="1.2" opacity=".55"/>
+            <path d="M414 154 l8 8 M422 154 l-8 8" stroke-width="1.2" opacity=".55"/>
+            <path d="M534 218 l8 8 M542 218 l-8 8" stroke-width="1.2" opacity=".55"/>
+          </g>
+          <!-- brow -->
+          <g transform="translate(44 80) scale(.92)">
+            <use href="#heroBrowPath" fill="none" stroke="#5A4A3E" stroke-width="1.3" stroke-dasharray="2 3" opacity=".5"/>
+            <g id="heroHairs" clip-path="url(#heroClip)" stroke="#4A3C32" stroke-linecap="round" fill="none"></g>
+            <g id="heroStray" stroke="#4A3C32" stroke-linecap="round" fill="none"></g>
+          </g>
+          <!-- X thread loop -->
+          <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <g stroke="#3A2A1E" stroke-opacity=".16" stroke-width="3.4" transform="translate(4 6)"><path d="M110 84 L338 184"/><path d="M124 340 L338 192"/><path d="M424 184 L556 92"/><path d="M424 192 L548 318"/><path d="M338.0 188.00 L339.5 188.55 L341.0 189.65 L342.5 190.03 L344.0 188.74 L345.5 185.99 L347.1 183.85 L348.6 183.93 L350.1 186.09 L351.6 189.22 L353.1 191.72 L354.6 192.34 L356.1 190.75 L357.6 187.76 L359.1 184.89 L360.6 183.61 L362.1 184.56 L363.6 187.26 L365.2 190.34 L366.7 192.23 L368.2 191.97 L369.7 189.69 L371.2 186.55 L372.7 184.15 L374.2 183.71 L375.7 185.45 L377.2 188.48 L378.7 191.27 L380.2 192.40 L381.8 191.29 L383.3 188.50 L384.8 185.46 L386.3 183.71 L387.8 184.14 L389.3 186.54 L390.8 189.67 L392.3 191.96 L393.8 192.23 L395.3 190.35 L396.8 187.28 L398.4 184.57 L399.9 183.61 L401.4 184.88 L402.9 187.74 L404.4 190.73 L405.9 192.34 L407.4 191.73 L408.9 189.23 L410.4 186.11 L411.9 183.94 L413.4 183.84 L414.9 185.86 L416.5 188.91 L418.0 190.70 L419.5 190.47 L421.0 189.11 L422.5 188.00 L424.0 188.00"/><path d="M338.0 188.00 L339.5 187.45 L341.0 186.35 L342.5 185.97 L344.0 187.26 L345.5 190.01 L347.1 192.15 L348.6 192.07 L350.1 189.91 L351.6 186.78 L353.1 184.28 L354.6 183.66 L356.1 185.25 L357.6 188.24 L359.1 191.11 L360.6 192.39 L362.1 191.44 L363.6 188.74 L365.2 185.66 L366.7 183.77 L368.2 184.03 L369.7 186.31 L371.2 189.45 L372.7 191.85 L374.2 192.29 L375.7 190.55 L377.2 187.52 L378.7 184.73 L380.2 183.60 L381.8 184.71 L383.3 187.50 L384.8 190.54 L386.3 192.29 L387.8 191.86 L389.3 189.46 L390.8 186.33 L392.3 184.04 L393.8 183.77 L395.3 185.65 L396.8 188.72 L398.4 191.43 L399.9 192.39 L401.4 191.12 L402.9 188.26 L404.4 185.27 L405.9 183.66 L407.4 184.27 L408.9 186.77 L410.4 189.89 L411.9 192.06 L413.4 192.16 L414.9 190.14 L416.5 187.09 L418.0 185.30 L419.5 185.53 L421.0 186.89 L422.5 188.00 L424.0 188.00"/></g>
+            <g stroke="#C4B59D" stroke-width="3.6"><path d="M110 84 L338 184"/><path d="M124 340 L338 192"/><path d="M424 184 L556 92"/><path d="M424 192 L548 318"/></g>
+            <g stroke="#FFFDF8" stroke-width="2.3"><path d="M110 84 L338 184"/><path d="M124 340 L338 192"/><path d="M424 184 L556 92"/><path d="M424 192 L548 318"/></g>
+            <path d="M338.0 188.00 L339.5 188.55 L341.0 189.65 L342.5 190.03 L344.0 188.74 L345.5 185.99 L347.1 183.85 L348.6 183.93 L350.1 186.09 L351.6 189.22 L353.1 191.72 L354.6 192.34 L356.1 190.75 L357.6 187.76 L359.1 184.89 L360.6 183.61 L362.1 184.56 L363.6 187.26 L365.2 190.34 L366.7 192.23 L368.2 191.97 L369.7 189.69 L371.2 186.55 L372.7 184.15 L374.2 183.71 L375.7 185.45 L377.2 188.48 L378.7 191.27 L380.2 192.40 L381.8 191.29 L383.3 188.50 L384.8 185.46 L386.3 183.71 L387.8 184.14 L389.3 186.54 L390.8 189.67 L392.3 191.96 L393.8 192.23 L395.3 190.35 L396.8 187.28 L398.4 184.57 L399.9 183.61 L401.4 184.88 L402.9 187.74 L404.4 190.73 L405.9 192.34 L407.4 191.73 L408.9 189.23 L410.4 186.11 L411.9 183.94 L413.4 183.84 L414.9 185.86 L416.5 188.91 L418.0 190.70 L419.5 190.47 L421.0 189.11 L422.5 188.00 L424.0 188.00" stroke="#B5A68E" stroke-width="4.4"/><path d="M338.0 188.00 L339.5 188.55 L341.0 189.65 L342.5 190.03 L344.0 188.74 L345.5 185.99 L347.1 183.85 L348.6 183.93 L350.1 186.09 L351.6 189.22 L353.1 191.72 L354.6 192.34 L356.1 190.75 L357.6 187.76 L359.1 184.89 L360.6 183.61 L362.1 184.56 L363.6 187.26 L365.2 190.34 L366.7 192.23 L368.2 191.97 L369.7 189.69 L371.2 186.55 L372.7 184.15 L374.2 183.71 L375.7 185.45 L377.2 188.48 L378.7 191.27 L380.2 192.40 L381.8 191.29 L383.3 188.50 L384.8 185.46 L386.3 183.71 L387.8 184.14 L389.3 186.54 L390.8 189.67 L392.3 191.96 L393.8 192.23 L395.3 190.35 L396.8 187.28 L398.4 184.57 L399.9 183.61 L401.4 184.88 L402.9 187.74 L404.4 190.73 L405.9 192.34 L407.4 191.73 L408.9 189.23 L410.4 186.11 L411.9 183.94 L413.4 183.84 L414.9 185.86 L416.5 188.91 L418.0 190.70 L419.5 190.47 L421.0 189.11 L422.5 188.00 L424.0 188.00" stroke="#FFFDF8" stroke-width="2.8"/>
+            <path d="M338.0 188.00 L339.5 187.45 L341.0 186.35 L342.5 185.97 L344.0 187.26 L345.5 190.01 L347.1 192.15 L348.6 192.07 L350.1 189.91 L351.6 186.78 L353.1 184.28 L354.6 183.66 L356.1 185.25 L357.6 188.24 L359.1 191.11 L360.6 192.39 L362.1 191.44 L363.6 188.74 L365.2 185.66 L366.7 183.77 L368.2 184.03 L369.7 186.31 L371.2 189.45 L372.7 191.85 L374.2 192.29 L375.7 190.55 L377.2 187.52 L378.7 184.73 L380.2 183.60 L381.8 184.71 L383.3 187.50 L384.8 190.54 L386.3 192.29 L387.8 191.86 L389.3 189.46 L390.8 186.33 L392.3 184.04 L393.8 183.77 L395.3 185.65 L396.8 188.72 L398.4 191.43 L399.9 192.39 L401.4 191.12 L402.9 188.26 L404.4 185.27 L405.9 183.66 L407.4 184.27 L408.9 186.77 L410.4 189.89 L411.9 192.06 L413.4 192.16 L414.9 190.14 L416.5 187.09 L418.0 185.30 L419.5 185.53 L421.0 186.89 L422.5 188.00 L424.0 188.00" stroke="#B5A68E" stroke-width="4.4"/><path d="M338.0 188.00 L339.5 187.45 L341.0 186.35 L342.5 185.97 L344.0 187.26 L345.5 190.01 L347.1 192.15 L348.6 192.07 L350.1 189.91 L351.6 186.78 L353.1 184.28 L354.6 183.66 L356.1 185.25 L357.6 188.24 L359.1 191.11 L360.6 192.39 L362.1 191.44 L363.6 188.74 L365.2 185.66 L366.7 183.77 L368.2 184.03 L369.7 186.31 L371.2 189.45 L372.7 191.85 L374.2 192.29 L375.7 190.55 L377.2 187.52 L378.7 184.73 L380.2 183.60 L381.8 184.71 L383.3 187.50 L384.8 190.54 L386.3 192.29 L387.8 191.86 L389.3 189.46 L390.8 186.33 L392.3 184.04 L393.8 183.77 L395.3 185.65 L396.8 188.72 L398.4 191.43 L399.9 192.39 L401.4 191.12 L402.9 188.26 L404.4 185.27 L405.9 183.66 L407.4 184.27 L408.9 186.77 L410.4 189.89 L411.9 192.06 L413.4 192.16 L414.9 190.14 L416.5 187.09 L418.0 185.30 L419.5 185.53 L421.0 186.89 L422.5 188.00 L424.0 188.00" stroke="#FFFDF8" stroke-width="2.8"/>
+            <path d="M330 180 L338 184 M330 196 L338 192 M424 184 L432 180 M424 192 L432 196" stroke="#FFFDF8" stroke-width="2.3"/>
+          </g>
+          <!-- pins -->
+          <g filter="url(#tight)"><path d="M110 84 l-16 14" stroke="url(#pinShaft)" stroke-width="2.2" stroke-linecap="round"/><circle cx="110" cy="84" r="8" fill="url(#pinHeadA)"/></g>
+          <g filter="url(#tight)"><path d="M124 340 l-14 -16" stroke="url(#pinShaft)" stroke-width="2.2" stroke-linecap="round"/><circle cx="124" cy="340" r="8" fill="url(#pinHeadB)"/></g>
+          <g filter="url(#tight)"><path d="M556 92 l15 14" stroke="url(#pinShaft)" stroke-width="2.2" stroke-linecap="round"/><circle cx="556" cy="92" r="8" fill="url(#pinHeadB)"/></g>
+          <g filter="url(#tight)"><path d="M548 318 l14 -14" stroke="url(#pinShaft)" stroke-width="2.2" stroke-linecap="round"/><circle cx="548" cy="318" r="8" fill="url(#pinHeadA)"/></g>
+        </g>
+
+        <!-- thread from spool to lower right pin -->
+        <path d="M612 452 C604 404 580 350 551 305" fill="none" stroke="#3A2A1E" stroke-opacity=".16" stroke-width="3.5" transform="translate(3 5)"/>
+        <path d="M612 452 C604 404 580 350 551 305" fill="none" stroke="#C4B59D" stroke-width="3.4"/>
+        <path d="M612 452 C604 404 580 350 551 305" fill="none" stroke="#FFFDF8" stroke-width="2.2"/>
+
+        <!-- pencil -->
+        <g transform="translate(10 -40) rotate(-24 170 560)" filter="url(#soft)">
+          <rect x="40" y="548" width="230" height="22" fill="url(#pencilBody)"/>
+          <path d="M40 555.5 H270 M40 562.5 H270" stroke="#8C6238" stroke-opacity=".35" stroke-width="1"/>
+          <rect x="30" y="548" width="14" height="22" fill="#6E5F55"/>
+          <path d="M30 552 H44 M30 566 H44" stroke="#9C9088" stroke-width="1.2"/>
+          <path d="M270 548 L312 559 L270 570 Z" fill="#E9D4B2"/>
+          <path d="M270 548 l8 3 -8 3 M270 559 l8 2.6 -8 2.4 M270 570 l8 -3 -8 -1" fill="#D7BE97" opacity=".6"/>
+          <path d="M300 555.8 L314 559 L300 562.2 Z" fill="#3E342E"/>
+        </g>
+
+        <!-- sample card with red thread -->
+        <g transform="translate(0 -44) rotate(6 380 540)" filter="url(#soft)">
+          <path d="M300 470 H372 l8 12 8 -12 H460 V610 H388 l-8 -12 -8 12 H300 Z" fill="url(#kraft)"/>
+          <path d="M300 470 H372 l8 12 8 -12 H460 V610 H388 l-8 -12 -8 12 H300 Z" fill="#FFFFFF" filter="url(#grain)" opacity=".8"/>
+          <circle cx="440" cy="488" r="5" fill="#E9E1D1" stroke="#9C8566" stroke-width="1"/>
+          <rect x="316" y="582" width="56" height="4" rx="2" fill="#8F785A" opacity=".45"/>
+          <rect x="316" y="592" width="36" height="4" rx="2" fill="#8F785A" opacity=".3"/>
+          <g id="redWrap"></g>
+        </g>
+        <!-- loose red end + knot -->
+        <path d="M462 496 C500 504 512 540 488 560 C468 576 436 568 426 588" fill="none" stroke="#3A2A1E" stroke-opacity=".15" stroke-width="3" transform="translate(3 5)"/>
+        <path d="M462 496 C500 504 512 540 488 560 C468 576 436 568 426 588" fill="none" stroke="#A8372B" stroke-width="2.4" stroke-linecap="round"/>
+        <g transform="translate(426 588)">
+          <circle r="5" fill="#8E2C22"/>
+          <path d="M-4 -1 q4 -5 8 0 M-4 2 q4 4 8 -1" stroke="#C4574A" stroke-width="1" fill="none"/>
+          <path d="M-3 4 l-6 9 M1 5 l-1 10" stroke="#A8372B" stroke-width="1.6" stroke-linecap="round"/>
+        </g>
+
+        <!-- spool -->
+        <g filter="url(#soft)">
+          <!-- bottom flange -->
+          <ellipse cx="626" cy="616" rx="74" ry="22" fill="#6F4625"/>
+          <rect x="552" y="598" width="148" height="18" fill="url(#woodSide)"/>
+          <ellipse cx="626" cy="598" rx="74" ry="22" fill="url(#woodTop)"/>
+          <!-- wound body -->
+          <rect x="574" y="438" width="104" height="162" fill="url(#wound)"/>
+          <g id="woundLines" fill="none" stroke="#B9AB95" stroke-width=".7" opacity=".6"></g>
+          <ellipse cx="626" cy="600" rx="52" ry="12" fill="#3A2A1E" opacity=".14"/>
+          <!-- top flange -->
+          <rect x="552" y="420" width="148" height="18" fill="url(#woodSide)"/>
+          <ellipse cx="626" cy="440" rx="54" ry="12" fill="#3A2A1E" opacity=".2"/>
+          <ellipse cx="626" cy="420" rx="74" ry="22" fill="url(#woodTop)"/>
+          <g fill="none" stroke="#8C5E35" stroke-opacity=".35">
+            <ellipse cx="624" cy="421" rx="56" ry="16"/><ellipse cx="625" cy="421" rx="40" ry="11.5"/><ellipse cx="626" cy="420" rx="26" ry="7.5"/>
+          </g>
+          <ellipse cx="626" cy="420" rx="12" ry="4" fill="#3A2416"/>
+          <path d="M553 420 a73 21 0 0 0 146 0" fill="none" stroke="#E7C79E" stroke-opacity=".5"/>
+          <!-- thread leaving the body -->
+          <path d="M612 452 C618 456 640 458 676 454" fill="none" stroke="#FFFDF8" stroke-width="2" opacity=".9"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- BROW SHAPE PICKER -->
+<section class="picker sec" id="shape">
+  <div class="wrap picker-grid">
+    <div class="reveal">
+      <p class="label">눈썹 모양 고르기</p>
+      <h2 class="h2">어떤 결로 정리할지,<br>먼저 종이 위에서</h2>
+      <p class="lead">다섯 가지 기본 모양 중 하나를 골라 보세요. 실제로는 거울 앞에서 눈썹뼈와 지금 난 털의 방향을 보고 연필로 다시 그립니다.</p>
+      <div class="shapes" role="group" aria-label="눈썹 모양">
+        <button class="shape" type="button" data-k="straight" aria-pressed="false"><svg viewBox="0 0 72 40" aria-hidden="true"><path class="ico" d="M8 24 C24 19 44 18 64 20"/></svg><span><b>일자</b><small>낮고 곧게</small></span><i></i></button>
+        <button class="shape" type="button" data-k="arch" aria-pressed="false"><svg viewBox="0 0 72 40" aria-hidden="true"><path class="ico" d="M8 26 C22 18 36 10 46 11 C54 12 60 18 64 24"/></svg><span><b>아치</b><small>꼬리 앞에서 둥글게 솟음</small></span><i></i></button>
+        <button class="shape" type="button" data-k="angled" aria-pressed="false"><svg viewBox="0 0 72 40" aria-hidden="true"><path class="ico" d="M8 26 L46 12 L64 25"/></svg><span><b>각진</b><small>산이 또렷하게 꺾임</small></span><i></i></button>
+        <button class="shape" type="button" data-k="round" aria-pressed="false"><svg viewBox="0 0 72 40" aria-hidden="true"><path class="ico" d="M8 27 C22 12 48 8 64 24"/></svg><span><b>둥근</b><small>처음부터 끝까지 한 호</small></span><i></i></button>
+        <button class="shape" type="button" data-k="natural" aria-pressed="true"><svg viewBox="0 0 72 40" aria-hidden="true"><path class="ico" d="M8 25 C22 19 36 15 48 16 C56 17 61 20 64 22"/></svg><span><b>자연</b><small>지금 결을 따라 다듬기만</small></span><i></i></button>
+      </div>
+    </div>
+    <div class="reveal">
+      <div class="board">
+        <div class="board-sheet">
+          <svg viewBox="0 0 600 320" aria-hidden="true" id="boardSvg">
+            <defs>
+              <filter id="grain2" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="9" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 .32  0 0 0 0 .25  0 0 0 0 .18  0 0 0 .06 0"/><feComposite in2="SourceGraphic" operator="in"/></filter>
+              <clipPath id="boardClip"><path id="boardPath" d=""/></clipPath>
+            </defs>
+            <rect width="600" height="320" fill="#FFFFFF" filter="url(#grain2)"/>
+            <g stroke="#6A5A4E" fill="none" stroke-linecap="round">
+              <path d="M40 252 H560" stroke-width=".8" stroke-dasharray="3 6" opacity=".35"/>
+              <path d="M86 60 V290" stroke-width=".8" opacity=".25"/>
+              <path id="peakGuide" d="M380 50 V290" stroke-width=".8" opacity=".25"/>
+              <path d="M528 50 V290" stroke-width=".8" opacity=".25"/>
+            </g>
+            <g transform="translate(0 30)">
+              <use href="#boardPath" fill="#4A3C32" fill-opacity=".04" stroke="none"/>
+              <g id="boardHairs" clip-path="url(#boardClip)" stroke="#4A3C32" stroke-linecap="round" fill="none"></g>
+              <use href="#boardPath" fill="none" stroke="#A8372B" stroke-width="1.6" stroke-dasharray="4 4"/>
+            </g>
+          </svg>
+        </div>
+        <div class="board-marks"><span>앞머리</span><span>산</span><span>꼬리</span></div>
+        <div class="board-cap" aria-live="polite">
+          <h3 id="capName">자연</h3>
+          <p id="capDesc">지금 자라는 결과 굵기를 그대로 두고, 윤곽 밖으로 난 털만 걷어 냅니다.</p>
+          <p class="fit" id="capFit">처음 오시는 분, 모양을 크게 바꾸고 싶지 않은 분께</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- METHOD -->
+<section class="method sec" id="method">
+  <div class="wrap">
+    <div class="reveal">
+      <p class="label">실을 쓰는 방식</p>
+      <h2 class="h2">면실을 X자로 꼬아,<br>꼬인 매듭을 결 위로 굴립니다</h2>
+      <p class="lead">스레딩은 두 가닥이 꼬인 부분을 피부 가까이 대고 밀고 당겨, 그 사이에 걸린 털을 한 줄씩 뽑아내는 방식입니다. 열을 쓰지 않고, 날을 대지 않습니다.</p>
+    </div>
+    <div class="method-grid">
+      <div class="diagram reveal">
+        <svg viewBox="0 0 640 300" aria-hidden="true">
+          <defs>
+            <linearGradient id="dkSkin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4A3A2E"/><stop offset="1" stop-color="#3E3027"/></linearGradient>
+          </defs>
+          <rect x="20" y="196" width="600" height="84" rx="10" fill="url(#dkSkin)"/>
+          <path d="M20 196 H620" stroke="#5E4C3F" stroke-width="1.5"/>
+          <!-- hairs: left side remaining long, right side cleared -->
+          <g id="dHairs" stroke="#D8C9B4" stroke-linecap="round" fill="none"></g>
+          <!-- thread X -->
+          <g fill="none" stroke-linecap="round">
+            <path d="M60 40 L236 150 M70 270 L236 162" stroke="#F3EDE2" stroke-width="2.4" opacity=".9"/>
+            <path d="M330 150 L560 40 M330 162 L560 270" stroke="#F3EDE2" stroke-width="2.4" opacity=".9"/>
+            <path d="M232.0 156.00 L233.5 156.58 L235.0 157.83 L236.5 158.53 L238.0 157.63 L239.5 154.96 L241.0 152.09 L242.5 151.00 L244.0 152.09 L245.5 154.89 L247.0 158.17 L248.5 160.50 L250.0 160.87 L251.5 159.12 L253.0 156.00 L254.5 152.88 L256.0 151.13 L257.5 151.50 L259.0 153.83 L260.5 157.11 L262.0 159.91 L263.5 161.00 L265.0 159.91 L266.5 157.11 L268.0 153.83 L269.5 151.50 L271.0 151.13 L272.5 152.88 L274.0 156.00 L275.5 159.12 L277.0 160.87 L278.5 160.50 L280.0 158.17 L281.5 154.89 L283.0 152.09 L284.5 151.00 L286.0 152.09 L287.5 154.89 L289.0 158.17 L290.5 160.50 L292.0 160.87 L293.5 159.12 L295.0 156.00 L296.5 152.88 L298.0 151.13 L299.5 151.50 L301.0 153.83 L302.5 157.11 L304.0 159.91 L305.5 161.00 L307.0 159.91 L308.5 157.11 L310.0 153.83 L311.5 151.50 L313.0 151.13 L314.5 152.88 L316.0 156.00 L317.5 159.12 L319.0 160.87 L320.5 160.50 L322.0 158.17 L323.5 154.89 L325.0 152.09 L326.5 151.31 L328.0 153.07 L329.5 155.37 L331.0 156.81 L332.5 156.84 L334.0 156.00" stroke="#F3EDE2" stroke-width="3"/>
+            <path d="M232.0 156.00 L233.5 155.42 L235.0 154.17 L236.5 153.47 L238.0 154.37 L239.5 157.04 L241.0 159.91 L242.5 161.00 L244.0 159.91 L245.5 157.11 L247.0 153.83 L248.5 151.50 L250.0 151.13 L251.5 152.88 L253.0 156.00 L254.5 159.12 L256.0 160.87 L257.5 160.50 L259.0 158.17 L260.5 154.89 L262.0 152.09 L263.5 151.00 L265.0 152.09 L266.5 154.89 L268.0 158.17 L269.5 160.50 L271.0 160.87 L272.5 159.12 L274.0 156.00 L275.5 152.88 L277.0 151.13 L278.5 151.50 L280.0 153.83 L281.5 157.11 L283.0 159.91 L284.5 161.00 L286.0 159.91 L287.5 157.11 L289.0 153.83 L290.5 151.50 L292.0 151.13 L293.5 152.88 L295.0 156.00 L296.5 159.12 L298.0 160.87 L299.5 160.50 L301.0 158.17 L302.5 154.89 L304.0 152.09 L305.5 151.00 L307.0 152.09 L308.5 154.89 L310.0 158.17 L311.5 160.50 L313.0 160.87 L314.5 159.12 L316.0 156.00 L317.5 152.88 L319.0 151.13 L320.5 151.50 L322.0 153.83 L323.5 157.11 L325.0 159.91 L326.5 160.69 L328.0 158.93 L329.5 156.63 L331.0 155.19 L332.5 155.16 L334.0 156.00" stroke="#F3EDE2" stroke-width="3"/>
+          </g>
+          <!-- motion arrows -->
+          <g class="ico" stroke="#D9BB93" stroke-width="1.5">
+            <path d="M246 118 H322 M312 110 l10 8 -10 8"/>
+            <path d="M258 196 v0"/>
+          </g>
+          <!-- labels markers -->
+          <g font-family="Noto Sans KR, sans-serif" font-size="24" fill="#F3EDE2">
+            <circle cx="120" cy="106" r="20" fill="none" stroke="#F3EDE2" stroke-opacity=".5"/><text x="120" y="114" text-anchor="middle">1</text>
+            <circle cx="284" cy="84" r="20" fill="none" stroke="#F3EDE2" stroke-opacity=".5"/><text x="284" y="92" text-anchor="middle">2</text>
+            <circle cx="430" cy="262" r="20" fill="none" stroke="#F3EDE2" stroke-opacity=".5"/><text x="430" y="270" text-anchor="middle">3</text>
+          </g>
+        </svg>
+        <ol class="steps3">
+          <li><span>1</span><p><b>고리 만들기</b>면실 한 가닥을 고리로 묶고 가운데를 여러 번 비틀어 X자 모양을 만듭니다.</p></li>
+          <li><span>2</span><p><b>매듭 굴리기</b>손가락을 벌렸다 오므리면 꼬인 부분이 좌우로 움직이며 털을 사이에 끼웁니다.</p></li>
+          <li><span>3</span><p><b>한 줄씩 정리</b>지나간 자리의 털이 한 줄로 걷힙니다. 결 방향을 보며 아주 조금씩 옮겨 갑니다.</p></li>
+        </ol>
+      </div>
+      <div class="reveal">
+        <div class="spec">
+          <svg class="wind" viewBox="0 0 40 300" preserveAspectRatio="none" aria-hidden="true">
+            <rect x="4" y="0" width="32" height="300" fill="#F8F3E8"/>
+            <g stroke="#D3C7B3" stroke-width="1">
+              <path d="M4 10 H36 M4 22 H36 M4 34 H36 M4 46 H36 M4 58 H36 M4 70 H36 M4 82 H36 M4 94 H36 M4 106 H36 M4 118 H36 M4 130 H36 M4 142 H36 M4 154 H36 M4 166 H36 M4 178 H36 M4 190 H36 M4 202 H36 M4 214 H36 M4 226 H36 M4 238 H36 M4 250 H36 M4 262 H36 M4 274 H36 M4 286 H36"/>
+            </g>
+          </svg>
+          <h3>오늘 쓰는 실</h3>
+          <dl>
+            <dt>소재</dt><dd>면 100%, 무표백</dd>
+            <dt>굵기</dt><dd class="num">2합 40수</dd>
+            <dt>한 분에</dt><dd class="num">한 가닥, 약 60cm</dd>
+            <dt>쓰고 나면</dt><dd>그 자리에서 버립니다</dd>
+          </dl>
+          <p>실은 손님 앞에서 새 실패에서 끊어 냅니다. 가위와 거울은 손님마다 닦아 둡니다.</p>
+        </div>
+        <p class="method-note">눈썹과 인중처럼 털이 짧고 가는 자리에 쓰기 좋은 방식입니다. 한 번에 한 줄씩이라 원하는 모양에서 멈추기 쉽습니다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICE -->
+<section class="sec" id="price">
+  <div class="wrap">
+    <div class="reveal">
+      <p class="label">메뉴·가격</p>
+      <h2 class="h2">부위와 시간, 가격</h2>
+      <p class="lead">모든 메뉴에 상담과 연필 스케치가 들어갑니다. 정리 후 모양이 마음에 들지 않으면 그 자리에서 다시 다듬습니다.</p>
+    </div>
+    <div class="menu-grid">
+      <article class="feature reveal">
+        <svg class="feat-art" viewBox="0 0 200 120" aria-hidden="true">
+          <path d="M20 84 C60 66 100 54 140 58 C160 60 174 66 186 74" fill="none" stroke="#B07F4F" stroke-width="1.5" stroke-dasharray="3 5" opacity=".7"/>
+          <g stroke="#4A3C32" stroke-linecap="round" opacity=".55">
+            <path d="M28 86 l4 -10 M36 84 l5 -10 M44 81 l6 -9 M52 78 l7 -8 M60 76 l7 -7 M68 73 l8 -6 M76 71 l8 -5 M84 69 l9 -5 M92 67 l9 -4 M100 65 l10 -3 M108 64 l10 -2 M116 63 l10 -2 M124 62 l10 -1 M132 62 l10 0 M140 62 l10 1 M148 63 l10 2 M156 65 l10 3"/>
+          </g>
+        </svg>
+        <p class="tag">기본 메뉴</p>
+        <h3>눈썹 정리</h3>
+        <div class="price num"><strong>18,000</strong><span>원</span></div>
+        <span class="time"><svg aria-hidden="true"><use href="#i-clock"/></svg>15분 · 양쪽 눈썹</span>
+        <p class="d">앞머리부터 꼬리까지 윤곽을 잡고, 윤곽 밖의 털을 실로 정리한 뒤 긴 털은 가위로 길이를 맞춥니다.</p>
+        <ul>
+          <li>거울 앞 상담과 연필 스케치</li>
+          <li>눈썹 아래·사이·위쪽 잔털 정리</li>
+          <li>가위 다듬기, 알로에 젤 마무리</li>
+        </ul>
+      </article>
+      <div class="reveal">
+        <div class="plist">
+          <div class="prow"><h4>인중 <small class="num">5분</small></h4><span class="pp num">8,000원</span><p>코 밑과 입꼬리 위의 잔털</p></div>
+          <div class="prow"><h4>이마 라인 <small class="num">10분</small></h4><span class="pp num">10,000원</span><p>앞머리 경계와 이마 가장자리</p></div>
+          <div class="prow"><h4>턱·볼 <small class="num">10분</small></h4><span class="pp num">12,000원</span><p>턱선과 볼 옆의 솜털</p></div>
+          <div class="prow"><h4>얼굴 전체 <small class="num">40분</small></h4><span class="pp num">35,000원</span><p>눈썹·인중·이마·턱·볼을 한 번에</p></div>
+          <div class="prow combo"><h4>눈썹 + 인중 <small class="num">20분</small></h4><span class="pp num">23,000원</span><p>따로 받을 때보다 3,000원 적게 받습니다</p></div>
+        </div>
+        <p class="pnote"><svg aria-hidden="true"><use href="#i-note"/></svg>처음 오시면 상담이 조금 길어져 5분쯤 더 걸립니다. 가격은 같습니다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FLOW -->
+<section class="flow sec" id="flow">
+  <div class="wrap">
+    <div class="flow-head reveal">
+      <div>
+        <p class="label">정리 순서</p>
+        <h2 class="h2">눈썹 정리 15분 동안</h2>
+      </div>
+      <p class="lead" style="max-width:400px">말을 많이 하지 않습니다. 필요한 것만 여쭙고, 거울을 드리며 중간에 한 번 확인합니다.</p>
+    </div>
+    <div class="track">
+      <div class="step reveal">
+        <div class="disc"><svg aria-hidden="true"><use href="#i-mirror"/></svg></div>
+        <span class="t num">0–3분</span>
+        <h3>거울 앞 상담·연필 스케치</h3>
+        <p>원하는 모양을 듣고, 눈썹 위에 연필로 윤곽을 그려 거울로 함께 봅니다.</p>
+      </div>
+      <div class="step reveal">
+        <div class="disc"><svg aria-hidden="true"><use href="#i-thread"/></svg></div>
+        <span class="t num">3–11분</span>
+        <h3>실로 정리</h3>
+        <p>윤곽 밖의 털을 꼬인 실로 한 줄씩 걷어 냅니다. 피부는 손가락으로 살짝 당겨 둡니다.</p>
+      </div>
+      <div class="step reveal">
+        <div class="disc"><svg aria-hidden="true"><use href="#i-scissors"/></svg></div>
+        <span class="t num">11–13분</span>
+        <h3>가위로 길이 다듬기</h3>
+        <p>눈썹 빗으로 결을 세우고, 윤곽보다 길게 나온 털 끝만 자릅니다.</p>
+      </div>
+      <div class="step reveal">
+        <div class="disc"><svg aria-hidden="true"><use href="#i-gel"/></svg></div>
+        <span class="t num">13–15분</span>
+        <h3>알로에 젤로 마무리</h3>
+        <p>연필 자국을 지우고 정리한 자리에 알로에 젤을 얇게 바른 뒤 거울을 드립니다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="sec" id="faq">
+  <div class="wrap faq-grid">
+    <div class="faq-side reveal">
+      <p class="label">처음 오시는 분</p>
+      <h2 class="h2">오시기 전에<br>궁금한 것들</h2>
+      <p class="lead">여기 없는 것은 카카오톡으로 물어봐 주세요. 시술 중이 아니면 바로 답합니다.</p>
+      <svg class="mirror" viewBox="0 0 200 240" aria-hidden="true">
+        <defs>
+          <linearGradient id="mirGlass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F6F2EA"/><stop offset=".55" stop-color="#E2DACB"/><stop offset="1" stop-color="#CFC4B1"/></linearGradient>
+          <linearGradient id="mirFrame" x1="0" x2="1"><stop offset="0" stop-color="#8A5B32"/><stop offset=".45" stop-color="#C08D5B"/><stop offset="1" stop-color="#7A4E2A"/></linearGradient>
+        </defs>
+        <g transform="rotate(-14 100 120)">
+          <rect x="88" y="150" width="24" height="80" rx="10" fill="url(#mirFrame)"/>
+          <rect x="94" y="160" width="12" height="60" rx="6" fill="#000" opacity=".08"/>
+          <ellipse cx="100" cy="88" rx="70" ry="78" fill="url(#mirFrame)"/>
+          <ellipse cx="100" cy="88" rx="60" ry="68" fill="url(#mirGlass)"/>
+          <path d="M66 48 C74 38 86 32 98 30" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" fill="none" opacity=".8"/>
+          <path d="M60 64 C61 60 62 57 64 54" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" fill="none" opacity=".6"/>
+          <path d="M62 104 C80 96 104 90 128 94 C134 95 138 97 142 100" fill="none" stroke="#5A4A3E" stroke-width="1.4" stroke-dasharray="2 3" opacity=".4"/>
+        </g>
+      </svg>
+    </div>
+    <div class="reveal">
+      <details open>
+        <summary>처음인데 얼마나 걸리나요?<span class="pm"><svg aria-hidden="true"><use href="#i-plus"/></svg></span></summary>
+        <div class="ans">눈썹 정리 기준으로 상담을 넣어 20분쯤 잡아 주세요. 두 번째부터는 지난번 스케치를 보고 시작해서 15분 안에 끝납니다.</div>
+      </details>
+      <details>
+        <summary>실로 뽑으면 따끔한가요?<span class="pm"><svg aria-hidden="true"><use href="#i-plus"/></svg></span></summary>
+        <div class="ans">털을 뽑는 방식이라 짧게 따끔한 느낌이 있습니다. 느끼는 정도는 사람마다 다르고, 원하시면 중간에 언제든 쉬었다 이어 갑니다.</div>
+      </details>
+      <details>
+        <summary>눈썹은 얼마나 길러서 가면 되나요?<span class="pm"><svg aria-hidden="true"><use href="#i-plus"/></svg></span></summary>
+        <div class="ans">실에 걸리려면 1~2mm는 자라 있어야 합니다. 지난번 정리 후 2~3주쯤 지났을 때가 알맞습니다. 그 사이 족집게나 면도기는 쓰지 않고 오시면 모양 잡기가 쉽습니다.</div>
+      </details>
+      <details>
+        <summary>화장을 하고 가도 되나요?<span class="pm"><svg aria-hidden="true"><use href="#i-plus"/></svg></span></summary>
+        <div class="ans">눈썹 화장만 지우고 오시면 됩니다. 클렌징 티슈를 준비해 두었으니 오셔서 지우셔도 괜찮습니다. 정리한 자리는 그날 하루 화장을 피해 주세요.</div>
+      </details>
+      <details>
+        <summary>예약을 바꾸거나 취소하려면요?<span class="pm"><svg aria-hidden="true"><use href="#i-plus"/></svg></span></summary>
+        <div class="ans">1인 예약제라 시간 하나에 한 분만 받습니다. 전날까지 카카오톡이나 전화로 알려 주시면 다른 시간으로 옮겨 드립니다.</div>
+      </details>
+      <details>
+        <summary>남성도 받나요?<span class="pm"><svg aria-hidden="true"><use href="#i-plus"/></svg></span></summary>
+        <div class="ans">네. 눈썹 사이와 윤곽만 정돈하는 메뉴로 많이 찾으십니다. 모양을 바꾸지 않고 결을 그대로 두는 ‘자연’ 스케치로 시작합니다.</div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING -->
+<section class="book sec" id="book">
+  <div class="wrap">
+    <div class="reveal">
+      <p class="label">예약</p>
+      <h2 class="h2">날짜와 시간을 고르세요</h2>
+      <p class="lead">한 시간대에 한 분만 받습니다. 예약을 남기시면 확인 문자를 보내 드립니다.</p>
+    </div>
+    <div class="book-grid">
+      <form id="bookForm" novalidate>
+        <fieldset class="fset">
+          <legend>시술 <span>하나 고르기</span></legend>
+          <div class="svc" id="svcList"></div>
+        </fieldset>
+        <fieldset class="fset">
+          <legend>날짜 <span class="num">앞으로 7일</span></legend>
+          <div class="days" id="dayList"></div>
+        </fieldset>
+        <fieldset class="fset">
+          <legend>시간</legend>
+          <div class="slots" id="slotList"></div>
+          <p class="slot-hint">줄이 그어진 시간은 이미 예약이 있습니다.</p>
+        </fieldset>
+        <fieldset class="fset">
+          <legend>연락처</legend>
+          <div class="fields">
+            <div class="field" id="fName"><label for="nm">이름</label><input id="nm" name="nm" autocomplete="name" placeholder="홍길동"><p class="err">이름을 적어 주세요</p></div>
+            <div class="field" id="fTel"><label for="tel">연락처</label><input id="tel" name="tel" inputmode="tel" autocomplete="tel" placeholder="010-0000-0000"><p class="err">숫자 10~11자리로 적어 주세요</p></div>
+          </div>
+        </fieldset>
+      </form>
+      <aside class="summary" aria-live="polite">
+        <div id="sumBox">
+          <h3>예약 내용</h3>
+          <dl>
+            <div class="r"><dt>시술</dt><dd id="sSvc">—</dd></div>
+            <div class="r"><dt>날짜</dt><dd id="sDay">—</dd></div>
+            <div class="r"><dt>시간</dt><dd id="sTime" class="num">—</dd></div>
+            <div class="r"><dt>걸리는 시간</dt><dd id="sDur" class="num">—</dd></div>
+          </dl>
+          <div class="tot"><span>결제 예정</span><b class="num" id="sPrice">0원</b></div>
+          <button class="btn btn-red" type="submit" form="bookForm">예약 남기기</button>
+          <p class="formerr" id="formErr">시술·날짜·시간을 모두 골라 주세요</p>
+          <p class="fine">결제는 방문하신 날 가게에서 합니다. 시간보다 10분 늦으시면 다음 손님을 위해 메뉴를 줄여 진행할 수 있습니다.</p>
+        </div>
+        <div class="done" id="doneBox">
+          <svg class="knot" viewBox="0 0 72 48" aria-hidden="true"><path d="M2 30 C16 30 22 14 34 16 C44 18 42 32 34 32 C26 32 28 18 40 16 C52 14 56 30 70 26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <h3>예약을 받아 두었습니다</h3>
+          <p id="doneMsg"></p>
+          <div class="tk" id="doneTk"></div>
+          <button type="button" class="tlink" id="again">다른 시간으로 다시 고르기</button>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- VISIT -->
+<section class="sec" id="visit">
+  <div class="wrap">
+    <div class="reveal">
+      <p class="label">오시는 길</p>
+      <h2 class="h2">골목 안 2층,<br>실타래 그림이 붙은 문</h2>
+    </div>
+    <div class="visit-grid">
+      <div class="map reveal">
+        <svg viewBox="0 0 640 420" aria-hidden="true">
+          <rect width="640" height="420" fill="#EDE6D8"/>
+          <g fill="#E3DAC8">
+            <rect x="24" y="24" width="180" height="120" rx="6"/><rect x="236" y="24" width="140" height="120" rx="6"/><rect x="408" y="24" width="208" height="120" rx="6"/>
+            <rect x="24" y="200" width="180" height="196" rx="6"/><rect x="408" y="200" width="208" height="88" rx="6"/><rect x="408" y="316" width="208" height="80" rx="6"/>
+          </g>
+          <rect x="236" y="200" width="140" height="196" rx="6" fill="#E3DAC8"/>
+          <g fill="none" stroke="#FAF6EE" stroke-linecap="round">
+            <path d="M0 172 H640" stroke-width="36"/>
+            <path d="M220 0 V420" stroke-width="20"/>
+            <path d="M392 0 V420" stroke-width="20"/>
+            <path d="M392 302 H640" stroke-width="12"/>
+          </g>
+          <path d="M0 172 H640" stroke="#D8CDB9" stroke-width="1.5" stroke-dasharray="10 10"/>
+          <!-- route -->
+          <path d="M120 172 H392 V302 H468" fill="none" stroke="#33261D" stroke-width="2" stroke-dasharray="2 6" stroke-linecap="round"/>
+          <!-- station mark -->
+          <g transform="translate(96 152)">
+            <rect width="48" height="40" rx="8" fill="#FAF6EE" stroke="#4C3B2F" stroke-width="1.5"/>
+            <path d="M14 12 h20 v12 a4 4 0 0 1-4 4 h-12 a4 4 0 0 1-4-4z M18 32 l-3 4 M30 32 l3 4 M14 19 h20" fill="none" stroke="#4C3B2F" stroke-width="1.5" stroke-linejoin="round"/>
+          </g>
+          <!-- shop -->
+          <g transform="translate(468 302)">
+            <circle r="26" fill="#A8372B"/>
+            <g transform="translate(-12 -12) scale(.75)" color="#FFF8F2"><use href="#i-spool" width="32" height="32"/></g>
+          </g>
+          <g font-family="Noto Sans KR, sans-serif" font-size="24" fill="#4C3B2F">
+            <text x="40" y="240">○○역 2번 출구</text>
+            <text x="420" y="376">한올 스레딩 2층</text>
+            <text x="424" y="254" fill="#67554A">빵집</text>
+            <text x="270" y="246" fill="#67554A">세탁소</text>
+          </g>
+        </svg>
+      </div>
+      <div class="info reveal">
+        <div class="row"><svg aria-hidden="true"><use href="#i-pin"/></svg><b>주소</b><p>서울 성동구 ○○로 00, 2층<small>○○역 2번 출구에서 걸어서 4분, 빵집 옆 계단</small></p></div>
+        <div class="row"><svg aria-hidden="true"><use href="#i-clock"/></svg><b>여는 시간</b><p class="num">화–일 11:00–20:00<small>마지막 예약 19:00 · 월요일 쉼</small></p></div>
+        <div class="row"><svg aria-hidden="true"><use href="#i-phone"/></svg><b>전화</b><p class="num">000-0000-0000<small>시술 중에는 받지 못할 수 있습니다</small></p></div>
+        <div class="row"><svg aria-hidden="true"><use href="#i-chat"/></svg><b>카카오톡</b><p>카카오톡 ID: example<small>예약 변경은 이쪽이 빠릅니다</small></p></div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <a href="#top" class="mark" aria-label="한올 스레딩 처음으로">
+        <svg aria-hidden="true"><use href="#i-spool"/></svg>
+        <div><b>한올 스레딩</b><span>면실 스레딩 바</span></div>
+      </a>
+      <ul>
+        <li>서울 성동구 ○○로 00, 2층</li>
+        <li class="num">화–일 11:00–20:00 · 월요일 쉼</li>
+        <li class="num">000-0000-0000 · 카카오톡 ID: example</li>
+      </ul>
+    </div>
+    <div class="foot-bottom">
+      <span>© 한올 스레딩</span>
+      <span>사업자 정보 000-00-00000</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  // seeded random
+  function rng(seed){return function(){seed=(seed*16807)%2147483647;return (seed-1)/2147483646}}
+  var NS='http://www.w3.org/2000/svg';
+  function el(tag,attrs){var e=document.createElementNS(NS,tag);for(var k in attrs)e.setAttribute(k,attrs[k]);return e}
+
+  // hair strokes for a brow region; angle depends on x
+  function hairs(g,opts){
+    var r=rng(opts.seed),frag=document.createDocumentFragment();
+    for(var x=opts.x0;x<=opts.x1;x+=opts.dx){
+      for(var y=opts.y0;y<=opts.y1;y+=opts.dy){
+        var px=x+(r()-.5)*opts.dx*1.2,py=y+(r()-.5)*opts.dy*1.2;
+        var t=(px-opts.x0)/(opts.x1-opts.x0);
+        // head: steep up (-75deg), middle: -25deg, tail: +12deg
+        var a=t<.18?(-78+t/.18*40):(t<.7?(-38+(t-.18)/.52*26):(-12+(t-.7)/.3*26));
+        a+=(r()-.5)*14;
+        var L=opts.len*(.75+r()*.5),rad=a*Math.PI/180;
+        var ex=px+Math.cos(rad)*L,ey=py+Math.sin(rad)*L;
+        var cx=(px+ex)/2+(r()-.5)*3,cy=(py+ey)/2+(r()-.5)*3+1.5;
+        frag.appendChild(el('path',{d:'M'+px.toFixed(1)+' '+py.toFixed(1)+'Q'+cx.toFixed(1)+' '+cy.toFixed(1)+' '+ex.toFixed(1)+' '+ey.toFixed(1),'stroke-width':(opts.w*(.7+r()*.6)).toFixed(2),opacity:(opts.op*(.55+r()*.45)).toFixed(2)}));
+      }
+    }
+    g.appendChild(frag);
+  }
+  hairs(document.getElementById('heroHairs'),{seed:11,x0:72,x1:534,y0:96,y1:196,dx:6,dy:5,len:16,w:1.0,op:.85});
+  // stray hairs below tail (not yet threaded)
+  (function(){var g=document.getElementById('heroStray'),r=rng(5);
+    for(var i=0;i<26;i++){var x=360+r()*150,y=150+r()*34+ (x-360)*.08;var a=(-70+r()*40)*Math.PI/180,L=5+r()*4;
+      g.appendChild(el('path',{d:'M'+x.toFixed(1)+' '+y.toFixed(1)+'l'+(Math.cos(a)*L).toFixed(1)+' '+(Math.sin(a)*L).toFixed(1),'stroke-width':'.8',opacity:(.25+r()*.25).toFixed(2)}));}
+  })();
+  // twist marks
+  (function(){  })();
+  // spool wound lines
+  (function(){var g=document.getElementById('woundLines');for(var y=444;y<=596;y+=4){g.appendChild(el('path',{d:'M574 '+y+' Q626 '+(y+5)+' 678 '+y}))}})();
+  // red wrap on card
+  (function(){var g=document.getElementById('redWrap');
+    g.appendChild(el('rect',{x:298,y:508,width:164,height:44,fill:'url(#redWind)'}));
+    for(var y=509;y<=551;y+=3){g.appendChild(el('path',{d:'M298 '+y+' L462 '+(y+1.2),stroke:'#C25446','stroke-width':'.8',opacity:'.55'}))}
+    for(var y2=510;y2<=550;y2+=6){g.appendChild(el('path',{d:'M298 '+y2+' L462 '+(y2+1.2),stroke:'#6F1F18','stroke-width':'.6',opacity:'.35'}))}
+  })();
+  // diagram hairs: left = long hairs, under twist being caught, right = cleared stubble-free skin
+  (function(){var g=document.getElementById('dHairs'),r=rng(21);
+    for(var x=34;x<606;x+=7){
+      var len;if(x<232)len=22+r()*12;else if(x<336)len=18+r()*10;else len=0;
+      if(!len){continue}
+      var lean=x<232?-14:-4,a=(-90+lean+(r()-.5)*16)*Math.PI/180;
+      var ex=x+Math.cos(a)*len,ey=196+Math.sin(a)*len;
+      g.appendChild(el('path',{d:'M'+x+' 197 Q'+(x+(ex-x)*.4+2).toFixed(1)+' '+(196-len*.5).toFixed(1)+' '+ex.toFixed(1)+' '+ey.toFixed(1),'stroke-width':'1.6',opacity:(.6+r()*.35).toFixed(2)}));
+    }
+    // follicle dots on cleared side
+    for(var x3=340;x3<606;x3+=7){g.appendChild(el('circle',{cx:x3,cy:200,r:'.9',fill:'#7A6858',stroke:'none'}))}
+  })();
+
+  // brow picker
+  var SH={
+    straight:{n:'일자',d:'M86 186 Q70 168 84 150 C190 128 380 124 524 142 C400 156 220 172 86 186Z',peak:380,
+      desc:'산을 거의 세우지 않고 낮고 곧게 이어지는 모양입니다. 눈과 눈썹 사이가 가까워 보입니다.',fit:'눈썹이 짙고 결이 옆으로 누운 분, 차분한 인상을 원하는 분께'},
+    arch:{n:'아치',d:'M86 190 Q70 170 86 152 C180 118 300 84 380 92 C440 98 500 130 528 168 C470 140 420 128 370 130 C290 134 190 168 86 190Z',peak:380,
+      desc:'앞머리에서 천천히 올라가 꼬리 앞에서 둥글게 솟았다 내려옵니다. 눈매가 길어 보이게 그립니다.',fit:'눈썹뼈가 높고 꼬리 쪽 털이 충분한 분께'},
+    angled:{n:'각진',d:'M86 190 Q70 170 86 152 L360 94 Q376 90 390 100 L530 176 L372 128 Q364 126 356 127 Z',peak:378,
+      desc:'산 지점에서 또렷하게 꺾이는 모양입니다. 윤곽선이 분명해서 화장 없이도 선이 보입니다.',fit:'얼굴선이 둥글고 선명한 인상을 원하는 분께'},
+    round:{n:'둥근',d:'M86 192 Q70 172 86 152 C200 96 400 80 528 170 C420 120 220 136 86 192Z',peak:320,
+      desc:'앞머리부터 꼬리까지 끊김 없이 한 호로 이어집니다. 꺾이는 점이 없어 부드럽게 보입니다.',fit:'턱선과 광대가 각진 분, 순한 인상을 원하는 분께'},
+    natural:{n:'자연',d:'M86 188 Q70 168 86 150 C200 120 330 100 410 110 C470 118 510 140 528 160 C470 140 410 134 350 138 C260 144 170 168 86 188Z',peak:400,
+      desc:'지금 자라는 결과 굵기를 그대로 두고, 윤곽 밖으로 난 털만 걷어 냅니다.',fit:'처음 오시는 분, 모양을 크게 바꾸고 싶지 않은 분께'}
+  };
+  hairs(document.getElementById('boardHairs'),{seed:31,x0:70,x1:536,y0:76,y1:200,dx:5,dy:5,len:15,w:1.3,op:.8});
+  var bp=document.getElementById('boardPath'),pg=document.getElementById('peakGuide');
+  function pick(k){
+    var s=SH[k];bp.setAttribute('d',s.d);pg.setAttribute('d','M'+s.peak+' 50 V290');
+    document.getElementById('capName').textContent=s.n;
+    document.getElementById('capDesc').textContent=s.desc;
+    document.getElementById('capFit').textContent=s.fit;
+    document.querySelectorAll('.shape').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.k===k?'true':'false')});
+  }
+  document.querySelectorAll('.shape').forEach(function(b){b.addEventListener('click',function(){pick(b.dataset.k)})});
+  pick('natural');
+
+  // booking
+  var SV=[['eb','눈썹 정리',18000,15],['lip','인중',8000,5],['fh','이마 라인',10000,10],['jaw','턱·볼',12000,10],['combo','눈썹 + 인중',23000,20],['full','얼굴 전체',35000,40]];
+  var svcList=document.getElementById('svcList');
+  SV.forEach(function(s,i){
+    var l=document.createElement('label');
+    l.innerHTML='<input type="radio" name="svc" value="'+i+'"'+(i===0?' checked':'')+'><span class="c"><span><b>'+s[1]+'</b><small class="num">'+s[3]+'분</small></span><em class="num">'+s[2].toLocaleString('ko-KR')+'원</em></span>';
+    svcList.appendChild(l);
+  });
+  var WD=['일','월','화','수','목','금','토'],days=[],dayList=document.getElementById('dayList'),today=new Date();
+  for(var i=0;i<7;i++){var d=new Date(today.getFullYear(),today.getMonth(),today.getDate()+i);days.push(d);
+    var off=d.getDay()===1,l=document.createElement('label');if(off)l.className='off';
+    l.innerHTML='<input type="radio" name="day" value="'+i+'"'+(off?' disabled':'')+'><span class="c"><small>'+(i===0?'오늘':WD[d.getDay()])+'</small><b class="num">'+d.getDate()+'</b><small>'+(off?'쉼':(d.getMonth()+1)+'월')+'</small></span>';
+    dayList.appendChild(l);}
+  var TIMES=['11:00','11:30','12:00','13:00','13:30','14:00','15:00','15:30','16:00','17:00','18:00','19:00'];
+  var slotList=document.getElementById('slotList');
+  function renderSlots(di){
+    slotList.innerHTML='';var r=rng(101+(di==null?0:di)*7);
+    TIMES.forEach(function(t,j){var taken=di!=null&&r()<.3;var l=document.createElement('label');if(taken)l.className='taken';
+      l.innerHTML='<input type="radio" name="time" value="'+t+'"'+(taken||di==null?' disabled':'')+'><span class="c num">'+t+'</span>';slotList.appendChild(l);});
+    if(di==null){slotList.querySelectorAll('label').forEach(function(l){l.style.opacity='.5'})}
+  }
+  var firstOpen=dayList.querySelector('input:not([disabled])');if(firstOpen){firstOpen.checked=true;renderSlots(+firstOpen.value)}else renderSlots(null);
+  var form=document.getElementById('bookForm');
+  function val(n){var c=form.querySelector('input[name="'+n+'"]:checked');return c?c.value:null}
+  function upd(){
+    var s=val('svc'),d=val('day'),t=val('time');
+    document.getElementById('sSvc').textContent=s!=null?SV[s][1]:'—';
+    document.getElementById('sDur').textContent=s!=null?SV[s][3]+'분':'—';
+    document.getElementById('sPrice').textContent=s!=null?SV[s][2].toLocaleString('ko-KR')+'원':'0원';
+    document.getElementById('sDay').textContent=d!=null?(days[d].getMonth()+1)+'월 '+days[d].getDate()+'일 ('+WD[days[d].getDay()]+')':'—';
+    document.getElementById('sTime').textContent=t||'—';
+  }
+  form.addEventListener('change',function(e){if(e.target.name==='day'){renderSlots(+e.target.value)}if(e.target.name){upd()}
+    if(e.target.id==='nm'||e.target.id==='tel')check(e.target.id)});
+  function check(id){
+    if(id==='nm'){var ok=document.getElementById('nm').value.trim().length>0;document.getElementById('fName').classList.toggle('bad',!ok);return ok}
+    var dg=document.getElementById('tel').value.replace(/\D/g,''),ok2=dg.length>=10&&dg.length<=11;document.getElementById('fTel').classList.toggle('bad',!ok2);return ok2;
+  }
+  upd();
+  form.addEventListener('submit',function(e){e.preventDefault();
+    var s=val('svc'),d=val('day'),t=val('time'),a=check('nm'),b=check('tel');
+    var miss=(s==null||d==null||!t);document.getElementById('formErr').classList.toggle('on',miss);
+    if(miss||!a||!b)return;
+    var dd=days[d],nm=document.getElementById('nm').value.trim();
+    document.getElementById('doneMsg').textContent=nm+' 님, '+(dd.getMonth()+1)+'월 '+dd.getDate()+'일 '+t+'에 한 자리를 비워 두었습니다. 적어 주신 번호로 확인 문자를 보내 드립니다.';
+    document.getElementById('doneTk').innerHTML='<div><span>시술</span><b>'+SV[s][1]+'</b></div><div><span>날짜·시간</span><b class="num">'+(dd.getMonth()+1)+'/'+dd.getDate()+' ('+WD[dd.getDay()]+') '+t+'</b></div><div><span>결제 예정</span><b class="num">'+SV[s][2].toLocaleString('ko-KR')+'원</b></div>';
+    document.getElementById('sumBox').style.display='none';document.getElementById('doneBox').classList.add('on');
+  });
+  document.getElementById('again').addEventListener('click',function(){document.getElementById('doneBox').classList.remove('on');document.getElementById('sumBox').style.display='';});
+
+  // anchor scrolling
+  var rm=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('a[href^="#"]').forEach(function(a){a.addEventListener('click',function(e){var id=a.getAttribute('href');var t=id==='#top'?document.body:document.querySelector(id);if(!t)return;e.preventDefault();var y=id==='#top'?0:t.getBoundingClientRect().top+window.pageYOffset-64;window.scrollTo({top:y,behavior:rm?'auto':'smooth'})})});
+  // reveal
+  var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}})},{rootMargin:'0px 0px -8% 0px'}):null;
+  document.querySelectorAll('.reveal').forEach(function(x){io?io.observe(x):x.classList.add('in')});
+})();
+</script>
+</body>
+</html>
