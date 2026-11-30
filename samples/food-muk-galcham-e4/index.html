@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>갈참 묵집 · 가마솥에 쑤는 도토리묵 묵밥집</title>
+<meta name="description" content="매일 새벽 가마솥에 저어 쑤는 도토리묵으로 묵밥, 묵무침, 묵전을 내는 산자락 묵집. 묵 한 모 포장 예약.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+ --bg:#EFE8DA;--sf:#F8F3EA;--sf2:#E6DDCB;--ink:#2A2019;--ink2:#4A3D31;--mut:#675849;--line:rgba(42,32,25,.16);
+ --acc:#94431E;--acc2:#7C3615;--muk:#5A3823;--dark:#2A2019;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;background:var(--bg)}
+body{font-family:'Noto Sans KR',sans-serif;font-size:16px;line-height:1.7;color:var(--ink);background:var(--bg);word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+img,svg{display:block;max-width:100%}
+.ser{font-family:'Gowun Batang',serif}
+.wrap{max-width:1200px;margin:0 auto;padding:0 40px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 24px;border-radius:8px;font-weight:600;font-size:16px;transition:background-color .2s,color .2s,border-color .2s;cursor:pointer;border:0;font-family:inherit}
+.btn-p{background:var(--acc);color:#FBF6EE}
+.btn-p:hover{background:var(--acc2)}
+.btn-g{border:1px solid rgba(42,32,25,.4);color:var(--ink);background:transparent}
+.btn-g:hover{background:var(--sf2)}
+.btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* header */
+header{position:sticky;top:0;z-index:20;background:rgba(239,232,218,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.hd{display:flex;align-items:center;justify-content:space-between;height:72px;gap:24px}
+.logo{display:flex;align-items:center;gap:12px}
+.logo svg{width:32px;height:32px}
+.logo b{font-family:'Gowun Batang',serif;font-size:22px;font-weight:700;letter-spacing:-.01em}
+.logo span{font-size:13px;color:var(--mut);display:block;line-height:1.2;margin-top:2px}
+nav ul{display:flex;gap:32px;list-style:none}
+nav a{font-size:15px;color:var(--ink2);padding:8px 0;transition:color .2s}
+nav a:hover{color:var(--acc)}
+.hd .btn{height:40px;padding:0 16px;font-size:15px}
+.menu-t{display:none;width:44px;height:44px;border:0;background:none;align-items:center;justify-content:center;cursor:pointer}
+.menu-t svg{width:24px;height:24px;stroke:var(--ink);stroke-width:2;fill:none;stroke-linecap:round}
+
+/* hero */
+.hero{padding:64px 0 72px;background:#2F3A2F;color:#EFE8DA}
+.hero .lead{color:#D5D3C2!important}
+.hero small{color:#B9BCA8!important}
+.hero h1 em{color:#E3A57A!important}
+.hero .btn-g{border-color:rgba(239,232,218,.45);color:#EFE8DA}
+.hero .btn-g:hover{background:rgba(239,232,218,.08)}
+.hero .btn-p{background:#B4572B}
+.hero .btn-p:hover{background:#9C4822}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:48px;align-items:center}
+.hero small{display:block;font-size:15px;color:var(--mut);margin-bottom:16px}
+.hero h1{font-family:'Gowun Batang',serif;font-weight:700;font-size:clamp(36px,4.4vw,56px);line-height:1.28;letter-spacing:-.02em}
+.hero h1 em{font-style:normal;color:var(--acc)}
+.hero p.lead{margin-top:24px;font-size:18px;color:var(--ink2);max-width:460px}
+.hero .acts{display:flex;gap:12px;margin-top:32px;flex-wrap:wrap}
+.today{display:flex;gap:0;flex-wrap:wrap}
+.strip{background:#253025;color:#EFE8DA;border-top:1px solid rgba(239,232,218,.12)}
+.strip .wrap{display:flex;align-items:center;gap:32px;padding-top:16px;padding-bottom:16px;flex-wrap:wrap}
+.strip p{font-size:15px;font-weight:600}
+.today div{padding:4px 24px 4px 0;margin-right:24px;border-right:1px solid rgba(239,232,218,.18)}
+.today div:last-child{border-right:0;margin-right:0;padding-right:0}
+.today dt{font-size:13px;color:#B9BCA8}
+.today dd{font-size:17px;font-weight:600;font-variant-numeric:tabular-nums}
+.hero-art{position:relative}
+.hero-art svg{width:100%;height:auto}
+
+/* section base */
+section{padding:96px 0}
+.sh{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px;align-items:end;margin-bottom:48px}
+.sh h2{font-family:'Gowun Batang',serif;font-weight:700;font-size:clamp(28px,3.2vw,40px);line-height:1.35;letter-spacing:-.015em}
+.sh p{color:var(--ink2);font-size:17px;max-width:560px}
+.lab{display:block;font-size:14px;color:var(--acc);font-weight:600;margin-bottom:12px}
+
+/* day */
+.day{background:var(--sf);color:var(--ink)}
+
+.steps{list-style:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:2px solid var(--ink)}
+.steps li{padding:24px 24px 8px 0;position:relative}
+.steps li+li{padding-left:24px;border-left:1px solid var(--line)}
+.steps time{display:block;font-family:'Gowun Batang',serif;font-size:28px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;line-height:1.3}
+.steps .when{font-size:13px;color:var(--mut);display:block;margin-bottom:4px}
+.steps h3{font-size:17px;font-weight:600;margin-top:16px}
+.steps p{font-size:15px;color:var(--ink2);margin-top:8px}
+.steps li.key time{color:var(--acc)}
+.stir{margin-top:48px;display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:center;padding:24px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+.stir svg{width:96px;height:96px}
+.stir p{font-size:16px;color:var(--ink2);max-width:760px}
+.stir b{color:var(--ink);font-weight:600}
+
+/* menu */
+.mgrid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px;align-items:start}
+.feat{background:var(--sf);border:1px solid var(--line);border-radius:16px;padding:32px}
+.feat .lab{margin-bottom:8px}
+.feat .bowl{width:100%;max-width:320px;height:auto;margin:0 auto 16px}
+.feat h3{font-family:'Gowun Batang',serif;font-size:32px;font-weight:700;line-height:1.3}
+.feat p{color:var(--ink2);margin-top:12px}
+.feat .opt{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:24px}
+.feat .opt div{border:1px solid var(--line);border-radius:12px;padding:16px;background:var(--bg)}
+.feat .opt b{display:block;font-size:16px;font-weight:600}
+.feat .opt span{display:block;font-size:14px;color:var(--mut);margin-top:4px;line-height:1.55}
+.feat .price{display:flex;align-items:baseline;justify-content:space-between;margin-top:24px;padding-top:20px;border-top:1px solid var(--line)}
+.feat .price span{font-size:15px;color:var(--mut)}
+.feat .price b{font-family:'Gowun Batang',serif;font-size:32px;color:var(--acc);font-variant-numeric:tabular-nums}
+.feat .price b small{font-size:18px;margin-left:2px}
+.mlist h3{font-size:15px;font-weight:600;color:var(--mut);padding-bottom:12px;border-bottom:2px solid var(--ink);margin-top:40px}
+.mlist h3:first-child{margin-top:0}
+.mlist ul{list-style:none}
+.mlist li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 24px;padding:16px 0;border-bottom:1px solid var(--line)}
+.mlist li b{font-size:17px;font-weight:600}
+.mlist li span{grid-column:1;font-size:14px;color:var(--mut);line-height:1.6}
+.mlist li i{grid-row:1;grid-column:2;font-style:normal;font-weight:600;font-variant-numeric:tabular-nums;font-size:17px}
+.mleft{position:sticky;top:96px}
+.mnote{margin-top:16px;font-size:14px;color:var(--mut)}
+
+/* takeaway */
+.take{background:var(--sf2)}
+.tk{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:48px;align-items:stretch}
+.sizes{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.size{background:var(--sf);border-radius:12px;padding:24px;border:1px solid var(--line);display:flex;flex-direction:column}
+.size svg{width:100%;height:96px;margin-bottom:16px}
+.size h3{font-size:18px;font-weight:600}
+.size p{font-size:14px;color:var(--mut);margin-top:4px}
+.size b{margin-top:auto;padding-top:16px;font-family:'Gowun Batang',serif;font-size:26px;font-variant-numeric:tabular-nums}
+.size.side{grid-column:span 2;flex-direction:row;align-items:center;justify-content:space-between;padding:16px 24px}
+.size.side b{margin:0;padding:0;font-size:20px}
+.keep{background:var(--sf);border-radius:12px;border:1px solid var(--line);padding:32px}
+.keep h3{font-family:'Gowun Batang',serif;font-size:24px;font-weight:700}
+.keep ol{list-style:none;margin-top:16px;counter-reset:k}
+.keep li{counter-increment:k;display:grid;grid-template-columns:32px 1fr;gap:12px;padding:16px 0;border-top:1px solid var(--line)}
+.keep li:before{content:counter(k);width:28px;height:28px;border-radius:50%;border:1px solid var(--ink);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:600;margin-top:2px}
+.keep li b{display:block;font-weight:600}
+.keep li span{font-size:15px;color:var(--ink2)}
+
+/* seats */
+.seats .wrap{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:48px;align-items:center}
+.plan{background:var(--sf);border:1px solid var(--line);border-radius:16px;padding:24px}
+.plan svg{width:100%;height:auto}
+.seats ul{list-style:none;margin-top:24px}
+.seats li{display:flex;justify-content:space-between;gap:16px;padding:16px 0;border-top:1px solid var(--line);font-size:16px}
+.seats li span{color:var(--mut)}
+.seats li b{font-weight:600;text-align:right}
+
+/* visit */
+.visit{border-top:1px solid var(--line)}
+.vgrid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:48px}
+.map{background:var(--sf);border:1px solid var(--line);border-radius:16px;overflow:hidden;aspect-ratio:16/10}
+.map svg{width:100%;height:100%}
+.hours{list-style:none}
+.hours li{display:grid;grid-template-columns:96px 1fr;gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
+.hours li span{color:var(--mut);font-size:15px}
+.hours li b{font-weight:500;font-variant-numeric:tabular-nums}
+.hours li.off b{color:var(--acc);font-weight:600}
+.addr{margin-top:24px;font-size:15px;color:var(--ink2)}
+.addr p+p{margin-top:8px}
+
+/* form */
+.order{background:var(--dark);color:#E9E0D0}
+.order .lab{color:#D9A27E}
+.order .sh p{color:#CFC4B2}
+.og{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:48px;align-items:start}
+form{background:#F8F3EA;color:var(--ink);border-radius:16px;padding:32px;display:grid;grid-template-columns:1fr 1fr;gap:20px 16px}
+.f{display:flex;flex-direction:column;gap:8px}
+.f.full{grid-column:1/-1}
+.f label,.f legend{font-size:14px;font-weight:600;color:var(--ink2)}
+.f input,.f select,.f textarea{height:48px;border:1px solid rgba(42,32,25,.28);border-radius:8px;padding:0 12px;font:inherit;font-size:16px;color:var(--ink);background:#fff}
+.f textarea{height:96px;padding:12px;resize:vertical}
+.f input:focus,.f select:focus,.f textarea:focus{outline:2px solid var(--acc);outline-offset:1px;border-color:transparent}
+fieldset.f{border:0}
+.qty{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+.q{border:1px solid rgba(42,32,25,.2);border-radius:8px;padding:12px;background:#fff}
+.q span{display:block;font-size:14px;color:var(--ink2)}
+.q span i{font-style:normal;color:var(--mut)}
+.q div{display:flex;align-items:center;justify-content:space-between;margin-top:8px}
+.q button{width:44px;height:44px;border-radius:8px;border:1px solid rgba(42,32,25,.24);background:var(--bg);font-size:20px;cursor:pointer;color:var(--ink);transition:background-color .2s}
+.q button:hover{background:var(--sf2)}
+.q output{font-size:18px;font-weight:600;font-variant-numeric:tabular-nums}
+.sum{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:16px;padding-top:20px;border-top:1px solid var(--line);flex-wrap:wrap}
+.sum p{font-size:15px;color:var(--ink2)}
+.sum p b{font-size:20px;color:var(--ink);font-variant-numeric:tabular-nums}
+.done{grid-column:1/-1;display:none;padding:16px;border-radius:8px;background:#EDE3D2;font-size:15px}
+.done.on{display:block}
+.oside h3{font-family:'Gowun Batang',serif;font-size:22px;font-weight:700;color:#F3EBDD}
+.oside ul{list-style:none;margin-top:16px}
+.oside li{padding:16px 0;border-top:1px solid rgba(233,224,208,.18);font-size:15px;color:#D2C7B5}
+.oside li b{display:block;color:#F3EBDD;font-weight:600;font-size:16px;margin-bottom:4px}
+
+footer{background:#211912;color:#B9AD9A;padding:48px 0;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:flex-end}
+footer b{font-family:'Gowun Batang',serif;color:#F0E7D8;font-size:20px;display:block;margin-bottom:8px}
+
+.rv{opacity:0;transform:translateY(12px);transition:opacity .5s ease,transform .5s ease}
+.rv.in{opacity:1;transform:none}
+
+@media(max-width:1080px){
+ .steps{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .steps li:nth-child(4){padding-left:0;border-left:0}
+ .steps li:nth-child(n+4){border-top:1px solid var(--line)}
+}
+@media(max-width:900px){
+ .wrap{padding:0 24px}
+ nav{display:none}
+ .menu-t{display:flex}
+ .hd .btn{display:none}
+ nav.open{display:block;position:absolute;top:72px;left:0;right:0;background:var(--bg);border-bottom:1px solid var(--line);padding:8px 24px 16px}
+ nav.open ul{flex-direction:column;gap:0}
+ nav.open a{display:block;padding:12px 0;font-size:17px}
+ .hero{padding:32px 0 64px}
+ .hero .wrap,.sh,.mgrid,.tk,.seats .wrap,.vgrid,.og{grid-template-columns:1fr}
+ .hero-art{order:-1}
+ .sh{gap:16px;margin-bottom:32px}
+ section{padding:64px 0}
+}
+@media(max-width:600px){
+ .wrap{padding:0 16px}
+ .hero h1{font-size:34px}
+ .hero p.lead{font-size:17px}
+ .hero .acts{flex-direction:column}
+ .hero .acts .btn{width:100%}
+ .today{grid-template-columns:1fr 1fr 1fr;width:100%}
+ .today div{padding:12px 8px 12px 0;margin-right:8px}
+ .today dd{font-size:15px}
+ .steps{grid-template-columns:1fr}
+ .steps li,.steps li+li{padding:20px 0;border-left:0;border-top:1px solid var(--line)}
+ .steps li:nth-child(4){padding-left:0}
+ .stir{grid-template-columns:1fr}
+ .stir svg{width:72px;height:72px}
+ .feat{padding:24px}
+ .feat .opt{grid-template-columns:1fr}
+ .sizes{grid-template-columns:1fr}
+ .size.side{grid-column:auto}
+ .keep{padding:24px}
+ form{grid-template-columns:1fr;padding:20px}
+ .qty{grid-template-columns:1fr}
+ .q div{margin-top:4px}
+ .sum .btn{width:100%}
+ .hours li{grid-template-columns:80px 1fr}
+ .plan{padding:4px}
+ .strip .wrap{gap:8px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rv{opacity:1;transform:none;transition:none}*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap hd">
+  <a href="#top" class="logo" aria-label="갈참 묵집 처음으로">
+   <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 14.5c0-4.4 4-7.5 9-7.5s9 3.1 9 7.5H7z" fill="#94431E"/><path d="M16 7V3.5" stroke="#2A2019" stroke-width="2" stroke-linecap="round"/><path d="M8.6 14.5h14.8c0 6.8-3.3 13-7.4 13s-7.4-6.2-7.4-13z" fill="#2A2019"/></svg>
+   <div><b>갈참 묵집</b><span>도토리묵 · 묵밥</span></div>
+  </a>
+  <nav id="nav"><ul><li><a href="#day">묵 쑤는 날</a></li><li><a href="#menu">묵밥과 무침</a></li><li><a href="#take">싸 가는 묵</a></li><li><a href="#visit">산길 약도</a></li></ul></nav>
+  <a class="btn btn-p" href="#order">묵 예약</a>
+  <button class="menu-t" aria-label="메뉴 열기" aria-expanded="false" onclick="var n=document.getElementById('nav');n.classList.toggle('open');this.setAttribute('aria-expanded',n.classList.contains('open'))"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+ </div>
+</header>
+
+<main id="top">
+<section class="hero">
+ <div class="wrap">
+  <div class="rv">
+   <small>버스 종점 앞 등산로 입구 · 월요일 쉼</small>
+   <h1>산길 끝에서 썰어 내는<br><em>물결 도토리묵</em></h1>
+   <p class="lead">등산로 입구 첫 기와집에서 새벽에 가마솥으로 쑨 도토리묵을 물결칼로 썰어 묵밥과 무침으로 냅니다. 산에서 내려와 신발 벗고 앉는 온돌방이 있습니다.</p>
+   <div class="acts"><a class="btn btn-p" href="#order">싸 갈 묵 예약 <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn btn-g" href="#menu">차림 보기</a></div>
+  </div>
+  <div class="hero-art rv">
+   <svg viewBox="24 120 640 390" role="img" aria-label="나무 묵판 위에 놓인 짙은 갈색 도토리묵 한 모. 물결칼로 썬 묵 조각들이 앞쪽에 비스듬히 펼쳐져 있고 옆에 물결 모양 칼날의 칼과 양념장 종지, 도토리 세 알이 놓여 있다">
+    <defs>
+     <linearGradient id="board" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C79A68"/><stop offset="1" stop-color="#A9784A"/></linearGradient>
+     <linearGradient id="boardE" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8E6038"/><stop offset="1" stop-color="#6E4628"/></linearGradient>
+     <linearGradient id="mTop" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7C5034"/><stop offset=".6" stop-color="#5E3A24"/><stop offset="1" stop-color="#4E2F1C"/></linearGradient>
+     <linearGradient id="mFront" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5A3622"/><stop offset="1" stop-color="#3A2214"/></linearGradient>
+     <linearGradient id="mSide" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4A2C1A"/><stop offset="1" stop-color="#341D10"/></linearGradient>
+     <linearGradient id="sl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#83563A"/><stop offset="1" stop-color="#55331F"/></linearGradient>
+     <linearGradient id="blade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E4E2DC"/><stop offset=".5" stop-color="#B9B7B0"/><stop offset="1" stop-color="#8F8D86"/></linearGradient>
+     <linearGradient id="hand" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8A5A34"/><stop offset="1" stop-color="#5E3A1F"/></linearGradient>
+     <radialGradient id="shad" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#2A2019" stop-opacity=".32"/><stop offset="1" stop-color="#2A2019" stop-opacity="0"/></radialGradient>
+     <linearGradient id="dish" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F4EFE6"/><stop offset="1" stop-color="#D8D0C2"/></linearGradient>
+     <radialGradient id="sauce" cx=".45" cy=".4" r=".6"><stop offset="0" stop-color="#7A2E16"/><stop offset="1" stop-color="#4A1A0C"/></radialGradient>
+     <pattern id="grain" width="120" height="14" patternUnits="userSpaceOnUse"><path d="M0 7c20-3 40 3 60 0s40-3 60 0" stroke="#8C5E36" stroke-opacity=".28" fill="none" stroke-width="1.2"/></pattern>
+     <clipPath id="topclip"><path d="M268 182 L470 152 L552 214 L350 248 Z"/></clipPath>
+    </defs>
+    <!-- board -->
+    <ellipse cx="350" cy="470" rx="320" ry="46" fill="url(#shad)"/>
+    <path d="M58 300 L520 214 Q560 208 590 232 L640 300 Q648 316 630 322 L170 446 Q140 452 120 432 L50 330 Q42 310 58 300Z" fill="url(#board)"/>
+    <path d="M58 300 L520 214 Q560 208 590 232 L640 300 Q648 316 630 322 L170 446 Q140 452 120 432 L50 330 Q42 310 58 300Z" fill="url(#grain)"/>
+    <path d="M50 330 L120 432 Q140 452 170 446 L630 322 Q648 316 640 300 L644 322 Q650 340 630 346 L172 470 Q138 476 118 456 L50 352 Z" fill="url(#boardE)"/>
+    <path d="M90 318 L560 232" stroke="#E2BE8E" stroke-opacity=".35" stroke-width="2"/>
+    <!-- block of muk -->
+    <ellipse cx="420" cy="262" rx="160" ry="30" fill="#2A2019" opacity=".18"/>
+    <path d="M268 182 L470 152 L552 214 L350 248 Z" fill="url(#mTop)"/>
+    <g clip-path="url(#topclip)" opacity=".5"><path d="M268 196 L560 150 M268 214 L560 168" stroke="#A47454" stroke-width="10" stroke-opacity=".25"/></g>
+    <path d="M350 248 L552 214 L552 262 L350 300 Z" fill="url(#mSide)"/>
+    <!-- wavy cut front face -->
+    <path d="M268 182 L350 248 L350 300 L268 232 Z" fill="url(#mFront)"/>
+    <g stroke="#7A4B2E" stroke-width="3" fill="none" stroke-linecap="round" opacity=".85">
+     <path d="M272 194 q10 2 14 10 t14 12 t14 12 t14 12 t14 10 t8 6"/>
+     <path d="M272 206 q10 2 14 10 t14 12 t14 12 t14 12 t14 10 t8 6"/>
+     <path d="M272 218 q10 2 14 10 t14 12 t14 12 t14 12 t14 10 t8 6"/>
+    </g>
+    <g stroke="#2E1A0E" stroke-width="2" fill="none" opacity=".6">
+     <path d="M272 200 q10 2 14 10 t14 12 t14 12 t14 12 t14 10 t8 6"/>
+     <path d="M272 212 q10 2 14 10 t14 12 t14 12 t14 12 t14 10 t8 6"/>
+     <path d="M272 224 q10 2 14 10 t14 12 t14 12 t14 12 t14 10 t8 6"/>
+    </g>
+    <path d="M290 182 Q380 166 452 160" stroke="#F3E3D0" stroke-opacity=".35" stroke-width="5" stroke-linecap="round" fill="none"/>
+    <path d="M378 240 L520 216" stroke="#F3E3D0" stroke-opacity=".18" stroke-width="3" stroke-linecap="round"/>
+    <!-- slices fanned -->
+    <g>
+     <ellipse cx="250" cy="352" rx="150" ry="22" fill="#2A2019" opacity=".16"/>
+     <g transform="translate(118 300) rotate(-14)">
+      <rect x="0" y="0" width="74" height="56" rx="3" fill="url(#sl)"/>
+      <rect x="0" y="50" width="74" height="12" rx="2" fill="#3C2315"/>
+      <path d="M6 10 q8-6 16 0 t16 0 t16 0 t16 0 M6 22 q8-6 16 0 t16 0 t16 0 t16 0 M6 34 q8-6 16 0 t16 0 t16 0 t16 0 M6 46 q8-6 16 0 t16 0 t16 0 t16 0" stroke="#A47454" stroke-width="2.4" fill="none" stroke-opacity=".6"/>
+      <path d="M6 14 q8-6 16 0 t16 0 t16 0 t16 0 M6 26 q8-6 16 0 t16 0 t16 0 t16 0 M6 38 q8-6 16 0 t16 0 t16 0 t16 0" stroke="#3A2114" stroke-width="1.6" fill="none" stroke-opacity=".5"/>
+     </g>
+     <g transform="translate(178 300) rotate(-8)">
+      <rect x="0" y="0" width="74" height="56" rx="3" fill="url(#sl)"/>
+      <rect x="0" y="50" width="74" height="12" rx="2" fill="#3C2315"/>
+      <path d="M6 10 q8-6 16 0 t16 0 t16 0 t16 0 M6 22 q8-6 16 0 t16 0 t16 0 t16 0 M6 34 q8-6 16 0 t16 0 t16 0 t16 0 M6 46 q8-6 16 0 t16 0 t16 0 t16 0" stroke="#A47454" stroke-width="2.4" fill="none" stroke-opacity=".6"/>
+      <path d="M6 14 q8-6 16 0 t16 0 t16 0 t16 0 M6 26 q8-6 16 0 t16 0 t16 0 t16 0 M6 38 q8-6 16 0 t16 0 t16 0 t16 0" stroke="#3A2114" stroke-width="1.6" fill="none" stroke-opacity=".5"/>
+      <path d="M8 6 L60 4" stroke="#F3E3D0" stroke-opacity=".4" stroke-width="3" stroke-linecap="round"/>
+     </g>
+     <g transform="translate(238 294) rotate(-3)">
+      <rect x="0" y="0" width="74" height="56" rx="3" fill="url(#sl)"/>
+      <rect x="0" y="50" width="74" height="12" rx="2" fill="#3C2315"/>
+      <path d="M6 10 q8-6 16 0 t16 0 t16 0 t16 0 M6 22 q8-6 16 0 t16 0 t16 0 t16 0 M6 34 q8-6 16 0 t16 0 t16 0 t16 0 M6 46 q8-6 16 0 t16 0 t16 0 t16 0" stroke="#A47454" stroke-width="2.4" fill="none" stroke-opacity=".6"/>
+      <path d="M6 14 q8-6 16 0 t16 0 t16 0 t16 0 M6 26 q8-6 16 0 t16 0 t16 0 t16 0 M6 38 q8-6 16 0 t16 0 t16 0 t16 0" stroke="#3A2114" stroke-width="1.6" fill="none" stroke-opacity=".5"/>
+      <path d="M8 6 L60 5" stroke="#F3E3D0" stroke-opacity=".4" stroke-width="3" stroke-linecap="round"/>
+     </g>
+    </g>
+    <!-- ripple knife -->
+    <g transform="translate(330 392) rotate(-15)">
+     <ellipse cx="130" cy="30" rx="150" ry="10" fill="#2A2019" opacity=".18"/>
+     <path d="M0 0 h170 v26 h-170 q-6 0 -6 -6 v-14 q0 -6 6 -6z" fill="url(#blade)"/>
+     <path d="M-6 24 q7 8 14 0 t14 0 t14 0 t14 0 t14 0 t14 0 t14 0 t14 0 t14 0 t14 0 t14 0 t14 0 t14 0 L170 24 L170 26 L-6 26z" fill="#8F8D86"/>
+     <path d="M-6 26 q7 8 14 0 t14 0 t14 0 t14 0 t14 0 t14 0 t14 0 t14 0 t14 0 t14 0 t14 0 t14 0 t14 0" stroke="#6E6C66" stroke-width="1.5" fill="none"/>
+     <path d="M6 6 H160" stroke="#fff" stroke-opacity=".55" stroke-width="2"/>
+     <rect x="170" y="-4" width="14" height="34" rx="3" fill="#7E7C76"/>
+     <rect x="184" y="-2" width="96" height="30" rx="12" fill="url(#hand)"/>
+     <path d="M196 8 q30 -4 72 0" stroke="#B88A60" stroke-opacity=".5" stroke-width="2" fill="none"/>
+     <circle cx="206" cy="13" r="3" fill="#C9C6BE"/><circle cx="258" cy="13" r="3" fill="#C9C6BE"/>
+    </g>
+    <!-- sauce dish -->
+    <g transform="translate(560 270)">
+     <ellipse cx="0" cy="40" rx="58" ry="14" fill="#2A2019" opacity=".2"/>
+     <path d="M-52 10 Q-50 46 0 48 Q50 46 52 10 Z" fill="url(#dish)"/>
+     <ellipse cx="0" cy="10" rx="52" ry="16" fill="#EEE8DE"/>
+     <ellipse cx="0" cy="12" rx="42" ry="11" fill="url(#sauce)"/>
+     <g fill="#F2E6C8"><ellipse cx="-14" cy="9" rx="2.4" ry="1.3"/><ellipse cx="6" cy="14" rx="2.4" ry="1.3" transform="rotate(30 6 14)"/><ellipse cx="18" cy="8" rx="2.4" ry="1.3"/><ellipse cx="-4" cy="16" rx="2.4" ry="1.3" transform="rotate(-20 -4 16)"/><ellipse cx="-24" cy="14" rx="2.4" ry="1.3"/></g>
+     <g stroke="#4F7A35" stroke-width="2.6" stroke-linecap="round"><path d="M-10 6 l6 2"/><path d="M12 12 l6 -1"/><path d="M24 14 l4 2"/></g>
+     <path d="M-30 4 Q0 -2 30 4" stroke="#fff" stroke-opacity=".6" stroke-width="2" fill="none"/>
+    </g>
+    <!-- acorns -->
+    <g transform="translate(96 250)">
+     <ellipse cx="22" cy="44" rx="34" ry="7" fill="#2A2019" opacity=".2"/>
+     <g transform="rotate(-24 20 20)"><path d="M6 18 C6 36 14 46 20 48 C26 46 34 36 34 18Z" fill="#9A5A2C"/><path d="M12 22 C12 34 16 40 18 42" stroke="#C88A55" stroke-opacity=".6" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M2 18 Q20 2 38 18 Q20 24 2 18Z" fill="#6E4A2A"/><path d="M6 16 l4 -3 M12 12 l4 -3 M20 10 l2 -4 M26 12 l4 -2 M32 15 l3 -2" stroke="#4C311A" stroke-width="2" stroke-linecap="round"/><path d="M20 6 v-6" stroke="#4C311A" stroke-width="3" stroke-linecap="round"/></g>
+    </g>
+    <g transform="translate(150 256)">
+     <ellipse cx="18" cy="38" rx="26" ry="6" fill="#2A2019" opacity=".2"/>
+     <g transform="rotate(64 18 18)"><path d="M5 16 C5 31 12 40 17 42 C22 40 29 31 29 16Z" fill="#8E5126"/><path d="M10 20 C10 30 13 35 15 37" stroke="#C88A55" stroke-opacity=".6" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M2 16 Q17 3 32 16 Q17 21 2 16Z" fill="#6E4A2A"/><path d="M17 5 v-5" stroke="#4C311A" stroke-width="3" stroke-linecap="round"/></g>
+    </g>
+    
+   </svg>
+  </div>
+ </div>
+</section>
+<div class="strip"><div class="wrap"><p>오늘의 묵</p><dl class="today" aria-label="오늘의 묵">
+    <div><dt>오늘 쑨 시간</dt><dd>오전 6:40</dd></div>
+    <div><dt>남은 포장 묵</dt><dd>9모</dd></div>
+    <div><dt>썰기 시작</dt><dd>오전 11:30</dd></div>
+   </dl></div></div>
+
+<section class="day" id="day">
+ <div class="wrap">
+  <div class="sh rv"><div><span class="lab">묵 쑤는 하루</span><h2>묵 한 솥이 상에 오르기까지<br>열네 시간 반</h2></div><p>도토리 가루는 경북 산골 농가에서 가을에 주워 말린 것을 받아 씁니다. 가루와 물을 1 대 6으로 맞추고, 솥 바닥이 눌지 않게 주걱을 쉬지 않습니다.</p></div>
+  <ol class="steps rv">
+   <li><span class="when">전날</span><time>21:00</time><h3>가루 불리기</h3><p>도토리 가루를 찬물에 풀어 밤새 떫은맛을 우려냅니다.</p></li>
+   <li><span class="when">새벽</span><time>05:20</time><h3>윗물 따라 내기</h3><p>가라앉은 앙금만 남기고 갈색 윗물을 두 번 버립니다.</p></li>
+   <li class="key"><span class="when">새벽</span><time>06:00</time><h3>가마솥에 젓기</h3><p>장작불 위에서 40분, 주걱이 혼자 설 만큼 될 때까지 젓습니다.</p></li>
+   <li><span class="when">아침</span><time>06:40</time><h3>나무틀에 붓기</h3><p>소금 한 꼬집과 들기름 몇 방울을 넣고 틀에 부어 식힙니다.</p></li>
+   <li><span class="when">점심 전</span><time>11:30</time><h3>물결칼로 썰기</h3><p>다 굳은 묵을 꺼내 양념이 골에 배도록 물결칼로 썹니다.</p></li>
+  </ol>
+  <div class="stir rv">
+   <svg viewBox="0 0 96 96" aria-hidden="true"><circle cx="48" cy="48" r="46" fill="none" stroke="rgba(42,32,25,.2)" stroke-width="2"/><path d="M20 56 Q48 72 76 56" fill="none" stroke="#94431E" stroke-width="3" stroke-linecap="round"/><path d="M22 50 Q48 64 74 50" fill="none" stroke="rgba(42,32,25,.3)" stroke-width="2" stroke-linecap="round"/><path d="M54 14 L44 60" stroke="#2A2019" stroke-width="5" stroke-linecap="round"/><ellipse cx="43" cy="63" rx="7" ry="4" fill="#2A2019" transform="rotate(-12 43 63)"/></svg>
+   <p><b>주걱이 쓰러지지 않으면 다 된 묵입니다.</b> 덜 저으면 썰 때 부서지고, 너무 오래 저으면 질겨집니다. 날씨가 습한 날은 5분쯤 더 젓고, 그날 쑨 시간은 가게 칠판과 이 페이지 첫 화면에 적어 둡니다.</p>
+  </div>
+ </div>
+</section>
+
+<section id="menu">
+ <div class="wrap">
+  <div class="sh rv"><div><span class="lab">차림</span><h2>묵밥 한 그릇부터<br>등산 뒤풀이 묵무침까지</h2></div><p>모든 묵은 그날 아침에 쑨 것만 씁니다. 묵이 다 떨어지면 묵 들어가는 차림은 일찍 마감합니다.</p></div>
+  <div class="mgrid">
+   <div class="mleft">
+   <article class="feat rv">
+    <svg class="bowl" viewBox="0 0 240 170" aria-hidden="true"><defs><linearGradient id="bw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EDE6DA"/><stop offset="1" stop-color="#BFB5A6"/></linearGradient><radialGradient id="br" cx=".5" cy=".4" r=".6"><stop offset="0" stop-color="#C9A774"/><stop offset="1" stop-color="#9C7848"/></radialGradient></defs><ellipse cx="120" cy="156" rx="96" ry="10" fill="#2A2019" opacity=".14"/><path d="M20 90 Q24 150 120 154 Q216 150 220 90Z" fill="url(#bw)"/><ellipse cx="120" cy="90" rx="100" ry="40" fill="#F4EFE6"/><ellipse cx="120" cy="92" rx="88" ry="33" fill="url(#br)"/><rect x="75.1" y="67.4" width="28" height="8" rx="2" fill="#5E3A24" transform="rotate(12 89.1 71.4)"/><rect x="77.1" y="68.4" width="20" height="2" rx="1" fill="#A47454" opacity=".6" transform="rotate(12 89.1 71.4)"/><rect x="146.1" y="76.5" width="28" height="8" rx="2" fill="#5E3A24" transform="rotate(17 160.1 80.5)"/><rect x="148.1" y="77.5" width="20" height="2" rx="1" fill="#A47454" opacity=".6" transform="rotate(17 160.1 80.5)"/><rect x="132.6" y="89.0" width="28" height="8" rx="2" fill="#5E3A24" transform="rotate(18 146.6 93.0)"/><rect x="134.6" y="90.0" width="20" height="2" rx="1" fill="#A47454" opacity=".6" transform="rotate(18 146.6 93.0)"/><rect x="74.9" y="60.0" width="28" height="8" rx="2" fill="#5E3A24" transform="rotate(-16 88.9 64.0)"/><rect x="76.9" y="61.0" width="20" height="2" rx="1" fill="#A47454" opacity=".6" transform="rotate(-16 88.9 64.0)"/><rect x="92.0" y="87.7" width="28" height="8" rx="2" fill="#5E3A24" transform="rotate(1 106.0 91.7)"/><rect x="94.0" y="88.7" width="20" height="2" rx="1" fill="#A47454" opacity=".6" transform="rotate(1 106.0 91.7)"/><rect x="105.3" y="85.8" width="28" height="8" rx="2" fill="#5E3A24" transform="rotate(-11 119.3 89.8)"/><rect x="107.3" y="86.8" width="20" height="2" rx="1" fill="#A47454" opacity=".6" transform="rotate(-11 119.3 89.8)"/><rect x="96.3" y="118.4" width="28" height="8" rx="2" fill="#5E3A24" transform="rotate(11 110.3 122.4)"/><rect x="98.3" y="119.4" width="20" height="2" rx="1" fill="#A47454" opacity=".6" transform="rotate(11 110.3 122.4)"/><rect x="130.9" y="110.2" width="28" height="8" rx="2" fill="#5E3A24" transform="rotate(-15 144.9 114.2)"/><rect x="132.9" y="111.2" width="20" height="2" rx="1" fill="#A47454" opacity=".6" transform="rotate(-15 144.9 114.2)"/><rect x="100.6" y="82.9" width="28" height="8" rx="2" fill="#5E3A24" transform="rotate(-21 114.6 86.9)"/><rect x="102.6" y="83.9" width="20" height="2" rx="1" fill="#A47454" opacity=".6" transform="rotate(-21 114.6 86.9)"/><rect x="114.4" y="80.5" width="28" height="8" rx="2" fill="#5E3A24" transform="rotate(-11 128.4 84.5)"/><rect x="116.4" y="81.5" width="20" height="2" rx="1" fill="#A47454" opacity=".6" transform="rotate(-11 128.4 84.5)"/><rect x="156.3" y="82.4" width="28" height="8" rx="2" fill="#5E3A24" transform="rotate(-8 170.3 86.4)"/><rect x="158.3" y="83.4" width="20" height="2" rx="1" fill="#A47454" opacity=".6" transform="rotate(-8 170.3 86.4)"/><rect x="136.3" y="81.3" width="28" height="8" rx="2" fill="#5E3A24" transform="rotate(7 150.3 85.3)"/><rect x="138.3" y="82.3" width="20" height="2" rx="1" fill="#A47454" opacity=".6" transform="rotate(7 150.3 85.3)"/><rect x="121.3" y="118.5" width="28" height="8" rx="2" fill="#5E3A24" transform="rotate(8 135.3 122.5)"/><rect x="123.3" y="119.5" width="20" height="2" rx="1" fill="#A47454" opacity=".6" transform="rotate(8 135.3 122.5)"/><rect x="156.7" y="79.2" width="28" height="8" rx="2" fill="#5E3A24" transform="rotate(-8 170.7 83.2)"/><rect x="158.7" y="80.2" width="20" height="2" rx="1" fill="#A47454" opacity=".6" transform="rotate(-8 170.7 83.2)"/><rect x="99.8" y="90.6" width="28" height="8" rx="2" fill="#5E3A24" transform="rotate(-15 113.8 94.6)"/><rect x="101.8" y="91.6" width="20" height="2" rx="1" fill="#A47454" opacity=".6" transform="rotate(-15 113.8 94.6)"/><rect x="122.0" y="90.3" width="28" height="8" rx="2" fill="#5E3A24" transform="rotate(4 136.0 94.3)"/><rect x="124.0" y="91.3" width="20" height="2" rx="1" fill="#A47454" opacity=".6" transform="rotate(4 136.0 94.3)"/><rect x="145.3" y="86.5" width="28" height="8" rx="2" fill="#5E3A24" transform="rotate(-6 159.3 90.5)"/><rect x="147.3" y="87.5" width="20" height="2" rx="1" fill="#A47454" opacity=".6" transform="rotate(-6 159.3 90.5)"/><rect x="88.6" y="113.4" width="28" height="8" rx="2" fill="#5E3A24" transform="rotate(0 102.6 117.4)"/><rect x="90.6" y="114.4" width="20" height="2" rx="1" fill="#A47454" opacity=".6" transform="rotate(0 102.6 117.4)"/><rect x="94.8" y="101.9" width="28" height="8" rx="2" fill="#5E3A24" transform="rotate(8 108.8 105.9)"/><rect x="96.8" y="102.9" width="20" height="2" rx="1" fill="#A47454" opacity=".6" transform="rotate(8 108.8 105.9)"/><rect x="159.0" y="98.3" width="28" height="8" rx="2" fill="#5E3A24" transform="rotate(-19 173.0 102.3)"/><rect x="161.0" y="99.3" width="20" height="2" rx="1" fill="#A47454" opacity=".6" transform="rotate(-19 173.0 102.3)"/><rect x="105.8" y="55.6" width="28" height="8" rx="2" fill="#5E3A24" transform="rotate(-20 119.8 59.6)"/><rect x="107.8" y="56.6" width="20" height="2" rx="1" fill="#A47454" opacity=".6" transform="rotate(-20 119.8 59.6)"/><rect x="110.9" y="73.2" width="28" height="8" rx="2" fill="#5E3A24" transform="rotate(3 124.9 77.2)"/><rect x="112.9" y="74.2" width="20" height="2" rx="1" fill="#A47454" opacity=".6" transform="rotate(3 124.9 77.2)"/><path d="M86 67 q8 -6 14 2 q-4 8 -14 -2z" fill="#C2452A"/><path d="M91 81 q8 -6 14 2 q-4 8 -14 -2z" fill="#C2452A"/><path d="M92 78 q8 -6 14 2 q-4 8 -14 -2z" fill="#C2452A"/><path d="M112 81 q8 -6 14 2 q-4 8 -14 -2z" fill="#C2452A"/><path d="M96 72 q8 -6 14 2 q-4 8 -14 -2z" fill="#C2452A"/><path d="M101 78 q8 -6 14 2 q-4 8 -14 -2z" fill="#C2452A"/><path d="M89 78 q8 -6 14 2 q-4 8 -14 -2z" fill="#C2452A"/><rect x="138" y="101" width="6" height="2.5" fill="#1E2A1C" transform="rotate(9 120 90)"/><rect x="116" y="105" width="6" height="2.5" fill="#1E2A1C" transform="rotate(53 120 90)"/><rect x="110" y="92" width="6" height="2.5" fill="#1E2A1C" transform="rotate(37 120 90)"/><rect x="110" y="103" width="6" height="2.5" fill="#1E2A1C" transform="rotate(139 120 90)"/><rect x="96" y="95" width="6" height="2.5" fill="#1E2A1C" transform="rotate(78 120 90)"/><rect x="101" y="73" width="6" height="2.5" fill="#1E2A1C" transform="rotate(38 120 90)"/><rect x="133" y="81" width="6" height="2.5" fill="#1E2A1C" transform="rotate(123 120 90)"/><rect x="100" y="72" width="6" height="2.5" fill="#1E2A1C" transform="rotate(153 120 90)"/><rect x="122" y="85" width="6" height="2.5" fill="#1E2A1C" transform="rotate(60 120 90)"/><rect x="134" y="82" width="6" height="2.5" fill="#1E2A1C" transform="rotate(64 120 90)"/><rect x="117" y="85" width="6" height="2.5" fill="#1E2A1C" transform="rotate(14 120 90)"/><rect x="149" y="93" width="6" height="2.5" fill="#1E2A1C" transform="rotate(126 120 90)"/><rect x="110" y="77" width="6" height="2.5" fill="#1E2A1C" transform="rotate(144 120 90)"/><rect x="147" y="93" width="6" height="2.5" fill="#1E2A1C" transform="rotate(105 120 90)"/><rect x="96" y="86" width="6" height="2.5" fill="#1E2A1C" transform="rotate(38 120 90)"/><rect x="94" y="85" width="6" height="2.5" fill="#1E2A1C" transform="rotate(36 120 90)"/><rect x="117" y="106" width="6" height="2.5" fill="#1E2A1C" transform="rotate(43 120 90)"/><rect x="149" y="86" width="6" height="2.5" fill="#1E2A1C" transform="rotate(124 120 90)"/><rect x="131" y="81" width="6" height="2.5" fill="#1E2A1C" transform="rotate(70 120 90)"/><rect x="107" y="85" width="6" height="2.5" fill="#1E2A1C" transform="rotate(37 120 90)"/><rect x="97" y="100" width="6" height="2.5" fill="#1E2A1C" transform="rotate(136 120 90)"/><rect x="148" y="93" width="6" height="2.5" fill="#1E2A1C" transform="rotate(127 120 90)"/><rect x="142" y="76" width="6" height="2.5" fill="#1E2A1C" transform="rotate(125 120 90)"/><rect x="106" y="98" width="6" height="2.5" fill="#1E2A1C" transform="rotate(128 120 90)"/><rect x="112" y="98" width="6" height="2.5" fill="#1E2A1C" transform="rotate(91 120 90)"/><rect x="132" y="94" width="6" height="2.5" fill="#1E2A1C" transform="rotate(78 120 90)"/><rect x="112" y="95" width="6" height="2.5" fill="#1E2A1C" transform="rotate(71 120 90)"/><rect x="140" y="80" width="6" height="2.5" fill="#1E2A1C" transform="rotate(176 120 90)"/><rect x="133" y="104" width="6" height="2.5" fill="#1E2A1C" transform="rotate(87 120 90)"/><rect x="129" y="91" width="6" height="2.5" fill="#1E2A1C" transform="rotate(2 120 90)"/><circle cx="153" cy="80" r="3.2" fill="none" stroke="#5E9A3E" stroke-width="2"/><circle cx="141" cy="79" r="3.2" fill="none" stroke="#5E9A3E" stroke-width="2"/><circle cx="136" cy="83" r="3.2" fill="none" stroke="#5E9A3E" stroke-width="2"/><circle cx="128" cy="75" r="3.2" fill="none" stroke="#5E9A3E" stroke-width="2"/><circle cx="146" cy="78" r="3.2" fill="none" stroke="#5E9A3E" stroke-width="2"/><circle cx="136" cy="87" r="3.2" fill="none" stroke="#5E9A3E" stroke-width="2"/><circle cx="150" cy="86" r="3.2" fill="none" stroke="#5E9A3E" stroke-width="2"/><circle cx="145" cy="81" r="3.2" fill="none" stroke="#5E9A3E" stroke-width="2"/><ellipse cx="118" cy="102" rx="2" ry="1.1" fill="#F2E6C8"/><ellipse cx="106" cy="80" rx="2" ry="1.1" fill="#F2E6C8"/><ellipse cx="103" cy="90" rx="2" ry="1.1" fill="#F2E6C8"/><ellipse cx="134" cy="84" rx="2" ry="1.1" fill="#F2E6C8"/><ellipse cx="102" cy="83" rx="2" ry="1.1" fill="#F2E6C8"/><ellipse cx="155" cy="86" rx="2" ry="1.1" fill="#F2E6C8"/><ellipse cx="154" cy="76" rx="2" ry="1.1" fill="#F2E6C8"/><ellipse cx="149" cy="88" rx="2" ry="1.1" fill="#F2E6C8"/><ellipse cx="109" cy="83" rx="2" ry="1.1" fill="#F2E6C8"/><ellipse cx="91" cy="111" rx="2" ry="1.1" fill="#F2E6C8"/><ellipse cx="96" cy="84" rx="2" ry="1.1" fill="#F2E6C8"/><ellipse cx="148" cy="80" rx="2" ry="1.1" fill="#F2E6C8"/><ellipse cx="86" cy="98" rx="2" ry="1.1" fill="#F2E6C8"/><ellipse cx="113" cy="95" rx="2" ry="1.1" fill="#F2E6C8"/><ellipse cx="155" cy="91" rx="2" ry="1.1" fill="#F2E6C8"/><ellipse cx="155" cy="81" rx="2" ry="1.1" fill="#F2E6C8"/><ellipse cx="124" cy="106" rx="2" ry="1.1" fill="#F2E6C8"/><ellipse cx="102" cy="112" rx="2" ry="1.1" fill="#F2E6C8"/><ellipse cx="96" cy="94" rx="2" ry="1.1" fill="#F2E6C8"/><ellipse cx="130" cy="76" rx="2" ry="1.1" fill="#F2E6C8"/><ellipse cx="141" cy="76" rx="2" ry="1.1" fill="#F2E6C8"/><ellipse cx="137" cy="111" rx="2" ry="1.1" fill="#F2E6C8"/><ellipse cx="158" cy="75" rx="2" ry="1.1" fill="#F2E6C8"/><ellipse cx="151" cy="73" rx="2" ry="1.1" fill="#F2E6C8"/><path d="M40 82 Q120 50 200 82" stroke="#fff" stroke-opacity=".5" stroke-width="2" fill="none"/></svg>
+    <span class="lab">처음 오셨다면</span>
+    <h3>도토리묵밥</h3>
+    <p>채 썬 묵에 볶은 김치, 김가루, 깨, 송송 썬 쪽파를 얹고 육수를 부어 냅니다. 보리밥 반 공기가 따로 나옵니다.</p>
+    <div class="opt">
+     <div><b>따뜻한 묵밥</b><span>멸치·다시마 육수<br>10월부터 3월까지</span></div>
+     <div><b>시원한 묵밥</b><span>살얼음 동치미 국물<br>사철, 겨울엔 미지근하게</span></div>
+    </div>
+    <div class="price"><span>한 그릇, 보리밥 포함</span><b>9,000<small>원</small></b></div>
+   </article>
+   </div>
+   <div class="mlist rv">
+    <h3>묵으로 만든 것</h3>
+    <ul>
+     <li><b>도토리묵 무침</b><span>상추, 쑥갓, 오이와 고춧가루 양념장. 둘이 나눠 먹기 좋은 양</span><i>14,000원</i></li>
+     <li><b>청포묵 김무침</b><span>녹두로 쑨 하얀 묵에 구운 김과 참기름</span><i>13,000원</i></li>
+     <li><b>도토리묵전</b><span>두툼하게 썬 묵에 밀가루와 달걀물을 입혀 지집니다</span><i>12,000원</i></li>
+     <li><b>묵사발 반 그릇</b><span>시원한 동치미 국물에 묵만, 술상 곁들이로</span><i>6,000원</i></li>
+    </ul>
+    <h3>묵 말고</h3>
+    <ul>
+     <li><b>도토리 수제비</b><span>도토리 가루를 섞어 반죽한 수제비, 감자와 애호박</span><i>9,000원</i></li>
+     <li><b>보리밥 비빔</b><span>나물 다섯 가지와 강된장</span><i>9,000원</i></li>
+     <li><b>동동주 한 되</b><span>인근 양조장에서 받아 오는 쌀 동동주</span><i>10,000원</i></li>
+    </ul>
+    <p class="mnote">공깃밥 1,000원 · 묵무침과 묵전은 두 분 이상 기준</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="take" id="take">
+ <div class="wrap">
+  <div class="sh rv"><div><span class="lab">싸 가는 묵</span><h2>집에서 썰어 드시게<br>한 모째 싸 드립니다</h2></div><p>그날 쑨 묵이 남는 만큼만 포장으로 내놓습니다. 오후 늦게는 동나는 날이 많아 미리 예약해 두시면 따로 떼어 둡니다.</p></div>
+  <div class="tk">
+   <div class="sizes rv">
+    <div class="size">
+     <svg viewBox="0 0 200 96" aria-hidden="true"><ellipse cx="100" cy="84" rx="80" ry="8" fill="#2A2019" opacity=".14"/><path d="M40 34 L132 22 L170 42 L78 56Z" fill="#6E4630"/><path d="M78 56 L170 42 L170 70 L78 84Z" fill="#3E2416"/><path d="M40 34 L78 56 L78 84 L40 62Z" fill="#53311E"/><path d="M58 32 L128 24" stroke="#F3E3D0" stroke-opacity=".35" stroke-width="3" stroke-linecap="round"/></svg>
+     <h3>묵 한 모</h3><p>약 700g · 네 식구 한 끼 무침</p><b>7,000원</b>
+    </div>
+    <div class="size">
+     <svg viewBox="0 0 200 96" aria-hidden="true"><ellipse cx="100" cy="84" rx="56" ry="7" fill="#2A2019" opacity=".14"/><path d="M62 38 L112 30 L140 46 L90 56Z" fill="#6E4630"/><path d="M90 56 L140 46 L140 72 L90 84Z" fill="#3E2416"/><path d="M62 38 L90 56 L90 84 L62 66Z" fill="#53311E"/><path d="M74 37 L108 32" stroke="#F3E3D0" stroke-opacity=".35" stroke-width="3" stroke-linecap="round"/></svg>
+     <h3>반 모</h3><p>약 350g · 둘이 술안주</p><b>4,000원</b>
+    </div>
+    <div class="size side"><div><h3>양념장 한 통</h3><p>간장, 고춧가루, 다진 쪽파, 깨 · 묵 한 모에 알맞은 양</p></div><b>1,000원</b></div>
+   </div>
+   <div class="keep rv">
+    <h3>포장 묵 다루는 법</h3>
+    <ol>
+     <li><div><b>냉장고에 넣지 마세요</b><span>찬 곳에 두면 묵이 하얗게 굳어 버석해집니다. 서늘한 실온에 두고 그날 드세요.</span></div></li>
+     <li><div><b>굳었다면 30초 데치기</b><span>다음 날 단단해졌으면 끓는 물에 통째로 30초 넣었다 건지면 다시 말랑해집니다.</span></div></li>
+     <li><div><b>썰기는 먹기 직전에</b><span>미리 썰어 두면 단면이 마릅니다. 물결칼이 없으면 보통 칼에 물을 묻혀 써세요.</span></div></li>
+    </ol>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="seats">
+ <div class="wrap">
+  <div class="plan rv">
+   <svg viewBox="0 0 640 380" role="img" aria-label="가게 배치도. 왼쪽에 신발을 벗고 앉는 온돌방 좌식 상 세 개, 오른쪽에 입식 탁자 네 개, 바깥 마당에 평상 두 개, 입구 옆에 묵 포장대가 있다">
+    <rect x="8" y="8" width="624" height="364" rx="12" fill="#EFE8DA"/>
+    <rect x="24" y="24" width="400" height="232" rx="6" fill="#F8F3EA" stroke="#2A2019" stroke-width="2"/>
+    <line x1="208" y1="24" x2="208" y2="256" stroke="#2A2019" stroke-width="2"/>
+    <rect x="24" y="24" width="184" height="232" fill="#E9DBC2"/>
+    <g fill="#C79A68" stroke="#7E5434" stroke-width="1.5"><rect x="48" y="44" width="64" height="40" rx="4"/><rect x="128" y="44" width="64" height="40" rx="4"/><rect x="48" y="120" width="144" height="40" rx="4"/></g>
+    <g fill="#B79A82"><circle cx="64" cy="100" r="7"/><circle cx="96" cy="100" r="7"/><circle cx="144" cy="100" r="7"/><circle cx="176" cy="100" r="7"/><circle cx="64" cy="172" r="7"/><circle cx="104" cy="172" r="7"/><circle cx="144" cy="172" r="7"/><circle cx="176" cy="172" r="7"/></g>
+    <text x="36" y="238" font-family="Noto Sans KR" font-size="30" font-weight="500" fill="#2A2019">온돌방 12석</text>
+    <g fill="#D8C7AC" stroke="#7E5434" stroke-width="1.5"><rect x="236" y="48" width="64" height="48" rx="4"/><rect x="332" y="48" width="64" height="48" rx="4"/><rect x="236" y="132" width="64" height="48" rx="4"/><rect x="332" y="132" width="64" height="48" rx="4"/></g>
+    <text x="228" y="238" font-family="Noto Sans KR" font-size="30" font-weight="500" fill="#2A2019">입식 16석</text>
+    <rect x="440" y="24" width="176" height="232" rx="6" fill="#E3D7BF" stroke="#2A2019" stroke-width="2" stroke-dasharray="6 6"/>
+    <g fill="#B98A5A" stroke="#7E5434" stroke-width="1.5"><rect x="464" y="56" width="128" height="56" rx="4"/><rect x="464" y="144" width="128" height="56" rx="4"/></g>
+    <g stroke="#8E6038" stroke-opacity=".5"><path d="M464 70h128M464 84h128M464 98h128M464 158h128M464 172h128M464 186h128"/></g>
+    <text x="456" y="238" font-family="Noto Sans KR" font-size="30" font-weight="500" fill="#2A2019">평상 2개</text>
+    <rect x="24" y="284" width="232" height="68" rx="6" fill="#94431E"/>
+    <text x="44" y="329" font-family="Noto Sans KR" font-size="30" font-weight="600" fill="#FBF6EE">묵 포장대</text>
+    <path d="M300 320 h60" stroke="#2A2019" stroke-width="2"/><path d="M350 312 l10 8 -10 8" fill="none" stroke="#2A2019" stroke-width="2"/>
+    <text x="376" y="329" font-family="Noto Sans KR" font-size="30" fill="#2A2019">입구</text>
+   </svg>
+  </div>
+  <div class="rv">
+   <span class="lab">자리</span>
+   <h2 class="ser" style="font-size:clamp(28px,3.2vw,40px);line-height:1.35;font-weight:700">산에서 내려와<br>신발 벗고 앉는 방</h2>
+   <ul>
+    <li><span>온돌방</span><b>좌식 상 3개 · 12석</b></li>
+    <li><span>홀</span><b>입식 탁자 4개 · 16석</b></li>
+    <li><span>마당 평상</span><b>4월부터 10월까지</b></li>
+    <li><span>단체</span><b>15명부터 방 전체 예약</b></li>
+   </ul>
+  </div>
+ </div>
+</section>
+
+<section class="visit" id="visit">
+ <div class="wrap">
+  <div class="sh rv"><div><span class="lab">찾아오는 길</span><h2>버스 종점에서<br>산길 쪽으로 120m</h2></div><p>종점 정류장 건너편 개울 다리를 지나 오른쪽 첫 기와집입니다. 등산로 입구 안내판이 가게 앞에 서 있습니다.</p></div>
+  <div class="vgrid">
+   <div class="map rv">
+    <svg viewBox="0 0 640 400" preserveAspectRatio="xMidYMid slice" role="img" aria-label="약도. 아래쪽 버스 종점에서 개울 다리를 건너 산길을 따라 오른쪽 첫 집이 갈참 묵집이고, 위쪽으로 등산로가 이어진다">
+     <rect width="640" height="400" fill="#F3EDE1"/>
+     <path d="M0 120 Q120 60 240 96 T480 70 T640 90 V0 H0Z" fill="#D9D3BC"/>
+     <path d="M0 150 Q160 100 300 130 T640 120 V0 H0Z" fill="#CFC8AE" opacity=".5"/>
+     <path d="M-20 260 C120 230 200 300 340 270 S560 230 660 260" stroke="#B9CBD0" stroke-width="22" fill="none"/>
+     <path d="M0 352 H640" stroke="#D8CFBF" stroke-width="40"/>
+     <path d="M300 352 C300 300 320 240 340 200 S380 120 420 40" stroke="#E2D7C2" stroke-width="18" fill="none" stroke-linecap="round"/>
+     <path d="M300 352 C300 300 320 240 340 200 S380 120 420 40" stroke="#B49A76" stroke-width="2" stroke-dasharray="6 8" fill="none"/>
+     <rect x="282" y="262" width="56" height="16" rx="2" fill="#A9927A" transform="rotate(-8 310 270)"/>
+     <rect x="150" y="330" width="148" height="44" rx="6" fill="#2A2019"/>
+     <text x="224" y="361" text-anchor="middle" font-family="Noto Sans KR" font-size="24" font-weight="500" fill="#F3EDE1">버스 종점</text>
+     <g transform="translate(372 170)"><path d="M0 22 L28 0 L56 22Z" fill="#2A2019"/><rect x="6" y="22" width="44" height="30" fill="#94431E"/><rect x="22" y="34" width="12" height="18" fill="#F3EDE1"/></g>
+     <rect x="440" y="168" width="168" height="52" rx="6" fill="#FBF6EE" stroke="#94431E" stroke-width="2"/>
+     <text x="524" y="203" text-anchor="middle" font-family="Gowun Batang" font-weight="700" font-size="26" fill="#2A2019">갈참 묵집</text>
+     <text x="440" y="64" font-family="Noto Sans KR" font-size="24" font-weight="500" fill="#2A2019">등산로</text>
+     <text x="60" y="236" font-family="Noto Sans KR" font-size="24" font-weight="500" fill="#3E5C64">개울</text>
+     <text x="352" y="304" font-family="Noto Sans KR" font-size="24" font-weight="500" fill="#2A2019">다리</text>
+    </svg>
+   </div>
+   <div class="rv">
+    <ul class="hours">
+     <li><span>화–금</span><b>오전 11:30 – 오후 8:00</b></li>
+     <li><span>토·일</span><b>오전 10:30 – 오후 7:00</b></li>
+     <li><span>재료 소진</span><b>묵이 떨어지면 묵 차림부터 마감</b></li>
+     <li class="off"><span>쉬는 날</span><b>매주 월요일</b></li>
+    </ul>
+    <div class="addr"><p>○○시 ○○구 산자락길 00 (버스 종점 앞)</p><p>전화 000-0000-0000 · 주차 4대, 주말엔 종점 공영주차장 이용</p></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="order" id="order">
+ <div class="wrap">
+  <div class="sh rv"><div><span class="lab">포장 예약</span><h2>오실 시간을 남겨 주시면<br>묵을 떼어 두겠습니다</h2></div><p>예약은 당일 오후 3시까지 받습니다. 그날 묵이 모자라면 연락드리고 다음 날로 옮겨 드립니다.</p></div>
+  <div class="og">
+   <form id="f" class="rv" novalidate>
+    <div class="f"><label for="nm">이름</label><input id="nm" autocomplete="name" placeholder="홍길동" required></div>
+    <div class="f"><label for="ph">연락처</label><input id="ph" type="tel" inputmode="tel" placeholder="000-0000-0000" required></div>
+    <div class="f"><label for="dt">찾으러 오는 날</label><select id="dt"><option>오늘</option><option>내일</option><option>모레</option></select></div>
+    <div class="f"><label for="tm">시간</label><select id="tm"><option>오후 12시</option><option>오후 2시</option><option>오후 4시</option><option>오후 6시</option></select></div>
+    <fieldset class="f full"><legend>품목</legend>
+     <div class="qty">
+      <div class="q" data-p="7000"><span>묵 한 모 <i>7,000원</i></span><div><button type="button" aria-label="묵 한 모 빼기">−</button><output>1</output><button type="button" aria-label="묵 한 모 더하기">+</button></div></div>
+      <div class="q" data-p="4000"><span>반 모 <i>4,000원</i></span><div><button type="button" aria-label="반 모 빼기">−</button><output>0</output><button type="button" aria-label="반 모 더하기">+</button></div></div>
+      <div class="q" data-p="1000"><span>양념장 <i>1,000원</i></span><div><button type="button" aria-label="양념장 빼기">−</button><output>1</output><button type="button" aria-label="양념장 더하기">+</button></div></div>
+     </div>
+    </fieldset>
+    <div class="f full"><label for="memo">남길 말</label><textarea id="memo" placeholder="예: 썰어서 주세요, 양념장 따로"></textarea></div>
+    <div class="sum"><p>합계 <b id="tot">8,000원</b> · 가게에서 결제</p><button class="btn btn-p" type="submit">예약 남기기</button></div>
+    <p class="done" id="done" role="status"></p>
+   </form>
+   <div class="oside rv">
+    <h3>예약 전에 알아 두세요</h3>
+    <ul>
+     <li><b>한 분 최대 다섯 모</b>그날 쑨 양이 정해져 있어 여러 분께 나눠 드리려고 합니다.</li>
+     <li><b>썰어 달라고 하시면</b>물결칼로 썰어 물에 담가 드립니다. 그날 안에 드셔야 합니다.</li>
+     <li><b>예약 시간이 지나면</b>30분까지 기다렸다가 매장 판매로 돌립니다.</li>
+    </ul>
+   </div>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="wrap">
+  <div><b>갈참 묵집</b>○○시 ○○구 산자락길 00 · 000-0000-0000<br>사업자 정보 000-00-00000</div>
+  <div>매주 월요일 쉼 · 묵이 떨어지면 일찍 닫습니다</div>
+ </div>
+</footer>
+
+<script>
+(function(){
+ var qs=document.querySelectorAll('.q'),tot=document.getElementById('tot');
+ function fmt(n){return n.toLocaleString('ko-KR')+'원'}
+ function calc(){var s=0;qs.forEach(function(q){s+=(+q.dataset.p)*(+q.querySelector('output').textContent)});tot.textContent=fmt(s);return s}
+ qs.forEach(function(q){var b=q.querySelectorAll('button'),o=q.querySelector('output');
+  b[0].onclick=function(){o.textContent=Math.max(0,+o.textContent-1);calc()};
+  b[1].onclick=function(){o.textContent=Math.min(5,+o.textContent+1);calc()};});
+ document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();
+  var nm=document.getElementById('nm').value.trim(),ph=document.getElementById('ph').value.trim(),d=document.getElementById('done');
+  if(!nm||!ph){d.textContent='이름과 연락처를 적어 주세요.';d.classList.add('on');return}
+  d.textContent=nm+'님, '+document.getElementById('dt').value+' '+document.getElementById('tm').value+'에 찾아가실 묵을 떼어 두겠습니다. 합계 '+tot.textContent+'은 가게에서 결제해 주세요. (화면 예시입니다)';d.classList.add('on')});
+ var els=document.querySelectorAll('.rv');
+ if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});els.forEach(function(el){io.observe(el)})}else{els.forEach(function(el){el.classList.add('in')})}
+})();
+</script>
+</body>
+</html>

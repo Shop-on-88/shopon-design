@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>쇠메 대장간 · 손으로 두드린 부엌칼과 호미, 택배 칼갈이</title>
+<meta name="description" content="숯불에 달궈 두드려 만든 부엌칼·과도·호미·낫을 파는 대장간. 무뎌진 칼은 택배로 받아 다시 날을 세워 보내 드립니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{
+ --soot:#1B1F22;--soot2:#252A2E;--soot3:#30363B;--ash:#A9B0B4;--ash2:#C9CED0;
+ --bg:#E8E6E1;--sf:#F4F3F0;--sf2:#DCD9D2;--ink:#1B1F22;--ink2:#3A4146;--mut:#545B60;--line:rgba(27,31,34,.16);
+ --acc:#2C5668;--acc2:#214352;--ember:#EC7A3E;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;background:var(--soot)}
+body{font-family:'IBM Plex Sans KR',sans-serif;font-size:16px;line-height:1.7;color:var(--ink);background:var(--bg);word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+svg{display:block;max-width:100%}
+.mono{font-family:'IBM Plex Mono',monospace;font-weight:500}
+.wrap{max-width:1200px;margin:0 auto;padding:0 40px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 24px;border-radius:6px;font-weight:600;font-size:16px;font-family:inherit;border:0;cursor:pointer;transition:background-color .2s,border-color .2s,color .2s}
+.btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.btn-p{background:var(--acc);color:#F2F6F7}
+.btn-p:hover{background:var(--acc2)}
+.btn-l{border:1px solid rgba(201,206,208,.45);color:#E9ECEC;background:transparent}
+.btn-l:hover{border-color:#E9ECEC;background:rgba(233,236,236,.06)}
+.btn-d{border:1px solid rgba(27,31,34,.4);color:var(--ink);background:transparent}
+.btn-d:hover{background:var(--sf2)}
+
+header{position:sticky;top:0;z-index:30;background:rgba(232,230,225,.96);border-bottom:1px solid var(--line)}
+.hd{display:flex;align-items:center;justify-content:space-between;height:68px;gap:24px;color:var(--ink)}
+.logo{display:flex;align-items:center;gap:12px}
+.logo svg{width:30px;height:30px}
+.logo b{font-size:20px;font-weight:700;letter-spacing:-.01em}
+nav ul{display:flex;gap:32px;list-style:none}
+nav a{font-size:15px;color:var(--ink2);padding:8px 0;transition:color .2s}
+nav a:hover{color:var(--acc)}
+.hd .btn{height:40px;padding:0 16px;font-size:15px}
+.cart{display:flex;align-items:center;gap:16px}
+.cart span{font-size:14px;color:var(--mut)}
+.cart span b{color:var(--ink);font-variant-numeric:tabular-nums}
+.mt{display:none;width:44px;height:44px;align-items:center;justify-content:center;background:none;border:0;cursor:pointer}
+.mt svg{width:24px;height:24px;stroke:var(--ink);stroke-width:2;fill:none;stroke-linecap:round}
+
+.hero{background:#DCD9D2;color:var(--ink);padding:56px 0 0;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:40px;align-items:center}
+.hero-art{order:-1}
+.hero small{font-size:15px;color:var(--mut);display:block;margin-bottom:20px}
+.hero h1{font-size:clamp(36px,4.2vw,54px);font-weight:700;line-height:1.25;letter-spacing:-.025em}
+.hero p{margin-top:24px;font-size:18px;color:var(--ink2);max-width:480px}
+.hero .acts{display:flex;gap:12px;margin-top:32px;flex-wrap:wrap}
+.hero-art svg{width:100%;height:auto}
+.forge{margin-top:48px;background:var(--soot)}
+.forge .wrap{display:grid;grid-template-columns:auto 1fr 1fr 1fr;gap:0;align-items:stretch}
+.forge .wrap>div{padding:20px 24px;border-left:1px solid rgba(201,206,208,.12)}
+.forge .wrap>div:first-child{border-left:0;padding-left:0;display:flex;align-items:center;font-weight:600;color:#E9ECEC;font-size:15px}
+.forge dt{font-size:13px;color:var(--ash)}
+.forge dd{font-size:16px;color:#E9ECEC;font-weight:500}
+.forge dd .mono{color:var(--ember)}
+
+section{padding:96px 0}
+.sh{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px;align-items:end;margin-bottom:48px}
+.lab{display:block;font-size:14px;font-weight:600;color:var(--acc);margin-bottom:12px}
+.sh h2{font-size:clamp(28px,3vw,38px);font-weight:700;line-height:1.35;letter-spacing:-.02em}
+.sh p{font-size:17px;color:var(--ink2);max-width:580px}
+
+/* products */
+.tabs{display:flex;gap:8px;margin-bottom:24px}
+.tabs button{height:44px;padding:0 20px;border-radius:6px;border:1px solid var(--line);background:transparent;font:inherit;font-size:15px;font-weight:500;color:var(--ink2);cursor:pointer;transition:background-color .2s,color .2s}
+.tabs button[aria-selected=true]{background:var(--ink);color:#F4F3F0;border-color:var(--ink)}
+.tabs button:hover{background:var(--sf2)}
+.tabs button[aria-selected=true]:hover{background:var(--ink)}
+.pg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.pg[hidden]{display:none}
+.card{background:var(--sf);border:1px solid var(--line);border-radius:12px;padding:24px;display:flex;flex-direction:column}
+.card .pic{aspect-ratio:16/7;display:flex;align-items:center;justify-content:center;background:var(--bg);border-radius:8px;margin-bottom:20px;padding:12px}
+.card .pic svg{width:100%;height:100%}
+.card h3{font-size:19px;font-weight:600}
+.card .spec{font-size:14px;color:var(--mut);margin-top:4px}
+.card p{font-size:15px;color:var(--ink2);margin-top:12px}
+.card .foot{display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:20px;gap:12px}
+.card .foot b{font-size:20px;font-weight:600;font-variant-numeric:tabular-nums}
+.add{height:40px;padding:0 16px;border-radius:6px;border:1px solid rgba(27,31,34,.32);background:transparent;font:inherit;font-size:14px;font-weight:600;cursor:pointer;color:var(--ink);transition:background-color .2s,color .2s;min-width:96px}
+.add:hover{background:var(--ink);color:#F4F3F0}
+.add.on{background:var(--ink);color:#F4F3F0}
+.card.main{grid-column:span 2;grid-row:span 2;background:var(--soot);color:#E9ECEC;border-color:var(--soot)}
+.card.main .pic{background:var(--soot2);aspect-ratio:16/6.4}
+.card.main h3{font-size:28px;font-weight:700}
+.card.main .spec{color:var(--ash)}
+.card.main p{color:var(--ash2);font-size:16px;max-width:560px}
+.len{display:flex;align-items:center;gap:8px;margin-top:24px;flex-wrap:wrap}
+.len span{font-size:14px;color:var(--ash);margin-right:8px}
+.len button{height:44px;padding:0 16px;border-radius:6px;border:1px solid rgba(201,206,208,.35);background:transparent;color:#E9ECEC;font:inherit;font-size:15px;font-variant-numeric:tabular-nums;cursor:pointer;transition:background-color .2s}
+.len button:hover{background:rgba(233,236,236,.08)}
+.len button[aria-checked=true]{background:#E9ECEC;color:var(--soot);border-color:#E9ECEC}
+.card.main dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:24px;border-top:1px solid rgba(201,206,208,.16)}
+.card.main dl div{padding:16px 16px 0 0}
+.card.main dt{font-size:13px;color:var(--ash)}
+.card.main dd{font-size:16px;font-weight:500;color:#E9ECEC;font-variant-numeric:tabular-nums}
+.card.main .foot b{font-size:28px}
+.card.main .add{background:#E9ECEC;border-color:#E9ECEC;color:var(--soot);height:48px;padding:0 24px;font-size:16px}
+.card.main .add:hover,.card.main .add.on{background:#C9CED0;border-color:#C9CED0}
+
+/* steel */
+.steel{background:var(--sf)}
+.cmp{width:100%;border-collapse:collapse;font-size:15px}
+.cmp th,.cmp td{text-align:left;padding:16px 20px;border-bottom:1px solid var(--line);vertical-align:top}
+.cmp thead th{font-size:14px;color:var(--mut);font-weight:600;border-bottom:2px solid var(--ink)}
+.cmp thead th b{display:block;font-size:18px;color:var(--ink);font-weight:700;margin-top:2px}
+.cmp tbody th{font-weight:600;width:20%;color:var(--ink2)}
+.cmp td{width:40%}
+.cross{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:48px;margin-top:48px;align-items:center}
+.cross svg{width:100%;height:auto}
+.cross ul{list-style:none}
+.cross li{padding:16px 0;border-top:1px solid var(--line);font-size:15px;color:var(--ink2)}
+.cross li b{display:block;color:var(--ink);font-size:16px;font-weight:600;margin-bottom:4px}
+
+/* process */
+.proc{background:var(--soot);color:#E9ECEC}
+.proc .lab{color:var(--ember)}
+.proc .sh p{color:var(--ash2)}
+.line{list-style:none;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border-top:1px solid rgba(201,206,208,.2);counter-reset:s}
+.line li{padding:24px 20px 0 0;counter-increment:s;position:relative}
+.line li+li{padding-left:20px;border-left:1px solid rgba(201,206,208,.12)}
+.line .n{font-size:13px;color:var(--ash)}
+.line .n:before{content:"0" counter(s) "  "}
+.line .t{display:block;font-size:24px;color:#F2F4F4;margin-top:12px;font-variant-numeric:tabular-nums;line-height:1.3}
+.line li.hot .t{color:var(--ember)}
+.line h3{font-size:17px;font-weight:600;margin-top:8px}
+.line p{font-size:14px;color:var(--ash);margin-top:8px;line-height:1.65}
+
+/* sharpen */
+.sg{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px;align-items:start}
+.price{list-style:none;background:var(--sf);border:1px solid var(--line);border-radius:12px;padding:8px 24px}
+.price li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;padding:16px 0;border-bottom:1px solid var(--line)}
+.price li:last-child{border-bottom:0}
+.price b{font-weight:600}
+.price i{font-style:normal;font-weight:600;font-variant-numeric:tabular-nums}
+.price span{grid-column:1/-1;font-size:14px;color:var(--mut)}
+.ship{margin-top:24px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+.ship div{border-top:2px solid var(--ink);padding-top:12px}
+.ship b{display:block;font-size:15px;font-weight:600}
+.ship span{font-size:14px;color:var(--mut);display:block;margin-top:4px;line-height:1.6}
+form{background:var(--sf);border:1px solid var(--line);border-radius:12px;padding:32px;display:grid;grid-template-columns:1fr 1fr;gap:20px 16px}
+form h3{grid-column:1/-1;font-size:22px;font-weight:700}
+.f{display:flex;flex-direction:column;gap:8px}
+.f.full{grid-column:1/-1}
+.f label{font-size:14px;font-weight:600;color:var(--ink2)}
+.f input,.f select,.f textarea{width:100%;min-width:0;height:48px;border:1px solid rgba(27,31,34,.28);border-radius:6px;padding:0 12px;font:inherit;font-size:16px;color:var(--ink);background:#fff}
+.f textarea{height:88px;padding:12px;resize:vertical}
+.f input:focus,.f select:focus,.f textarea:focus{outline:2px solid var(--acc);outline-offset:1px;border-color:transparent}
+.chk{display:flex;flex-wrap:wrap;gap:8px}
+.chk label{display:flex;align-items:center;gap:8px;height:44px;padding:0 16px;border:1px solid rgba(27,31,34,.24);border-radius:6px;font-size:15px;font-weight:500;color:var(--ink);cursor:pointer;background:#fff}
+.chk input{width:18px;height:18px;accent-color:var(--acc)}
+.total{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:16px;padding-top:20px;border-top:1px solid var(--line);flex-wrap:wrap}
+.total p{font-size:15px;color:var(--ink2)}
+.total p b{font-size:22px;color:var(--ink);font-variant-numeric:tabular-nums}
+.msg{grid-column:1/-1;display:none;background:var(--sf2);border-radius:6px;padding:16px;font-size:15px}
+.msg.on{display:block}
+
+footer{background:var(--soot);color:var(--ash);padding:48px 0;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:flex-end}
+.nw{white-space:nowrap}
+footer b{display:block;color:#E9ECEC;font-size:18px;margin-bottom:8px}
+
+.rv{opacity:0;transform:translateY(12px);transition:opacity .5s ease,transform .5s ease}
+.rv.in{opacity:1;transform:none}
+
+@media(max-width:1080px){
+ .line{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .line li:nth-child(4){padding-left:0;border-left:0}
+ .line li:nth-child(n+4){margin-top:24px;border-top:1px solid rgba(201,206,208,.12)}
+ .pg{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .card.main{grid-row:auto}
+}
+@media(max-width:900px){
+ .wrap{padding:0 24px}
+ nav,.cart span{display:none}
+ .mt{display:flex}
+ nav.open{display:block;position:absolute;top:68px;left:0;right:0;background:var(--bg);padding:8px 24px 16px;border-bottom:1px solid var(--line)}
+ nav.open ul{flex-direction:column;gap:0}
+ nav.open a{display:block;padding:12px 0;font-size:17px}
+ .hero{padding-top:32px}
+ .hero .wrap,.sh,.cross,.sg{grid-template-columns:minmax(0,1fr)}
+ .sh{gap:16px;margin-bottom:32px}
+ .forge .wrap{grid-template-columns:1fr 1fr}
+ .forge .wrap>div:first-child{grid-column:1/-1;padding:16px 0 0}
+ .forge .wrap>div:nth-child(2){border-left:0;padding-left:0}
+ .forge .wrap>div:nth-child(4){grid-column:1/-1;border-left:0;padding-left:0;border-top:1px solid rgba(201,206,208,.12)}
+ section{padding:64px 0}
+}
+@media(max-width:600px){
+ .wrap{padding:0 16px}
+ .hd .btn{display:none}
+ .hero h1{font-size:34px}
+ .hero p{font-size:17px}
+ .hero .acts{flex-direction:column}
+ .hero .acts .btn{width:100%}
+ .pg{grid-template-columns:1fr}
+ .card.main{grid-column:auto}
+ .card.main h3{font-size:24px}
+ .len{display:flex;align-items:center;gap:8px;margin-top:24px;flex-wrap:wrap}
+.len span{font-size:14px;color:var(--ash);margin-right:8px}
+.len button{height:44px;padding:0 16px;border-radius:6px;border:1px solid rgba(201,206,208,.35);background:transparent;color:#E9ECEC;font:inherit;font-size:15px;font-variant-numeric:tabular-nums;cursor:pointer;transition:background-color .2s}
+.len button:hover{background:rgba(233,236,236,.08)}
+.len button[aria-checked=true]{background:#E9ECEC;color:var(--soot);border-color:#E9ECEC}
+.card.main dl{grid-template-columns:1fr 1fr}
+ .line{grid-template-columns:1fr}
+ .line li,.line li+li{padding:20px 0;border-left:0;border-top:1px solid rgba(201,206,208,.12);margin-top:0}
+ .line li:nth-child(n+4){margin-top:0}
+ .cmp th,.cmp td{padding:12px 8px;font-size:14px}
+ .cmp thead th b{font-size:15px}
+ .ship{grid-template-columns:1fr}
+ form{grid-template-columns:minmax(0,1fr);padding:20px}
+ .total .btn{width:100%}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rv{opacity:1;transform:none;transition:none}*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap hd">
+  <a class="logo" href="#top" aria-label="쇠메 대장간 처음으로">
+   <svg viewBox="0 0 30 30" aria-hidden="true"><rect x="5" y="4" width="20" height="10" rx="2" fill="#1B1F22"/><rect x="13.5" y="14" width="3" height="13" rx="1.5" fill="#2C5668"/></svg>
+   <b>쇠메 대장간</b>
+  </a>
+  <nav id="nav"><ul><li><a href="#goods">칼과 연장</a></li><li><a href="#steel">강재 고르기</a></li><li><a href="#proc">만드는 과정</a></li><li><a href="#sharpen">칼갈이 맡기기</a></li></ul></nav>
+  <div class="cart"><span>장바구니 <b id="cn">0</b></span><a class="btn btn-p" href="#sharpen">칼갈이 신청</a></div>
+  <button class="mt" aria-label="메뉴 열기" aria-expanded="false" onclick="var n=document.getElementById('nav');n.classList.toggle('open');this.setAttribute('aria-expanded',n.classList.contains('open'))"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+ </div>
+</header>
+
+<main id="top">
+<section class="hero" style="padding-bottom:0">
+ <div class="wrap">
+  <div class="rv">
+   <small>3대째 숯 화덕을 지피는 읍내 대장간</small>
+   <h1>숯불에 달궈 두드린<br>부엌칼과 호미</h1>
+   <p>강판을 화덕에 넣어 달구고 모루 위에서 두드려 모양을 잡습니다. 물에 담금질하고 숫돌에서 날을 세운 뒤 보내 드립니다. 쓰다가 무뎌지면 택배로 보내 주세요. 다시 날을 세워 돌려 드립니다.</p>
+   <div class="acts"><a class="btn btn-p" href="#goods">칼과 연장 보기 <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn btn-d" href="#sharpen">무뎌진 칼갈이 맡기기</a></div>
+  </div>
+  <div class="hero-art rv">
+   <svg viewBox="0 0 700 480" role="img" aria-label="나무 그루터기 위에 놓인 쇠 모루. 모루 위에 두드리는 중인 식칼 날이 집게에 물려 있고, 칼끝 쪽은 아직 주황빛으로 달아 있다. 모루 옆에 망치가 기대어 있고 칼끝 근처에 작은 불티 몇 개가 튀어 있다">
+    <defs>
+     <linearGradient id="anT" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7C858B"/><stop offset="1" stop-color="#4E565C"/></linearGradient>
+     <linearGradient id="anF" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3E464C"/><stop offset=".55" stop-color="#2A3035"/><stop offset="1" stop-color="#1F2427"/></linearGradient>
+     <linearGradient id="anS" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#262B2F"/><stop offset="1" stop-color="#3A4247"/></linearGradient>
+     <linearGradient id="stump" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3A2A1E"/><stop offset=".5" stop-color="#5A4230"/><stop offset="1" stop-color="#32241A"/></linearGradient>
+     <linearGradient id="stumpT" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7A5E44"/><stop offset="1" stop-color="#5E4632"/></linearGradient>
+     <linearGradient id="hot" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2E3438"/><stop offset=".42" stop-color="#3A3330"/><stop offset=".6" stop-color="#7A2E14"/><stop offset=".78" stop-color="#D4561C"/><stop offset=".92" stop-color="#F29A4E"/><stop offset="1" stop-color="#FBD08E"/></linearGradient>
+     <linearGradient id="hot2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FBD08E"/><stop offset=".1" stop-color="#F29A4E"/><stop offset=".26" stop-color="#D4561C"/><stop offset=".42" stop-color="#7A2E14"/><stop offset=".6" stop-color="#3A3330"/><stop offset="1" stop-color="#2E3438"/></linearGradient>
+     <linearGradient id="hotE" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1E2326"/><stop offset=".55" stop-color="#2A2523"/><stop offset=".75" stop-color="#9A3A16"/><stop offset="1" stop-color="#E8803A"/></linearGradient>
+     <radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#EC7A3E" stop-opacity=".32"/><stop offset="1" stop-color="#EC7A3E" stop-opacity="0"/></radialGradient>
+     <linearGradient id="hh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6E777C"/><stop offset="1" stop-color="#2E3438"/></linearGradient>
+     <linearGradient id="hw" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8A6A4A"/><stop offset="1" stop-color="#5C432E"/></linearGradient>
+     <linearGradient id="tong" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4A5257"/><stop offset="1" stop-color="#22272A"/></linearGradient>
+    </defs>
+    <!-- floor -->
+        <ellipse cx="380" cy="440" rx="250" ry="22" fill="#1B1F22" opacity=".28"/>
+    <!-- stump -->
+    <path d="M250 300 Q248 380 256 440 Q380 456 508 440 Q516 380 512 300 Z" fill="url(#stump)"/>
+    <g stroke="#2A1E15" stroke-width="2" opacity=".6" fill="none"><path d="M290 312 Q286 380 292 436"/><path d="M340 316 Q338 380 344 444"/><path d="M420 316 Q424 380 418 446"/><path d="M470 312 Q476 380 470 440"/></g>
+    <ellipse cx="381" cy="300" rx="131" ry="22" fill="url(#stumpT)"/>
+    <ellipse cx="381" cy="300" rx="90" ry="14" fill="none" stroke="#4E3A28" stroke-width="1.5"/>
+    <ellipse cx="381" cy="300" rx="50" ry="8" fill="none" stroke="#4E3A28" stroke-width="1.5"/>
+    <!-- anvil -->
+    <path d="M300 296 L460 296 L448 270 L312 270Z" fill="#23282C"/>
+    <path d="M328 270 Q330 232 352 214 L410 214 Q432 232 434 270Z" fill="url(#anF)"/>
+    <!-- anvil top block with horn -->
+    <path d="M150 176 Q210 168 262 166 L262 214 Q210 206 172 192 Q150 186 150 176Z" fill="url(#anF)"/>
+    <path d="M262 160 L520 160 L520 214 L262 214 Z" fill="url(#anF)"/>
+    <path d="M520 160 L560 160 L556 196 L520 214Z" fill="url(#anS)"/>
+    <path d="M146 172 Q206 160 262 152 L520 152 L560 156 L560 160 L262 160 Q206 166 150 178Z" fill="url(#anT)"/>
+    <path d="M262 152 L560 152 L560 160 L262 160Z" fill="#8A9399"/>
+    <path d="M280 154 L540 154" stroke="#C9CED0" stroke-opacity=".5" stroke-width="1.5"/>
+    <rect x="530" y="153" width="12" height="6" fill="#1B1F22"/>
+    <!-- glow under hot tip -->
+    <ellipse cx="300" cy="150" rx="120" ry="34" fill="url(#glow)"/>
+    <!-- knife blank -->
+    <g>
+     <path d="M560 136 L600 140 L600 146 L560 148Z" fill="#2A3034"/>
+     <path d="M200 140 Q236 128 300 128 L520 132 L560 134 L560 148 L520 150 L300 150 Q236 150 200 140Z" fill="url(#hot)" transform="translate(760 0) scale(-1 1)"/>
+     <path d="M200 140 Q236 150 300 150 L520 150 L560 148 L560 151 L300 153 Q236 153 200 140Z" fill="url(#hotE)" transform="translate(760 0) scale(-1 1)"/>
+     <g fill="#11151A" opacity=".55" transform="translate(760 0) scale(-1 1)"><circle cx="470" cy="138" r="2.2"/><circle cx="500" cy="142" r="1.6"/><circle cx="440" cy="143" r="1.8"/><circle cx="520" cy="137" r="1.4"/><circle cx="412" cy="136" r="1.4"/><path d="M480 146 l10 -2 M430 135 l12 1" stroke="#11151A" stroke-width="1.4"/></g>
+     <path d="M230 131 Q300 126 400 130" stroke="#FFE2B0" stroke-opacity=".55" stroke-width="2" fill="none" transform="translate(760 0) scale(-1 1)"/>
+    </g>
+    <!-- tongs holding tang -->
+    <g>
+     <path d="M596 138 L700 112 L700 120 L598 146Z" fill="url(#tong)"/>
+     <path d="M596 146 L700 150 L700 158 L596 152Z" fill="url(#tong)"/>
+     <circle cx="612" cy="143" r="7" fill="#3A4247" stroke="#1B1F22" stroke-width="2"/>
+     <path d="M586 134 Q596 130 606 136 M586 152 Q596 156 606 150" stroke="#4A5257" stroke-width="6" fill="none" stroke-linecap="round"/>
+    </g>
+    <!-- sparks -->
+    <g stroke="#F29A4E" stroke-width="2.4" stroke-linecap="round">
+     <path d="M232 112 l-14 -18"/><path d="M252 106 l-4 -22"/><path d="M212 124 l-22 -8"/><path d="M270 110 l8 -16"/>
+    </g>
+    <g fill="#FBD08E"><circle cx="196" cy="98" r="2.2"/><circle cx="240" cy="76" r="1.8"/><circle cx="286" cy="88" r="1.6"/><circle cx="178" cy="112" r="1.6"/></g>
+    <!-- hammer leaning -->
+    <g transform="translate(118 268) rotate(-20)">
+     <rect x="38" y="12" width="20" height="196" rx="6" fill="url(#hw)"/>
+     <path d="M44 24 V196" stroke="#B08A62" stroke-opacity=".45" stroke-width="2"/>
+     <path d="M8 -12 H92 Q100 -12 100 -4 V24 Q100 32 92 32 H8 Q0 32 0 24 V-4 Q0 -12 8 -12Z" fill="url(#hh)"/>
+     <path d="M6 -6 H94" stroke="#B9C0C4" stroke-opacity=".6" stroke-width="2"/>
+     <rect x="-6" y="-8" width="10" height="36" rx="3" fill="#525A60"/>
+    </g>
+   </svg>
+  </div>
+ </div>
+ <div class="forge">
+  <dl class="wrap">
+   <div>이번 주 화덕</div>
+   <div><dt>단조하는 날</dt><dd>화 · 목 · 토 오전</dd></div>
+   <div><dt>주문 제작 칼 대기</dt><dd>약 2주</dd></div>
+   <div><dt>택배 칼갈이 돌려받기</dt><dd>받은 날부터 3~4일</dd></div>
+  </dl>
+ </div>
+</section>
+
+<section id="goods">
+ <div class="wrap">
+  <div class="sh rv"><div><span class="lab">칼과 연장</span><h2>부엌에서 쓰는 날,<br>밭에서 쓰는 날</h2></div><p>모든 날은 손으로 두드려 모양이 한 자루씩 조금씩 다릅니다. 자루는 물푸레나무를 깎아 박고, 날 옆면에 대장간 각인을 찍습니다.</p></div>
+  <div class="tabs rv" role="tablist">
+   <button role="tab" aria-selected="true" aria-controls="p1" id="t1">부엌칼</button>
+   <button role="tab" aria-selected="false" aria-controls="p2" id="t2">밭 연장</button>
+  </div>
+  <div class="pg" id="p1" role="tabpanel" aria-labelledby="t1">
+   <article class="card main rv">
+    <div class="pic"><svg viewBox="0 0 640 256" aria-hidden="true"><defs><linearGradient id="b1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4A5257"/><stop offset=".35" stop-color="#3A4146"/><stop offset=".72" stop-color="#9AA2A6"/><stop offset="1" stop-color="#D9DEE0"/></linearGradient><linearGradient id="w1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B38E64"/><stop offset="1" stop-color="#7E5E3E"/></linearGradient></defs><ellipse cx="320" cy="212" rx="280" ry="10" fill="#000" opacity=".35"/><path d="M60 92 L440 92 L440 176 L120 176 Q72 170 50 128 Q44 112 60 92Z" fill="url(#b1)"/><path d="M60 92 L440 92 L440 128 L60 128Z" fill="#30363B" opacity=".55"/><g fill="#1B1F22" opacity=".35"><circle cx="120" cy="104" r="3"/><circle cx="168" cy="110" r="2.4"/><circle cx="220" cy="102" r="3"/><circle cx="262" cy="112" r="2"/><circle cx="318" cy="104" r="2.6"/><circle cx="372" cy="110" r="2.2"/><circle cx="410" cy="102" r="2.8"/></g><path d="M120 170 L440 170" stroke="#F2F4F4" stroke-opacity=".7" stroke-width="2"/><rect x="384" y="138" width="28" height="18" rx="2" fill="none" stroke="#1B1F22" stroke-opacity=".5" stroke-width="2"/><path d="M440 98 L470 104 L470 164 L440 170Z" fill="#3A4247"/><path d="M470 104 L600 108 Q616 110 616 124 V146 Q616 160 600 160 L470 164Z" fill="url(#w1)"/><path d="M484 120 Q540 116 600 120" stroke="#D9B98E" stroke-opacity=".45" stroke-width="2" fill="none"/><path d="M484 146 Q540 150 600 146" stroke="#5C432E" stroke-opacity=".45" stroke-width="2" fill="none"/></svg></div>
+    <h3>쇠메 식칼</h3>
+    <div class="spec">3겹 클래드 · 물푸레 자루 · 손잡이 끝 쇠테</div>
+    <p>김장철 배추 반 가르기부터 대파 송송 썰기까지 한 자루로 하는 한식 부엌칼입니다. 칼등 쪽은 두드린 자국과 검은 쇠 껍질을 남기고, 날 쪽만 거울처럼 갈았습니다.</p>
+    <div class="len" role="radiogroup" aria-label="날 길이"><span>날 길이</span><button type="button" role="radio" aria-checked="false" data-p="112,000원">180mm</button><button type="button" role="radio" aria-checked="true" data-p="128,000원">210mm</button><button type="button" role="radio" aria-checked="false" data-p="146,000원">240mm</button></div>
+    <dl><div><dt>무게</dt><dd>168g</dd></div><div><dt>날 폭</dt><dd>48mm</dd></div><div><dt>강재</dt><dd>탄소강 심</dd></div><div><dt>각인</dt><dd>이름 2자 무료</dd></div></dl>
+    <div class="foot"><b id="mp">128,000원</b><button class="add" data-n="쇠메 식칼">담기</button></div>
+   </article>
+   <article class="card rv">
+    <div class="pic"><svg viewBox="0 0 320 140" aria-hidden="true"><defs><linearGradient id="b2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#555D62"/><stop offset=".6" stop-color="#A3AAAE"/><stop offset="1" stop-color="#DDE1E3"/></linearGradient></defs><path d="M30 64 L190 60 L190 88 L60 88 Q38 84 30 64Z" fill="url(#b2)"/><path d="M60 84 L190 84" stroke="#fff" stroke-opacity=".7" stroke-width="1.5"/><path d="M190 62 L204 64 L204 86 L190 88Z" fill="#3A4247"/><path d="M204 64 L284 66 Q292 67 292 74 V80 Q292 86 284 86 L204 86Z" fill="#8E6C4A"/><ellipse cx="160" cy="112" rx="130" ry="5" fill="#1B1F22" opacity=".14"/></svg></div>
+    <h3>과도 120</h3><div class="spec">날 길이 120mm · 탄소강</div>
+    <p>사과 껍질 깎기와 마늘 다지기에 쓰는 작은 칼</p>
+    <div class="foot"><b>58,000원</b><button class="add" data-n="과도 120">담기</button></div>
+   </article>
+   <article class="card rv">
+    <div class="pic"><svg viewBox="0 0 320 140" aria-hidden="true"><defs><linearGradient id="b3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3E464C"/><stop offset=".55" stop-color="#7E878C"/><stop offset="1" stop-color="#D2D7DA"/></linearGradient></defs><path d="M40 36 L176 36 L176 104 L40 104 Q32 104 32 96 V44 Q32 36 40 36Z" fill="url(#b3)"/><path d="M36 98 L176 98" stroke="#fff" stroke-opacity=".7" stroke-width="1.5"/><circle cx="58" cy="54" r="7" fill="#E8E6E1"/><path d="M176 52 L192 56 L192 84 L176 88Z" fill="#30363B"/><path d="M192 56 L282 58 Q292 60 292 68 V76 Q292 84 282 84 L192 84Z" fill="#7E5E3E"/><ellipse cx="160" cy="124" rx="130" ry="5" fill="#1B1F22" opacity=".14"/></svg></div>
+    <h3>뼈칼 180</h3><div class="spec">날 길이 180mm · 날 두께 4mm</div>
+    <p>족발, 닭 뼈를 내리치는 두껍고 무거운 네모 칼</p>
+    <div class="foot"><b>96,000원</b><button class="add" data-n="뼈칼 180">담기</button></div>
+   </article>
+  </div>
+  <div class="pg" id="p2" role="tabpanel" aria-labelledby="t2" hidden>
+   <article class="card">
+    <div class="pic"><svg viewBox="0 0 320 140" aria-hidden="true"><defs><linearGradient id="b4" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3E464C"/><stop offset="1" stop-color="#9AA2A6"/></linearGradient></defs><path d="M62 30 Q100 40 120 74 Q100 110 52 116 Q74 92 74 72 Q72 50 62 30Z" fill="url(#b4)"/><path d="M118 72 L176 68" stroke="#30363B" stroke-width="6" stroke-linecap="round"/><path d="M176 64 L282 60 Q292 60 292 68 V74 Q292 80 282 80 L176 76Z" fill="#8E6C4A"/></svg></div>
+    <h3>호미</h3><div class="spec">날 폭 70mm · 손잡이 길이 140mm</div>
+    <p>고구마 캐기, 김매기에 쓰는 끝이 뾰족한 밭호미</p>
+    <div class="foot"><b>32,000원</b><button class="add" data-n="호미">담기</button></div>
+   </article>
+   <article class="card">
+    <div class="pic"><svg viewBox="0 0 320 140" aria-hidden="true"><defs><linearGradient id="b5" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3E464C"/><stop offset="1" stop-color="#B6BDC0"/></linearGradient></defs><path d="M36 50 Q120 18 196 52 L196 62 Q120 40 50 72 Q38 66 36 50Z" fill="url(#b5)"/><path d="M50 70 Q120 38 196 60" stroke="#fff" stroke-opacity=".6" stroke-width="1.5" fill="none"/><path d="M196 52 L212 56 L212 66 L196 62Z" fill="#30363B"/><path d="M212 54 L288 50 Q296 50 296 58 V64 Q296 70 288 70 L212 68Z" fill="#7E5E3E"/></svg></div>
+    <h3>조선낫</h3><div class="spec">날 길이 230mm · 두꺼운 날등</div>
+    <p>나뭇가지와 억센 풀을 쳐 내는 두꺼운 날의 낫</p>
+    <div class="foot"><b>45,000원</b><button class="add" data-n="조선낫">담기</button></div>
+   </article>
+   <article class="card">
+    <div class="pic"><svg viewBox="0 0 320 140" aria-hidden="true"><defs><linearGradient id="b6" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4A5257"/><stop offset="1" stop-color="#A9B0B4"/></linearGradient></defs><path d="M60 40 L120 40 L128 100 L52 100Z" fill="url(#b6)"/><path d="M54 96 L126 96" stroke="#fff" stroke-opacity=".6" stroke-width="1.5"/><rect x="82" y="22" width="16" height="20" rx="3" fill="#30363B"/><path d="M86 24 L250 18 Q262 18 262 28 V32 Q262 40 250 40 L98 36Z" fill="#8E6C4A" transform="rotate(-4 90 30)"/></svg></div>
+    <h3>모종삽</h3><div class="spec">날 폭 60mm · 통쇠 단조</div>
+    <p>텃밭 모종 옮겨 심기와 화분 흙 뜨기에 쓰는 삽</p>
+    <div class="foot"><b>28,000원</b><button class="add" data-n="모종삽">담기</button></div>
+   </article>
+  </div>
+ </div>
+</section>
+
+<section class="steel" id="steel">
+ <div class="wrap">
+  <div class="sh rv"><div><span class="lab">강재 고르기</span><h2>탄소강 한 장이냐,<br>세 겹으로 싼 칼이냐</h2></div><p>같은 모양의 칼도 쇠를 무엇으로 쓰느냐에 따라 관리가 달라집니다. 주문하실 때 둘 중 하나를 고르시면 됩니다.</p></div>
+  <div class="rv" style="overflow-x:auto">
+   <table class="cmp">
+    <thead><tr><th></th><th>통 탄소강<b>쇠 한 장을 그대로</b></th><th>3겹 클래드<b>탄소강 심 + 양옆 스테인리스</b></th></tr></thead>
+    <tbody>
+     <tr><th>날 세우기</th><td>숫돌 몇 번이면 바로 날이 섭니다</td><td>가운데 심만 갈리니 똑같이 잘 섭니다</td></tr>
+     <tr><th>녹</th><td>물기를 두면 하루 만에 붉은 녹이 앉습니다</td><td>날 끝 0.5mm만 녹이 앉을 수 있습니다</td></tr>
+     <tr><th>쓰고 나서</th><td>씻은 즉시 마른 행주로 닦고 세워 말립니다</td><td>씻어서 닦아 두면 됩니다</td></tr>
+     <tr><th>어울리는 분</th><td>칼 손질을 즐기는 분, 식당 주방</td><td>처음 손으로 만든 칼을 쓰는 집 부엌</td></tr>
+    </tbody>
+   </table>
+  </div>
+  <div class="cross">
+   <svg class="rv" viewBox="0 0 640 300" role="img" aria-label="칼날 단면 비교. 왼쪽 통 탄소강은 한 가지 색의 쐐기 모양, 오른쪽 3겹 클래드는 가운데 짙은 탄소강 심을 밝은 스테인리스 두 겹이 감싸고 날 끝에서만 심이 드러난다">
+    <rect width="640" height="300" rx="12" fill="#E8E6E1"/>
+    <g transform="translate(70 32)"><path d="M0 0 H72 L43 180 H29 Z" fill="#3A4146"/><path d="M29 180 L36 200 L43 180Z" fill="#3A4146"/><text x="36" y="250" text-anchor="middle" font-family="IBM Plex Sans KR" font-weight="600" font-size="26" fill="#3A4146">통 탄소강</text></g>
+    <g transform="translate(250 32)"><path d="M0 0 H72 L43 180 H29 Z" fill="#B7BEC2"/><path d="M26 0 H46 L40 180 H32Z" fill="#3A4146"/><path d="M32 180 L36 200 L40 180Z" fill="#3A4146"/><text x="36" y="250" text-anchor="middle" font-family="IBM Plex Sans KR" font-weight="600" font-size="26" fill="#3A4146">3겹 클래드</text></g>
+    <g font-family="IBM Plex Sans KR" font-size="24" fill="#545B60"><path d="M316 46 H392" stroke="#545B60" stroke-width="2"/><text x="400" y="54">스테인리스</text><path d="M292 112 H392" stroke="#545B60" stroke-width="2"/><text x="400" y="120">탄소강 심</text><path d="M292 228 H392" stroke="#2C5668" stroke-width="2"/><text x="400" y="236" fill="#2C5668">날 끝은 심만</text></g>
+   </svg>
+   <ul class="rv">
+    <li><b>녹이 앉았을 때</b>코르크나 고운 수세미에 물을 묻혀 문지르면 대부분 지워집니다.</li>
+    <li><b>도마는 나무나 고무</b>유리·대리석 도마는 날 끝이 금방 무너집니다.</li>
+    <li><b>식기세척기는 피해 주세요</b>뜨거운 물과 세제가 자루 나무를 갈라지게 합니다.</li>
+   </ul>
+  </div>
+ </div>
+</section>
+
+<section class="proc" id="proc">
+ <div class="wrap">
+  <div class="sh rv"><div><span class="lab">만드는 과정</span><h2>식칼 한 자루,<br>화덕에서 숫돌까지</h2></div><p>단조하는 날 오전에 화덕을 900도까지 올리고, 그날 정해 둔 자루 수만큼 두드립니다. 숫돌 작업과 자루 박기는 다음 날 이어서 합니다.</p></div>
+  <ol class="line rv">
+   <li class="hot"><span class="n">달구기</span><span class="t mono">900°C</span><h3>숯 화덕</h3><p>쇠가 귤빛이 될 때까지 숯불에 묻어 둡니다.</p></li>
+   <li><span class="n">두드리기</span><span class="t mono">12회</span><h3>모루 단조</h3><p>달구고 두드리기를 열두 번쯤 되풀이해 날 모양을 잡습니다.</p></li>
+   <li><span class="n">풀림</span><span class="t mono">하룻밤</span><h3>재 속에 식히기</h3><p>볏짚 재에 묻어 천천히 식혀 쇠를 고르게 합니다.</p></li>
+   <li class="hot"><span class="n">담금질</span><span class="t mono">780°C → 물</span><h3>단단하게</h3><p>다시 달군 날을 물통에 넣어 단번에 식힙니다.</p></li>
+   <li><span class="n">뜨임</span><span class="t mono">180°C</span><h3>부러지지 않게</h3><p>낮은 불에 한 시간 두어 단단함과 질김을 맞춥니다.</p></li>
+   <li><span class="n">연마</span><span class="t mono">#1000</span><h3>숫돌과 자루</h3><p>거친 돌부터 고운 돌까지 갈고 물푸레 자루를 박습니다.</p></li>
+  </ol>
+ </div>
+</section>
+
+<section id="sharpen">
+ <div class="wrap">
+  <div class="sh rv"><div><span class="lab">칼갈이 맡기기</span><h2>집에 있는 무뎌진 칼,<br>택배로 보내 주세요</h2></div><p>우리 대장간 칼이 아니어도 받습니다. 이가 빠진 칼은 숫돌로 날 선을 다시 잡고, 녹슨 칼은 녹을 벗겨 냅니다. 손볼 수 없는 칼이면 그대로 돌려보내고 비용은 받지 않습니다.</p></div>
+  <div class="sg">
+   <div class="rv">
+    <ul class="price">
+     <li><b>날 세우기</b><i>8,000원</i><span>한 자루 · 무뎌진 부엌칼, 과도</span></li>
+     <li><b>이 빠진 날 복원</b><i>15,000원</i><span>한 자루 · 날 선을 1~3mm 깎아 다시 잡음</span></li>
+     <li><b>녹 벗기기</b><i>+5,000원</i><span>붉은 녹이 넓게 앉은 칼</span></li>
+     <li><b>호미·낫 날 세우기</b><i>6,000원</i><span>한 자루 · 밭 연장</span></li>
+    </ul>
+    <div class="ship">
+     <div><b>1. 신문지로 싸기</b><span>날 끝에 골판지를 덧대 상자에 넣어 주세요</span></div>
+     <div><b>2. 신청서 남기기</b><span>신청서를 남기시면 보내실 주소를 문자로 드립니다</span></div>
+     <div><b>3. 돌려받기</b><span>받은 날부터 3~4일, 돌려보내는 택배비 포함</span></div>
+    </div>
+   </div>
+   <form id="sf" class="rv" novalidate>
+    <h3>칼갈이 신청</h3>
+    <div class="f"><label for="sn">이름</label><input id="sn" autocomplete="name" placeholder="홍길동"></div>
+    <div class="f"><label for="sp">연락처</label><input id="sp" type="tel" inputmode="tel" placeholder="000-0000-0000"></div>
+    <div class="f"><label for="kind">맡길 일</label><select id="kind"><option value="8000">날 세우기 · 8,000원</option><option value="15000">이 빠진 날 복원 · 15,000원</option><option value="6000">호미·낫 날 세우기 · 6,000원</option></select></div>
+    <div class="f"><label for="cnt">자루 수</label><select id="cnt"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></div>
+    <div class="f full"><span style="font-size:14px;font-weight:600;color:var(--ink2)">추가</span><div class="chk"><label><input type="checkbox" id="rust"> 녹 벗기기 (자루당 5,000원)</label><label><input type="checkbox" id="eng"> 이름 각인 (무료)</label></div></div>
+    <div class="f full"><label for="sm">칼 상태</label><textarea id="sm" placeholder="예: 식칼 한 자루 끝이 2mm쯤 부러짐, 과도는 그냥 무뎌짐"></textarea></div>
+    <div class="total"><p>예상 비용 <b id="st">16,000원</b> · 돌려보내는 택배비 포함</p><button class="btn btn-p" type="submit">신청서 남기기</button></div>
+    <p class="msg" id="sg" role="status"></p>
+   </form>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="wrap">
+  <div><b>쇠메 대장간</b><span class="nw">○○군 ○○읍 장터길 00</span> · <span class="nw">000-0000-0000</span> · <span class="nw">카카오톡 ID: example</span><br><span class="nw">사업자 정보 000-00-00000</span> · <span class="nw">통신판매업 신고 제0000-○○-0000호</span></div>
+  <div>화덕은 일요일·월요일 쉽니다</div>
+ </div>
+</footer>
+
+<script>
+(function(){
+ var t1=document.getElementById('t1'),t2=document.getElementById('t2'),p1=document.getElementById('p1'),p2=document.getElementById('p2');
+ function tab(a){t1.setAttribute('aria-selected',a);t2.setAttribute('aria-selected',!a);p1.hidden=!a;p2.hidden=a}
+ t1.onclick=function(){tab(true)};t2.onclick=function(){tab(false)};
+ var cn=document.getElementById('cn'),c=0,mp=document.getElementById('mp');
+ document.querySelectorAll('.len button').forEach(function(b){b.onclick=function(){document.querySelectorAll('.len button').forEach(function(x){x.setAttribute('aria-checked','false')});b.setAttribute('aria-checked','true');mp.textContent=b.dataset.p}});
+ document.querySelectorAll('.add').forEach(function(b){b.onclick=function(){var on=b.classList.toggle('on');c+=on?1:-1;cn.textContent=c;b.textContent=on?'담김':'담기'}});
+ var kind=document.getElementById('kind'),cnt=document.getElementById('cnt'),rust=document.getElementById('rust'),st=document.getElementById('st');
+ function calc(){var n=+cnt.value,s=(+kind.value+(rust.checked?5000:0))*n;st.textContent=s.toLocaleString('ko-KR')+'원';return s}
+ [kind,cnt,rust].forEach(function(e){e.onchange=calc});calc();
+ document.getElementById('sf').addEventListener('submit',function(e){e.preventDefault();var n=document.getElementById('sn').value.trim(),p=document.getElementById('sp').value.trim(),m=document.getElementById('sg');
+  if(!n||!p){m.textContent='이름과 연락처를 적어 주세요.';m.classList.add('on');return}
+  m.textContent=n+'님, 칼 '+cnt.value+'자루 신청을 받았습니다. 보내실 주소를 문자로 드리겠습니다. 예상 비용 '+st.textContent+' (화면 예시입니다)';m.classList.add('on')});
+ var els=document.querySelectorAll('.rv');
+ if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.1});els.forEach(function(el){io.observe(el)})}else{els.forEach(function(el){el.classList.add('in')})}
+})();
+</script>
+</body>
+</html>
