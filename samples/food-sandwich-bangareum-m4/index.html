@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>반가름 샌드위치 · 아침 7시에 반 가르는 샌드위치</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+ --paper:#F4F0E6;--paper2:#EBE5D7;--paper3:#E1D9C6;
+ --ink:#23201A;--ink2:#4A443A;--ink3:#6B6355;
+ --line:rgba(35,32,26,.16);
+ --pickle:#3D6B3F;--pickle-d:#2F5532;
+ --crust:#9A5B2C;--kraft:#B98A57;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--paper);scroll-behavior:smooth}
+body{font-family:'IBM Plex Sans KR',sans-serif;color:var(--ink);background:var(--paper);font-size:16px;line-height:1.65;word-break:keep-all;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit}
+img,svg{display:block}
+.wrap{max-width:1200px;margin:0 auto;padding:0 40px}
+.num{font-variant-numeric:tabular-nums}
+
+/* header */
+.top{position:sticky;top:0;z-index:20;background:rgba(244,240,230,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:72px;gap:24px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+.logo svg{width:32px;height:32px}
+.logo b{font-size:20px;font-weight:700;letter-spacing:-.02em}
+.logo small{display:block;font-size:12px;color:var(--ink3);font-weight:500;line-height:1.2}
+.nav{display:flex;gap:32px;font-size:15px;font-weight:500}
+.nav a{text-decoration:none;color:var(--ink2);padding:12px 0}
+.nav a:hover{color:var(--pickle)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 24px;border-radius:8px;font-size:16px;font-weight:600;text-decoration:none;border:0;cursor:pointer;font-family:inherit;transition:background-color .2s,color .2s}
+.btn.pri{background:var(--pickle);color:#F7F4EC}
+.btn.pri:hover{background:var(--pickle-d)}
+.btn.sec{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.btn.sec:hover{background:var(--paper2)}
+.btn.sm{height:40px;padding:0 16px;font-size:15px}
+.btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* hero */
+.hero{padding:56px 0 64px;border-bottom:1px solid var(--line)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px;align-items:center}
+.hero .kick{font-size:15px;color:var(--ink3);font-weight:500;display:flex;align-items:center;gap:12px}
+.hero .kick i{display:block;width:32px;height:2px;background:var(--ink3)}
+.hero h1{font-size:clamp(36px,4.4vw,58px);line-height:1.18;font-weight:700;letter-spacing:-.035em;margin-top:20px}
+.hero h1 em{font-style:normal;color:var(--pickle)}
+.hero p.lead{font-size:18px;color:var(--ink2);margin-top:24px;max-width:460px}
+.hero .acts{display:flex;gap:12px;margin-top:32px;flex-wrap:wrap}
+.hero .hours{display:grid;grid-template-columns:repeat(3,auto);gap:8px 32px;margin-top:40px;padding-top:24px;border-top:1px dashed rgba(35,32,26,.3);width:max-content;max-width:100%}
+.hero .hours dt{font-size:13px;color:var(--ink3)}
+.hero .hours dd{font-size:20px;font-weight:600;letter-spacing:-.01em}
+.hero figure{position:relative}
+.hero figure svg{width:100%;height:auto}
+
+/* section base */
+section{padding:96px 0}
+.sh{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px;align-items:end;margin-bottom:48px}
+.sh h2{font-size:clamp(28px,3vw,40px);line-height:1.25;font-weight:700;letter-spacing:-.03em}
+.sh p{font-size:17px;color:var(--ink2);max-width:560px}
+.sh .no{font-size:14px;color:var(--ink3);font-weight:500;display:block;margin-bottom:12px}
+
+/* menu with layer strips */
+.menu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px}
+.item{display:grid;grid-template-columns:88px minmax(0,1fr) auto;gap:24px;align-items:center;padding:28px 0;border-top:1px solid var(--line)}
+.item:nth-last-child(-n+2){border-bottom:1px solid var(--line)}
+.strip{width:88px;height:88px;border-radius:12px;overflow:hidden;background:var(--paper2);display:flex;flex-direction:column;justify-content:center;padding:8px 6px}
+.strip span{display:block;border-radius:3px}
+.item h3{font-size:19px;font-weight:600;letter-spacing:-.02em}
+.item p{font-size:15px;color:var(--ink3);margin-top:4px;line-height:1.55}
+.item .pr{font-size:19px;font-weight:600;text-align:right;white-space:nowrap}
+.item .pr small{display:block;font-size:13px;font-weight:400;color:var(--ink3)}
+.legend{display:flex;flex-wrap:wrap;gap:12px 24px;margin-top:32px;font-size:14px;color:var(--ink3)}
+.legend span{display:flex;align-items:center;gap:8px}
+.legend i{width:20px;height:8px;border-radius:2px;display:block}
+
+/* morning timeline */
+.morning{background:var(--ink);color:#EDE8DC}
+.morning .sh p{color:#C4BCAC}
+.morning .sh .no{color:#A49C8C}
+.tl{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:1px solid rgba(237,232,220,.24)}
+.tl div{padding:24px 24px 0 0;position:relative}
+.tl div:before{content:"";position:absolute;top:-5px;left:0;width:9px;height:9px;border-radius:50%;background:#EDE8DC}
+.tl div.now:before{background:#8FBF7F}
+.tl b{display:block;font-size:28px;font-weight:600;letter-spacing:-.02em}
+.tl strong{display:block;font-size:17px;font-weight:600;margin-top:8px}
+.tl p{font-size:15px;color:#C4BCAC;margin-top:8px;line-height:1.6}
+
+/* breads */
+.breads{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:24px}
+.bread{background:var(--paper2);border-radius:16px;padding:32px;display:flex;flex-direction:column;gap:20px;border:1px solid var(--line)}
+.bread svg{width:100%;height:auto;max-height:180px}
+.bread h3{font-size:20px;font-weight:600;letter-spacing:-.02em}
+.bread p{font-size:15px;color:var(--ink2)}
+.bread dl{display:flex;gap:24px;font-size:14px;color:var(--ink3);margin-top:auto;padding-top:16px;border-top:1px solid var(--line)}
+.bread dd{font-weight:600;color:var(--ink)}
+
+/* box calculator */
+.boxsec{background:var(--paper2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.calc{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:48px;align-items:start}
+.calc .panel{background:var(--paper);border-radius:20px;padding:40px;border:1px solid var(--line)}
+.field{margin-bottom:28px}
+.field>label,.field>span{display:block;font-size:15px;font-weight:600;margin-bottom:12px}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg button{height:44px;min-width:64px;padding:0 16px;border-radius:8px;border:1.5px solid rgba(35,32,26,.24);background:transparent;font-family:inherit;font-size:15px;font-weight:500;color:var(--ink);cursor:pointer;transition:background-color .2s,border-color .2s}
+.seg button:hover{background:var(--paper2)}
+.seg button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#F4F0E6}
+.range{display:flex;align-items:center;gap:16px}
+.range input{flex:1;accent-color:var(--pickle);height:44px}
+.range output{font-size:24px;font-weight:600;min-width:72px;text-align:right}
+.sum{border-top:1px dashed rgba(35,32,26,.3);padding-top:24px;display:grid;gap:8px}
+.sum div{display:flex;justify-content:space-between;font-size:15px;color:var(--ink2)}
+.sum .tot{font-size:17px;color:var(--ink);font-weight:600;margin-top:8px;align-items:baseline}
+.sum .tot b{font-size:32px;color:var(--pickle);letter-spacing:-.02em}
+.boxart svg{width:100%;height:auto}
+.boxnote{margin-top:24px;display:grid;gap:12px;font-size:15px;color:var(--ink2)}
+.boxnote li{list-style:none;display:flex;gap:12px}
+.boxnote li:before{content:"";flex:none;width:16px;height:2px;background:var(--ink3);margin-top:12px}
+
+/* wrapping */
+.wrapsec .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;align-items:center}
+.steps{counter-reset:s;display:grid;gap:0}
+.steps li{list-style:none;counter-increment:s;display:grid;grid-template-columns:48px minmax(0,1fr);gap:16px;padding:20px 0;border-top:1px solid var(--line)}
+.steps li:last-child{border-bottom:1px solid var(--line)}
+.steps li:before{content:counter(s,decimal-leading-zero);font-size:15px;font-weight:600;color:var(--ink3);padding-top:2px}
+.steps b{display:block;font-size:17px;font-weight:600}
+.steps p{font-size:15px;color:var(--ink2);margin-top:4px}
+
+/* order form */
+.order .grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:64px}
+form{display:grid;grid-template-columns:1fr 1fr;gap:20px 20px}
+form .full{grid-column:1/-1}
+form label{display:block;font-size:14px;font-weight:600;margin-bottom:8px}
+form input,form select,form textarea{width:100%;height:48px;border-radius:8px;border:1.5px solid rgba(35,32,26,.24);background:#FAF8F2;padding:0 16px;font-family:inherit;font-size:16px;color:var(--ink)}
+form textarea{height:96px;padding:12px 16px;resize:vertical;line-height:1.5}
+form input:focus,form select:focus,form textarea:focus{outline:none;border-color:var(--pickle);box-shadow:0 0 0 3px rgba(61,107,63,.18)}
+.done{display:none;grid-column:1/-1;background:#E3EBDD;border-radius:12px;padding:20px 24px;font-size:15px;color:#24401F}
+.done.on{display:block}
+.contact{display:grid;gap:24px;margin-top:32px}
+.contact div{display:grid;grid-template-columns:96px minmax(0,1fr);gap:16px;font-size:15px;padding-bottom:20px;border-bottom:1px solid var(--line)}
+.contact dt{color:var(--ink3)}
+.contact dd{font-weight:500}
+
+/* visit */
+.visit{padding-top:0}
+.visit .grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:48px;align-items:stretch}
+.map{border-radius:20px;overflow:hidden;border:1px solid var(--line);background:#E7E1D2}
+.map{display:flex;align-items:center}.map svg{width:100%;height:auto}
+.hrs{display:grid;gap:0;align-content:start}
+.hrs div{display:flex;justify-content:space-between;padding:16px 0;border-bottom:1px solid var(--line);font-size:16px}
+.hrs div:first-child{border-top:1px solid var(--line)}
+.hrs span{color:var(--ink3)}
+.hrs b{font-weight:600}
+.hrs .off b{color:var(--ink3);font-weight:500}
+.hrs p{font-size:15px;color:var(--ink2);margin-top:24px}
+
+footer{border-top:1px solid var(--line);padding:40px 0 48px;font-size:14px;color:var(--ink3)}
+footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+
+.mbar{display:none}
+
+@media(max-width:1000px){
+ .nav{display:none}
+ .hero .wrap,.sh,.calc,.wrapsec .grid,.order .grid,.visit .grid{grid-template-columns:1fr}
+ .hero .wrap{gap:32px}
+ .hero figure{order:-1}
+ .menu{grid-template-columns:1fr}
+ .item:nth-last-child(2){border-bottom:0}
+ .tl{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px}
+ .tl div{padding-bottom:32px}
+ .breads{grid-template-columns:1fr 1fr}
+ .breads .bread:first-child{grid-column:1/-1}
+ .sh{gap:16px;margin-bottom:32px}
+}
+@media(max-width:620px){
+ .wrap{padding:0 20px}
+ .top .wrap{height:64px}
+ .top .btn{display:none}
+ section{padding:64px 0}
+ .hero{padding:24px 0 48px}
+ .hero h1{font-size:34px}
+ .hero p.lead{font-size:16px}
+ .hero .hours{grid-template-columns:repeat(3,auto);gap:4px 20px}
+ .hero .hours dd{font-size:17px}
+ .item{grid-template-columns:64px minmax(0,1fr);gap:16px}
+ .strip{width:64px;height:64px;padding:6px 4px}
+ .item .pr{grid-column:2;text-align:left;display:flex;gap:8px;align-items:baseline}
+ .item .pr small{display:inline}
+ .tl{grid-template-columns:1fr}
+ .breads{grid-template-columns:1fr}
+ .breads .bread:first-child{grid-column:auto}
+ .bread{padding:24px}
+ .calc .panel{padding:24px}
+ form{grid-template-columns:1fr}
+ .contact div{grid-template-columns:80px minmax(0,1fr)}
+ footer{padding-bottom:104px}
+ .mbar{display:flex;transform:translateY(110%);transition:transform .25s;position:fixed;left:0;right:0;bottom:0;z-index:30;gap:8px;padding:12px 16px;background:var(--paper);border-top:1px solid var(--line)}
+ .mbar .btn{flex:1;height:48px}
+}
+.mbar.show{transform:none}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header class="top">
+ <div class="wrap">
+  <a class="logo" href="#">
+   <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 22 Q4 10 16 10 Q28 10 28 22 Z" fill="#9A5B2C"/><path d="M6 20.5 Q7 13 16 13 Q25 13 26 20.5 Z" fill="#E9CFA2"/><rect x="4" y="22" width="24" height="3" rx="1" fill="#3D6B3F"/><path d="M16 6 V27" stroke="#23201A" stroke-width="1.6" stroke-dasharray="2 2"/></svg>
+   <span><b>반가름</b><small>샌드위치 · 오전 7시 개점</small></span>
+  </a>
+  <nav class="nav"><a href="#menu">단면 메뉴</a><a href="#morning">아침 순서</a><a href="#box">회의 박스</a><a href="#visit">오시는 길</a></nav>
+  <a class="btn pri sm" href="#order">미리 주문</a>
+ </div>
+</header>
+
+<section class="hero">
+ <div class="wrap">
+  <div>
+   <span class="kick"><i></i>오피스 골목 3번 출구 앞 · 평일 아침</span>
+   <h1>칼을 넣어 <em>반으로 가른</em> 단면을 보고 고르세요</h1>
+   <p class="lead">새벽에 구운 호밀빵에 양상추를 세 겹 깔고, 주문이 들어오면 그 자리에서 반을 가릅니다. 속이 보이게 왁스페이퍼로 싸 드려요.</p>
+   <div class="acts">
+    <a class="btn pri" href="#order">출근길 미리 주문 <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <a class="btn sec" href="#box">회의 박스 계산</a>
+   </div>
+   <dl class="hours num">
+    <div><dt>빵 굽기 끝</dt><dd>06:40</dd></div>
+    <div><dt>문 여는 시간</dt><dd>07:00</dd></div>
+    <div><dt>문 닫는 시간</dt><dd>15:00</dd></div>
+   </dl>
+  </div>
+  <figure>
+   <svg viewBox="0 0 720 560" role="img" aria-label="도마 위에서 반으로 가른 호밀빵 샌드위치. 앞쪽 반은 왁스페이퍼로 아래를 싸고 크라프트 끈으로 묶었으며, 단면에 양상추, 토마토, 삶은 달걀, 햄, 치즈 층이 보인다. 뒤쪽 반은 비스듬히 놓여 있고 옆에 오이 피클 두 조각과 빵칼이 있다.">
+    <defs>
+     <linearGradient id="board" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#D2B48A"/><stop offset="1" stop-color="#BF9B6C"/></linearGradient>
+     <linearGradient id="crust" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7A4220"/><stop offset="1" stop-color="#A9672F"/></linearGradient>
+     <radialGradient id="crumb" cx=".5" cy=".4" r=".7"><stop offset="0" stop-color="#D9B98A"/><stop offset="1" stop-color="#BF9764"/></radialGradient>
+     <linearGradient id="tom" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D2452E"/><stop offset="1" stop-color="#A9301F"/></linearGradient>
+     <linearGradient id="ham" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E6A39A"/><stop offset="1" stop-color="#CF8379"/></linearGradient>
+     <linearGradient id="wax" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#F7F3EA"/><stop offset=".5" stop-color="#EDE6D6"/><stop offset="1" stop-color="#F5F0E4"/></linearGradient>
+     <linearGradient id="knife" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E4E4E0"/><stop offset="1" stop-color="#A8A8A2"/></linearGradient>
+     <filter id="sh" x="-20%" y="-20%" width="140%" height="160%"><feGaussianBlur stdDeviation="10"/></filter>
+     <pattern id="grain" width="40" height="12" patternUnits="userSpaceOnUse"><path d="M0 6 Q10 3 20 6 T40 6" stroke="#A9844F" stroke-width="1" fill="none" opacity=".35"/></pattern>
+     <clipPath id="faceclip"><path d="M150 250 Q150 196 236 186 Q330 176 420 186 Q500 196 500 250 L500 420 L150 420 Z"/></clipPath>
+    </defs>
+    <!-- board -->
+    <ellipse cx="370" cy="510" rx="320" ry="26" fill="#23201A" opacity=".14" filter="url(#sh)"/>
+    <rect x="60" y="300" width="620" height="210" rx="24" fill="url(#board)"/>
+    <rect x="60" y="300" width="620" height="210" rx="24" fill="url(#grain)"/>
+    <rect x="60" y="490" width="620" height="20" rx="10" fill="#A88457" opacity=".6"/>
+    <circle cx="640" cy="340" r="10" fill="#A88457"/>
+    <!-- knife -->
+    <g transform="rotate(-8 560 450)">
+     <rect x="440" y="444" width="190" height="18" rx="4" fill="url(#knife)"/>
+     <path d="M440 444 L400 452 L440 462 Z" fill="#C9C9C4"/>
+     <g fill="none" stroke="#8E8E88" stroke-width="1.2"><path d="M446 462 l4 -4 4 4 4 -4 4 4 4 -4 4 4 4 -4 4 4 4 -4 4 4 4 -4 4 4 4 -4 4 4 4 -4 4 4"/></g>
+     <rect x="630" y="440" width="80" height="26" rx="6" fill="#3A2A1E"/>
+     <circle cx="650" cy="453" r="3" fill="#C9B79A"/><circle cx="690" cy="453" r="3" fill="#C9B79A"/>
+    </g>
+    <!-- front half -->
+<defs><g id="half">
+    <ellipse cx="330" cy="440" rx="200" ry="20" fill="#23201A" opacity=".24" filter="url(#sh)"/>
+    <g>
+     <!-- cut face -->
+     <g clip-path="url(#faceclip)">
+      <rect x="140" y="170" width="380" height="260" fill="url(#crumb)"/>
+      <!-- top crumb -->
+      <g fill="#8E6236" opacity=".5">
+       <ellipse cx="210" cy="226" rx="7" ry="4"/><ellipse cx="262" cy="212" rx="5" ry="3"/><ellipse cx="318" cy="222" rx="8" ry="4"/><ellipse cx="380" cy="208" rx="5" ry="3"/><ellipse cx="438" cy="226" rx="7" ry="4"/><ellipse cx="240" cy="240" rx="4" ry="2.5"/><ellipse cx="350" cy="242" rx="5" ry="3"/><ellipse cx="412" cy="244" rx="4" ry="2.5"/><ellipse cx="290" cy="200" rx="3" ry="2"/><ellipse cx="470" cy="244" rx="4" ry="2.5"/>
+      </g>
+      <!-- lettuce top -->
+      <path d="M140 252 q14 -10 28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 L520 270 L140 270 Z" fill="#7DB65C"/>
+      <path d="M140 262 q14 -8 28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 L520 276 L140 276 Z" fill="#5E9A47"/>
+      <!-- cheese -->
+      <rect x="140" y="274" width="380" height="12" fill="#F2C24E"/>
+      <path d="M180 286 l10 10 l10 -10 M330 286 l12 12 l12 -12 M450 286 l8 8 l8 -8" fill="#F2C24E"/>
+      <!-- ham folds -->
+      <path d="M140 288 q24 -12 48 0 t48 0 t48 0 t48 0 t48 0 t48 0 t48 0 t48 0 L524 318 q-24 10 -48 0 t-48 0 t-48 0 t-48 0 t-48 0 t-48 0 t-48 0 t-48 0 Z" fill="url(#ham)"/>
+      <path d="M140 300 q24 -8 48 0 t48 0 t48 0 t48 0 t48 0 t48 0 t48 0 t48 0" stroke="#F3C4BC" stroke-width="2" fill="none"/>
+      <!-- egg slices -->
+      <rect x="140" y="320" width="380" height="30" fill="#FBF6EA"/>
+      <g><ellipse cx="200" cy="335" rx="22" ry="13" fill="#F0B43C"/><ellipse cx="200" cy="333" rx="12" ry="6" fill="#F6CB62"/></g>
+      <g><ellipse cx="290" cy="335" rx="24" ry="13" fill="#F0B43C"/><ellipse cx="290" cy="333" rx="13" ry="6" fill="#F6CB62"/></g>
+      <g><ellipse cx="380" cy="335" rx="22" ry="13" fill="#F0B43C"/><ellipse cx="380" cy="333" rx="12" ry="6" fill="#F6CB62"/></g>
+      <g><ellipse cx="466" cy="335" rx="20" ry="12" fill="#F0B43C"/><ellipse cx="466" cy="333" rx="11" ry="5" fill="#F6CB62"/></g>
+      <!-- tomato -->
+      <rect x="140" y="350" width="380" height="20" fill="url(#tom)"/>
+      <g fill="#F2C9A4" opacity=".9"><ellipse cx="190" cy="360" rx="5" ry="3"/><ellipse cx="236" cy="361" rx="4" ry="2.5"/><ellipse cx="300" cy="360" rx="5" ry="3"/><ellipse cx="350" cy="361" rx="4" ry="2.5"/><ellipse cx="410" cy="360" rx="5" ry="3"/><ellipse cx="470" cy="361" rx="4" ry="2.5"/></g>
+      <!-- lettuce bottom -->
+      <path d="M140 370 q14 10 28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 L520 382 L140 382 Z" fill="#6CA852"/>
+      <!-- bottom crumb -->
+      <rect x="140" y="382" width="380" height="40" fill="url(#crumb)"/>
+      <g fill="#8E6236" opacity=".5"><ellipse cx="220" cy="398" rx="6" ry="3"/><ellipse cx="300" cy="404" rx="5" ry="3"/><ellipse cx="372" cy="396" rx="6" ry="3"/><ellipse cx="440" cy="404" rx="5" ry="3"/></g>
+     </g>
+     <!-- crust outline -->
+     <path d="M150 250 Q150 196 236 186 Q330 176 420 186 Q500 196 500 250" fill="none" stroke="url(#crust)" stroke-width="14" stroke-linecap="round"/>
+     <path d="M146 250 L146 418 M504 250 L504 418" stroke="#8E5127" stroke-width="10" stroke-linecap="round"/>
+     <path d="M146 418 L504 418" stroke="#8E5127" stroke-width="12" stroke-linecap="round"/>
+     <!-- wax paper wrap (bottom) -->
+     <path d="M126 388 L524 384 L536 452 Q330 470 116 452 Z" fill="url(#wax)" opacity=".97"/>
+     <path d="M126 388 L524 384" stroke="#D9D0BC" stroke-width="2"/>
+     <path d="M126 388 L170 452 M240 388 L256 458 M410 386 L396 460 M524 384 L480 456" stroke="#E0D8C5" stroke-width="1.4"/>
+     <path d="M126 388 l14 -6 l16 8 l18 -7 l16 6 l20 -8 l18 7 l16 -6 l22 8 l18 -7 l16 6 l20 -8 l18 7 l18 -6 l20 7 l16 -8 l20 7 l18 -6 l18 7 l16 -6 l20 8 l18 -7 l16 6 l12 -4 L524 388 Z" fill="#F7F3EA"/>
+     <!-- kraft string -->
+     <path d="M118 420 Q330 432 532 418" stroke="#B98A57" stroke-width="5" fill="none"/>
+     <path d="M118 426 Q330 438 532 424" stroke="#9E7344" stroke-width="2" fill="none" opacity=".6"/>
+     <path d="M318 430 q-24 12 -36 30 M326 430 q18 14 22 30" stroke="#B98A57" stroke-width="5" fill="none" stroke-linecap="round"/>
+     <ellipse cx="322" cy="430" rx="9" ry="7" fill="#A97B48"/>
+     <!-- label on wrap -->
+     <rect x="384" y="393" width="104" height="24" rx="4" fill="#3D6B3F" transform="rotate(-2 436 405)"/>
+     <path d="M402 405 h44 M454 405 h18" stroke="#F4F0E6" stroke-width="3" stroke-linecap="round" transform="rotate(-2 436 405)"/>
+    </g>
+    </g>
+</defs>
+    <use href="#half" transform="translate(262 18) scale(.78)"/>
+    <use href="#half"/>
+    <!-- pickles -->
+    <g transform="translate(560 360) rotate(-14)">
+     <ellipse cx="0" cy="8" rx="40" ry="12" fill="#23201A" opacity=".14" filter="url(#sh)"/>
+     <ellipse cx="0" cy="0" rx="40" ry="16" fill="#3D6B3F"/>
+     <ellipse cx="0" cy="-2" rx="32" ry="11" fill="#9CC17A"/>
+     <g fill="#D7E6B8"><circle cx="-14" cy="-2" r="2.4"/><circle cx="-4" cy="-4" r="2.4"/><circle cx="6" cy="-1" r="2.4"/><circle cx="16" cy="-3" r="2.4"/></g>
+    </g>
+    <g transform="translate(610 410) rotate(10)">
+     <ellipse cx="0" cy="0" rx="30" ry="12" fill="#2F5532"/>
+     <ellipse cx="0" cy="-2" rx="23" ry="8" fill="#8FB86C"/>
+     <g fill="#D7E6B8"><circle cx="-8" cy="-2" r="2"/><circle cx="2" cy="-3" r="2"/><circle cx="11" cy="-1" r="2"/></g>
+    </g>
+   </svg>
+  </figure>
+ </div>
+</section>
+
+<section id="menu">
+ <div class="wrap">
+  <div class="sh">
+   <div><span class="no">단면 메뉴 · 8가지</span><h2>층을 먼저 보여 드립니다</h2></div>
+   <p>왼쪽 색 띠는 실제로 쌓는 순서와 두께입니다. 위가 윗빵, 아래가 아랫빵. 빵은 호밀 사워도우가 기본이고 식빵·치아바타로 바꿀 수 있어요.</p>
+  </div>
+  <div class="menu">
+   <div class="item">
+    <div class="strip" aria-hidden="true"><span style="height:12px;background:#A9672F"></span><span style="height:8px;background:#79B25B;margin-top:2px"></span><span style="height:6px;background:#F2C24E;margin-top:2px"></span><span style="height:12px;background:#E0A097;margin-top:2px"></span><span style="height:10px;background:#F6CB62;margin-top:2px"></span><span style="height:8px;background:#C9383A;margin-top:2px"></span><span style="height:12px;background:#A9672F;margin-top:2px"></span></div>
+    <div><h3>달걀 햄</h3><p>삶은 달걀 한 개 반, 훈제 햄 두 장, 체다, 토마토</p></div>
+    <div class="pr num">6,800원<small>반쪽 3,900원</small></div>
+   </div>
+   <div class="item">
+    <div class="strip" aria-hidden="true"><span style="height:12px;background:#A9672F"></span><span style="height:6px;background:#79B25B;margin-top:2px"></span><span style="height:20px;background:#C98A5A;margin-top:2px"></span><span style="height:8px;background:#E8E0C8;margin-top:2px"></span><span style="height:6px;background:#3D6B3F;margin-top:2px"></span><span style="height:12px;background:#A9672F;margin-top:2px"></span></div>
+    <div><h3>통닭가슴살 바질</h3><p>오븐에 구운 닭가슴살, 바질 마요, 생모차렐라, 피클</p></div>
+    <div class="pr num">7,900원<small>반쪽 4,500원</small></div>
+   </div>
+   <div class="item">
+    <div class="strip" aria-hidden="true"><span style="height:12px;background:#A9672F"></span><span style="height:8px;background:#F6EFD9;margin-top:2px"></span><span style="height:16px;background:#E58A73;margin-top:2px"></span><span style="height:6px;background:#3D6B3F;margin-top:2px"></span><span style="height:6px;background:#D9C9E0;margin-top:2px"></span><span style="height:12px;background:#A9672F;margin-top:2px"></span></div>
+    <div><h3>훈제연어 크림치즈</h3><p>훈제연어, 딜 크림치즈, 적양파, 케이퍼</p></div>
+    <div class="pr num">9,400원<small>반쪽 5,300원</small></div>
+   </div>
+   <div class="item">
+    <div class="strip" aria-hidden="true"><span style="height:12px;background:#A9672F"></span><span style="height:10px;background:#79B25B;margin-top:2px"></span><span style="height:8px;background:#C9383A;margin-top:2px"></span><span style="height:14px;background:#8B5A3C;margin-top:2px"></span><span style="height:8px;background:#F2C24E;margin-top:2px"></span><span style="height:12px;background:#A9672F;margin-top:2px"></span></div>
+    <div><h3>베이컨 양상추 토마토</h3><p>두껍게 구운 베이컨 세 줄, 양상추 세 겹, 완숙 토마토</p></div>
+    <div class="pr num">7,400원<small>반쪽 4,200원</small></div>
+   </div>
+   <div class="item">
+    <div class="strip" aria-hidden="true"><span style="height:12px;background:#A9672F"></span><span style="height:22px;background:#F4D27A;margin-top:2px"></span><span style="height:8px;background:#79B25B;margin-top:2px"></span><span style="height:12px;background:#A9672F;margin-top:2px"></span></div>
+    <div><h3>폭신 달걀말이</h3><p>두툼한 달걀말이 하나에 버터, 양상추만 얹은 아침용</p></div>
+    <div class="pr num">5,200원<small>반쪽 2,900원</small></div>
+   </div>
+   <div class="item">
+    <div class="strip" aria-hidden="true"><span style="height:12px;background:#A9672F"></span><span style="height:8px;background:#B6457A;margin-top:2px"></span><span style="height:10px;background:#E9A64C;margin-top:2px"></span><span style="height:10px;background:#5C8A3E;margin-top:2px"></span><span style="height:8px;background:#EFE6D2;margin-top:2px"></span><span style="height:12px;background:#A9672F;margin-top:2px"></span></div>
+    <div><h3>구운 채소 후무스</h3><p>단호박, 가지, 루콜라, 비트 절임, 병아리콩 후무스</p></div>
+    <div class="pr num">7,600원<small>반쪽 4,300원</small></div>
+   </div>
+   <div class="item">
+    <div class="strip" aria-hidden="true"><span style="height:12px;background:#A9672F"></span><span style="height:6px;background:#79B25B;margin-top:2px"></span><span style="height:18px;background:#A64B3A;margin-top:2px"></span><span style="height:8px;background:#E0B85A;margin-top:2px"></span><span style="height:6px;background:#3D6B3F;margin-top:2px"></span><span style="height:12px;background:#A9672F;margin-top:2px"></span></div>
+    <div><h3>로스트비프 홀그레인</h3><p>얇게 썬 로스트비프, 홀그레인 머스터드, 구운 양파, 피클</p></div>
+    <div class="pr num">9,800원<small>반쪽 5,500원</small></div>
+   </div>
+   <div class="item">
+    <div class="strip" aria-hidden="true"><span style="height:12px;background:#D8B98A"></span><span style="height:8px;background:#F1E7CF;margin-top:2px"></span><span style="height:14px;background:#C9383A;margin-top:2px"></span><span style="height:8px;background:#F1E7CF;margin-top:2px"></span><span style="height:12px;background:#D8B98A;margin-top:2px"></span></div>
+    <div><h3>딸기 생크림 식빵</h3><p>우유 식빵, 생크림, 겨울 딸기 다섯 알. 12월~3월만</p></div>
+    <div class="pr num">6,200원<small>반쪽 3,500원</small></div>
+   </div>
+  </div>
+  <div class="legend"><span><i style="background:#A9672F"></i>호밀 사워도우</span><span><i style="background:#79B25B"></i>양상추</span><span><i style="background:#C9383A"></i>토마토</span><span><i style="background:#F2C24E"></i>치즈</span><span><i style="background:#3D6B3F"></i>오이 피클</span><span>빵 바꾸기 무료 · 피클 빼기 가능</span></div>
+ </div>
+</section>
+
+<section class="morning" id="morning">
+ <div class="wrap">
+  <div class="sh">
+   <div><span class="no">아침 순서</span><h2>문 열기 전 두 시간</h2></div>
+   <p>미리 주문은 전날 밤 11시까지 받습니다. 07:00 전에 오시면 가게 앞 선반에서 이름표 붙은 봉투를 찾아가세요.</p>
+  </div>
+  <div class="tl num">
+   <div><b>05:10</b><strong>호밀빵 굽기</strong><p>전날 저녁 반죽해 둔 사워도우 24덩이를 굽습니다.</p></div>
+   <div><b>06:00</b><strong>달걀 삶기</strong><p>11분 삶아 찬물에 식힌 뒤 한 개씩 껍질을 벗깁니다.</p></div>
+   <div><b>06:40</b><strong>미리 주문 싸기</strong><p>전날 들어온 주문을 쌓고 반 가른 뒤 이름표를 붙입니다.</p></div>
+   <div class="now"><b>07:00</b><strong>문 열기</strong><p>진열장에 그날 단면을 반쪽씩 세워 둡니다.</p></div>
+   <div><b>11:30</b><strong>점심 두 번째 굽기</strong><p>치아바타 12개를 한 번 더 굽습니다. 떨어지면 마감.</p></div>
+  </div>
+ </div>
+</section>
+
+<section id="breads">
+ <div class="wrap">
+  <div class="sh">
+   <div><span class="no">빵 세 가지</span><h2>속보다 빵을 먼저 정했어요</h2></div>
+   <p>속재료 수분을 오래 버티는 빵만 씁니다. 점심까지 두고 드셔도 바닥이 젖지 않도록 양상추를 맨 아래에도 한 장 깝니다.</p>
+  </div>
+  <div class="breads">
+   <div class="bread">
+    <svg viewBox="0 0 360 160" aria-hidden="true"><defs><linearGradient id="rb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6E3A1C"/><stop offset="1" stop-color="#A9672F"/></linearGradient></defs><ellipse cx="180" cy="148" rx="150" ry="8" fill="#23201A" opacity=".12"/><path d="M30 140 Q20 50 180 36 Q340 50 330 140 Z" fill="url(#rb)"/><path d="M90 70 Q140 92 120 128 M170 56 Q210 86 196 132 M250 66 Q280 96 268 130" stroke="#E2C49A" stroke-width="5" fill="none" stroke-linecap="round" opacity=".8"/><g fill="#E9D3AE" opacity=".5"><circle cx="70" cy="110" r="2"/><circle cx="300" cy="104" r="2"/><circle cx="150" cy="60" r="1.6"/></g></svg>
+    <div><h3>호밀 사워도우</h3><p>호밀 30%, 사흘 키운 발효종. 껍질이 단단해 반으로 가를 때 단면이 무너지지 않습니다.</p></div>
+    <dl><div><dt>기본 빵</dt><dd>전 메뉴</dd></div><div><dt>한 덩이</dt><dd class="num">8쪽</dd></div></dl>
+   </div>
+   <div class="bread">
+    <svg viewBox="0 0 360 160" aria-hidden="true"><defs><linearGradient id="mk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B9732F"/><stop offset="1" stop-color="#E0AE69"/></linearGradient></defs><ellipse cx="170" cy="150" rx="140" ry="7" fill="#23201A" opacity=".12"/><path d="M50 146 V96 Q50 74 70 70 Q76 34 112 34 Q140 34 148 58 Q156 30 186 30 Q216 30 222 58 Q230 36 256 38 Q290 42 290 78 V146 Z" fill="url(#mk)"/><path d="M148 60 Q150 90 150 146 M222 60 Q222 90 222 146" stroke="#A9672F" stroke-width="2" opacity=".5"/><path d="M76 66 Q100 44 130 52 M160 50 Q186 36 212 50 M232 52 Q258 44 280 64" stroke="#F3D6A2" stroke-width="4" fill="none" stroke-linecap="round" opacity=".7"/><g transform="translate(250 78) rotate(8)"><path d="M0 70 V24 Q0 0 22 0 Q34 -10 48 0 Q70 0 70 24 V70 Z" fill="#D9A563"/><path d="M6 68 V26 Q6 8 24 8 Q35 0 46 8 Q64 8 64 26 V68 Z" fill="#F8EEDA"/><g fill="#E8D7B6"><circle cx="20" cy="30" r="1.6"/><circle cx="34" cy="22" r="1.4"/><circle cx="48" cy="34" r="1.6"/><circle cx="26" cy="48" r="1.4"/><circle cx="44" cy="54" r="1.6"/><circle cx="16" cy="60" r="1.2"/><circle cx="54" cy="46" r="1.2"/></g></g></svg>
+    <div><h3>우유 식빵</h3><p>부드러운 쪽을 원하시면. 달걀말이와 딸기 생크림은 이 빵이 기본입니다.</p></div>
+    <dl><div><dt>바꾸기</dt><dd>무료</dd></div></dl>
+   </div>
+   <div class="bread">
+    <svg viewBox="0 0 360 160" aria-hidden="true"><ellipse cx="180" cy="148" rx="140" ry="7" fill="#23201A" opacity=".12"/><path d="M44 140 Q36 84 120 76 Q180 70 240 76 Q324 84 316 140 Z" fill="#D9AE72"/><g fill="#F1E2C4"><ellipse cx="110" cy="104" rx="10" ry="6"/><ellipse cx="170" cy="96" rx="8" ry="5"/><ellipse cx="236" cy="108" rx="11" ry="6"/><ellipse cx="282" cy="120" rx="6" ry="4"/></g><g fill="#FBF5E8" opacity=".7"><circle cx="90" cy="88" r="2"/><circle cx="200" cy="84" r="2"/><circle cx="260" cy="92" r="2"/></g></svg>
+    <div><h3>치아바타</h3><p>올리브유를 넣은 큰 기공 빵. 점심 11시 30분에 한 번 더 굽습니다.</p></div>
+    <dl><div><dt>추가</dt><dd class="num">+500원</dd></div></dl>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="boxsec" id="box">
+ <div class="wrap">
+  <div class="sh">
+   <div><span class="no">회의 박스</span><h2>인원을 넣으면 박스 수가 나옵니다</h2></div>
+   <p>한 박스에 반쪽 샌드위치 8조각. 1인당 반쪽 두 개를 기준으로 계산하고, 하루 전 오후 3시까지 주문하면 사무실까지 들고 갑니다.</p>
+  </div>
+  <div class="calc">
+   <div class="panel">
+    <div class="field">
+     <label for="ppl">회의 인원</label>
+     <div class="range"><input id="ppl" type="range" min="4" max="40" step="1" value="12"><output id="pplv" class="num">12명</output></div>
+    </div>
+    <div class="field">
+     <span>박스 구성</span>
+     <div class="seg" id="mix">
+      <button type="button" aria-pressed="true" data-p="6400">고루 섞기</button>
+      <button type="button" aria-pressed="false" data-p="6200">달걀·채소 위주</button>
+      <button type="button" aria-pressed="false" data-p="8600">연어·로스트비프 포함</button>
+     </div>
+    </div>
+    <div class="field">
+     <span>음료</span>
+     <div class="seg" id="drink">
+      <button type="button" aria-pressed="false" data-p="0">없음</button>
+      <button type="button" aria-pressed="true" data-p="2500">드립커피 보온통</button>
+      <button type="button" aria-pressed="false" data-p="3000">생과일주스</button>
+     </div>
+    </div>
+    <div class="sum num">
+     <div><span>박스 수</span><span id="bx">3박스 (반쪽 24조각)</span></div>
+     <div><span>샌드위치</span><span id="sw">153,600원</span></div>
+     <div><span>음료</span><span id="dr">30,000원</span></div>
+     <div><span>배달 (반경 1km)</span><span>무료</span></div>
+     <div class="tot"><span>예상 합계</span><b id="tt">183,600원</b></div>
+    </div>
+   </div>
+   <div>
+    <div class="boxart">
+     <svg viewBox="0 0 520 340" role="img" aria-label="위에서 본 크라프트 회의 박스. 반으로 가른 샌드위치 여덟 조각이 단면이 위로 보이게 두 줄로 세워져 있고 박스 뚜껑 안쪽에 메뉴 스티커가 붙어 있다.">
+      <defs><linearGradient id="kb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C69A66"/><stop offset="1" stop-color="#B0834F"/></linearGradient></defs>
+      <rect x="20" y="40" width="480" height="280" rx="12" fill="url(#kb)"/>
+      <rect x="40" y="60" width="440" height="240" rx="6" fill="#F2ECDD"/>
+      <g id="sw1">
+       <rect x="52" y="74" width="96" height="100" rx="8" fill="#A9672F"/>
+       <rect x="58" y="86" width="84" height="76" rx="4" fill="#EED9AF"/>
+       <rect x="58" y="104" width="84" height="8" fill="#79B25B"/><rect x="58" y="112" width="84" height="10" fill="#E0A097"/><rect x="58" y="122" width="84" height="10" fill="#F6CB62"/><rect x="58" y="132" width="84" height="7" fill="#C9383A"/>
+      </g>
+      <use href="#sw1" x="106"/>
+      <g transform="translate(212 0)">
+       <rect x="52" y="74" width="96" height="100" rx="8" fill="#A9672F"/>
+       <rect x="58" y="86" width="84" height="76" rx="4" fill="#EED9AF"/>
+       <rect x="58" y="102" width="84" height="6" fill="#79B25B"/><rect x="58" y="108" width="84" height="18" fill="#C98A5A"/><rect x="58" y="126" width="84" height="8" fill="#E8E0C8"/><rect x="58" y="134" width="84" height="6" fill="#3D6B3F"/>
+      </g>
+      <g transform="translate(318 0)">
+       <rect x="52" y="74" width="96" height="100" rx="8" fill="#A9672F"/>
+       <rect x="58" y="86" width="84" height="76" rx="4" fill="#EED9AF"/>
+       <rect x="58" y="104" width="84" height="10" fill="#79B25B"/><rect x="58" y="114" width="84" height="8" fill="#C9383A"/><rect x="58" y="122" width="84" height="14" fill="#8B5A3C"/><rect x="58" y="136" width="84" height="6" fill="#F2C24E"/>
+      </g>
+      <g transform="translate(0 112)">
+       <rect x="52" y="74" width="96" height="100" rx="8" fill="#A9672F"/>
+       <rect x="58" y="86" width="84" height="76" rx="4" fill="#EED9AF"/>
+       <rect x="58" y="100" width="84" height="8" fill="#B6457A"/><rect x="58" y="108" width="84" height="10" fill="#E9A64C"/><rect x="58" y="118" width="84" height="10" fill="#5C8A3E"/><rect x="58" y="128" width="84" height="8" fill="#EFE6D2"/>
+      </g>
+      <g transform="translate(106 112)">
+       <rect x="52" y="74" width="96" height="100" rx="8" fill="#D8B98A"/>
+       <rect x="58" y="86" width="84" height="76" rx="4" fill="#F6EAD0"/>
+       <rect x="58" y="106" width="84" height="22" fill="#F4D27A"/><rect x="58" y="128" width="84" height="8" fill="#79B25B"/>
+      </g>
+      <use href="#sw1" x="212" y="112"/>
+      <g transform="translate(318 112)">
+       <rect x="52" y="74" width="96" height="100" rx="8" fill="#A9672F"/>
+       <rect x="58" y="86" width="84" height="76" rx="4" fill="#EED9AF"/>
+       <rect x="58" y="102" width="84" height="6" fill="#79B25B"/><rect x="58" y="108" width="84" height="18" fill="#A64B3A"/><rect x="58" y="126" width="84" height="8" fill="#E0B85A"/><rect x="58" y="134" width="84" height="6" fill="#3D6B3F"/>
+      </g>
+      <rect x="170" y="12" width="180" height="44" rx="6" fill="#3D6B3F"/>
+      <text x="260" y="42" text-anchor="middle" font-family="IBM Plex Sans KR" font-size="22" font-weight="600" fill="#F4F0E6">반쪽 8조각</text>
+     </svg>
+    </div>
+    <ul class="boxnote">
+     <li>박스마다 메뉴 스티커를 붙여 어떤 단면인지 바로 알 수 있습니다.</li>
+     <li>견과·갑각류를 빼야 하는 분이 있으면 주문할 때 적어 주세요. 따로 싸서 이름을 붙입니다.</li>
+     <li>세금계산서·법인카드 결제 가능, 주문 확인은 전날 오후 4시에 문자로 드립니다.</li>
+    </ul>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="wrapsec">
+ <div class="wrap grid">
+  <div>
+   <span class="no" style="font-size:14px;color:var(--ink3);font-weight:500;display:block;margin-bottom:12px">포장</span>
+   <h2 style="font-size:clamp(28px,3vw,40px);line-height:1.25;font-weight:700;letter-spacing:-.03em">왁스페이퍼 한 장, 끈 한 번</h2>
+   <p style="font-size:17px;color:var(--ink2);margin-top:20px;max-width:480px">비닐 랩 대신 밀랍을 먹인 종이로 쌉니다. 단면 쪽은 열어 두어 고를 때도, 들고 갈 때도 속이 보여요.</p>
+  </div>
+  <ol class="steps">
+   <li><div><b>아랫빵부터 반 접어 싸기</b><p>양손으로 잡는 부분만 종이로 감쌉니다.</p></div></li>
+   <li><div><b>크라프트 끈으로 한 번 묶기</b><p>테이프를 쓰지 않아 풀 때 종이가 찢어지지 않습니다.</p></div></li>
+   <li><div><b>메뉴 스티커 붙이기</b><p>초록 스티커에 메뉴 이름과 빵 종류를 적습니다.</p></div></li>
+   <li><div><b>봉투에 이름표 달기</b><p>미리 주문은 이름 뒷자리와 수령 시간을 씁니다.</p></div></li>
+  </ol>
+ </div>
+</section>
+
+<section class="order" id="order" style="border-top:1px solid var(--line)">
+ <div class="wrap grid">
+  <div>
+   <span class="no" style="font-size:14px;color:var(--ink3);font-weight:500;display:block;margin-bottom:12px">미리 주문</span>
+   <h2 style="font-size:clamp(28px,3vw,40px);line-height:1.25;font-weight:700;letter-spacing:-.03em">전날 밤 11시까지 넣어 두세요</h2>
+   <p style="font-size:17px;color:var(--ink2);margin-top:20px">결제는 받으실 때 합니다. 10개 이상은 회의 박스로 넘어가요.</p>
+   <dl class="contact">
+    <div><dt>전화</dt><dd class="num">000-0000-0000</dd></div>
+    <div><dt>카카오톡</dt><dd>ID: example</dd></div>
+    <div><dt>수령</dt><dd>가게 앞 선반 · 06:50부터</dd></div>
+   </dl>
+  </div>
+  <form id="f" novalidate>
+   <div><label for="n">이름</label><input id="n" required autocomplete="name" placeholder="홍길동"></div>
+   <div><label for="p">연락처</label><input id="p" required inputmode="tel" placeholder="000-0000-0000"></div>
+   <div><label for="m">메뉴</label><select id="m"><option>달걀 햄</option><option>통닭가슴살 바질</option><option>훈제연어 크림치즈</option><option>베이컨 양상추 토마토</option><option>폭신 달걀말이</option><option>구운 채소 후무스</option><option>로스트비프 홀그레인</option><option>딸기 생크림 식빵</option></select></div>
+   <div><label for="q">개수</label><select id="q"><option>1개</option><option>2개</option><option>3개</option><option>반쪽 1개</option></select></div>
+   <div><label for="t">받는 시간</label><select id="t"><option>07:00</option><option>07:30</option><option>08:00</option><option>08:30</option><option>12:00</option></select></div>
+   <div><label for="b">빵</label><select id="b"><option>호밀 사워도우</option><option>우유 식빵</option><option>치아바타 (+500원)</option></select></div>
+   <div class="full"><label for="r">요청 사항</label><textarea id="r" placeholder="피클 빼 주세요, 반 가르지 말아 주세요 등"></textarea></div>
+   <div class="full"><button class="btn pri" type="submit" style="width:100%">주문 넣기</button></div>
+   <p class="done" id="ok" role="status"></p>
+  </form>
+ </div>
+</section>
+
+<section class="visit" id="visit">
+ <div class="wrap grid">
+  <div class="map">
+   <svg viewBox="0 0 700 360" preserveAspectRatio="xMidYMid meet" role="img" aria-label="약도. 지하철 3번 출구에서 나와 큰길을 따라 50미터 걷고 첫 번째 골목으로 들어가면 오른쪽 두 번째 가게가 반가름이다.">
+    <rect width="700" height="360" fill="#E7E1D2"/>
+    <g fill="#DCD4C1"><rect x="20" y="20" width="200" height="110" rx="6"/><rect x="250" y="20" width="160" height="110" rx="6"/><rect x="440" y="20" width="240" height="110" rx="6"/><rect x="20" y="220" width="200" height="120" rx="6"/><rect x="250" y="220" width="160" height="120" rx="6"/><rect x="530" y="220" width="150" height="120" rx="6"/></g>
+    <rect x="0" y="150" width="700" height="52" fill="#F4F0E6"/>
+    <rect x="420" y="130" width="92" height="230" fill="#F4F0E6"/>
+    <path d="M0 176 H700" stroke="#CFC6B2" stroke-width="2" stroke-dasharray="14 12"/>
+    <rect x="84" y="116" width="64" height="34" rx="4" fill="#23201A"/>
+    <text x="116" y="142" text-anchor="middle" font-family="IBM Plex Sans KR" font-size="25" font-weight="600" fill="#F4F0E6">3번</text>
+    <path d="M130 190 H440 V272" stroke="#3D6B3F" stroke-width="4" fill="none" stroke-dasharray="2 10" stroke-linecap="round"/>
+    
+    <circle cx="466" cy="272" r="14" fill="#3D6B3F"/>
+    <circle cx="466" cy="272" r="5" fill="#F4F0E6"/>
+    <text x="540" y="282" font-family="IBM Plex Sans KR" font-size="28" font-weight="700" fill="#23201A">반가름</text>
+    <rect x="226" y="220" width="152" height="40" rx="6" fill="#F4F0E6"/><text x="302" y="248" text-anchor="middle" font-family="IBM Plex Sans KR" font-size="26" fill="#4A443A">큰길 50m</text>
+    <text x="40" y="86" font-family="IBM Plex Sans KR" font-size="26" fill="#4A443A">오피스 타워</text>
+   </svg>
+  </div>
+  <div class="hrs num">
+   <span class="no" style="font-size:14px;color:var(--ink3);font-weight:500;display:block;margin-bottom:16px">오시는 길 · 시간</span>
+   <div><span>월–금</span><b>07:00 – 15:00</b></div>
+   <div><span>토</span><b>08:00 – 13:00</b></div>
+   <div class="off"><span>일·공휴일</span><b>쉽니다</b></div>
+   <div><span>회의 박스 배달</span><b>평일 07:30 – 13:00</b></div>
+   <p>3번 출구에서 큰길을 따라 50m, 첫 골목 오른쪽 두 번째 가게. 초록 차양이 보이면 다 왔습니다. 좌석은 창가 여섯 자리라 포장을 권해 드려요.</p>
+  </div>
+ </div>
+</section>
+
+<footer>
+ <div class="wrap"><span>반가름 샌드위치 · 대표 전화 000-0000-0000 · 카카오톡 ID example</span><span>사업자 정보 000-00-00000</span></div>
+</footer>
+
+<div class="mbar"><a class="btn sec" href="#box">회의 박스</a><a class="btn pri" href="#order">미리 주문</a></div>
+
+<script>
+(function(){
+ var ppl=document.getElementById('ppl'),pv=document.getElementById('pplv');
+ function sel(id){var b=document.querySelector('#'+id+' [aria-pressed="true"]');return +b.dataset.p}
+ function fmt(n){return n.toLocaleString('ko-KR')+'원'}
+ function calc(){
+  var n=+ppl.value;pv.textContent=n+'명';
+  var halves=n*2,boxes=Math.ceil(halves/8),pieces=boxes*8;
+  var sw=boxes*4*sel('mix'),dr=n*sel('drink');
+  document.getElementById('bx').textContent=boxes+'박스 (반쪽 '+pieces+'조각)';
+  document.getElementById('sw').textContent=fmt(sw);
+  document.getElementById('dr').textContent=dr?fmt(dr):'없음';
+  document.getElementById('tt').textContent=fmt(sw+dr);
+ }
+ ['mix','drink'].forEach(function(id){
+  document.getElementById(id).addEventListener('click',function(e){
+   var b=e.target.closest('button');if(!b)return;
+   this.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed','false')});
+   b.setAttribute('aria-pressed','true');calc();
+  });
+ });
+ ppl.addEventListener('input',calc);calc();
+ var mb=document.querySelector('.mbar'),acts=document.querySelector('.hero .acts');
+ if('IntersectionObserver' in window){new IntersectionObserver(function(e){mb.classList.toggle('show',!e[0].isIntersecting&&e[0].boundingClientRect.top<0)}).observe(acts)}else{mb.classList.add('show')}
+ document.getElementById('f').addEventListener('submit',function(e){
+  e.preventDefault();
+  var n=document.getElementById('n').value.trim(),p=document.getElementById('p').value.trim(),ok=document.getElementById('ok');
+  if(!n||!p){ok.textContent='이름과 연락처를 적어 주세요.';ok.classList.add('on');return}
+  ok.textContent=n+'님, '+document.getElementById('m').value+' '+document.getElementById('q').value+'를 내일 '+document.getElementById('t').value+'에 가게 앞 선반에 올려 둘게요.';
+  ok.classList.add('on');
+ });
+})();
+</script>
+</body>
+</html>
