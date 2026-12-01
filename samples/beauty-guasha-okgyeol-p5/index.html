@@ -1,0 +1,1009 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>옥결 괄사룸 · 옥돌 괄사판으로 하는 1인 예약제 관리실</title>
+<meta name="description" content="옥결 괄사룸 — 옥돌 괄사판 세 가지와 손으로 얼굴·목·어깨를 관리하는 서울 골목의 1인 예약제 괄사룸.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --slate:#2B353A;--slate3:#3A464C;--onSlate:#ECEEE8;--onSlate2:#B3BDBC;
+  --linen:#F0EBE1;--linen2:#E7E0D3;--paper:#F8F5EF;--stone:#DEE3E1;--stone2:#CDD5D3;
+  --ink:#212C31;--ink2:#38454C;--muted:#566369;
+  --jade:#3F7A64;--jade-d:#336652;--jade-l:rgba(63,122,100,.10);
+  --line:rgba(33,44,49,.14);--line2:rgba(33,44,49,.26);--lineD:rgba(236,238,232,.16);
+  --serif:'Gowun Batang',serif;--sans:'Noto Sans KR',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{font-family:var(--sans);font-size:16px;line-height:1.7;background:var(--linen);color:var(--ink);word-break:keep-all;overflow-wrap:break-word;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+svg{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit;color:inherit}
+.wrap{max-width:1200px;margin:0 auto;padding:0 40px}
+.num{font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1}
+.ico{fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.sec{padding:112px 0}
+.kicker{display:flex;align-items:baseline;gap:12px;font-size:14px;font-weight:500;color:var(--muted)}
+.kicker i{font-style:normal;font-family:var(--serif);font-size:16px;color:var(--ink2)}
+.h2{font-family:var(--serif);font-weight:700;font-size:clamp(28px,3.2vw,40px);line-height:1.36;letter-spacing:-.02em;margin-top:16px}
+.lead{color:var(--muted);margin-top:16px;max-width:520px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 24px;border-radius:8px;font-weight:700;font-size:16px;border:0;cursor:pointer;transition:background-color .2s,color .2s,border-color .2s;white-space:nowrap}
+.btn-jade{background:var(--jade);color:#F6F8F4}
+.btn-jade:hover{background:var(--jade-d)}
+.btn svg{width:18px;height:18px}
+.tlink{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:500;border-bottom:1px solid currentColor;transition:color .2s}
+.tlink svg{width:16px;height:16px}
+.reveal{opacity:0;transform:translateY(12px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+
+/* header */
+header{position:sticky;top:0;z-index:50;background:rgba(43,53,58,.96);border-bottom:1px solid var(--lineD);color:var(--onSlate)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:72px;gap:24px}
+.mark{display:flex;align-items:center;gap:12px;min-height:44px}
+.mark svg{width:32px;height:32px}
+.mark b{font-family:var(--serif);font-weight:700;font-size:22px;letter-spacing:-.01em;line-height:1}
+.mark span{display:block;font-size:12px;color:var(--onSlate2);margin-top:4px;line-height:1}
+.menu{display:flex;gap:32px;font-size:15px;font-weight:500}
+.menu a{padding:12px 0;color:var(--onSlate2);transition:color .2s}
+.menu a:hover{color:var(--onSlate)}
+.nav .btn{height:44px;padding:0 20px;font-size:15px}
+
+/* hero */
+.hero{background:var(--slate);color:var(--onSlate);overflow:hidden;position:relative}
+.hero-grid{display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);align-items:center;min-height:828px}
+.hero-copy{padding:64px 0 80px;position:relative;z-index:2}
+.hero-place{font-size:15px;color:var(--onSlate2);display:flex;align-items:center;gap:12px}
+.hero-place::before{content:"";width:24px;border-top:1px solid currentColor}
+.hero h1{font-family:var(--serif);font-weight:700;font-size:clamp(38px,3.9vw,56px);line-height:1.3;letter-spacing:-.03em;margin-top:24px}
+.hero h1 span{display:block;white-space:nowrap}
+.hero-sub{font-size:17px;color:var(--onSlate2);margin-top:24px;max-width:420px}
+.hero-cta{display:flex;align-items:center;gap:24px;margin-top:40px;flex-wrap:wrap}
+.hero-cta .tlink{color:var(--onSlate)}
+.hero-cta .tlink:hover{color:#fff}
+.hero-info{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:24px 40px;margin-top:56px;padding-top:24px;border-top:1px solid var(--lineD)}
+.hero-info dt{font-size:13px;color:var(--onSlate2)}
+.hero-info dd{font-size:15px;font-weight:500;margin-top:4px}
+.hero-art{position:relative;align-self:stretch;margin-right:calc(-1 * max(40px, (100vw - 1200px)/2 + 40px));margin-left:-40px}
+.hero-art svg{position:absolute;inset:0;width:100%;height:100%}
+.hero-art::before{content:"";position:absolute;left:0;top:0;bottom:0;width:112px;background:linear-gradient(90deg,var(--slate),rgba(43,53,58,0));z-index:1;pointer-events:none}
+
+/* tools */
+.tools-grid{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:80px;align-items:start}
+.tools-head{position:sticky;top:120px}
+.tool{display:grid;grid-template-columns:200px minmax(0,1fr);gap:40px;padding:40px 0;border-top:1px solid var(--line)}
+.tool:last-child{border-bottom:1px solid var(--line)}
+.tool-fig{background:var(--paper);border:1px solid var(--line);border-radius:12px;aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;padding:16px}
+.tool-fig svg{width:100%;height:100%}
+.tool h3{font-family:var(--serif);font-weight:700;font-size:24px;line-height:1.4;display:flex;align-items:baseline;gap:12px}
+.tool h3 small{font-family:var(--sans);font-size:14px;font-weight:500;color:var(--muted)}
+.tool p{color:var(--ink2);margin-top:12px}
+.spec{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:16px;font-size:14px;color:var(--muted)}
+.spec b{font-weight:500;color:var(--ink)}
+
+/* steps */
+.steps{background:var(--stone)}
+.steps-top{display:flex;justify-content:space-between;align-items:end;gap:40px;flex-wrap:wrap}
+.total{font-size:15px;color:var(--muted)}
+.total b{font-family:var(--serif);font-size:32px;font-weight:700;color:var(--ink);margin-right:4px}
+.bar{display:flex;gap:4px;margin-top:48px;height:56px}
+.bar div{border-radius:6px;display:flex;align-items:center;padding:0 12px;font-size:13px;font-weight:500;color:var(--ink);white-space:nowrap;overflow:hidden}
+.bar .s1{flex:5;background:#C3CCCA}.bar .s2{flex:10;background:#AEB9B8}.bar .s3{flex:20;background:#4A585E;color:var(--onSlate)}.bar .s4{flex:10;background:#AEB9B8}.bar .s5{flex:5;background:#C3CCCA}
+.step-list{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:24px;margin-top:40px;list-style:none}
+.step-list li{border-top:1px solid var(--line2);padding-top:16px}
+.step-list .n{font-family:var(--serif);font-size:15px;color:var(--muted)}
+.step-list h3{font-size:17px;font-weight:700;margin-top:8px;line-height:1.5}
+.step-list .t{font-size:14px;color:var(--muted);margin-top:4px}
+.step-list p{font-size:15px;color:var(--ink2);margin-top:12px;line-height:1.65}
+
+/* menu */
+.menu-sec{background:var(--paper)}
+.menu-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;margin-top:56px;align-items:start}
+.feature{border:1px solid var(--line2);border-radius:16px;padding:40px;background:var(--linen)}
+.feature .tag{font-size:14px;color:var(--muted)}
+.feature h3{font-family:var(--serif);font-size:30px;font-weight:700;line-height:1.35;margin-top:8px}
+.feature .price{display:flex;align-items:baseline;gap:12px;margin-top:24px;padding-bottom:24px;border-bottom:1px solid var(--line)}
+.feature .price b{font-family:var(--serif);font-size:44px;font-weight:700;color:var(--jade);line-height:1}
+.feature .price span{color:var(--muted);font-size:15px}
+.feature ul{list-style:none;margin-top:24px;display:grid;gap:12px}
+.feature li{display:grid;grid-template-columns:56px 1fr;gap:12px;font-size:15px;color:var(--ink2)}
+.feature li em{font-style:normal;color:var(--muted);font-size:14px}
+.plist{list-style:none}
+.plist li{padding:24px 0;border-bottom:1px solid var(--line)}
+.plist li:first-child{padding-top:0}
+.prow{display:flex;align-items:baseline;gap:12px}
+.prow h4{font-size:18px;font-weight:700;white-space:nowrap}
+.prow .dots{flex:1;border-bottom:1px dotted var(--line2);transform:translateY(-4px);min-width:24px}
+.prow b{font-family:var(--serif);font-size:22px;font-weight:700;white-space:nowrap}
+.plist p{font-size:15px;color:var(--muted);margin-top:8px}
+.oils{margin-top:32px;padding:24px;border-radius:12px;background:var(--stone)}
+.oils h4{font-size:15px;font-weight:700}
+.oils ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:8px;font-size:15px;color:var(--ink2)}
+.oils li{display:flex;align-items:center;gap:8px}
+.oils li::before{content:"";width:8px;height:8px;border-radius:50%;background:#8A5426}
+
+/* room */
+.room{background:var(--slate);color:var(--onSlate)}
+.room .kicker{color:var(--onSlate2)}.room .kicker i{color:var(--onSlate)}
+.room .lead{color:var(--onSlate2)}
+.room-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:80px;align-items:center}
+.room-dl{display:grid;grid-template-columns:1fr 1fr;gap:24px 32px;margin-top:40px}
+.room-dl div{border-top:1px solid var(--lineD);padding-top:16px}
+.room-dl dt{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--onSlate2)}
+.room-dl dt i{font-style:normal;display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;border:1px solid var(--onSlate2);font-size:12px;color:var(--onSlate)}
+.room-dl dd{margin-top:8px;font-size:15px}
+.plan{background:var(--slate3);border-radius:20px;padding:32px;border:1px solid var(--lineD)}
+
+/* reserve */
+.res-grid{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:80px;align-items:start}
+.res-side ul{list-style:none;margin-top:32px;display:grid;gap:12px;font-size:15px;color:var(--ink2)}
+.res-side li{display:flex;gap:12px}
+.res-side li svg{width:20px;height:20px;flex:none;margin-top:4px;color:var(--muted)}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:40px}
+.field+.field{margin-top:32px}
+.flabel{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:15px;font-weight:700}
+.flabel span{font-weight:400;font-size:14px;color:var(--muted)}
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin-top:12px}
+.day{min-height:72px;border:1px solid var(--line2);border-radius:8px;background:transparent;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;transition:background-color .2s,border-color .2s,color .2s}
+.day small{font-size:12px;color:var(--muted)}
+.day b{font-size:18px;font-weight:700;line-height:1}
+.day:hover:not(:disabled){border-color:var(--ink)}
+.day:disabled{cursor:not-allowed;background:var(--linen2);color:#7F8A8E;border-color:transparent}
+.day:disabled small{color:#6F7A7E}
+.day[aria-pressed="true"]{background:var(--jade);border-color:var(--jade);color:#F6F8F4}
+.day[aria-pressed="true"] small{color:#E2EEE8}
+.times{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin-top:12px}
+.time{min-height:44px;border:1px solid var(--line2);border-radius:8px;background:transparent;cursor:pointer;font-size:15px;transition:background-color .2s,border-color .2s,color .2s}
+.time:hover:not(:disabled){border-color:var(--ink)}
+.time:disabled{cursor:not-allowed;color:#7F8A8E;background:var(--linen2);border-color:transparent;text-decoration:line-through}
+.time[aria-pressed="true"]{background:var(--jade);border-color:var(--jade);color:#F6F8F4}
+.hint{font-size:14px;color:var(--muted);margin-top:8px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.opt{position:relative}
+.opt input{position:absolute;opacity:0;pointer-events:none}
+.opt label{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:56px;padding:8px 16px;border:1px solid var(--line2);border-radius:8px;cursor:pointer;font-size:15px;transition:border-color .2s,background-color .2s}
+.opt label span{color:var(--muted);font-size:14px;white-space:nowrap}
+.opt label:hover{border-color:var(--ink)}
+.opt input:checked+label{border-color:var(--jade);background:var(--jade-l);box-shadow:inset 0 0 0 1px var(--jade)}
+.opt input:focus-visible+label{outline:2px solid var(--ink);outline-offset:2px}
+.inputs{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:12px}
+.inputs label{font-size:14px;color:var(--muted);display:block}
+.inputs input{display:block;width:100%;height:48px;margin-top:4px;padding:0 16px;border:1px solid var(--line2);border-radius:8px;background:#fff;font-size:16px}
+.inputs input:focus{outline:2px solid var(--jade);outline-offset:0;border-color:var(--jade)}
+.submit{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:40px;padding-top:24px;border-top:1px solid var(--line);flex-wrap:wrap}
+.summary{font-size:15px;color:var(--ink2)}
+.err{color:#9A3B2E;font-size:14px;margin-top:12px;min-height:20px}
+.done{display:none;margin-top:24px;padding:24px;border-radius:12px;background:var(--jade-l);border:1px solid rgba(63,122,100,.4)}
+.done.show{display:flex;gap:16px}
+.done svg{width:24px;height:24px;color:var(--jade);flex:none;margin-top:4px}
+.done b{display:block;font-size:16px}
+.done p{font-size:15px;color:var(--ink2);margin-top:4px}
+
+/* notes */
+.notes{background:var(--stone)}
+.notes-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 48px;margin-top:56px}
+.note{padding:24px 0 32px;border-top:1px solid var(--line2)}
+.note h3{font-size:17px;font-weight:700;display:flex;align-items:center;gap:12px}
+.note h3 svg{width:20px;height:20px;color:var(--ink2)}
+.note p{font-size:15px;color:var(--ink2);margin-top:12px}
+
+/* location */
+.loc-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;align-items:center}
+.loc-dl{margin-top:40px;display:grid;gap:0}
+.loc-dl div{display:grid;grid-template-columns:96px 1fr;gap:16px;padding:16px 0;border-top:1px solid var(--line)}
+.loc-dl div:last-child{border-bottom:1px solid var(--line)}
+.loc-dl dt{font-size:14px;color:var(--muted);padding-top:4px}
+.loc-dl dd{font-size:16px}
+.loc-dl a{display:inline-flex;align-items:center;min-height:44px;margin:-12px 0;border-bottom:1px solid var(--line2);transition:color .2s}
+.loc-dl a:hover{color:var(--jade)}
+.map{border-radius:20px;overflow:hidden;border:1px solid var(--line);background:#E4E7E3}
+
+/* footer */
+footer{background:var(--slate);color:var(--onSlate2);padding:56px 0 48px;font-size:14px}
+.foot{display:flex;justify-content:space-between;gap:40px;flex-wrap:wrap;align-items:flex-start}
+.foot .mark{color:var(--onSlate)}
+.foot p{margin-top:16px;line-height:1.8}
+.foot nav{display:flex;gap:24px;flex-wrap:wrap}
+.foot nav a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;transition:color .2s}
+.foot nav a:hover{color:var(--onSlate)}
+.copy{margin-top:40px;padding-top:24px;border-top:1px solid var(--lineD);font-size:13px}
+
+@media (max-width:1080px){
+  .menu{display:none}
+  .hero-grid{grid-template-columns:1fr;min-height:0}
+  .hero-copy{padding:56px 0 24px}
+  .hero-art{margin:0 -40px;aspect-ratio:880/720}
+  .hero-art::before{display:none}
+  .tools-grid,.res-grid,.room-grid,.loc-grid,.menu-grid{grid-template-columns:minmax(0,1fr);gap:48px}
+  .tools-head{position:static}
+  .step-list{grid-template-columns:1fr 1fr}
+  .notes-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:640px){
+  .wrap{padding:0 16px}
+  .sec{padding:72px 0}
+  .nav{height:64px}
+  .mark b{font-size:20px}
+  .hero-copy{padding:40px 0 16px}
+  .hero h1{font-size:32px}
+  .hero-sub{font-size:16px}
+  .hero-info{grid-template-columns:repeat(3,auto);gap:16px 24px;margin-top:40px}
+  .hero-art{margin:0 -16px}
+  .tool{grid-template-columns:1fr;gap:20px;padding:32px 0}
+  .tool-fig{max-width:none;aspect-ratio:auto;height:160px}
+  .bar{height:48px}
+  .bar div{padding:0 4px;justify-content:center;font-size:12px}
+  .bar .s1 span,.bar .s5 span{display:none}
+  .step-list{grid-template-columns:1fr;gap:16px}
+  .feature{padding:24px}
+  .feature h3{font-size:24px}
+  .feature .price b{font-size:36px}
+  .prow h4{font-size:16px;white-space:normal}
+  .room-dl{grid-template-columns:1fr}
+  .plan{padding:16px}
+  .card{padding:24px 16px}
+  .times{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .days{display:flex;overflow-x:auto;padding-bottom:8px;scrollbar-width:thin}
+  .day{flex:none;width:60px}
+  .opts,.inputs{grid-template-columns:1fr}
+  .submit .btn{width:100%}
+  .notes-grid{grid-template-columns:1fr}
+  .loc-dl div{grid-template-columns:72px 1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none;transition:none}
+  *{transition:none!important}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="mark" href="#top" aria-label="옥결 괄사룸 처음으로">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 9.5c1.6-3.2 9-3.8 9.6 1.8.5 4.4-4 8.6-9.6 12.2C10.4 19.9 5.9 15.7 6.4 11.3 7 5.7 14.4 6.3 16 9.5z" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M11 12.5c.8-1.6 2.4-2.2 3.6-1.8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      <div><b>옥결 괄사룸</b><span>1인 예약제</span></div>
+    </a>
+    <nav class="menu" aria-label="주요 메뉴">
+      <a href="#tools">괄사판</a><a href="#steps">관리 순서</a><a href="#menu">메뉴·가격</a><a href="#room">1인실</a><a href="#notes">안내</a><a href="#map">오시는 길</a>
+    </nav>
+    <a class="btn btn-jade" href="#reserve">예약하기</a>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="hero-place">서울 골목 2층, 한 번에 한 분</p>
+      <h1><span>옥돌 괄사판 셋과</span><span>두 손으로,</span><span>얼굴에서 어깨까지</span></h1>
+      <p class="hero-sub">하트형·빗살형·톱니 롤러, 세 가지 괄사판을 부위에 맞춰 바꿔 가며 씁니다. 오일은 그날 고르시고, 평일은 저녁 9시까지 엽니다.</p>
+      <div class="hero-cta">
+        <a class="btn btn-jade" href="#reserve">날짜 고르고 예약하기</a>
+        <a class="tlink" href="#menu">메뉴·가격 보기<svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+      </div>
+      <dl class="hero-info">
+        <div><dt>평일</dt><dd class="num">12:00–21:00</dd></div>
+        <div><dt>토요일</dt><dd class="num">10:00–18:00</dd></div>
+        <div><dt>쉬는 날</dt><dd>일요일</dd></div>
+      </dl>
+    </div>
+
+    <div class="hero-art" aria-hidden="true">
+<svg viewBox="0 0 880 720" preserveAspectRatio="xMaxYMid slice" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- slate surface -->
+    <filter id="mottle" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.006 0.011" numOctaves="4" seed="11"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 0.62  0 0 0 0 0.70  0 0 0 0 0.72  0 0 0 1.1 -0.42"/>
+    </filter>
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="4"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 0.9  0 0 0 0 0.94  0 0 0 0 0.95  0 0 0 0.9 -0.38"/>
+    </filter>
+    <filter id="cleft" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.002 0.05" numOctaves="3" seed="21"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 0.08  0 0 0 0 0.11  0 0 0 0 0.12  0 0 0 2.2 -1.15"/>
+    </filter>
+    <linearGradient id="fadeX" x1="0" x2="1" y1="0" y2="0">
+      <stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".2" stop-color="#fff"/><stop offset="1" stop-color="#fff"/>
+    </linearGradient>
+    <linearGradient id="fadeY" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".1" stop-color="#fff"/><stop offset=".9" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <mask id="edgeX"><rect width="880" height="720" fill="url(#fadeX)"/></mask>
+    <mask id="edgeY"><rect width="880" height="720" fill="url(#fadeY)"/></mask>
+    <linearGradient id="sheen" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#C9D6D8" stop-opacity="0"/>
+      <stop offset=".38" stop-color="#C9D6D8" stop-opacity="0"/>
+      <stop offset=".5" stop-color="#C9D6D8" stop-opacity=".10"/>
+      <stop offset=".58" stop-color="#C9D6D8" stop-opacity=".03"/>
+      <stop offset=".64" stop-color="#C9D6D8" stop-opacity=".07"/>
+      <stop offset=".76" stop-color="#C9D6D8" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="vign" cx=".55" cy=".45" r=".75">
+      <stop offset=".55" stop-color="#121A1E" stop-opacity="0"/><stop offset="1" stop-color="#121A1E" stop-opacity=".45"/>
+    </radialGradient>
+
+    <filter id="sh8" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="8"/></filter>
+    <filter id="sh16" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="16"/></filter>
+    <filter id="sh3" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="3"/></filter>
+    <filter id="b1" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="1.2"/></filter>
+    <filter id="b05" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation=".6"/></filter>
+
+    <!-- jade -->
+    <linearGradient id="jade" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#A9D3BC"/>
+      <stop offset=".35" stop-color="#6FAA8E"/>
+      <stop offset=".7" stop-color="#3F7F66"/>
+      <stop offset="1" stop-color="#25594A"/>
+    </linearGradient>
+    <radialGradient id="jadeGlow" cx=".38" cy=".34" r=".62">
+      <stop offset="0" stop-color="#E4F5EA" stop-opacity=".75"/>
+      <stop offset=".45" stop-color="#BFE3CF" stop-opacity=".25"/>
+      <stop offset="1" stop-color="#BFE3CF" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="jadeDeep" cx=".7" cy=".78" r=".55">
+      <stop offset="0" stop-color="#173E33" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#173E33" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="bevel" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F4FFF8" stop-opacity=".95"/>
+      <stop offset=".45" stop-color="#F4FFF8" stop-opacity=".15"/>
+      <stop offset=".75" stop-color="#0F2E25" stop-opacity=".1"/>
+      <stop offset="1" stop-color="#0F2E25" stop-opacity=".7"/>
+    </linearGradient>
+    <filter id="cloudA" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.016 0.03" numOctaves="4" seed="3" result="n"/>
+      <feColorMatrix in="n" type="matrix" values="0 0 0 0 0.9  0 0 0 0 0.98  0 0 0 0 0.93  0 0 0 2.2 -1.05" result="c"/>
+      <feComposite in="c" in2="SourceAlpha" operator="in"/>
+    </filter>
+    <filter id="cloudB" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.03 0.012" numOctaves="4" seed="8" result="n"/>
+      <feColorMatrix in="n" type="matrix" values="0 0 0 0 0.9  0 0 0 0 0.98  0 0 0 0 0.93  0 0 0 2.2 -1.05" result="c"/>
+      <feComposite in="c" in2="SourceAlpha" operator="in"/>
+    </filter>
+    <filter id="cloudC" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.025" numOctaves="4" seed="15" result="n"/>
+      <feColorMatrix in="n" type="matrix" values="0 0 0 0 0.9  0 0 0 0 0.98  0 0 0 0 0.93  0 0 0 2.2 -1.05" result="c"/>
+      <feComposite in="c" in2="SourceAlpha" operator="in"/>
+    </filter>
+    <filter id="vein" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="turbulence" baseFrequency="0.012 0.04" numOctaves="2" seed="5" result="n"/>
+      <feColorMatrix in="n" type="matrix" values="0 0 0 0 0.1  0 0 0 0 0.26  0 0 0 0 0.2  -4 0 0 0 1.05" result="c"/>
+      <feComposite in="c" in2="SourceAlpha" operator="in"/>
+    </filter>
+
+    <path id="heart" d="M0,-58 C18,-96 104,-104 116,-42 C124,4 76,54 4,100 Q0,103 -4,100 C-76,54 -124,4 -116,-42 C-104,-104 -18,-96 0,-58 Z"/>
+    <clipPath id="clipHeart"><use href="#heart"/></clipPath>
+    <path id="comb" d="M -115,-40 Q -115,-58 -97,-58 L 97,-58 Q 115,-58 115,-40 L 115,14 L 111.0,16 L 111.0,46 Q 106.6,55 102.1,46 L 102.1,16 L 97.9,16 L 97.9,46 Q 93.5,55 89.1,46 L 89.1,16 L 84.9,16 L 84.9,46 Q 80.4,55 76.0,46 L 76.0,16 L 71.8,16 L 71.8,46 Q 67.4,55 62.9,46 L 62.9,16 L 58.8,16 L 58.8,46 Q 54.3,55 49.9,46 L 49.9,16 L 45.7,16 L 45.7,46 Q 41.3,55 36.8,46 L 36.8,16 L 32.6,16 L 32.6,46 Q 28.2,55 23.8,46 L 23.8,16 L 19.6,16 L 19.6,46 Q 15.1,55 10.7,46 L 10.7,16 L 6.5,16 L 6.5,46 Q 2.1,55 -2.4,46 L -2.4,16 L -6.5,16 L -6.5,46 Q -11.0,55 -15.4,46 L -15.4,16 L -19.6,16 L -19.6,46 Q -24.0,55 -28.5,46 L -28.5,16 L -32.6,16 L -32.6,46 Q -37.1,55 -41.5,46 L -41.5,16 L -45.7,16 L -45.7,46 Q -50.1,55 -54.6,46 L -54.6,16 L -58.8,16 L -58.8,46 Q -63.2,55 -67.6,46 L -67.6,16 L -71.8,16 L -71.8,46 Q -76.3,55 -80.7,46 L -80.7,16 L -84.9,16 L -84.9,46 Q -89.3,55 -93.8,46 L -93.8,16 L -97.9,16 L -97.9,46 Q -102.4,55 -106.8,46 L -106.8,16 L -115,16 Z"/>
+    <clipPath id="clipComb"><use href="#comb"/></clipPath>
+    <path id="wheel" d="M -55,-31 L -52.5,-35 L -47.5,-35 L -45.0,-30 L -42.5,-35 L -37.5,-35 L -35.0,-30 L -32.5,-35 L -27.5,-35 L -25.0,-30 L -22.5,-35 L -17.5,-35 L -15.0,-30 L -12.5,-35 L -7.5,-35 L -5.0,-30 L -2.5,-35 L 2.5,-35 L 5.0,-30 L 7.5,-35 L 12.5,-35 L 15.0,-30 L 17.5,-35 L 22.5,-35 L 25.0,-30 L 27.5,-35 L 32.5,-35 L 35.0,-30 L 37.5,-35 L 42.5,-35 L 45.0,-30 L 47.5,-35 L 52.5,-35 L 55.0,-30 L 55,31 L 52.5,35 L 47.5,35 L 45.0,30 L 42.5,35 L 37.5,35 L 35.0,30 L 32.5,35 L 27.5,35 L 25.0,30 L 22.5,35 L 17.5,35 L 15.0,30 L 12.5,35 L 7.5,35 L 5.0,30 L 2.5,35 L -2.5,35 L -5.0,30 L -7.5,35 L -12.5,35 L -15.0,30 L -17.5,35 L -22.5,35 L -25.0,30 L -27.5,35 L -32.5,35 L -35.0,30 L -37.5,35 L -42.5,35 L -45.0,30 L -47.5,35 L -52.5,35 L -55.0,30 Z"/>
+    <clipPath id="clipWheel"><use href="#wheel"/></clipPath>
+    <rect id="handle" x="-15" y="78" width="30" height="196" rx="15"/>
+    <clipPath id="clipHandle"><use href="#handle"/></clipPath>
+    <linearGradient id="cyl" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1F4E40"/>
+      <stop offset=".22" stop-color="#9DCDB3"/>
+      <stop offset=".34" stop-color="#D9F0E2"/>
+      <stop offset=".5" stop-color="#6EA88C"/>
+      <stop offset=".85" stop-color="#2F6A55"/>
+      <stop offset="1" stop-color="#173F33"/>
+    </linearGradient>
+    <linearGradient id="cylH" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#1F4E40"/>
+      <stop offset=".24" stop-color="#9DCDB3"/>
+      <stop offset=".36" stop-color="#DDF2E6"/>
+      <stop offset=".55" stop-color="#6EA88C"/>
+      <stop offset=".88" stop-color="#2F6A55"/>
+      <stop offset="1" stop-color="#173F33"/>
+    </linearGradient>
+    <linearGradient id="brass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#E9D7A8"/><stop offset=".4" stop-color="#B8955A"/><stop offset=".7" stop-color="#F1E3BD"/><stop offset="1" stop-color="#8A6A36"/>
+    </linearGradient>
+
+    <!-- bottle -->
+    <radialGradient id="amber" cx=".36" cy=".34" r=".72">
+      <stop offset="0" stop-color="#D99A55"/>
+      <stop offset=".35" stop-color="#9C5824"/>
+      <stop offset=".75" stop-color="#5E2F12"/>
+      <stop offset="1" stop-color="#3A1B09"/>
+    </radialGradient>
+    <radialGradient id="capG" cx=".4" cy=".36" r=".7">
+      <stop offset="0" stop-color="#4A4643"/><stop offset=".6" stop-color="#211E1C"/><stop offset="1" stop-color="#111"/>
+    </radialGradient>
+    <radialGradient id="glowAmber" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#E39A4D" stop-opacity=".45"/><stop offset="1" stop-color="#E39A4D" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- pebble stand -->
+    <radialGradient id="pebble" cx=".4" cy=".32" r=".75">
+      <stop offset="0" stop-color="#B9C0BC"/><stop offset=".45" stop-color="#8C9592"/><stop offset=".85" stop-color="#5F6866"/><stop offset="1" stop-color="#4A5250"/>
+    </radialGradient>
+    <filter id="speck" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.5" numOctaves="2" seed="9" result="n"/>
+      <feColorMatrix in="n" type="matrix" values="0 0 0 0 0.2  0 0 0 0 0.22  0 0 0 0 0.22  0 0 0 3 -1.7" result="c"/>
+      <feComposite in="c" in2="SourceAlpha" operator="in"/>
+    </filter>
+
+    <!-- linen -->
+    <pattern id="weave" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(-6)">
+      <rect width="4" height="4" fill="#ECE5D6"/>
+      <rect y="0" width="4" height="1.1" fill="#D9D0BE" opacity=".8"/>
+      <rect x="0" width="1.1" height="4" fill="#FFFDF6" opacity=".55"/>
+      <rect y="2" width="4" height=".6" fill="#CFC5B1" opacity=".45"/>
+    </pattern>
+    <filter id="slub" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9 0.06" numOctaves="2" seed="2" result="n"/>
+      <feColorMatrix in="n" type="matrix" values="0 0 0 0 0.55  0 0 0 0 0.5  0 0 0 0 0.42  0 0 0 2 -1.1" result="c"/>
+      <feComposite in="c" in2="SourceAlpha" operator="in"/>
+    </filter>
+    <linearGradient id="foldShade" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#3B3326" stop-opacity=".0"/><stop offset=".55" stop-color="#3B3326" stop-opacity=".0"/><stop offset="1" stop-color="#3B3326" stop-opacity=".22"/>
+    </linearGradient>
+    <linearGradient id="clothLight" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity=".35"/><stop offset=".5" stop-color="#FFFFFF" stop-opacity="0"/><stop offset="1" stop-color="#2A2418" stop-opacity=".18"/>
+    </linearGradient>
+
+    <!-- water drop -->
+    <radialGradient id="dropBody" cx=".42" cy=".4" r=".6">
+      <stop offset="0" stop-color="#0E171B" stop-opacity=".05"/>
+      <stop offset=".75" stop-color="#0E171B" stop-opacity=".18"/>
+      <stop offset="1" stop-color="#DDE9EA" stop-opacity=".35"/>
+    </radialGradient>
+    <g id="dp">
+      <ellipse cx="2.4" cy="3" rx="10" ry="9" fill="#0B1215" opacity=".42" filter="url(#b1)"/>
+      <ellipse rx="10" ry="9.2" fill="url(#dropBody)"/>
+      <path d="M-6.5,5.5 A9 8 0 0 0 8.6,1.8 A10 9 0 0 1 -6.5,5.5 Z" fill="#E9F4F1" opacity=".6"/>
+      <ellipse cx="-3.8" cy="-4" rx="3.2" ry="1.9" transform="rotate(-32 -3.8 -4)" fill="#fff" opacity=".92"/>
+      <circle cx="2" cy="-5.2" r=".9" fill="#fff" opacity=".6"/>
+    </g>
+    <g id="dpJ">
+      <ellipse cx="2" cy="2.6" rx="10" ry="9" fill="#123A2E" opacity=".35" filter="url(#b1)"/>
+      <ellipse rx="10" ry="9.2" fill="#E8F7EE" opacity=".12"/>
+      <path d="M-6.5,5.5 A9 8 0 0 0 8.6,1.8 A10 9 0 0 1 -6.5,5.5 Z" fill="#F3FFF8" opacity=".7"/>
+      <ellipse cx="-3.8" cy="-4" rx="3.2" ry="1.9" transform="rotate(-32 -3.8 -4)" fill="#fff" opacity=".95"/>
+    </g>
+  </defs>
+
+  <!-- slate texture layers (transparent base; section background shows through) -->
+  <g mask="url(#edgeX)">
+    <g mask="url(#edgeY)">
+      <rect width="880" height="720" fill="#323E44"/>
+      <rect width="880" height="720" filter="url(#mottle)" opacity=".5"/>
+      <rect width="880" height="720" filter="url(#cleft)" opacity=".7"/>
+      <rect width="880" height="720" filter="url(#grain)" opacity=".35"/>
+      <rect width="880" height="720" fill="url(#sheen)"/>
+      <rect width="880" height="720" fill="url(#vign)"/>
+    </g>
+  </g>
+  <!-- water film puddles on slate -->
+  <path d="M188,402 C232,380 300,392 322,420 C340,446 292,470 236,464 C190,460 150,428 188,402 Z" fill="#6B7D84" opacity=".12"/>
+  <path d="M196,408 C236,392 292,400 306,420" fill="none" stroke="#DCE8EA" stroke-opacity=".22" stroke-width="1.5" stroke-linecap="round"/>
+  <path d="M640,560 C676,548 724,556 732,578 C738,598 700,608 664,602 C632,596 614,572 640,560 Z" fill="#6B7D84" opacity=".1"/>
+  <path d="M646,564 C676,556 712,562 722,574" fill="none" stroke="#DCE8EA" stroke-opacity=".2" stroke-width="1.2" stroke-linecap="round"/>
+
+  <!-- TOWEL (from right edge) -->
+  <g>
+    <path d="M880,388 L722,406 Q706,408 707,424 L726,690 Q727,704 742,704 L880,704 Z" fill="#0D1417" opacity=".55" filter="url(#sh16)" transform="translate(-14,14)"/>
+    <path d="M880,388 L722,406 Q706,408 707,424 L726,690 Q727,704 742,704 L880,704 Z" fill="url(#weave)"/>
+    <path d="M880,388 L722,406 Q706,408 707,424 L726,690 Q727,704 742,704 L880,704 Z" fill="#fff" filter="url(#slub)" opacity=".7"/>
+    <path d="M880,388 L722,406 Q706,408 707,424 L726,690 Q727,704 742,704 L880,704 Z" fill="url(#clothLight)"/>
+    <!-- hem stitches -->
+    <path d="M880,402 L732,419 Q722,420 722,431 L740,690" fill="none" stroke="#B9AE97" stroke-width="1.2" stroke-dasharray="5 4" opacity=".9"/>
+    <path d="M728,438 L746,692" fill="none" stroke="#FFFFFF" stroke-opacity=".35" stroke-width="2"/>
+    <!-- folded flap -->
+    <path d="M880,388 L722,406 Q706,408 707,424 L716,520 Q790,500 880,512 Z" fill="#000" opacity=".22" filter="url(#sh8)" transform="translate(-4,10)"/>
+    <path d="M880,388 L722,406 Q706,408 707,424 L716,520 Q790,500 880,512 Z" fill="url(#weave)"/>
+    <path d="M880,388 L722,406 Q706,408 707,424 L716,520 Q790,500 880,512 Z" fill="#fff" filter="url(#slub)" opacity=".6"/>
+    <path d="M880,388 L722,406 Q706,408 707,424 L716,520 Q790,500 880,512 Z" fill="url(#foldShade)"/>
+    <path d="M716,520 Q790,500 880,512" fill="none" stroke="#FFFDF6" stroke-opacity=".8" stroke-width="2.2"/>
+    <path d="M718,526 Q792,507 880,519" fill="none" stroke="#3E3729" stroke-opacity=".18" stroke-width="5" filter="url(#b1)"/>
+    <!-- damp patch -->
+    <ellipse cx="770" cy="606" rx="40" ry="26" fill="#9C9381" opacity=".18" filter="url(#sh8)"/>
+  </g>
+
+  <!-- BOTTLE (top view) -->
+  <g transform="translate(640 132)">
+    <ellipse cx="22" cy="26" rx="62" ry="60" fill="#0B1215" opacity=".6" filter="url(#sh16)"/>
+    <ellipse cx="40" cy="58" rx="46" ry="30" fill="url(#glowAmber)" filter="url(#sh8)"/>
+    <circle r="56" fill="url(#amber)"/>
+    <circle r="56" fill="none" stroke="#2A1306" stroke-width="2" opacity=".6"/>
+    <path d="M-44,-20 A48 48 0 0 1 -14,-46" fill="none" stroke="#FFE7C6" stroke-opacity=".75" stroke-width="3" stroke-linecap="round" filter="url(#b05)"/>
+    <path d="M30,44 A48 48 0 0 0 48,20" fill="none" stroke="#F0B577" stroke-opacity=".4" stroke-width="2" stroke-linecap="round"/>
+    <circle r="40" fill="none" stroke="#E8A866" stroke-opacity=".25" stroke-width="3"/>
+    <circle r="31" fill="#4A230D"/>
+    <circle r="27" fill="url(#capG)"/>
+    <circle r="27" fill="none" stroke="#000" stroke-opacity=".5" stroke-width="3" stroke-dasharray="1.6 2.6"/>
+    <circle r="17" fill="#2E2A27"/>
+    <circle r="17" fill="none" stroke="#5A5551" stroke-width="1"/>
+    <ellipse cx="-6" cy="-7" rx="6" ry="3.5" transform="rotate(-35 -6 -7)" fill="#fff" opacity=".35"/>
+    <path d="M-22,-12 A24 24 0 0 1 -10,-23" fill="none" stroke="#fff" stroke-opacity=".3" stroke-width="2" stroke-linecap="round"/>
+  </g>
+  <!-- oil drop -->
+  <g transform="translate(560 214)">
+    <ellipse cx="2" cy="3" rx="13" ry="9" fill="#0B1215" opacity=".35" filter="url(#b1)"/>
+    <ellipse rx="13" ry="9" fill="#B36A2A" opacity=".62"/>
+    <ellipse cx="-4" cy="-3" rx="4" ry="2" fill="#FFE2BC" opacity=".85"/>
+  </g>
+  <g transform="translate(588 228)">
+    <ellipse rx="5" ry="3.6" fill="#B36A2A" opacity=".55"/>
+    <ellipse cx="-1.5" cy="-1.2" rx="1.6" ry=".9" fill="#FFE2BC" opacity=".8"/>
+  </g>
+
+  <!-- PEBBLE STAND + ROLLER -->
+  <g transform="translate(290 580) rotate(-6)">
+    <ellipse cx="16" cy="20" rx="124" ry="78" fill="#0B1215" opacity=".55" filter="url(#sh16)"/>
+    <ellipse rx="122" ry="74" fill="url(#pebble)"/>
+    <ellipse rx="122" ry="74" fill="#fff" filter="url(#speck)" opacity=".5"/>
+    <ellipse cx="-30" cy="-26" rx="70" ry="30" fill="#E6ECE8" opacity=".18" filter="url(#sh8)"/>
+    <ellipse rx="121" ry="73" fill="none" stroke="#2E3534" stroke-opacity=".5" stroke-width="2"/>
+  </g>
+  <!-- roller shadow -->
+  <g transform="translate(14 18)" opacity=".55" filter="url(#sh8)">
+    <g transform="translate(282 572) rotate(-102)">
+      <use href="#wheel" fill="#071012"/>
+      <use href="#handle" fill="#071012"/>
+      <path d="M-62,0 V26 Q-62,66 -12,74 H12 Q62,66 62,26 V0" fill="none" stroke="#071012" stroke-width="7"/>
+    </g>
+  </g>
+  <g transform="translate(282 572) rotate(-102)">
+    <!-- frame -->
+    <path d="M-62,0 V26 Q-62,66 -12,74 H12 Q62,66 62,26 V0" fill="none" stroke="#5E4A28" stroke-width="7.5" stroke-linecap="round"/>
+    <path d="M-62,0 V26 Q-62,66 -12,74 H12 Q62,66 62,26 V0" fill="none" stroke="url(#brass)" stroke-width="5" stroke-linecap="round"/>
+    <path d="M-63.5,2 V25 Q-63,62 -18,71" fill="none" stroke="#FFF6DC" stroke-opacity=".7" stroke-width="1.2"/>
+    <!-- wheel -->
+    <use href="#wheel" fill="url(#cyl)" opacity=".95"/>
+    <use href="#wheel" fill="#fff" filter="url(#cloudC)" opacity=".5"/>
+    <g clip-path="url(#clipWheel)">
+      <g stroke="#123A2E" stroke-opacity=".38" stroke-width="1.4">
+        <path d="M-45,-40V40M-35,-40V40M-25,-40V40M-15,-40V40M-5,-40V40M5,-40V40M15,-40V40M25,-40V40M35,-40V40M45,-40V40"/>
+      </g>
+      <g stroke="#E8FFF2" stroke-opacity=".45" stroke-width="1">
+        <path d="M-43.5,-40V-4M-33.5,-40V-4M-23.5,-40V-4M-13.5,-40V-4M-3.5,-40V-4M6.5,-40V-4M16.5,-40V-4M26.5,-40V-4M36.5,-40V-4M46.5,-40V-4"/>
+      </g>
+      <rect x="-60" y="-16" width="120" height="6" fill="#F4FFF8" opacity=".55" filter="url(#b1)"/>
+    </g>
+    <use href="#wheel" fill="none" stroke="#123A2E" stroke-opacity=".6" stroke-width="1.2"/>
+    <circle cx="-62" cy="0" r="6" fill="url(#brass)" stroke="#5E4A28" stroke-width="1"/>
+    <circle cx="62" cy="0" r="6" fill="url(#brass)" stroke="#5E4A28" stroke-width="1"/>
+    <!-- collar + handle -->
+    <rect x="-17" y="70" width="34" height="14" rx="3" fill="url(#brass)" stroke="#5E4A28" stroke-width="1"/>
+    <use href="#handle" fill="url(#cylH)" opacity=".95"/>
+    <use href="#handle" fill="#fff" filter="url(#cloudA)" opacity=".45"/>
+    <g clip-path="url(#clipHandle)">
+      <rect x="-6" y="80" width="5" height="190" fill="#F4FFF8" opacity=".55" filter="url(#b1)"/>
+    </g>
+    <use href="#handle" fill="none" stroke="#123A2E" stroke-opacity=".55" stroke-width="1.2"/>
+  </g>
+  <use href="#dpJ" transform="translate(450 548) scale(.55)"/>
+
+  <!-- HEART gua sha -->
+  <g transform="translate(16 20)" filter="url(#sh16)" opacity=".7">
+    <use href="#heart" fill="#08130F" transform="translate(352 266) rotate(-22) scale(1.22)"/>
+  </g>
+  <g transform="translate(10 14)" filter="url(#sh8)" opacity=".5">
+    <use href="#heart" fill="#7FC7A1" transform="translate(354 268) rotate(-22) scale(.8)"/>
+  </g>
+  <g transform="translate(352 266) rotate(-22) scale(1.22)">
+    <use href="#heart" fill="url(#jade)" opacity=".9"/>
+    <use href="#heart" fill="url(#jadeDeep)"/>
+    <use href="#heart" fill="#fff" filter="url(#cloudA)" opacity=".55"/>
+    <use href="#heart" fill="#fff" filter="url(#vein)" opacity=".5"/>
+    <use href="#heart" fill="url(#jadeGlow)"/>
+    <g clip-path="url(#clipHeart)">
+      <use href="#heart" fill="none" stroke="url(#bevel)" stroke-width="9"/>
+      <path d="M-96,-52 C-90,-82 -50,-86 -24,-66" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="3.2" stroke-linecap="round" filter="url(#b05)"/>
+      <path d="M-100,-20 C-98,-6 -92,8 -82,20" fill="none" stroke="#fff" stroke-opacity=".4" stroke-width="2" stroke-linecap="round"/>
+      <ellipse cx="-50" cy="-46" rx="30" ry="12" transform="rotate(-24 -50 -46)" fill="#F7FFFA" opacity=".22" filter="url(#sh3)"/>
+    </g>
+    <use href="#heart" fill="none" stroke="#163E32" stroke-opacity=".55" stroke-width="1.2"/>
+    <use href="#dpJ" transform="translate(30 10) scale(.8)"/>
+    <use href="#dpJ" transform="translate(52 30) scale(.45)"/>
+    <use href="#dpJ" transform="translate(-30 40) scale(.6)"/>
+    <use href="#dpJ" transform="translate(66 -36) scale(.35)"/>
+  </g>
+
+  <!-- COMB gua sha -->
+  <g transform="translate(14 18)" filter="url(#sh16)" opacity=".7">
+    <use href="#comb" fill="#08130F" transform="translate(610 330) rotate(24) scale(1.05)"/>
+  </g>
+  <g transform="translate(8 12)" filter="url(#sh8)" opacity=".45">
+    <use href="#comb" fill="#7FC7A1" transform="translate(610 330) rotate(24) scale(.75)"/>
+  </g>
+  <g transform="translate(610 330) rotate(24) scale(1.05)">
+    <use href="#comb" fill="url(#jade)" opacity=".9"/>
+    <use href="#comb" fill="url(#jadeDeep)"/>
+    <use href="#comb" fill="#fff" filter="url(#cloudB)" opacity=".55"/>
+    <use href="#comb" fill="#fff" filter="url(#vein)" opacity=".4"/>
+    <use href="#comb" fill="url(#jadeGlow)"/>
+    <g clip-path="url(#clipComb)">
+      <use href="#comb" fill="none" stroke="url(#bevel)" stroke-width="7"/>
+      <path d="M-104,-50 L80,-50" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="2.6" stroke-linecap="round" filter="url(#b05)"/>
+      <rect x="-115" y="10" width="230" height="5" fill="#0F2E25" opacity=".25" filter="url(#b1)"/>
+      <path d="M-60,-30 C-30,-40 10,-38 40,-30" fill="none" stroke="#F7FFFA" stroke-opacity=".22" stroke-width="10" stroke-linecap="round" filter="url(#sh3)"/>
+    </g>
+    <use href="#comb" fill="none" stroke="#163E32" stroke-opacity=".55" stroke-width="1.1"/>
+    <use href="#dpJ" transform="translate(-60 -18) scale(.7)"/>
+    <use href="#dpJ" transform="translate(44 -6) scale(.42)"/>
+  </g>
+
+  <!-- water droplets on slate -->
+  <use href="#dp" transform="translate(200 120) scale(1.1)"/>
+  <use href="#dp" transform="translate(226 140) scale(.5)"/>
+  <use href="#dp" transform="translate(470 120) scale(.8)"/>
+  <use href="#dp" transform="translate(500 440) scale(1.3)"/>
+  <use href="#dp" transform="translate(526 462) scale(.55)"/>
+  <use href="#dp" transform="translate(470 610) scale(.9)"/>
+  <use href="#dp" transform="translate(172 470) scale(.7)"/>
+  <use href="#dp" transform="translate(150 300) scale(.5)"/>
+  <use href="#dp" transform="translate(760 300) scale(.95)"/>
+  <use href="#dp" transform="translate(782 326) scale(.45)"/>
+  <use href="#dp" transform="translate(800 200) scale(.6)"/>
+  <use href="#dp" transform="translate(610 650) scale(.6)"/>
+  <use href="#dp" transform="translate(258 660) scale(.75)"/>
+  <use href="#dp" transform="translate(380 80) scale(.55)"/>
+</svg>
+    </div>
+  </div>
+</section>
+
+<!-- 괄사판 세 가지 -->
+<section class="sec" id="tools">
+  <div class="wrap tools-grid">
+    <div class="tools-head reveal">
+      <p class="kicker"><i>01</i>괄사판 세 가지</p>
+      <h2 class="h2">부위마다<br>판을 바꿔 씁니다</h2>
+      <p class="lead">세 가지 모두 연마한 옥돌입니다. 쓰기 전에는 따뜻한 물에 담가 두고, 한 분이 끝나면 씻어 말린 뒤 다음 분 것을 꺼냅니다.</p>
+    </div>
+    <div>
+      <article class="tool reveal">
+        <div class="tool-fig"><svg viewBox="0 0 200 150" aria-hidden="true"><g transform="translate(100 74) rotate(-14) scale(.56)" fill="none" stroke="#38454C" stroke-width="2.6" stroke-linejoin="round"><path d="M0,-58 C18,-96 104,-104 116,-42 C124,4 76,54 4,100 Q0,103 -4,100 C-76,54 -124,4 -116,-42 C-104,-104 -18,-96 0,-58 Z" fill="#DCE7E1"/><path d="M-92,-50 C-86,-76 -50,-80 -28,-64"/></g><path d="M40 132h120" stroke="#566369" stroke-width="1" stroke-dasharray="3 4"/></svg></div>
+        <div>
+          <h3>하트형<small>볼·턱선·광대 옆</small></h3>
+          <p>넓은 둥근 면으로 볼과 턱선을 쓸고, 가운데 오목한 홈은 턱 끝과 콧망울 옆에 댑니다. 얼굴 관리에서 가장 오래 쓰는 판입니다.</p>
+          <div class="spec"><span>크기 <b class="num">9.5 × 8 cm</b></span><span>두께 <b class="num">6 mm</b></span><span>쓰는 시간 <b>약 15분</b></span></div>
+        </div>
+      </article>
+      <article class="tool reveal">
+        <div class="tool-fig"><svg viewBox="0 0 200 150" aria-hidden="true"><g transform="translate(100 72) rotate(-6) scale(.62)" fill="none" stroke="#38454C" stroke-width="2.4" stroke-linejoin="round"><path d="M -115,-40 Q -115,-58 -97,-58 L 97,-58 Q 115,-58 115,-40 L 115,14 L 111.0,16 L 111.0,46 Q 106.6,55 102.1,46 L 102.1,16 L 97.9,16 L 97.9,46 Q 93.5,55 89.1,46 L 89.1,16 L 84.9,16 L 84.9,46 Q 80.4,55 76.0,46 L 76.0,16 L 71.8,16 L 71.8,46 Q 67.4,55 62.9,46 L 62.9,16 L 58.8,16 L 58.8,46 Q 54.3,55 49.9,46 L 49.9,16 L 45.7,16 L 45.7,46 Q 41.3,55 36.8,46 L 36.8,16 L 32.6,16 L 32.6,46 Q 28.2,55 23.8,46 L 23.8,16 L 19.6,16 L 19.6,46 Q 15.1,55 10.7,46 L 10.7,16 L 6.5,16 L 6.5,46 Q 2.1,55 -2.4,46 L -2.4,16 L -6.5,16 L -6.5,46 Q -11.0,55 -15.4,46 L -15.4,16 L -19.6,16 L -19.6,46 Q -24.0,55 -28.5,46 L -28.5,16 L -32.6,16 L -32.6,46 Q -37.1,55 -41.5,46 L -41.5,16 L -45.7,16 L -45.7,46 Q -50.1,55 -54.6,46 L -54.6,16 L -58.8,16 L -58.8,46 Q -63.2,55 -67.6,46 L -67.6,16 L -71.8,16 L -71.8,46 Q -76.3,55 -80.7,46 L -80.7,16 L -84.9,16 L -84.9,46 Q -89.3,55 -93.8,46 L -93.8,16 L -97.9,16 L -97.9,46 Q -102.4,55 -106.8,46 L -106.8,16 L -115,16 Z" fill="#DCE7E1"/><path d="M-100,-46 H70"/></g><path d="M40 132h120" stroke="#566369" stroke-width="1" stroke-dasharray="3 4"/></svg></div>
+        <div>
+          <h3>빗살형<small>이마 위 두피 가장자리·목 뒤</small></h3>
+          <p>빗살 쪽으로 머리카락이 시작되는 이마 위와 귀 뒤, 뒷목을 천천히 빗어 내립니다. 매끈한 등 쪽은 쇄골 위를 쓸 때 씁니다.</p>
+          <div class="spec"><span>크기 <b class="num">10 × 5.5 cm</b></span><span>빗살 <b class="num">17개</b></span><span>쓰는 시간 <b>약 10분</b></span></div>
+        </div>
+      </article>
+      <article class="tool reveal">
+        <div class="tool-fig"><svg viewBox="0 0 200 150" aria-hidden="true"><g transform="translate(66 70) rotate(-90) scale(.5)" fill="none" stroke="#38454C" stroke-width="2.8" stroke-linejoin="round"><path d="M-62,0 V26 Q-62,66 -12,74 H12 Q62,66 62,26 V0"/><path d="M -55,-31 L -52.5,-35 L -47.5,-35 L -45.0,-30 L -42.5,-35 L -37.5,-35 L -35.0,-30 L -32.5,-35 L -27.5,-35 L -25.0,-30 L -22.5,-35 L -17.5,-35 L -15.0,-30 L -12.5,-35 L -7.5,-35 L -5.0,-30 L -2.5,-35 L 2.5,-35 L 5.0,-30 L 7.5,-35 L 12.5,-35 L 15.0,-30 L 17.5,-35 L 22.5,-35 L 25.0,-30 L 27.5,-35 L 32.5,-35 L 35.0,-30 L 37.5,-35 L 42.5,-35 L 45.0,-30 L 47.5,-35 L 52.5,-35 L 55.0,-30 L 55,31 L 52.5,35 L 47.5,35 L 45.0,30 L 42.5,35 L 37.5,35 L 35.0,30 L 32.5,35 L 27.5,35 L 25.0,30 L 22.5,35 L 17.5,35 L 15.0,30 L 12.5,35 L 7.5,35 L 5.0,30 L 2.5,35 L -2.5,35 L -5.0,30 L -7.5,35 L -12.5,35 L -15.0,30 L -17.5,35 L -22.5,35 L -25.0,30 L -27.5,35 L -32.5,35 L -35.0,30 L -37.5,35 L -42.5,35 L -45.0,30 L -47.5,35 L -52.5,35 L -55.0,30 Z" fill="#DCE7E1"/><path d="M-35,-30V30M-15,-30V30M5,-30V30M25,-30V30M45,-30V30" stroke-width="1.6"/><rect x="-15" y="78" width="30" height="196" rx="15" fill="#DCE7E1"/></g><path d="M40 132h120" stroke="#566369" stroke-width="1" stroke-dasharray="3 4"/></svg></div>
+        <div>
+          <h3>톱니 롤러<small>어깨 윗면·날개뼈 사이</small></h3>
+          <p>톱니가 난 옥돌 바퀴를 어깨 윗면과 날개뼈 사이에 굴립니다. 셔츠 깃 아래 뭉친 자리를 먼저 손으로 확인한 뒤 그 줄을 따라갑니다.</p>
+          <div class="spec"><span>바퀴 <b class="num">지름 3 cm</b></span><span>손잡이 <b class="num">12 cm</b></span><span>쓰는 시간 <b>약 10분</b></span></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 관리 순서 -->
+<section class="sec steps" id="steps">
+  <div class="wrap">
+    <div class="steps-top reveal">
+      <div>
+        <p class="kicker"><i>02</i>관리 순서</p>
+        <h2 class="h2">얼굴·목·어깨 50분은<br>이렇게 나뉩니다</h2>
+      </div>
+      <p class="total"><b class="num">50</b>분 기준, 대표 메뉴</p>
+    </div>
+    <div class="bar reveal num" aria-hidden="true">
+      <div class="s1">5<span>분</span></div><div class="s2">10분</div><div class="s3">20분 얼굴</div><div class="s4">10분</div><div class="s5">5<span>분</span></div>
+    </div>
+    <ol class="step-list reveal">
+      <li><span class="n num">1</span><h3>상담·오일 고르기</h3><p class="t num">5분</p><p>오늘 불편한 자리와 피하고 싶은 부위를 묻고, 오일 세 가지 중 하나를 고르십니다.</p></li>
+      <li><span class="n num">2</span><h3>목·어깨 손 풀기</h3><p class="t num">10분</p><p>엎드린 자세에서 손바닥으로 어깨와 목을 먼저 짚고, 톱니 롤러로 어깨 윗면을 굴립니다.</p></li>
+      <li><span class="n num">3</span><h3>얼굴 괄사</h3><p class="t num">20분</p><p>바로 누운 뒤 하트형 판으로 턱선, 볼, 광대 옆, 이마 순서로 한 방향씩 쓸어 줍니다.</p></li>
+      <li><span class="n num">4</span><h3>두피 가장자리</h3><p class="t num">10분</p><p>빗살형 판으로 이마 위와 귀 뒤, 뒷목을 빗어 내리고 쇄골 위를 매끈한 면으로 쓸어 줍니다.</p></li>
+      <li><span class="n num">5</span><h3>무명 수건 마무리</h3><p class="t num">5분</p><p>따뜻하게 데운 무명 수건으로 오일을 닦아 내고, 세안하실 수 있게 세면대를 비워 둡니다.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- 메뉴·가격 -->
+<section class="sec menu-sec" id="menu">
+  <div class="wrap">
+    <div class="reveal">
+      <p class="kicker"><i>03</i>메뉴·가격</p>
+      <h2 class="h2">메뉴는 네 가지,<br>추가 요금은 없습니다</h2>
+    </div>
+    <div class="menu-grid">
+      <article class="feature reveal">
+        <p class="tag">처음 오시면 이 메뉴부터</p>
+        <h3>얼굴·목·어깨 괄사</h3>
+        <div class="price num"><b>68,000원</b><span>50분</span></div>
+        <ul>
+          <li><em class="num">5분</em>상담과 오일 고르기</li>
+          <li><em class="num">10분</em>목·어깨 손 풀기, 톱니 롤러</li>
+          <li><em class="num">20분</em>하트형 판 얼굴 괄사</li>
+          <li><em class="num">10분</em>빗살형 판 두피 가장자리·뒷목</li>
+          <li><em class="num">5분</em>무명 수건 마무리</li>
+        </ul>
+      </article>
+      <div class="reveal">
+        <ul class="plist">
+          <li><div class="prow"><h4>얼굴 괄사</h4><span class="dots"></span><b class="num">45,000원</b></div><p class="num">30분 · 하트형 판으로 얼굴만, 어깨는 하지 않습니다</p></li>
+          <li><div class="prow"><h4>어깨·등 윗부분</h4><span class="dots"></span><b class="num">55,000원</b></div><p class="num">40분 · 엎드린 자세로 손과 톱니 롤러만 씁니다</p></li>
+          <li><div class="prow"><h4>퇴근길 짧은 관리</h4><span class="dots"></span><b class="num">32,000원</b></div><p class="num">20분 · 앉은 자세로 목·어깨, 평일 19:30 예약만</p></li>
+        </ul>
+        <div class="oils">
+          <h4>오일은 세 가지 중 고르십니다</h4>
+          <ul><li>호호바 오일</li><li>동백 오일</li><li>무향 포도씨 오일</li></ul>
+          <p class="hint">가격은 부가세 포함입니다. 오일 교체나 수건 추가에 따로 받는 요금은 없습니다.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 1인실 -->
+<section class="sec room" id="room">
+  <div class="wrap room-grid">
+    <div class="reveal">
+      <p class="kicker"><i>04</i>1인실 공간</p>
+      <h2 class="h2">방은 하나,<br>침대도 하나입니다</h2>
+      <p class="lead">예약 사이에 30분을 비워 두어 앞 손님과 마주치지 않습니다. 들어오시면 문을 닫고, 나가실 때까지 다른 사람은 들어오지 않습니다.</p>
+      <dl class="room-dl">
+        <div><dt><i class="num">1</i>관리 침대</dt><dd>폭 70cm, 얼굴 구멍이 있는 침대와 무명 시트</dd></div>
+        <div><dt><i class="num">2</i>수건 데우개</dt><dd>무명 수건과 옥돌 판을 미리 데워 둡니다</dd></div>
+        <div><dt><i class="num">3</i>세면대</dt><dd>클렌징 도구와 머리끈, 헤어밴드</dd></div>
+        <div><dt><i class="num">4</i>옷장·거울</dt><dd>갈아입을 면 옷과 개인 옷걸이</dd></div>
+      </dl>
+    </div>
+    <div class="plan reveal">
+<svg viewBox="0 0 520 400" aria-hidden="true">
+  <defs>
+    <pattern id="floor" width="40" height="12" patternUnits="userSpaceOnUse"><rect width="40" height="12" fill="#3F4C52"/><path d="M0 12H40M20 0V12" stroke="#4A585E" stroke-width="1"/></pattern>
+  </defs>
+  <rect x="40" y="36" width="440" height="328" fill="url(#floor)"/>
+  <!-- walls -->
+  <path d="M40 36H480V364H200M136 364H40V36" fill="none" stroke="#ECEEE8" stroke-width="6" stroke-linejoin="miter"/>
+  <!-- door -->
+  <path d="M136 364A64 64 0 0 1 200 300" fill="none" stroke="#B3BDBC" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <path d="M136 364V300" stroke="#B3BDBC" stroke-width="2"/>
+  <!-- window -->
+  <path d="M260 36H420" stroke="#9CC3B2" stroke-width="6"/>
+  <path d="M260 30H420M260 42H420" stroke="#ECEEE8" stroke-width="1"/>
+  <!-- bed -->
+  <rect x="236" y="132" width="200" height="88" rx="10" fill="#4E5C62" stroke="#ECEEE8" stroke-width="2"/>
+  <rect x="244" y="140" width="184" height="72" rx="6" fill="#E4DED2" opacity=".9"/>
+  <ellipse cx="410" cy="176" rx="10" ry="14" fill="#3A464C"/>
+  <path d="M270 140V212" stroke="#CFC5B1" stroke-width="1.5"/>
+  <!-- stool + trolley -->
+  <circle cx="400" cy="270" r="18" fill="#4E5C62" stroke="#ECEEE8" stroke-width="2"/>
+  <rect x="296" y="252" width="64" height="40" rx="6" fill="#4E5C62" stroke="#ECEEE8" stroke-width="2"/>
+  <ellipse cx="316" cy="272" rx="9" ry="6" fill="#7FB69C"/><circle cx="342" cy="272" r="7" fill="#9C5824"/>
+  <!-- warmer cabinet -->
+  <rect x="56" y="52" width="100" height="56" rx="4" fill="#4E5C62" stroke="#ECEEE8" stroke-width="2"/>
+  <path d="M70 72h72M70 88h72" stroke="#B3BDBC" stroke-width="1.5"/>
+  <!-- sink -->
+  <rect x="56" y="160" width="64" height="84" rx="4" fill="#4E5C62" stroke="#ECEEE8" stroke-width="2"/>
+  <ellipse cx="88" cy="202" rx="20" ry="28" fill="#2B353A" stroke="#B3BDBC" stroke-width="1.5"/>
+  <!-- closet -->
+  <rect x="380" y="300" width="84" height="48" rx="4" fill="#4E5C62" stroke="#ECEEE8" stroke-width="2"/>
+  <path d="M422 300v48" stroke="#B3BDBC" stroke-width="1.5"/>
+  <!-- markers -->
+  <g font-family="Noto Sans KR, sans-serif" font-size="20" font-weight="700" text-anchor="middle" fill="#212C31">
+    <circle cx="336" cy="110" r="16" fill="#ECEEE8"/><text x="336" y="117">1</text>
+    <circle cx="186" cy="80" r="16" fill="#ECEEE8"/><text x="186" y="87">2</text>
+    <circle cx="150" cy="202" r="16" fill="#ECEEE8"/><text x="150" y="209">3</text>
+    <circle cx="350" cy="324" r="16" fill="#ECEEE8"/><text x="350" y="331">4</text>
+  </g>
+  <!-- dimension -->
+  <path d="M40 16H480M40 10V22M480 10V22" stroke="#B3BDBC" stroke-width="1"/>
+</svg>
+    </div>
+  </div>
+</section>
+
+<!-- 예약 -->
+<section class="sec" id="reserve">
+  <div class="wrap res-grid">
+    <div class="res-side reveal">
+      <p class="kicker"><i>05</i>예약</p>
+      <h2 class="h2">날짜와 시간을<br>골라 주세요</h2>
+      <p class="lead">신청을 남기시면 확인 문자를 보내 드리고, 그때 예약이 확정됩니다.</p>
+      <ul>
+        <li><svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="M10 6v4l3 2"/></svg>예약 사이 30분은 비워 둡니다</li>
+        <li><svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="4.5" width="14" height="12" rx="2"/><path d="M3 8.5h14M7 2.5v4M13 2.5v4"/></svg>2주 뒤까지 고르실 수 있습니다</li>
+        <li><svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg>일요일은 쉽니다</li>
+      </ul>
+    </div>
+    <form class="card reveal" id="resForm" novalidate>
+      <div class="field">
+        <p class="flabel" id="dLbl">날짜<span id="monthLbl"></span></p>
+        <div class="days" id="days" role="group" aria-labelledby="dLbl"></div>
+      </div>
+      <div class="field">
+        <p class="flabel" id="tLbl">시작 시간<span>줄 그어진 시간은 마감</span></p>
+        <div class="times num" id="times" role="group" aria-labelledby="tLbl"></div>
+        <p class="hint" id="tHint">날짜를 먼저 골라 주세요.</p>
+      </div>
+      <div class="field">
+        <p class="flabel">메뉴</p>
+        <div class="opts">
+          <div class="opt"><input type="radio" name="m" id="m1" value="얼굴·목·어깨 괄사 50분" checked><label for="m1">얼굴·목·어깨 괄사<span class="num">50분</span></label></div>
+          <div class="opt"><input type="radio" name="m" id="m2" value="얼굴 괄사 30분"><label for="m2">얼굴 괄사<span class="num">30분</span></label></div>
+          <div class="opt"><input type="radio" name="m" id="m3" value="어깨·등 윗부분 40분"><label for="m3">어깨·등 윗부분<span class="num">40분</span></label></div>
+          <div class="opt"><input type="radio" name="m" id="m4" value="퇴근길 짧은 관리 20분"><label for="m4">퇴근길 짧은 관리<span class="num">20분</span></label></div>
+        </div>
+      </div>
+      <div class="field">
+        <p class="flabel">연락처</p>
+        <div class="inputs">
+          <label>성함<input type="text" id="nm" autocomplete="name" placeholder="홍길동"></label>
+          <label>휴대폰<input type="tel" id="ph" autocomplete="tel" inputmode="numeric" placeholder="010-0000-0000"></label>
+        </div>
+      </div>
+      <p class="err" id="err" role="alert"></p>
+      <div class="submit">
+        <p class="summary" id="sum">날짜와 시간을 고르시면 여기에 표시됩니다</p>
+        <button class="btn btn-jade" type="submit">예약 신청하기</button>
+      </div>
+      <div class="done" id="done" role="status">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></svg>
+        <div><b id="doneT">예약 신청을 받았습니다</b><p id="doneP"></p></div>
+      </div>
+    </form>
+  </div>
+</section>
+
+<!-- 안내사항 -->
+<section class="sec notes" id="notes">
+  <div class="wrap">
+    <div class="reveal">
+      <p class="kicker"><i>06</i>안내사항</p>
+      <h2 class="h2">예약 전에 읽어 주세요</h2>
+    </div>
+    <div class="notes-grid reveal">
+      <div class="note"><h3><svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="4.5" width="14" height="12" rx="2"/><path d="M3 8.5h14M7 2.5v4M13 2.5v4"/></svg>예약 변경·취소</h3><p>전날 오후 6시까지 문자나 전화로 알려 주세요. 당일 취소가 두 번 이어지면 다음 예약 때 예약금 10,000원을 먼저 받습니다.</p></div>
+      <div class="note"><h3><svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="M10 6v4l3 2"/></svg>늦으실 때</h3><p>다음 예약 때문에 끝나는 시간은 그대로입니다. 15분 넘게 늦으시면 30분 메뉴로 바꿔 진행하고 차액은 돌려 드립니다.</p></div>
+      <div class="note"><h3><svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v8M10 14.5v.5"/><circle cx="10" cy="10" r="7.5"/></svg>관리 전에 알려 주세요</h3><p>얼굴에 상처가 있거나 2주 안에 피부 시술을 받으셨다면 예약할 때 말씀해 주세요. 그 부위는 빼고 진행합니다.</p></div>
+      <div class="note"><h3><svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 4h10l-1 13H6z"/><path d="M8 4V2.5h4V4"/></svg>화장·옷차림</h3><p>화장은 오셔서 지우셔도 됩니다. 클렌징 도구와 갈아입을 면 옷, 머리끈을 준비해 두었습니다.</p></div>
+      <div class="note"><h3><svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="5" width="15" height="10" rx="2"/><path d="M2.5 8.5h15"/></svg>결제</h3><p>카드와 계좌이체 모두 받습니다. 현금영수증은 관리 후 휴대폰 번호로 발급해 드립니다.</p></div>
+      <div class="note"><h3><svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 17V8l6-4.5L16 8v9z"/><path d="M8 17v-5h4v5"/></svg>함께 오시는 분</h3><p>방이 하나라 따로 기다릴 자리가 없습니다. 동행하신 분은 1층 골목 카페를 이용해 주세요.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 오시는 길 -->
+<section class="sec" id="map">
+  <div class="wrap loc-grid">
+    <div class="reveal">
+      <p class="kicker"><i>07</i>오시는 길</p>
+      <h2 class="h2">골목 안쪽,<br>세탁소 위 2층</h2>
+      <dl class="loc-dl">
+        <div><dt>주소</dt><dd>서울시 ○○구 ○○로 00, 2층</dd></div>
+        <div><dt>전화</dt><dd><a class="num" href="tel:000-0000-0000">000-0000-0000</a></dd></div>
+        <div><dt>운영</dt><dd class="num">평일 12:00–21:00<br>토요일 10:00–18:00 · 일요일 휴무</dd></div>
+        <div><dt>찾아오기</dt><dd>○○역 2번 출구에서 걸어서 6분, 건물 오른쪽 계단으로 올라오세요. 주차 자리는 없습니다.</dd></div>
+      </dl>
+    </div>
+    <div class="map reveal">
+<svg viewBox="0 0 560 420" aria-hidden="true">
+  <rect width="560" height="420" fill="#E4E7E3"/>
+  <g fill="#D3D9D6">
+    <rect x="24" y="24" width="150" height="120" rx="6"/><rect x="24" y="196" width="150" height="200" rx="6"/>
+    <rect x="236" y="24" width="120" height="120" rx="6"/><rect x="236" y="196" width="80" height="90" rx="6"/>
+    <rect x="236" y="306" width="120" height="90" rx="6"/><rect x="418" y="24" width="118" height="372" rx="6"/>
+  </g>
+  <path d="M0 170H560" stroke="#F8F5EF" stroke-width="36"/>
+  <path d="M205 0V420" stroke="#F8F5EF" stroke-width="28"/>
+  <path d="M387 170V420" stroke="#F8F5EF" stroke-width="16"/>
+  <path d="M316 240H387" stroke="#F8F5EF" stroke-width="12"/>
+  <path d="M205 170H387V240H340" fill="none" stroke="#3F7A64" stroke-width="3" stroke-dasharray="2 8" stroke-linecap="round"/>
+  <rect x="322" y="222" width="34" height="34" rx="4" fill="#212C31"/>
+  <path d="M332 236l7-6 7 6v10h-14z" fill="none" stroke="#F0EBE1" stroke-width="1.5"/>
+  <circle cx="205" cy="170" r="10" fill="#F8F5EF" stroke="#212C31" stroke-width="2.5"/>
+  <circle cx="205" cy="170" r="3.5" fill="#212C31"/>
+</svg>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <div class="mark">
+          <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 9.5c1.6-3.2 9-3.8 9.6 1.8.5 4.4-4 8.6-9.6 12.2C10.4 19.9 5.9 15.7 6.4 11.3 7 5.7 14.4 6.3 16 9.5z" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M11 12.5c.8-1.6 2.4-2.2 3.6-1.8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          <div><b>옥결 괄사룸</b></div>
+        </div>
+        <p>서울시 ○○구 ○○로 00, 2층<br>전화 000-0000-0000 · 평일 12–21시, 토 10–18시</p>
+      </div>
+      <nav aria-label="바닥 메뉴"><a href="#menu">메뉴·가격</a><a href="#reserve">예약</a><a href="#notes">안내사항</a><a href="#map">오시는 길</a></nav>
+    </div>
+    <p class="copy">© 2026 옥결 괄사룸</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var W=['일','월','화','수','목','금','토'];
+  var daysEl=document.getElementById('days'),timesEl=document.getElementById('times');
+  var sum=document.getElementById('sum'),err=document.getElementById('err'),hint=document.getElementById('tHint');
+  var state={d:null,t:null};
+  var base=new Date();base.setHours(0,0,0,0);
+  var list=[];
+  for(var i=1;i<=14;i++){var d=new Date(base);d.setDate(base.getDate()+i);list.push(d);}
+  document.getElementById('monthLbl').textContent=(list[0].getMonth()+1)+'월 '+list[0].getDate()+'일부터';
+  list.forEach(function(d,i){
+    var b=document.createElement('button');b.type='button';b.className='day num';
+    var closed=d.getDay()===0;
+    b.innerHTML='<small>'+W[d.getDay()]+(closed?' 휴무':'')+'</small><b>'+d.getDate()+'</b>';
+    b.setAttribute('aria-pressed','false');
+    b.setAttribute('aria-label',(d.getMonth()+1)+'월 '+d.getDate()+'일 '+W[d.getDay()]+'요일'+(closed?' 휴무':''));
+    if(closed)b.disabled=true;
+    b.addEventListener('click',function(){
+      [].forEach.call(daysEl.children,function(x){x.setAttribute('aria-pressed','false')});
+      b.setAttribute('aria-pressed','true');state.d=d;state.t=null;renderTimes(i);update();
+    });
+    daysEl.appendChild(b);
+  });
+  function slots(d){
+    if(d.getDay()===6)return['10:00','11:30','13:00','14:30','16:00'];
+    return['12:00','13:30','15:00','16:30','18:00','19:30'];
+  }
+  function renderTimes(idx){
+    timesEl.innerHTML='';
+    var s=slots(state.d);
+    s.forEach(function(t,k){
+      var b=document.createElement('button');b.type='button';b.className='time';b.textContent=t;
+      b.setAttribute('aria-pressed','false');
+      if((idx*3+k*5)%7===0||(idx+k)%9===4)b.disabled=true;
+      b.addEventListener('click',function(){
+        [].forEach.call(timesEl.children,function(x){x.setAttribute('aria-pressed','false')});
+        b.setAttribute('aria-pressed','true');state.t=t;update();
+      });
+      timesEl.appendChild(b);
+    });
+    hint.textContent=state.d.getDay()===6?'토요일은 오후 6시에 마칩니다. 예약 사이 30분은 비워 둡니다.':'예약 사이 30분은 비워 둡니다. 퇴근길 짧은 관리는 19:30에만 됩니다.';
+  }
+  function label(){
+    if(!state.d)return'';
+    return(state.d.getMonth()+1)+'월 '+state.d.getDate()+'일 ('+W[state.d.getDay()]+')'+(state.t?' '+state.t:'');
+  }
+  function menu(){return document.querySelector('input[name=m]:checked').value}
+  function update(){
+    err.textContent='';
+    sum.textContent=state.d?label()+' · '+menu():'날짜와 시간을 고르시면 여기에 표시됩니다';
+  }
+  var first=[].filter.call(daysEl.children,function(x){return!x.disabled})[0];if(first)first.click();
+  [].forEach.call(document.querySelectorAll('input[name=m]'),function(r){r.addEventListener('change',update)});
+  document.getElementById('resForm').addEventListener('submit',function(e){
+    e.preventDefault();
+    var nm=document.getElementById('nm').value.trim(),ph=document.getElementById('ph').value.replace(/[^0-9]/g,'');
+    if(!state.d){err.textContent='날짜를 골라 주세요.';return}
+    if(!state.t){err.textContent='시작 시간을 골라 주세요.';return}
+    if(menu().indexOf('퇴근길')===0&&(state.d.getDay()===6||parseInt(state.t,10)<19)){err.textContent='퇴근길 짧은 관리는 평일 19:30에만 예약하실 수 있습니다.';return}
+    var tp=state.t.split(':'),dur=parseInt(menu().match(/(\d+)분/)[1],10),end=(+tp[0])*60+(+tp[1])+dur,close=state.d.getDay()===6?18*60:21*60;
+    if(end>close){err.textContent='이 시간에는 고르신 메뉴가 마감 시간을 넘깁니다. 더 이른 시간을 골라 주세요.';return}
+    if(!nm){err.textContent='성함을 적어 주세요.';return}
+    if(ph.length<10){err.textContent='휴대폰 번호를 확인해 주세요.';return}
+    err.textContent='';
+    document.getElementById('doneT').textContent=nm+'님, 예약 신청을 받았습니다';
+    document.getElementById('doneP').textContent=label()+', '+menu()+'. 확인 문자를 보내 드리면 예약이 확정됩니다.';
+    var dn=document.getElementById('done');dn.classList.add('show');dn.scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+  });
+
+  var els=document.querySelectorAll('.reveal');
+  if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches){[].forEach.call(els,function(el){el.classList.add('in')});return}
+  var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}})},{rootMargin:'0px 0px -8% 0px'});
+  [].forEach.call(els,function(el){io.observe(el)});
+})();
+</script>
+</body>
+</html>

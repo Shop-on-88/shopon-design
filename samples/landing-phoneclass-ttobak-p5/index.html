@@ -1,0 +1,928 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>또박 스마트폰 교실 · 1월 새 반 4주 8회 첫 수업 무료 체험</title>
+<meta name="description" content="동네 상가 2층 어르신 스마트폰 교실. 사진 보내기, 영상통화, 지도·버스 도착 정보, 사기 문자 구별하기를 4~6명 소그룹으로 4주 동안 배웁니다. 1월 새 반 4주 8회 80,000원, 첫 수업 무료 체험.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;500;700&family=Gaegu:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --wall:#E6EAE8; --wall2:#DCE1DF;
+  --board:#FBFCFB; --paper:#FFFEF8;
+  --ink:#1F2A44; --ink2:#34405C; --mute:#4F5A72;
+  --line:rgba(31,42,68,.14); --line2:rgba(31,42,68,.24);
+  --hl:#F5D547; --hl-d:#E8C52A; --hl-soft:#FBEDA6;
+  --red:#C23E2C; --blue:#2C5AA0; --green:#2E7454;
+  --navy:#1F2A44;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--wall);scroll-behavior:smooth}
+body{font-family:'Gothic A1',sans-serif;font-size:18px;line-height:1.75;color:var(--ink);background:var(--wall);word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit}
+svg{display:block}
+button,input,select{font:inherit;color:inherit}
+h1,h2,h3{font-weight:700;line-height:1.3;letter-spacing:-.02em}
+.wrap{max-width:1240px;margin:0 auto;padding:0 40px}
+.hand{font-family:'Gaegu',cursive;font-weight:700;letter-spacing:0}
+mark{white-space:nowrap;background:linear-gradient(180deg,transparent 52%,var(--hl) 52%,var(--hl) 90%,transparent 90%);color:inherit;padding:0 4px;margin:0 -2px}
+.tab{font-variant-numeric:tabular-nums}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:56px;padding:0 28px;border-radius:8px;font-weight:700;font-size:19px;text-decoration:none;border:0;cursor:pointer;transition:background-color .2s,box-shadow .2s;white-space:nowrap}
+.btn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.btn-hl{background:var(--hl);color:var(--navy);box-shadow:inset 0 0 0 2px var(--navy),0 4px 0 var(--navy)}
+.btn-hl:hover{background:var(--hl-d)}
+.btn-hl:active{box-shadow:inset 0 0 0 2px var(--navy),0 1px 0 var(--navy);transform:translateY(3px)}
+.tlink{display:inline-flex;align-items:center;gap:8px;min-height:48px;font-weight:500;text-decoration:none;border-bottom:2px solid var(--line2);line-height:1.3}
+.tlink:hover{border-color:var(--navy)}
+.tlink svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* magnet dot used as section marker */
+.mag{width:24px;height:24px;border-radius:50%;flex:none;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.7) 0 16%,transparent 34%),var(--c,var(--red));box-shadow:0 2px 0 rgba(0,0,0,.18),inset 0 -3px 0 rgba(0,0,0,.18)}
+.kicker{display:flex;align-items:center;gap:12px;font-size:17px;font-weight:700;color:var(--ink2);margin-bottom:16px}
+
+/* header */
+.hd{background:var(--wall);border-bottom:1px solid var(--line)}
+.hd .wrap{display:flex;align-items:center;gap:40px;height:80px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;min-height:48px}
+.logo svg{width:40px;height:40px}
+.logo b{font-size:24px;font-weight:700;letter-spacing:-.03em;line-height:1}
+.logo small{display:block;font-size:14px;font-weight:500;color:var(--mute);margin-top:4px;line-height:1}
+.nav{display:flex;gap:32px;margin-left:auto}
+.nav a{font-size:17px;font-weight:500;text-decoration:none;min-height:48px;display:flex;align-items:center;border-bottom:2px solid transparent}
+.nav a:hover{border-color:var(--navy)}
+.hd .btn{min-height:48px;font-size:17px;padding:0 20px}
+
+/* hero whiteboard */
+.hero{padding:24px 0 16px}
+.frame{position:relative;padding:12px;border-radius:16px;background:linear-gradient(180deg,#E3E7EA 0%,#B9C0C6 48%,#CDD3D8 100%);box-shadow:0 1px 0 #fff inset,0 24px 48px -28px rgba(31,42,68,.45)}
+.board{position:relative;background:var(--board);border-radius:6px;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(31,42,68,.08),inset 0 8px 24px -16px rgba(31,42,68,.18)}
+.smudge{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero-grid{position:relative;display:grid;grid-template-columns:minmax(0,.94fr) minmax(0,1.3fr);align-items:center;gap:16px;padding:40px 24px 32px 56px}
+.date-line{font-size:19px;font-weight:700;color:var(--blue);line-height:1.2;margin-bottom:20px;display:flex;align-items:center;gap:12px}
+.date-line svg{width:44px;height:16px}
+.hero h1{font-size:clamp(40px,3.9vw,56px);line-height:1.22;letter-spacing:-.035em}
+.hero .lead{font-size:20px;line-height:1.7;color:var(--ink2);margin-top:20px;max-width:30em}
+.offer{margin-top:28px;border-top:2px solid var(--navy);max-width:520px}
+.offer div{display:grid;grid-template-columns:104px 1fr;gap:16px;padding:8px 0;border-bottom:1px dashed var(--line2);align-items:baseline}
+.offer dt{font-size:16px;font-weight:700;color:var(--mute)}
+.offer dd{font-size:19px;font-weight:500}
+.offer dd b{font-weight:700;font-size:22px}
+.hero-cta{display:flex;align-items:center;flex-wrap:wrap;gap:16px 28px;margin-top:28px}
+.hero-art{position:relative}
+.hero-art svg{width:100%;height:auto}
+.tray{position:relative;height:28px;margin:0 32px;border-radius:0 0 8px 8px;background:linear-gradient(180deg,#C6CCD1,#9EA6AD 60%,#B8BFC5);box-shadow:0 8px 16px -10px rgba(31,42,68,.5)}
+.tray svg{position:absolute;right:64px;bottom:8px;width:300px;height:36px}
+
+/* sections */
+.sec{padding:112px 0}
+.sec-h{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:48px;align-items:end;margin-bottom:56px}
+.sec-h h2{font-size:clamp(32px,3.4vw,44px)}
+.sec-h p{font-size:19px;color:var(--ink2)}
+
+/* curriculum handout */
+.cur{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:40px;align-items:start}
+.sheet{position:relative;background:var(--paper);border-radius:4px;padding:56px 48px 40px;box-shadow:0 1px 0 rgba(31,42,68,.06),0 16px 32px -20px rgba(31,42,68,.35)}
+.sheet .pin{position:absolute;top:-12px;width:32px;height:32px}
+.sheet .pin.l{left:48px}.sheet .pin.r{right:48px}
+.sheet-title{display:flex;justify-content:space-between;align-items:baseline;gap:16px;border-bottom:3px solid var(--navy);padding-bottom:16px}
+.sheet-title h3{font-size:26px}
+.sheet-title span{font-size:16px;color:var(--mute);font-weight:500}
+.wk{display:grid;grid-template-columns:96px minmax(0,1fr);gap:24px;padding:28px 0;border-bottom:1px solid var(--line)}
+.wk:last-child{border-bottom:0;padding-bottom:0}
+.wk-no{font-size:36px;font-weight:700;letter-spacing:-.03em;line-height:1;color:var(--navy)}
+.wk-no small{display:block;font-family:'Gothic A1',sans-serif;font-size:15px;font-weight:500;color:var(--mute);margin-top:8px}
+.wk h4{font-size:22px;font-weight:700;line-height:1.4;margin-bottom:12px}
+.wk ol{list-style:none;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.wk li{display:flex;gap:12px;font-size:18px;line-height:1.6}
+.wk li b{flex:none;font-size:15px;font-weight:700;color:var(--ink2);border:1.5px solid var(--line2);border-radius:6px;height:28px;padding:0 8px;display:flex;align-items:center;margin-top:1px}
+.side{display:flex;flex-direction:column;gap:24px;position:sticky;top:24px}
+.scam{background:var(--board);border-radius:16px;padding:32px;box-shadow:inset 0 0 0 1px var(--line)}
+.scam h3{font-size:22px;margin-bottom:8px}
+.scam > p{font-size:17px;color:var(--ink2)}
+.scam svg{width:100%;height:auto;margin-top:20px}
+.scam ul{list-style:none;margin-top:20px;display:grid;gap:12px}
+.scam li{display:flex;gap:12px;font-size:17px;line-height:1.6}
+.scam li svg{width:24px;height:24px;flex:none;margin-top:1px;fill:none;stroke:var(--green);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.note-plain{font-size:16px;color:var(--mute);padding:0 8px;line-height:1.7}
+
+/* times & price */
+.times{background:var(--board);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.tp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:64px;align-items:start}
+.price{border:2px solid var(--navy);border-radius:16px;padding:40px;background:var(--paper)}
+.price .lbl{font-size:17px;font-weight:700;color:var(--ink2)}
+.price .num{display:flex;align-items:baseline;gap:8px;margin-top:8px}
+.price .num strong{font-size:64px;font-weight:700;letter-spacing:-.03em;line-height:1.1;background:linear-gradient(180deg,transparent 58%,var(--hl) 58%,var(--hl) 92%,transparent 92%);padding:0 4px}
+.price .num span{font-size:24px;font-weight:700}
+.price .per{font-size:18px;color:var(--ink2);margin-top:8px}
+.price ul{list-style:none;margin-top:24px;border-top:1px solid var(--line);padding-top:20px;display:grid;gap:12px}
+.price li{display:flex;gap:12px;font-size:18px}
+.price li svg{width:24px;height:24px;flex:none;margin-top:3px;fill:none;stroke:var(--navy);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.slots{display:grid;gap:16px}
+.slot{display:grid;grid-template-columns:140px minmax(0,1fr) auto;gap:24px;align-items:center;padding:28px 32px;border-radius:12px;background:var(--paper);box-shadow:inset 0 0 0 1px var(--line2)}
+.slot h3{font-size:26px;display:flex;align-items:center;gap:12px}
+.slot h3 svg{width:28px;height:28px;fill:none;stroke:var(--navy);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.slot .when{font-size:24px;font-weight:700;line-height:1.35}
+.slot .when small{display:block;font-size:17px;font-weight:400;color:var(--ink2);margin-top:4px}
+.slot .seat{font-size:16px;font-weight:500;color:var(--ink2);text-align:right;line-height:1.5}
+.slots .foot{font-size:17px;color:var(--ink2);padding:8px 4px 0}
+
+/* bring */
+.bring{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,2fr);gap:64px;align-items:start}
+.bring h2{font-size:clamp(32px,3.4vw,44px)}
+.bring .intro{font-size:19px;color:var(--ink2);margin-top:16px}
+.items{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.item{background:var(--board);border-radius:12px;padding:28px 28px 32px;box-shadow:inset 0 0 0 1px var(--line)}
+.item svg{width:56px;height:56px;fill:none;stroke:var(--navy);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.item h3{font-size:22px;margin-top:20px}
+.item p{font-size:17px;color:var(--ink2);margin-top:8px;line-height:1.7}
+
+/* family path */
+.family{background:var(--navy);color:#F2F4F7;padding:112px 0}
+.fam{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:64px;align-items:start}
+.family .kicker{color:#C9D1DF}
+.family h2{font-size:clamp(32px,3.4vw,44px);color:#fff}
+.family h2{line-height:1.4}
+.family h2 mark{color:var(--navy);background:var(--hl);padding:0 8px;margin:0;border-radius:2px}
+.family .intro{font-size:19px;color:#D3D9E4;margin-top:20px}
+.steps{list-style:none;display:grid;gap:0;counter-reset:s}
+.steps li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:20px;padding:28px 0;border-bottom:1px solid rgba(255,255,255,.16)}
+.steps li:first-child{padding-top:0}
+.steps li:last-child{border-bottom:0}
+.steps .n{width:48px;height:48px;border-radius:50%;background:var(--hl);color:var(--navy);font-size:24px;font-weight:700;display:flex;align-items:center;justify-content:center;line-height:1}
+.steps h3{font-size:22px;color:#fff}
+.steps p{font-size:18px;color:#D3D9E4;margin-top:8px}
+
+/* faq */
+.faq{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,2fr);gap:64px;align-items:start}
+.faq h2{font-size:clamp(32px,3.4vw,44px)}
+.faq .intro{font-size:19px;color:var(--ink2);margin-top:16px}
+.qa{border-top:2px solid var(--navy)}
+.qa details{border-bottom:1px solid var(--line2)}
+.qa summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:72px;padding:16px 4px;font-size:20px;font-weight:700;line-height:1.45}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary .ic{width:40px;height:40px;flex:none;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--line2);display:flex;align-items:center;justify-content:center;transition:background-color .2s}
+.qa summary .ic svg{width:20px;height:20px;fill:none;stroke:var(--navy);stroke-width:2.4;stroke-linecap:round;transition:transform .2s}
+.qa details[open] summary .ic{background:var(--hl)}
+.qa details[open] summary .ic svg{transform:rotate(45deg)}
+.qa summary:hover .ic{background:var(--hl-soft)}
+.qa .a{padding:0 64px 28px 4px;font-size:18px;color:var(--ink2);line-height:1.8}
+
+/* apply */
+.apply{background:var(--wall2);border-top:1px solid var(--line)}
+.ap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:64px;align-items:start}
+.ap h2{font-size:clamp(32px,3.4vw,44px)}
+.ap .intro{font-size:19px;color:var(--ink2);margin-top:16px}
+.place{margin-top:40px;background:var(--board);border-radius:12px;padding:28px 32px;box-shadow:inset 0 0 0 1px var(--line)}
+.place h3{font-size:19px;display:flex;align-items:center;gap:12px}
+.place h3 svg{width:24px;height:24px;fill:none;stroke:var(--navy);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.place dl{margin-top:16px;display:grid;gap:12px}
+.place dl div{display:grid;grid-template-columns:80px 1fr;gap:16px;font-size:18px}
+.place dt{color:var(--mute);font-weight:500}
+.place dd{font-weight:500}
+.form-card{background:var(--paper);border-radius:16px;padding:48px;box-shadow:inset 0 0 0 2px var(--navy),0 24px 48px -32px rgba(31,42,68,.5)}
+.form-card h3{font-size:26px}
+.form-card .sub{font-size:17px;color:var(--ink2);margin-top:4px}
+.fld{margin-top:28px;border:0}
+.fld > label,.fld legend{display:block;font-size:18px;font-weight:700;margin-bottom:12px}
+.fld legend{padding:0}
+.fld .hint{font-weight:400;font-size:16px;color:var(--mute);margin-left:8px}
+.inp{width:100%;min-height:60px;padding:0 20px;border-radius:8px;border:2px solid var(--line2);background:#fff;font-size:20px;transition:border-color .2s}
+.inp::placeholder{color:#7C8598}
+.inp:focus{outline:none;border-color:var(--navy);box-shadow:0 0 0 4px var(--hl-soft)}
+.choice{display:grid;gap:12px}
+.choice.c2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.choice.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.opt{position:relative}
+.opt input{position:absolute;opacity:0;width:1px;height:1px}
+.opt span{display:flex;flex-direction:column;justify-content:center;min-height:60px;padding:8px 16px 8px 52px;border-radius:8px;border:2px solid var(--line2);background:#fff;font-size:19px;font-weight:500;line-height:1.35;cursor:pointer;transition:border-color .2s,background-color .2s;position:relative}
+.opt span small{font-size:15px;font-weight:400;color:var(--mute);margin-top:2px}
+.opt span:before{content:"";position:absolute;left:16px;top:50%;margin-top:-12px;width:24px;height:24px;border-radius:50%;border:2px solid var(--line2);background:#fff;box-sizing:border-box}
+.opt input:checked + span{border-color:var(--navy);background:var(--hl-soft)}
+.opt input:checked + span:before{border:7px solid var(--navy)}
+.opt input:focus-visible + span{box-shadow:0 0 0 4px var(--hl)}
+.opt span:hover{border-color:var(--ink2)}
+.extra{display:none}
+.extra.on{display:block}
+.err{display:none;font-size:16px;color:var(--red);font-weight:500;margin-top:8px}
+.fld.bad .err{display:block}
+.fld.bad .inp{border-color:var(--red)}
+.form-card .btn{width:100%;margin-top:36px;min-height:64px;font-size:21px}
+.privacy{font-size:15px;color:var(--mute);margin-top:16px;text-align:center}
+.done{display:none;text-align:left}
+.done.on{display:block}
+.done svg.ok{width:72px;height:72px}
+.done h3{font-size:28px;margin-top:20px}
+.done p{font-size:19px;color:var(--ink2);margin-top:12px}
+.done .sum{margin-top:24px;border-top:2px solid var(--navy)}
+.done .sum div{display:grid;grid-template-columns:120px 1fr;gap:16px;padding:12px 0;border-bottom:1px dashed var(--line2);font-size:18px}
+.done .sum dt{color:var(--mute);font-weight:500}
+.done .sum dd{font-weight:700}
+.done .tlink{margin-top:24px;background:none;border-left:0;border-right:0;border-top:0;cursor:pointer}
+
+.ft{background:var(--wall);border-top:1px solid var(--line);padding:48px 0 56px}
+.ft .wrap{display:flex;justify-content:space-between;gap:32px;flex-wrap:wrap;align-items:flex-start}
+.ft p{font-size:16px;color:var(--mute);line-height:1.8}
+.ft .logo b{font-size:20px}
+
+@media (max-width:1080px){
+  .hero-grid{grid-template-columns:minmax(0,1fr);padding:40px 40px 24px}
+  .hero-art{max-width:640px;margin:0 auto;width:100%}
+  .cur,.tp,.bring,.fam,.faq,.ap{grid-template-columns:minmax(0,1fr);gap:40px}
+  .sec-h{grid-template-columns:minmax(0,1fr);gap:16px}
+  .side{position:static}
+}
+@media (max-width:760px){
+  body{font-size:18px}
+  .wrap{padding:0 16px}
+  .hd .wrap{height:72px;gap:16px}
+  .nav{display:none}
+  .hd .btn{margin-left:auto;padding:0 16px;font-size:16px}
+  .logo small{display:none}
+  .hero{padding:16px 0 0}
+  .frame{padding:8px;border-radius:12px}
+  .hero-grid{padding:28px 16px 8px;gap:8px}
+  .date-line{font-size:18px;margin-bottom:12px}
+  .hero h1{font-size:38px}
+  .hero .lead{font-size:18px;margin-top:16px}
+  .offer div{grid-template-columns:minmax(0,1fr);gap:0}
+  .offer dt{font-size:15px}
+  .offer dd{font-size:18px}
+  .hero-cta{flex-direction:column;align-items:stretch;gap:8px}
+  .hero-cta .btn{width:100%}
+  .hero-cta .tlink{align-self:flex-start}
+  .tray{margin:0 16px;height:20px}
+  .tray svg{right:16px;width:200px;height:24px;bottom:6px}
+  .sec,.family{padding:80px 0}
+  .sec-h{margin-bottom:32px}
+  .sheet{padding:40px 20px 24px}
+  .sheet .pin.l{left:20px}.sheet .pin.r{right:20px}
+  .sheet-title{flex-direction:column;gap:4px}
+  .wk{grid-template-columns:minmax(0,1fr);gap:12px;padding:24px 0}
+  .wk-no{display:flex;align-items:baseline;gap:12px;font-size:30px}
+  .wk-no small{margin-top:0}
+  .wk ol{grid-template-columns:minmax(0,1fr)}
+  .scam{padding:24px 20px}
+  .price{padding:28px 24px}
+  .price .num strong{font-size:52px}
+  .slot{grid-template-columns:minmax(0,1fr);gap:8px;padding:24px}
+  .slot .seat{text-align:left}
+  .items{grid-template-columns:minmax(0,1fr);gap:16px}
+  .item{display:grid;grid-template-columns:56px 1fr;gap:4px 20px;padding:24px}
+  .item svg{grid-row:span 2}
+  .item h3{margin-top:0}
+  .item p{margin-top:0}
+  .steps li{grid-template-columns:48px 1fr;gap:16px}
+  .qa summary{font-size:19px;gap:16px}
+  .qa .a{padding:0 4px 24px}
+  .form-card{padding:28px 20px}
+  .choice.c3{grid-template-columns:minmax(0,1fr)}
+  .place{padding:24px 20px}
+}
+@media (max-width:480px){
+  .choice.c2,.choice.c3{grid-template-columns:minmax(0,1fr)}
+  .opt span{padding:8px 16px 8px 48px}
+  .opt span,.opt span small{white-space:nowrap}
+  .form-card{min-width:0}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header class="hd">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="또박 스마트폰 교실">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><rect x="9" y="3" width="22" height="34" rx="5" fill="#1F2A44"/><rect x="12" y="8" width="16" height="23" rx="2" fill="#FBFCFB"/><rect x="14" y="17" width="12" height="5" fill="#F5D547"/><circle cx="20" cy="34" r="1.4" fill="#FBFCFB"/></svg>
+      <span><b>또박</b><small>스마트폰 교실</small></span>
+    </a>
+    <nav class="nav" aria-label="바로가기">
+      <a href="#learn">4주 배우는 것</a>
+      <a href="#times">반·시간·수강료</a>
+      <a href="#family">자녀분 신청</a>
+      <a href="#faq">자주 묻는 질문</a>
+    </nav>
+    <a class="btn btn-hl" href="#apply">수업 신청</a>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap">
+    <div class="frame">
+      <div class="board">
+                <div class="hero-grid">
+          <div class="hero-txt">
+            <p class="date-line"><svg viewBox="0 0 44 16" aria-hidden="true"><path d="M2 9 C10 4 18 13 26 8 S38 5 42 8" fill="none" stroke="#2C5AA0" stroke-width="3" stroke-linecap="round"/></svg>1월 새 반 모집</p>
+            <h1>손주 사진,<br>이제 직접<br><mark>보내 보세요</mark></h1>
+            <p class="lead">○○동 상가 2층 또박 스마트폰 교실입니다. 4~6명이 한 반이 되어, 본인 휴대폰으로 4주 동안 한 단계씩 천천히 연습합니다.</p>
+            <dl class="offer">
+              <div><dt>1월 새 반</dt><dd>4주 8회 · 주 2회 · 1회 90분</dd></div>
+              <div><dt>수강료</dt><dd><b class="tab">80,000원</b> · 첫 수업 무료 체험</dd></div>
+              <div><dt>인원</dt><dd>반당 4~6명</dd></div>
+            </dl>
+            <div class="hero-cta">
+              <a class="btn btn-hl" href="#apply">첫 수업 무료로 들어 보기<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+              <a class="tlink" href="#learn">4주 동안 배우는 것 보기</a>
+            </div>
+          </div>
+
+          <div class="hero-art">
+            <svg viewBox="0 0 680 744" role="img" aria-label="화이트보드에 자석으로 붙은 손글씨 메모와 큰 휴대폰 화면. 사진 앱에서 손주 사진 한 장을 골라 메시지로 보내는 순서가 화살표로 표시되어 있다.">
+              <defs>
+                <filter id="sh" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#1F2A44" flood-opacity=".18"/></filter>
+                <filter id="shp" x="-20%" y="-10%" width="140%" height="130%"><feDropShadow dx="0" dy="18" stdDeviation="14" flood-color="#1F2A44" flood-opacity=".28"/></filter>
+                <linearGradient id="body" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3A3F4A"/><stop offset=".5" stop-color="#1B1E25"/><stop offset="1" stop-color="#2B2F38"/></linearGradient>
+                <linearGradient id="edge" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9AA1AC"/><stop offset=".5" stop-color="#5C626D"/><stop offset="1" stop-color="#A9B0BA"/></linearGradient>
+                <radialGradient id="mR" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#E7735F"/><stop offset=".55" stop-color="#C23E2C"/><stop offset="1" stop-color="#8E2A1D"/></radialGradient>
+                <radialGradient id="mB" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#6E97D6"/><stop offset=".55" stop-color="#2C5AA0"/><stop offset="1" stop-color="#1C3D72"/></radialGradient>
+                <radialGradient id="mG" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#5FAE88"/><stop offset=".55" stop-color="#2E7454"/><stop offset="1" stop-color="#1E5039"/></radialGradient>
+                <linearGradient id="lens" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".9"/><stop offset=".5" stop-color="#E8F0F4" stop-opacity=".35"/><stop offset="1" stop-color="#C9D8E2" stop-opacity=".55"/></linearGradient>
+                <linearGradient id="tort" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7A4A2A"/><stop offset=".4" stop-color="#4A2B17"/><stop offset=".7" stop-color="#8A5A34"/><stop offset="1" stop-color="#3E2413"/></linearGradient>
+                <linearGradient id="sky1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A9D3EE"/><stop offset="1" stop-color="#DDEFF8"/></linearGradient>
+                <linearGradient id="sun" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F3B26B"/><stop offset="1" stop-color="#F8DDB0"/></linearGradient>
+                <marker id="ah" viewBox="0 0 20 20" refX="12" refY="10" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M2 3 L14 10 L3 17" fill="none" stroke="#C23E2C" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></marker>
+                <clipPath id="scr"><rect x="214" y="34" width="272" height="592" rx="38"/></clipPath>
+              </defs>
+
+              <!-- top-right card: today's lesson -->
+              <g filter="url(#sh)" transform="rotate(3 604 110)">
+                <rect x="532" y="58" width="144" height="108" rx="3" fill="#FFFEF4"/>
+                <rect x="532" y="58" width="144" height="14" fill="#F5D547" opacity=".7"/>
+              </g>
+              <g transform="rotate(3 604 110)" font-family="Gaegu, cursive" font-weight="700" fill="#1F2A44">
+                <text x="548" y="106" font-size="24">오늘 배울 것</text>
+                <text x="548" y="144" font-size="30" fill="#C23E2C">사진 보내기</text>
+              </g>
+              <circle cx="606" cy="62" r="15" fill="url(#mB)" filter="url(#sh)"/>
+              <ellipse cx="601" cy="56" rx="5" ry="3" fill="#fff" opacity=".55"/>
+
+              <g transform="translate(350 352) scale(1.12) translate(-350 -330)">
+              <!-- phone -->
+              <g filter="url(#shp)">
+                <rect x="196" y="16" width="308" height="628" rx="54" fill="url(#edge)"/>
+                <rect x="199" y="19" width="302" height="622" rx="51" fill="url(#body)"/>
+              </g>
+              <rect x="193" y="150" width="4" height="44" rx="2" fill="#6D737E"/>
+              <rect x="193" y="206" width="4" height="44" rx="2" fill="#6D737E"/>
+              <rect x="503" y="180" width="4" height="64" rx="2" fill="#6D737E"/>
+              <rect x="214" y="34" width="272" height="592" rx="38" fill="#FFFFFF"/>
+              <g clip-path="url(#scr)">
+                <!-- status bar -->
+                <text x="244" y="66" font-family="Gothic A1, sans-serif" font-size="15" font-weight="700" fill="#111">10:24</text>
+                <circle cx="350" cy="58" r="7" fill="#0E1015"/>
+                <g fill="#111"><rect x="420" y="60" width="3" height="5" rx="1"/><rect x="425" y="57" width="3" height="8" rx="1"/><rect x="430" y="54" width="3" height="11" rx="1"/><rect x="435" y="51" width="3" height="14" rx="1"/></g>
+                <rect x="444" y="52" width="24" height="12" rx="3" fill="none" stroke="#111" stroke-width="1.5"/><rect x="446" y="54" width="16" height="8" rx="1.5" fill="#111"/><rect x="469" y="55.5" width="2" height="5" rx="1" fill="#111"/>
+                <!-- app bar -->
+                <path d="M238 92 l-7 7 7 7" fill="none" stroke="#2C5AA0" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                <text x="246" y="104" font-family="Gothic A1, sans-serif" font-size="16" fill="#2C5AA0">앨범</text>
+                <text x="466" y="104" text-anchor="end" font-family="Gothic A1, sans-serif" font-size="16" fill="#2C5AA0">취소</text>
+                <text x="232" y="140" font-family="Gothic A1, sans-serif" font-size="26" font-weight="700" fill="#111">손주들</text>
+                <text x="468" y="139" text-anchor="end" font-family="Gothic A1, sans-serif" font-size="15" font-weight="500" fill="#3D4352">1장 선택됨</text>
+
+                <!-- photo grid: 3 cols x 4 rows, cell 88, gap 4 -->
+                <!-- 1 park balloon -->
+                <svg x="214" y="154" width="88" height="88" viewBox="0 0 88 88">
+                  <rect width="88" height="88" fill="url(#sky1)"/>
+                  <circle cx="72" cy="16" r="8" fill="#FFF3C4"/>
+                  <path d="M0 60 Q26 48 54 58 T88 54 V88 H0Z" fill="#8DC27A"/><path d="M0 70 Q40 62 88 72 V88 H0Z" fill="#76B064"/>
+                  <rect x="12" y="38" width="4" height="20" fill="#7A5236"/><circle cx="14" cy="34" r="11" fill="#5E9E52"/>
+                  <path d="M54 54 L62 22" stroke="#555" stroke-width="1"/>
+                  <ellipse cx="63" cy="17" rx="8" ry="10" fill="#EE8A49"/><ellipse cx="60" cy="13" rx="2" ry="3" fill="#fff" opacity=".5"/>
+                  <rect x="40" y="66" width="4" height="10" rx="2" fill="#3B4766"/><rect x="47" y="66" width="4" height="10" rx="2" fill="#3B4766"/>
+                  <path d="M38 68 Q38 52 46 52 Q54 52 54 68Z" fill="#D9534A"/>
+                  <path d="M52 56 L56 52" stroke="#F1C6A0" stroke-width="3" stroke-linecap="round"/>
+                  <circle cx="46" cy="45" r="8" fill="#F1C6A0"/><path d="M38 44 Q38 35 46 35 Q55 35 54 44 Q50 39 44 40 Q40 41 38 44Z" fill="#3B2A22"/>
+                </svg>
+                <!-- 2 birthday cake -->
+                <svg x="306" y="154" width="88" height="88" viewBox="0 0 88 88">
+                  <rect width="88" height="88" fill="#F5DCD2"/>
+                  <path d="M10 0 V30 M30 0 V22 M58 0 V26 M78 0 V18" stroke="#E7B8A8" stroke-width="2"/>
+                  <path d="M6 30 L14 34 L6 38Z M26 22 L34 26 L26 30Z M54 26 L62 30 L54 34Z" fill="#F5D547"/>
+                  <rect x="0" y="66" width="88" height="22" fill="#C38A5B"/><rect x="0" y="66" width="88" height="3" fill="#A8734A"/>
+                  <ellipse cx="44" cy="66" rx="30" ry="4" fill="#E9E4DC"/>
+                  <rect x="22" y="44" width="44" height="22" rx="3" fill="#FFF6EC"/>
+                  <path d="M22 48 q5 6 11 0 t11 0 t11 0 t11 0 V44 H22Z" fill="#E98DA0"/>
+                  <rect x="30" y="32" width="3" height="12" fill="#6FA8D6"/><rect x="43" y="30" width="3" height="14" fill="#F2B544"/><rect x="56" y="32" width="3" height="12" fill="#7DBB78"/>
+                  <ellipse cx="31.5" cy="28" rx="2.4" ry="4" fill="#F5A623"/><ellipse cx="44.5" cy="26" rx="2.4" ry="4" fill="#F5A623"/><ellipse cx="57.5" cy="28" rx="2.4" ry="4" fill="#F5A623"/>
+                </svg>
+                <!-- 3 beach -->
+                <svg x="398" y="154" width="88" height="88" viewBox="0 0 88 88">
+                  <rect width="88" height="88" fill="#D3ECF7"/>
+                  <rect y="36" width="88" height="20" fill="#5FA9CF"/><path d="M0 40 q8 -3 16 0 t16 0 t16 0 t16 0 t16 0 t16 0" stroke="#BFE2F2" stroke-width="1.5" fill="none"/>
+                  <path d="M0 54 Q44 48 88 56 V88 H0Z" fill="#EBD39B"/>
+                  <path d="M50 74 V60 h5 v4 h5 v-4 h5 v4 h5 v-4 h5 v14Z" fill="#D2AE6C"/><rect x="58" y="66" width="6" height="8" rx="3" fill="#B28F52"/>
+                  <path d="M20 70 l4 -10 h8 l4 10Z" fill="#D9534A"/><path d="M22 60 q6 -8 12 0" stroke="#D9534A" stroke-width="1.5" fill="none"/>
+                  <circle cx="14" cy="18" r="7" fill="#FFF3C4"/>
+                </svg>
+                <!-- 4 siblings on sofa (selected) -->
+                <svg x="214" y="246" width="88" height="88" viewBox="0 0 88 88">
+                  <rect width="88" height="88" fill="#F1E1C1"/>
+                  <rect x="56" y="10" width="22" height="18" rx="2" fill="#fff" stroke="#C9A974" stroke-width="2"/><path d="M58 26 l6 -8 5 5 3 -3 4 6Z" fill="#9CC48C"/>
+                  <rect x="4" y="50" width="80" height="30" rx="8" fill="#5E7FA8"/><rect x="4" y="44" width="80" height="16" rx="8" fill="#6F90B9"/>
+                  <rect x="0" y="80" width="88" height="8" fill="#B88A5C"/>
+                  <path d="M20 70 Q20 50 32 50 Q44 50 44 70Z" fill="#F5D547"/>
+                  <path d="M42 70 Q42 52 54 52 Q66 52 66 70Z" fill="#6DB28C"/>
+                  <path d="M40 58 Q46 54 52 58" stroke="#F1C6A0" stroke-width="4" fill="none" stroke-linecap="round"/>
+                  <circle cx="32" cy="40" r="10" fill="#F1C6A0"/><path d="M22 40 Q22 28 32 28 Q43 28 42 40 Q38 33 30 34 Q24 35 22 40Z" fill="#2E2019"/>
+                  <circle cx="54" cy="42" r="9" fill="#F3CCA8"/><path d="M45 41 Q45 31 54 31 Q63 31 63 41 Q63 46 61 50 L60 40 Q54 36 48 40 L47 50 Q45 46 45 41Z" fill="#4A2F22"/>
+                  <path d="M28 43 q4 3 8 0 M50 45 q4 3 8 0" stroke="#7A4A35" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+                </svg>
+                <!-- 5 dog -->
+                <svg x="306" y="246" width="88" height="88" viewBox="0 0 88 88">
+                  <rect width="88" height="88" fill="#D2E6C6"/>
+                  <path d="M0 62 Q44 56 88 64 V88 H0Z" fill="#A9CD8F"/>
+                  <ellipse cx="46" cy="62" rx="22" ry="12" fill="#B57442"/>
+                  <rect x="30" y="66" width="6" height="14" rx="3" fill="#A0643A"/><rect x="54" y="66" width="6" height="14" rx="3" fill="#A0643A"/>
+                  <path d="M66 58 q10 -6 12 -16" stroke="#B57442" stroke-width="5" fill="none" stroke-linecap="round"/>
+                  <circle cx="28" cy="46" r="13" fill="#C98552"/><ellipse cx="19" cy="44" rx="5" ry="10" fill="#8C5530" transform="rotate(18 19 44)"/>
+                  <ellipse cx="24" cy="52" rx="7" ry="5" fill="#E6C29E"/><circle cx="20" cy="50" r="2.4" fill="#2B1E17"/><circle cx="30" cy="43" r="1.8" fill="#2B1E17"/>
+                  <path d="M22 56 q2 4 4 0" fill="#E36B6B"/>
+                </svg>
+                <!-- 6 snowman -->
+                <svg x="398" y="246" width="88" height="88" viewBox="0 0 88 88">
+                  <rect width="88" height="88" fill="#D9E5F0"/>
+                  <g fill="#fff"><circle cx="12" cy="14" r="1.6"/><circle cx="30" cy="8" r="1.4"/><circle cx="70" cy="18" r="1.6"/><circle cx="80" cy="40" r="1.3"/><circle cx="8" cy="40" r="1.3"/></g>
+                  <path d="M0 66 Q44 58 88 66 V88 H0Z" fill="#F7FAFC"/>
+                  <circle cx="44" cy="62" r="16" fill="#fff" stroke="#C9D6E3" stroke-width="1.5"/>
+                  <circle cx="44" cy="38" r="11" fill="#fff" stroke="#C9D6E3" stroke-width="1.5"/>
+                  <rect x="34" y="22" width="20" height="4" fill="#2B2F38"/><rect x="38" y="12" width="12" height="12" fill="#2B2F38"/>
+                  <path d="M34 47 h20 v4 h-6 v8 h-4 v-8 h-10Z" fill="#C23E2C"/>
+                  <path d="M44 40 l8 2 -8 1Z" fill="#EE8A49"/><circle cx="40" cy="35" r="1.4" fill="#222"/><circle cx="48" cy="35" r="1.4" fill="#222"/>
+                </svg>
+                <!-- 7 bicycle -->
+                <svg x="214" y="338" width="88" height="88" viewBox="0 0 88 88">
+                  <rect width="88" height="88" fill="#CDE4F2"/>
+                  <path d="M0 52 Q30 44 60 50 T88 46 V88 H0Z" fill="#9CCB86"/><rect y="70" width="88" height="18" fill="#B9BEC4"/><path d="M4 79 h12 M28 79 h12 M52 79 h12 M76 79 h12" stroke="#fff" stroke-width="2"/>
+                  <circle cx="26" cy="68" r="10" fill="none" stroke="#2B2F38" stroke-width="2.5"/><circle cx="62" cy="68" r="10" fill="none" stroke="#2B2F38" stroke-width="2.5"/>
+                  <path d="M26 68 L40 56 L56 56 L62 68 M40 56 L46 68 L56 56 M54 50 L58 50" stroke="#2C5AA0" stroke-width="2.5" fill="none" stroke-linejoin="round"/>
+                  <path d="M42 54 L46 40" stroke="#EE8A49" stroke-width="7" stroke-linecap="round"/>
+                  <path d="M45 44 L56 50" stroke="#F1C6A0" stroke-width="3" stroke-linecap="round"/>
+                  <circle cx="47" cy="32" r="7" fill="#F1C6A0"/><path d="M39 31 Q40 22 48 22 Q56 23 55 31Z" fill="#D9534A"/>
+                </svg>
+                <!-- 8 tulips -->
+                <svg x="306" y="338" width="88" height="88" viewBox="0 0 88 88">
+                  <rect width="88" height="88" fill="#F3EADB"/>
+                  <rect y="68" width="88" height="20" fill="#D9C3A2"/>
+                  <path d="M32 50 h24 l-4 24 h-16Z" fill="#6FA8D6"/><path d="M32 50 h24" stroke="#4E86B6" stroke-width="2"/>
+                  <path d="M38 50 Q34 34 30 26 M44 50 V22 M50 50 Q54 34 60 28" stroke="#5E9E52" stroke-width="2.4" fill="none"/>
+                  <path d="M24 24 q6 -12 12 0 q-6 6 -12 0Z" fill="#D9534A"/><path d="M38 20 q6 -12 12 0 q-6 6 -12 0Z" fill="#F2B544"/><path d="M54 26 q6 -12 12 0 q-6 6 -12 0Z" fill="#E98DA0"/>
+                </svg>
+                <!-- 9 sleeping baby -->
+                <svg x="398" y="338" width="88" height="88" viewBox="0 0 88 88">
+                  <rect width="88" height="88" fill="#EBDFCD"/>
+                  <rect x="0" y="54" width="88" height="34" fill="#9DC3B0"/><path d="M0 54 q22 -8 44 0 t44 0" fill="#9DC3B0"/>
+                  <path d="M6 62 h76 M6 72 h76" stroke="#86AF9B" stroke-width="2" stroke-dasharray="4 4"/>
+                  <circle cx="40" cy="46" r="14" fill="#F3CCA8"/>
+                  <path d="M26 44 Q26 28 40 28 Q54 28 54 44 Q48 38 40 38 Q32 38 26 44Z" fill="#F5D547"/><circle cx="40" cy="26" r="4" fill="#F5D547"/>
+                  <path d="M30 41 h40" stroke="#E2C23A" stroke-width="0"/>
+                  <path d="M33 48 q3 2 6 0 M43 48 q3 2 6 0" stroke="#7A4A35" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+                  <circle cx="34" cy="53" r="2.4" fill="#F0A9A0" opacity=".7"/><circle cx="48" cy="53" r="2.4" fill="#F0A9A0" opacity=".7"/>
+                </svg>
+                <!-- row 4 (partly under sheet) -->
+                <svg x="214" y="430" width="88" height="88" viewBox="0 0 88 88"><rect width="88" height="88" fill="url(#sun)"/><circle cx="44" cy="40" r="12" fill="#FBEBC6"/><rect y="44" width="88" height="44" fill="#6A8FB0"/></svg>
+                <svg x="306" y="430" width="88" height="88" viewBox="0 0 88 88"><rect width="88" height="88" fill="#CFE6F4"/><path d="M50 12 l12 14 -12 14 -12 -14Z" fill="#D9534A"/><path d="M50 40 q-6 12 -16 30" stroke="#555" fill="none"/><rect y="64" width="88" height="24" fill="#9CCB86"/></svg>
+                <svg x="398" y="430" width="88" height="88" viewBox="0 0 88 88"><rect width="88" height="88" fill="#F0DCC8"/><circle cx="44" cy="44" r="18" fill="#C98552"/></svg>
+
+                <!-- selection circles -->
+                <g fill="rgba(0,0,0,.18)" stroke="#fff" stroke-width="2">
+                  <circle cx="288" cy="168" r="9"/><circle cx="380" cy="168" r="9"/><circle cx="472" cy="168" r="9"/>
+                  <circle cx="380" cy="260" r="9"/><circle cx="472" cy="260" r="9"/>
+                  <circle cx="288" cy="352" r="9"/><circle cx="380" cy="352" r="9"/><circle cx="472" cy="352" r="9"/>
+                </g>
+                <rect x="216" y="248" width="84" height="84" fill="none" stroke="#1F2A44" stroke-width="4"/>
+                <circle cx="286" cy="262" r="12" fill="#F5D547" stroke="#1F2A44" stroke-width="2"/>
+                <path d="M280 262 l4 4 8 -8" fill="none" stroke="#1F2A44" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+
+                <!-- share sheet -->
+                <rect x="214" y="458" width="272" height="180" rx="22" fill="#F4F5F7"/>
+                <rect x="214" y="458" width="272" height="180" rx="22" fill="none" stroke="#DADDE3"/>
+                <rect x="332" y="468" width="36" height="5" rx="2.5" fill="#C3C7CF"/>
+                <text x="234" y="502" font-family="Gothic A1, sans-serif" font-size="18" font-weight="700" fill="#111">보내기</text>
+                <g font-family="Gothic A1, sans-serif" font-size="14" fill="#2C303A" text-anchor="middle">
+                  <circle cx="254" cy="544" r="24" fill="#F5D547" stroke="#1F2A44" stroke-width="2"/>
+                  <path d="M243 536 h22 a3 3 0 0 1 3 3 v11 a3 3 0 0 1 -3 3 h-12 l-6 5 v-5 h-4 a3 3 0 0 1 -3 -3 v-11 a3 3 0 0 1 3 -3Z" fill="none" stroke="#1F2A44" stroke-width="2.2" stroke-linejoin="round"/>
+                  <text x="254" y="588" font-weight="700" fill="#111">메시지</text>
+                  <circle cx="318" cy="544" r="24" fill="#E3E6EB"/>
+                  <rect x="306" y="535" width="24" height="18" rx="2" fill="none" stroke="#4A505C" stroke-width="2"/><path d="M306 537 l12 9 12 -9" fill="none" stroke="#4A505C" stroke-width="2"/>
+                  <text x="318" y="588">메일</text>
+                  <circle cx="382" cy="544" r="24" fill="#E3E6EB"/>
+                  <circle cx="382" cy="548" r="3" fill="#4A505C"/><path d="M374 542 a11 11 0 0 1 16 0 M369 537 a18 18 0 0 1 26 0" fill="none" stroke="#4A505C" stroke-width="2" stroke-linecap="round"/>
+                  <text x="382" y="588">근처 공유</text>
+                  <circle cx="446" cy="544" r="24" fill="#E3E6EB"/>
+                  <rect x="436" y="538" width="14" height="16" rx="2" fill="none" stroke="#4A505C" stroke-width="2"/><path d="M442 534 h10 a2 2 0 0 1 2 2 v12" fill="none" stroke="#4A505C" stroke-width="2"/>
+                  <text x="446" y="588">복사</text>
+                </g>
+                <rect x="300" y="612" width="100" height="5" rx="2.5" fill="#1B1E25"/>
+              </g>
+              <!-- glass highlight on screen edge -->
+              <path d="M226 60 Q226 46 240 40" stroke="#fff" stroke-width="2" fill="none" opacity=".0"/>
+
+              <!-- marker circle around selected photo -->
+              <path d="M206 290 C204 236 252 230 296 238 C330 244 322 316 300 336 C270 356 210 344 206 296" fill="none" stroke="#C23E2C" stroke-width="4" stroke-linecap="round"/>
+
+              </g>
+              <!-- note 1 -->
+              <g filter="url(#sh)" transform="rotate(-4 86 282)">
+                <rect x="4" y="226" width="164" height="112" rx="3" fill="#FFFEF4"/>
+              </g>
+              <g transform="rotate(-4 86 282)" font-family="Gaegu, cursive" font-weight="700" fill="#1F2A44">
+                <text x="20" y="276" font-size="30">① 사진을</text>
+                <text x="20" y="316" font-size="30">길게 누르기</text>
+              </g>
+              <circle cx="88" cy="226" r="15" fill="url(#mR)" filter="url(#sh)"/>
+              <ellipse cx="83" cy="220" rx="5" ry="3" fill="#fff" opacity=".55"/>
+              <path d="M164 296 C172 300 176 302 184 304" fill="none" stroke="#C23E2C" stroke-width="4" stroke-linecap="round" marker-end="url(#ah)"/>
+
+              <!-- note 2 -->
+              <g filter="url(#sh)" transform="rotate(3 88 576)">
+                <rect x="4" y="520" width="168" height="112" rx="3" fill="#FFFEF4"/>
+                <rect x="4" y="520" width="168" height="112" rx="3" fill="#F5D547" opacity=".22"/>
+              </g>
+              <g transform="rotate(3 88 576)" font-family="Gaegu, cursive" font-weight="700" fill="#1F2A44">
+                <text x="20" y="568" font-size="30">② 메시지</text>
+                <text x="20" y="608" font-size="30">눌러 보내기</text>
+              </g>
+              <circle cx="90" cy="522" r="15" fill="url(#mG)" filter="url(#sh)"/>
+              <ellipse cx="85" cy="516" rx="5" ry="3" fill="#fff" opacity=".55"/>
+              <path d="M176 590 C188 590 196 591 206 592" fill="none" stroke="#C23E2C" stroke-width="4" stroke-linecap="round" marker-end="url(#ah)"/>
+
+              <!-- marker handwriting right -->
+              <g font-family="Gaegu, cursive" font-weight="700" fill="#2C5AA0">
+                <text x="544" y="340" font-size="28">천천히</text>
+                <text x="544" y="376" font-size="28">한 번 더</text>
+              </g>
+              <path d="M542 388 C572 394 612 384 642 390" fill="none" stroke="#2C5AA0" stroke-width="3" stroke-linecap="round"/>
+
+              <!-- reading glasses on the tray edge -->
+              <g transform="translate(534 576) scale(.9) rotate(-8 70 40)" filter="url(#sh)">
+                <path d="M8 34 Q-8 14 -14 6" stroke="url(#tort)" stroke-width="5" fill="none" stroke-linecap="round"/>
+                <path d="M132 34 Q150 16 158 10" stroke="url(#tort)" stroke-width="5" fill="none" stroke-linecap="round"/>
+                <circle cx="38" cy="44" r="30" fill="url(#lens)" stroke="url(#tort)" stroke-width="7"/>
+                <circle cx="104" cy="44" r="30" fill="url(#lens)" stroke="url(#tort)" stroke-width="7"/>
+                <path d="M66 40 Q71 32 76 40" stroke="url(#tort)" stroke-width="5" fill="none" stroke-linecap="round"/>
+                <path d="M22 32 Q28 24 38 22" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".9"/>
+                <path d="M88 32 Q94 24 104 22" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".9"/>
+              </g>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="tray" aria-hidden="true">
+      <svg viewBox="0 0 300 36">
+        <g>
+          <rect x="0" y="16" width="96" height="16" rx="3" fill="#EDEFF1"/><rect x="0" y="16" width="96" height="6" rx="3" fill="#C23E2C"/><rect x="96" y="19" width="12" height="10" rx="2" fill="#2B2F38"/>
+        </g>
+        <g>
+          <rect x="118" y="18" width="78" height="14" rx="3" fill="#EDEFF1"/><rect x="196" y="18" width="20" height="14" rx="3" fill="#1F2A44"/><rect x="118" y="18" width="78" height="4" rx="2" fill="#1F2A44" opacity=".8"/>
+        </g>
+        <g>
+          <rect x="228" y="6" width="68" height="26" rx="4" fill="#2B2F38"/><rect x="228" y="26" width="68" height="6" rx="2" fill="#C9C2B4"/><rect x="236" y="11" width="52" height="4" rx="2" fill="#4A505C"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="learn">
+  <div class="wrap">
+    <div class="sec-h">
+      <div>
+        <p class="kicker"><span class="mag" style="--c:var(--blue)"></span>4주 동안 배우는 것</p>
+        <h2>한 주에 한 가지씩,<br>내 휴대폰으로 눌러 봅니다</h2>
+      </div>
+      <p>수업마다 오늘 배울 순서를 큰 글씨 안내문으로 드립니다. 집에 가서 안내문을 보며 다시 해 보실 수 있습니다.</p>
+    </div>
+
+    <div class="cur">
+      <div class="sheet">
+        <svg class="pin l" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="17" r="14" fill="#1F2A44" opacity=".15"/><circle cx="16" cy="15" r="14" fill="#C23E2C"/><circle cx="16" cy="15" r="14" fill="none" stroke="#8E2A1D" stroke-width="2"/><ellipse cx="11" cy="10" rx="5" ry="3" fill="#fff" opacity=".5"/></svg>
+        <svg class="pin r" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="17" r="14" fill="#1F2A44" opacity=".15"/><circle cx="16" cy="15" r="14" fill="#2E7454"/><circle cx="16" cy="15" r="14" fill="none" stroke="#1E5039" stroke-width="2"/><ellipse cx="11" cy="10" rx="5" ry="3" fill="#fff" opacity=".5"/></svg>
+        <div class="sheet-title"><h3>1월 새 반 수업 안내</h3><span>주 2회 · 1회 90분</span></div>
+
+        <div class="wk">
+          <p class="wk-no">1주<small>1~2회</small></p>
+          <div>
+            <h4>휴대폰과 <mark>친해지기</mark></h4>
+            <ol>
+              <li><b>1회</b><span>글씨·소리 크게 하기, 화면 밝기 맞추기</span></li>
+              <li><b>2회</b><span>전화 걸고 받기, 연락처 저장하기</span></li>
+            </ol>
+          </div>
+        </div>
+        <div class="wk">
+          <p class="wk-no">2주<small>3~4회</small></p>
+          <div>
+            <h4><mark>사진</mark> 찍고 보내기</h4>
+            <ol>
+              <li><b>3회</b><span>'사진'으로 찍기, 앨범에서 찾아보기</span></li>
+              <li><b>4회</b><span>'메시지'로 사진 보내기, 받은 사진 저장하기</span></li>
+            </ol>
+          </div>
+        </div>
+        <div class="wk">
+          <p class="wk-no">3주<small>5~6회</small></p>
+          <div>
+            <h4>얼굴 보며 통화하고 <mark>길 찾기</mark></h4>
+            <ol>
+              <li><b>5회</b><span>영상통화 걸고 받기, 화면 돌리기</span></li>
+              <li><b>6회</b><span>'지도'에서 길 찾기, 버스 도착 정보 보기</span></li>
+            </ol>
+          </div>
+        </div>
+        <div class="wk">
+          <p class="wk-no">4주<small>7~8회</small></p>
+          <div>
+            <h4>속지 않고 <mark>안전하게</mark> 쓰기</h4>
+            <ol>
+              <li><b>7회</b><span>사기 문자 구별하기, 모르는 링크 지우기</span></li>
+              <li><b>8회</b><span>앱 설치·업데이트, 4주 배운 것 다시 해 보기</span></li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <aside class="side">
+        <div class="scam">
+          <h3>4주차에는 이런 문자를 같이 봅니다</h3>
+          <p>모르는 번호로 온 링크는 누르지 않고 지우는 연습을 합니다.</p>
+          <svg viewBox="0 0 320 224" role="img" aria-label="택배 주소 확인을 요구하는 의심 문자 예시. 링크에 빨간 마커로 동그라미가 쳐져 있고 누르지 말고 지우기라고 적혀 있다.">
+            <rect x="0" y="0" width="320" height="224" rx="16" fill="#EEF1F4"/>
+            <text x="20" y="34" font-family="Gothic A1, sans-serif" font-size="14" fill="#4F5A72">모르는 번호 · 오후 2:14</text>
+            <rect x="20" y="48" width="252" height="112" rx="16" fill="#FFFFFF" stroke="#D3D8DF"/>
+            <g font-family="Gothic A1, sans-serif" font-size="15" fill="#1F2A44">
+              <text x="36" y="78">[알림] 택배 주소가 맞지 않아</text>
+              <text x="36" y="102">보관 중입니다. 아래에서</text>
+              <text x="36" y="126">주소를 다시 입력하세요.</text>
+              <text x="36" y="148" fill="#2C5AA0" text-decoration="underline">http://xx-example.kr/a1</text>
+            </g>
+            <path d="M28 144 C40 128 206 128 214 144 C220 160 50 164 30 152" fill="none" stroke="#C23E2C" stroke-width="3" stroke-linecap="round"/>
+            <text x="304" y="206" text-anchor="end" font-family="Gaegu, cursive" font-size="28" font-weight="700" fill="#C23E2C">누르지 말고 지우기</text>
+            <path d="M100 196 C80 192 70 182 66 168" fill="none" stroke="#C23E2C" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+          <ul>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>모르는 번호의 링크는 누르지 않기</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>돈·비밀번호를 묻는 문자는 가족에게 먼저 전화하기</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>문자 길게 눌러 삭제·차단하기</li>
+          </ul>
+        </div>
+        <p class="note-plain">은행 앱으로 돈 보내는 법은 수업에서 다루지 않습니다. 그 시간에 돈을 요구하는 문자를 구별하는 연습을 더 합니다.</p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="sec times" id="times">
+  <div class="wrap">
+    <div class="sec-h">
+      <div>
+        <p class="kicker"><span class="mag" style="--c:var(--red)"></span>반·시간·수강료</p>
+        <h2>오전반과 오후반 중에<br>편한 시간을 고르세요</h2>
+      </div>
+      <p>두 반 모두 같은 내용을 배웁니다. 한 반은 4~6명이라 선생님이 한 분씩 화면을 보며 도와 드립니다.</p>
+    </div>
+    <div class="tp">
+      <div class="price">
+        <p class="lbl">1월 새 반 수강료 (4주 8회)</p>
+        <p class="num"><strong class="tab">80,000</strong><span>원</span></p>
+        <p class="per">주 2회, 1회 90분 수업입니다.</p>
+        <ul>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>첫 수업은 무료 체험입니다. 들어 보시고 그날 정하세요</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>수강료는 두 번째 수업 날 교실에서 내시면 됩니다</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>큰 글씨 안내문은 수강료에 포함되어 있습니다</li>
+        </ul>
+      </div>
+      <div class="slots">
+        <div class="slot">
+          <h3><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></svg>오전반</h3>
+          <p class="when tab">화 · 목 10:00 ~ 11:30<small>1월 5일(화) 첫 수업</small></p>
+          <p class="seat">반당 4~6명</p>
+        </div>
+        <div class="slot">
+          <h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17h18M6 17a6 6 0 0 1 12 0M12 5v3M4.6 9.6l2 1.6M19.4 9.6l-2 1.6"/></svg>오후반</h3>
+          <p class="when tab">수 · 금 14:00 ~ 15:30<small>1월 6일(수) 첫 수업</small></p>
+          <p class="seat">반당 4~6명</p>
+        </div>
+        <p class="foot">사정이 생겨 한 번 빠지시면, 같은 주 다른 반에 자리가 있을 때 그 반에서 들으실 수 있습니다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="bring">
+  <div class="wrap bring">
+    <div>
+      <p class="kicker"><span class="mag" style="--c:var(--green)"></span>가져오실 것</p>
+      <h2>평소 쓰시는<br>휴대폰 그대로 오세요</h2>
+      <p class="intro">교실 휴대폰으로 연습하면 집에 가서 화면이 달라 헷갈립니다. 그래서 본인 휴대폰으로 배웁니다.</p>
+    </div>
+    <div class="items">
+      <div class="item">
+        <svg viewBox="0 0 56 56" aria-hidden="true"><rect x="16" y="5" width="24" height="46" rx="5"/><path d="M24 10h8"/><path d="M25 45h6"/></svg>
+        <h3>본인 휴대폰</h3>
+        <p>안드로이드, 아이폰 모두 됩니다. 잠금 비밀번호는 꼭 기억해 오세요.</p>
+      </div>
+      <div class="item">
+        <svg viewBox="0 0 56 56" aria-hidden="true"><rect x="18" y="6" width="20" height="16" rx="3"/><path d="M23 6V2M33 6V2"/><path d="M28 22v8c0 6-6 6-6 12s4 10 10 10h6"/></svg>
+        <h3>충전기</h3>
+        <p>90분 동안 화면을 계속 켜 두어서 배터리가 빨리 닳습니다.</p>
+      </div>
+      <div class="item">
+        <svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="16" cy="32" r="10"/><circle cx="40" cy="32" r="10"/><path d="M26 31c1-3 3-3 4 0"/><path d="M6 30L2 20M50 30l4-10"/></svg>
+        <h3>돋보기안경</h3>
+        <p>가까이 보실 때 쓰시는 안경이 있으면 챙겨 오세요.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="family" id="family">
+  <div class="wrap fam">
+    <div>
+      <p class="kicker"><span class="mag" style="--c:var(--hl)"></span>자녀분 신청 안내</p>
+      <h2>자녀분이<br><mark>대신 신청</mark>하셔도<br>됩니다</h2>
+      <p class="intro">멀리 사셔서 같이 오시기 어려워도 괜찮습니다. 신청서에 부모님 성함과 연락처를 적어 주시면, 교실에서 부모님께 직접 전화드려 시간과 오시는 길을 천천히 안내합니다.</p>
+    </div>
+    <ol class="steps">
+      <li><span class="n">1</span><div><h3>아래 신청서에 '가족이 대신 신청'을 고르세요</h3><p>신청하시는 분 연락처와 수업 들으실 부모님 성함·연락처를 적습니다.</p></div></li>
+      <li><span class="n">2</span><div><h3>교실에서 부모님께 직접 전화드립니다</h3><p>반과 시간을 다시 여쭙고, 상가 위치와 가져오실 것을 말씀드립니다. 신청하신 자녀분께도 문자로 알려 드립니다.</p></div></li>
+      <li><span class="n">3</span><div><h3>첫 수업을 들어 보시고 정하세요</h3><p>첫 수업은 무료입니다. 계속 다니실지는 부모님이 직접 정하시면 됩니다.</p></div></li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec" id="faq">
+  <div class="wrap faq">
+    <div>
+      <p class="kicker"><span class="mag" style="--c:var(--blue)"></span>자주 묻는 질문</p>
+      <h2>신청 전에 자주<br>물어보시는 것</h2>
+      <p class="intro">다른 궁금한 점은 신청서에 적어 주시거나 000-0000-0000으로 전화 주세요.</p>
+    </div>
+    <div class="qa">
+      <details open>
+        <summary>휴대폰을 전화 받는 것밖에 못 하는데 들을 수 있나요?<span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+        <p class="a">네, 1주차는 글씨 크게 하기와 전화 걸고 받기부터 시작합니다. 4~6명이 한 반이라 따라오기 어려우신 분은 선생님이 옆에서 한 번 더 같이 눌러 드립니다.</p>
+      </details>
+      <details>
+        <summary>첫 수업 무료 체험은 어떻게 하나요?<span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+        <p class="a">신청서를 보내시면 교실에서 전화드려 첫 수업 날짜를 정합니다. 첫 수업을 들어 보시고 계속 다니시면 두 번째 수업 날 수강료 80,000원을 내시면 됩니다. 그만두셔도 비용은 없습니다.</p>
+      </details>
+      <details>
+        <summary>휴대폰이 오래됐는데 괜찮을까요?<span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+        <p class="a">대부분 괜찮습니다. 화면 모양이 조금 달라도 같은 순서로 할 수 있게 알려 드립니다. 휴대폰 종류를 잘 모르시면 신청서에서 '잘 모름'을 고르시고 첫 수업에 가져오시면 됩니다.</p>
+      </details>
+      <details>
+        <summary>수업을 한 번 빠지면 어떻게 되나요?<span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+        <p class="a">같은 주 다른 반(오전반 또는 오후반)에 자리가 있으면 그 반에서 들으실 수 있습니다. 빠진 날 안내문은 다음 수업 때 챙겨 드립니다.</p>
+      </details>
+      <details>
+        <summary>교실에 계단이 많나요?<span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+        <p class="a">○○상가 엘리베이터로 2층까지 올라오실 수 있습니다. 엘리베이터에서 내리셔서 오른쪽 첫 번째 교실입니다.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="sec apply" id="apply">
+  <div class="wrap ap">
+    <div>
+      <p class="kicker"><span class="mag" style="--c:var(--red)"></span>수업 신청</p>
+      <h2>신청서를 보내시면<br>교실에서 전화드립니다</h2>
+      <p class="intro">신청서만으로 결제되지 않습니다. 전화로 반과 첫 수업 날짜를 확인한 뒤 자리를 잡아 드립니다.</p>
+      <div class="place">
+        <h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>오시는 길</h3>
+        <dl>
+          <div><dt>주소</dt><dd>○○동 ○○상가 2층</dd></div>
+          <div><dt>전화</dt><dd class="tab">000-0000-0000</dd></div>
+          <div><dt>상담</dt><dd>평일 10:00 ~ 17:00</dd></div>
+        </dl>
+      </div>
+    </div>
+
+    <div class="form-card">
+      <form id="applyForm" novalidate>
+        <h3>또박 스마트폰 교실 신청서</h3>
+        <p class="sub">1월 새 반 · 첫 수업 무료 체험</p>
+
+        <fieldset class="fld">
+          <legend>누가 신청하시나요?</legend>
+          <div class="choice c2">
+            <label class="opt"><input type="radio" name="who" value="본인" checked><span>신청자 본인<small>수업도 제가 듣습니다</small></span></label>
+            <label class="opt"><input type="radio" name="who" value="가족"><span>가족이 대신 신청<small>부모님 수업을 신청합니다</small></span></label>
+          </div>
+        </fieldset>
+
+        <div class="fld" id="fName">
+          <label for="name"><span id="nameLbl">이름</span></label>
+          <input class="inp" id="name" name="name" type="text" autocomplete="name" placeholder="홍길동">
+          <p class="err">이름을 적어 주세요</p>
+        </div>
+        <div class="fld" id="fTel">
+          <label for="tel"><span id="telLbl">연락처</span></label>
+          <input class="inp tab" id="tel" name="tel" type="tel" inputmode="numeric" autocomplete="tel" placeholder="000-0000-0000">
+          <p class="err">연락처를 000-0000-0000 모양으로 적어 주세요</p>
+        </div>
+        <div class="extra" id="parentBox">
+          <div class="fld" id="fPName">
+            <label for="pname">수업 들으실 분 성함</label>
+            <input class="inp" id="pname" name="pname" type="text" placeholder="부모님 성함">
+            <p class="err">수업 들으실 분 성함을 적어 주세요</p>
+          </div>
+          <div class="fld" id="fPTel">
+            <label for="ptel">수업 들으실 분 연락처<span class="hint">교실에서 이 번호로 전화드립니다</span></label>
+            <input class="inp tab" id="ptel" name="ptel" type="tel" inputmode="numeric" placeholder="000-0000-0000">
+            <p class="err">연락처를 000-0000-0000 모양으로 적어 주세요</p>
+          </div>
+        </div>
+
+        <fieldset class="fld">
+          <legend>반 선택</legend>
+          <div class="choice c2">
+            <label class="opt"><input type="radio" name="cls" value="오전반 (화·목 10:00~11:30)" checked><span>오전반<small>화·목 10:00~11:30</small></span></label>
+            <label class="opt"><input type="radio" name="cls" value="오후반 (수·금 14:00~15:30)"><span>오후반<small>수·금 14:00~15:30</small></span></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="fld">
+          <legend>휴대폰 종류</legend>
+          <div class="choice c3">
+            <label class="opt"><input type="radio" name="phone" value="안드로이드"><span>안드로이드</span></label>
+            <label class="opt"><input type="radio" name="phone" value="아이폰"><span>아이폰</span></label>
+            <label class="opt"><input type="radio" name="phone" value="잘 모름" checked><span>잘 모름</span></label>
+          </div>
+        </fieldset>
+
+        <button class="btn btn-hl" type="submit">신청서 보내기</button>
+        <p class="privacy">적어 주신 연락처는 수업 안내 전화에만 씁니다.</p>
+      </form>
+
+      <div class="done" id="done" role="status" aria-live="polite" tabindex="-1">
+        <svg class="ok" viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="34" fill="#F5D547" stroke="#1F2A44" stroke-width="3"/><path d="M22 37l10 10 19-21" fill="none" stroke="#1F2A44" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <h3>신청서를 받았습니다</h3>
+        <p id="doneMsg">하루 안에 교실에서 전화드려 첫 수업 날짜를 정하겠습니다.</p>
+        <dl class="sum" id="doneSum"></dl>
+        <button class="tlink" type="button" id="again">신청서 다시 쓰기</button>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="ft">
+  <div class="wrap">
+    <div>
+      <a class="logo" href="#top" aria-label="또박 스마트폰 교실 맨 위로">
+        <svg viewBox="0 0 40 40" aria-hidden="true"><rect x="9" y="3" width="22" height="34" rx="5" fill="#1F2A44"/><rect x="12" y="8" width="16" height="23" rx="2" fill="#FBFCFB"/><rect x="14" y="17" width="12" height="5" fill="#F5D547"/><circle cx="20" cy="34" r="1.4" fill="#FBFCFB"/></svg>
+        <span><b>또박 스마트폰 교실</b></span>
+      </a>
+    </div>
+    <p>○○동 ○○상가 2층 · 전화 000-0000-0000<br>상담 평일 10:00 ~ 17:00</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var f=document.getElementById('applyForm'),done=document.getElementById('done');
+  var box=document.getElementById('parentBox');
+  var nameLbl=document.getElementById('nameLbl'),telLbl=document.getElementById('telLbl');
+  function who(){return f.querySelector('input[name=who]:checked').value}
+  function sync(){
+    var fam=who()==='가족';
+    box.classList.toggle('on',fam);
+    nameLbl.textContent=fam?'신청하시는 분 이름':'이름';
+    telLbl.textContent=fam?'신청하시는 분 연락처':'연락처';
+  }
+  f.querySelectorAll('input[name=who]').forEach(function(r){r.addEventListener('change',sync)});
+  function fmt(el){
+    el.addEventListener('input',function(){
+      var d=el.value.replace(/\D/g,'').slice(0,11),o=d;
+      if(d.length>7)o=d.slice(0,3)+'-'+d.slice(3,d.length-4)+'-'+d.slice(-4);
+      else if(d.length>3)o=d.slice(0,3)+'-'+d.slice(3);
+      el.value=o;
+    });
+  }
+  fmt(document.getElementById('tel'));fmt(document.getElementById('ptel'));
+  function okTel(v){return /^\d{2,3}-\d{3,4}-\d{4}$/.test(v)}
+  function check(id,ok){var e=document.getElementById(id);e.classList.toggle('bad',!ok);return ok}
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    var fam=who()==='가족';
+    var n=f.name.value.trim(),t=f.tel.value.trim(),pn=f.pname.value.trim(),pt=f.ptel.value.trim();
+    var ok=check('fName',n.length>0)&check('fTel',okTel(t));
+    if(fam){ok=ok&check('fPName',pn.length>0)&check('fPTel',okTel(pt));}
+    if(!ok){var b=f.querySelector('.bad input');if(b)b.focus();return}
+    var cls=f.querySelector('input[name=cls]:checked').value,ph=f.querySelector('input[name=phone]:checked').value;
+    var rows=[['신청',fam?'가족이 대신 신청':'신청자 본인'],['수강생',fam?pn:n],['전화드릴 번호',fam?pt:t],['반',cls],['휴대폰',ph]];
+    var sum=document.getElementById('doneSum');sum.innerHTML='';
+    rows.forEach(function(r){var d=document.createElement('div'),dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=r[0];dd.textContent=r[1];d.appendChild(dt);d.appendChild(dd);sum.appendChild(d)});
+    document.getElementById('doneMsg').textContent=fam?(pn+'님께 하루 안에 교실에서 직접 전화드려 첫 수업 날짜를 정하겠습니다. '+n+'님께도 문자로 알려 드립니다.'):(n+'님, 하루 안에 교실에서 전화드려 첫 수업 날짜를 정하겠습니다.');
+    f.style.display='none';done.classList.add('on');done.focus();
+  });
+  document.getElementById('again').addEventListener('click',function(){done.classList.remove('on');f.style.display='';f.reset();sync();f.name.focus()});
+})();
+</script>
+</body>
+</html>
