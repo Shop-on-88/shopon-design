@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>닥결 한지상회 · 손으로 뜬 한지 온라인 상점</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#F5F1E6;--sheet:#FBF9F2;--ink:#23241F;--mute:#5A5B52;--line:rgba(35,36,31,.14);--gard:#E0A53A;--gard-d:#C98C22;--moss:#55613F;--water:#C9D3CC}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;background:var(--paper)}
+body{font-family:'Noto Sans KR',sans-serif;color:var(--ink);background:var(--paper);font-size:16px;line-height:1.7;word-break:keep-all;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit}
+.w{max-width:1200px;margin:0 auto;padding:0 32px}
+h1,h2,h3{font-family:'Gowun Batang',serif;font-weight:700;line-height:1.32;letter-spacing:-.01em}
+h2{font-size:clamp(28px,3.2vw,40px)}
+.sec{padding:96px 0}
+.kick{font-size:14px;font-weight:500;color:var(--moss);margin-bottom:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 24px;border-radius:8px;font-weight:700;font-size:16px;text-decoration:none;border:0;cursor:pointer;font-family:inherit;transition:background-color .2s,color .2s,box-shadow .2s}
+.btn.gard{background:var(--gard);color:var(--ink)}
+.btn.gard:hover{background:var(--gard-d)}
+.btn.line{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.btn.line:hover{background:var(--ink);color:var(--paper)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--moss);outline-offset:2px}
+/* header */
+.hd{position:sticky;top:0;z-index:20;background:rgba(245,241,230,.95);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.hd .w{display:flex;align-items:center;justify-content:space-between;height:72px;gap:24px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+.logo svg{width:30px;height:36px}
+.logo b{font-family:'Gowun Batang',serif;font-size:22px;font-weight:700;white-space:nowrap}
+.nav{display:flex;gap:32px;align-items:center}
+.nav a{text-decoration:none;font-size:15px;color:var(--mute)}
+.nav a:hover{color:var(--ink)}
+.cart{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 16px;border-radius:8px;border:1.5px solid var(--line);background:var(--sheet);font-family:inherit;font-size:15px;font-weight:500;color:var(--ink);text-decoration:none}
+.cart svg{width:20px;height:20px;fill:none;stroke:var(--ink);stroke-width:1.8;stroke-linejoin:round}
+.cart b{min-width:24px;height:24px;border-radius:12px;background:var(--ink);color:var(--sheet);font-size:13px;display:inline-flex;align-items:center;justify-content:center;font-variant-numeric:tabular-nums;padding:0 6px}
+/* hero */
+.hero{padding:64px 0 0}
+.hero-top{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:48px;align-items:end}
+.hero h1{font-size:clamp(38px,4.2vw,60px);line-height:1.22}
+.hero-top p{font-size:18px;color:#45463E}
+.acts{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap}
+.hero-art{margin-top:48px;border-radius:24px 24px 0 0;overflow:hidden;background:#E6E1D2;border:1px solid var(--line);border-bottom:0}
+.hero-art svg{display:block;width:100%;height:auto}
+.strip{background:var(--ink);color:#E9E5D8}
+.strip .w{display:grid;grid-template-columns:repeat(4,1fr)}
+.strip .w>div{padding:24px 24px 24px 0;font-size:14px;color:#BDBAAD}
+.strip .w>div+div{padding-left:24px;border-left:1px solid rgba(233,229,216,.2)}
+.strip b{display:block;font-family:'Gowun Batang',serif;font-size:20px;color:#F7F3E8;margin-bottom:2px}
+/* shop */
+.shop-top{display:flex;justify-content:space-between;align-items:end;gap:32px;flex-wrap:wrap}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tab{height:44px;padding:0 18px;border-radius:8px;border:1.5px solid var(--line);background:transparent;font-family:inherit;font-size:15px;font-weight:500;color:var(--ink);cursor:pointer;transition:background-color .2s,border-color .2s,color .2s}
+.tab:hover{border-color:var(--ink)}
+.tab[aria-selected="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:40px}
+.card{background:var(--sheet);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;transition:border-color .2s}
+.card:hover{border-color:rgba(35,36,31,.36)}
+.card.big{grid-column:span 2;grid-row:span 2}
+.card .ph{aspect-ratio:4/3;background:#ECE7DA;display:block}
+.card.big .ph{aspect-ratio:auto;flex:1;min-height:320px}
+.card .ph svg{display:block;width:100%;height:100%}
+.card .bd{padding:20px 20px 20px}
+.card .use{font-size:13px;color:var(--moss);font-weight:500}
+.card h3{font-size:19px;margin-top:4px}
+.card.big h3{font-size:26px}
+.card p{font-size:14px;color:var(--mute);margin-top:4px}
+.card .ft{display:flex;justify-content:space-between;align-items:center;margin-top:16px;gap:12px}
+.card .pr{font-weight:700;font-size:17px;font-variant-numeric:tabular-nums}
+.card .pr small{font-weight:400;font-size:13px;color:var(--mute)}
+.add{height:44px;padding:0 16px;border-radius:8px;border:0;background:var(--ink);color:var(--sheet);font-family:inherit;font-size:14px;font-weight:700;cursor:pointer;transition:background-color .2s}
+.add:hover{background:#3C3D35}
+.add.ok{background:var(--moss)}
+.card[hidden]{display:none}
+.card.wide{grid-column:1/-1;flex-direction:row}
+.card.wide .ph{aspect-ratio:auto;width:42%;flex:none;min-height:260px}
+.card.wide .bd{flex:1;padding:32px 40px;display:flex;flex-direction:column;justify-content:center}
+.card.wide h3{font-size:24px}
+.card.wide .ft{justify-content:flex-start;gap:24px}
+/* dye */
+.dye{background:var(--sheet);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.dye-g{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:64px;align-items:center}
+.dye-g>div>p{color:#45463E;margin-top:16px}
+.sw{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:32px}
+.sw button{border:1.5px solid var(--line);border-radius:12px;background:var(--paper);padding:8px 8px 12px;font-family:inherit;text-align:left;cursor:pointer;transition:border-color .2s}
+.sw button:hover{border-color:rgba(35,36,31,.4)}
+.sw button[aria-pressed="true"]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.sw i{display:block;height:48px;border-radius:6px}
+.sw span{display:block;font-size:14px;font-weight:500;color:var(--ink);margin-top:8px;padding-left:4px}
+.dye-big{position:relative;border-radius:20px;overflow:hidden;border:1px solid var(--line);background:#E9E4D6}
+.dye-big svg{display:block;width:100%;height:auto}
+.dye-cap{position:absolute;left:24px;bottom:24px;right:24px;background:rgba(251,249,242,.95);border-radius:12px;padding:16px 20px;border:1px solid var(--line)}
+.dye-cap h3{font-size:20px}
+.dye-cap p{font-size:14px;color:var(--mute);margin-top:4px}
+#dyeSheet{transition:fill .4s}
+/* process */
+.proc-top{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:64px;align-items:end;margin-bottom:48px}
+.proc-top p{color:#45463E}
+.proc{display:grid;grid-template-columns:repeat(5,1fr);counter-reset:s;border-top:2px solid var(--ink)}
+.proc li{list-style:none;padding:24px 20px 0 0;counter-increment:s}
+.proc li+li{padding-left:20px;border-left:1px solid var(--line)}
+.proc li:before{content:counter(s,decimal-leading-zero);font-family:'Gowun Batang',serif;font-size:14px;color:var(--mute)}
+.proc h3{font-size:19px;margin-top:8px}
+.proc p{font-size:14px;color:var(--mute);margin-top:6px}
+.proc .d{font-size:13px;color:var(--moss);margin-top:12px;font-weight:500}
+/* weight */
+.wt{background:var(--ink);color:#E9E5D8}
+.wt h2{color:#F7F3E8}
+.wt .kick{color:#E0C38A}
+.wt-g{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:64px;align-items:center}
+.wt-g>div>p{color:#BDBAAD;margin-top:16px}
+.layers{display:grid;gap:16px}
+.layer{display:grid;grid-template-columns:120px minmax(0,1fr) 120px;gap:20px;align-items:center}
+.layer b{font-family:'Gowun Batang',serif;font-size:18px;color:#F7F3E8}
+.layer .bar{height:var(--h);background:#EFE9DA;border-radius:2px;box-shadow:0 1px 0 rgba(0,0,0,.25)}
+.layer span{font-size:14px;color:#BDBAAD;text-align:right;font-variant-numeric:tabular-nums}
+/* order */
+.ord-g{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:40px}
+.ord{border-top:2px solid var(--ink);padding-top:20px}
+.ord svg{width:40px;height:40px;fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.ord h3{font-size:20px;margin-top:12px}
+.ord p{font-size:15px;color:var(--mute);margin-top:8px}
+.bulk{margin-top:56px;background:var(--sheet);border:1px solid var(--line);border-radius:16px;padding:32px 40px;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+.bulk h3{font-size:22px}
+.bulk p{color:var(--mute);font-size:15px;margin-top:4px}
+footer{border-top:1px solid var(--line);padding:40px 0 48px;font-size:14px;color:var(--mute)}
+footer .w{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+footer b{font-family:'Gowun Batang',serif;color:var(--ink);font-size:18px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,16px);opacity:0;background:var(--ink);color:var(--sheet);padding:12px 20px;border-radius:8px;font-size:15px;transition:opacity .3s,transform .3s;pointer-events:none;z-index:30;max-width:calc(100% - 40px)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.reveal{opacity:0;transform:translateY(12px);transition:opacity .6s ease,transform .6s ease}
+.reveal.on{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}*{transition:none!important}}
+@media(max-width:1024px){
+ .nav a{display:none}
+ .hero-top,.dye-g,.proc-top,.wt-g{grid-template-columns:1fr;gap:32px}
+ .grid{grid-template-columns:1fr 1fr}
+ .proc{grid-template-columns:1fr 1fr}
+ .proc li:nth-child(odd){padding-left:0;border-left:0}
+ .proc li:nth-child(n+3){border-top:1px solid var(--line);margin-top:24px}
+ .strip .w{grid-template-columns:1fr 1fr}
+ .strip .w>div:nth-child(3){padding-left:0;border-left:0}
+ .strip .w>div:nth-child(n+3){border-top:1px solid rgba(233,229,216,.2)}
+}
+@media(max-width:640px){
+ .w{padding:0 20px}
+ .hd .w{height:64px}
+ .hero{padding-top:40px}
+ .hero h1{font-size:34px}
+ .hero-top p{font-size:17px}
+ .hero-art{margin:32px -20px 0;border-radius:0;border-left:0;border-right:0}
+ .hero-art svg{width:180%;max-width:none;margin-left:-40%}
+ .sec{padding:72px 0}
+ .grid{grid-template-columns:1fr;gap:16px}
+ .tab{padding:0 12px}
+ .shop-top>.tabs{display:grid;grid-template-columns:1fr 1fr;width:100%}
+ .tabs{gap:6px}
+ .card.big{grid-column:auto;grid-row:auto}
+ .card.big .ph{min-height:240px}
+ .card.wide{flex-direction:column}
+ .card.wide .ph{width:auto;min-height:0;aspect-ratio:4/3}
+ .card.wide .bd{padding:20px}
+ .card.wide h3{font-size:19px}
+ .card.wide .ft{justify-content:space-between}
+ .sw{grid-template-columns:repeat(4,1fr);gap:8px}
+ .sw i{height:40px}
+ .sw span{font-size:13px;padding-left:0}
+ .dye-cap{position:static;border-radius:0;border:0;border-top:1px solid var(--line)}
+ .proc{grid-template-columns:1fr}
+ .proc li,.proc li+li{padding:20px 0 0;border-left:0}
+ .proc li+li{border-top:1px solid var(--line);margin-top:20px}
+ .layer{grid-template-columns:88px minmax(0,1fr);gap:12px}
+ .layer span{grid-column:2;text-align:left;margin-top:-8px}
+ .ord-g{grid-template-columns:1fr;gap:32px}
+ .bulk{padding:24px}
+ .strip .w>div,.strip .w>div+div{padding:16px 12px 16px 0}
+ .strip .w>div:nth-child(even){padding-left:16px}
+ .logo b{font-size:20px}
+ .cart .t{display:none}
+ .strip b{font-size:18px}
+}
+</style>
+</head>
+<body>
+
+<header class="hd">
+ <div class="w">
+  <a class="logo" href="#top" aria-label="닥결 한지상회 처음으로">
+   <svg viewBox="0 0 30 36" aria-hidden="true"><rect x="3" y="2" width="24" height="32" rx="1.5" fill="#FBF9F2" stroke="#23241F" stroke-width="1.6"/><path d="M8 9c4 2 10-1 14 1M8 15c5 1 9-2 14 0M8 21c4 2 10-1 14 1" fill="none" stroke="#55613F" stroke-width="1.2" stroke-linecap="round"/><rect x="18" y="26" width="6" height="6" fill="#E0A53A"/></svg>
+   <b>닥결 한지상회</b>
+  </a>
+  <nav class="nav">
+   <a href="#shop">종이</a><a href="#dye">색한지</a><a href="#process">뜨는 과정</a><a href="#order">주문 안내</a>
+  </nav>
+  <a class="cart" href="#order" aria-label="장바구니"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16l-1.5 12h-13z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="t">장바구니</span> <b id="cartN">0</b></a>
+ </div>
+</header>
+
+<main id="top">
+<section class="hero">
+ <div class="w">
+  <div class="hero-top">
+   <h1>닥나무 껍질부터 발로 떠서 말린 한지, 한 장씩 보내 드립니다</h1>
+   <div>
+    <p>전북 완주 물가의 작은 지소에서 외발로 뜬 장지, 창호지, 천연 염색 색한지를 팝니다. 서예 연습지부터 문 바를 창호지, 공예용 낱장까지 필요한 만큼만 고르세요.</p>
+    <div class="acts"><a class="btn gard" href="#shop">종이 고르기</a><a class="btn line" href="#dye">색한지 견본 보기</a></div>
+   </div>
+  </div>
+  <div class="hero-art">
+   <svg viewBox="0 0 1200 500" role="img" aria-label="물이 담긴 나무 지통 위로 대나무 발을 들어 올려 젖은 한지 한 장을 뜨는 모습, 뒤로 빨랫줄에 노랑과 쪽빛, 분홍, 먹색 한지가 걸려 마르고 있다">
+    <defs>
+     <filter id="fib" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".9 .06" numOctaves="3" seed="4" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 .55  0 0 0 0 .52  0 0 0 0 .44  0 0 0 -1.6 1.05" result="f"/><feComposite in="f" in2="SourceGraphic" operator="in"/></filter>
+     <filter id="fib2" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".05 .7" numOctaves="3" seed="9" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 .5  0 0 0 0 .48  0 0 0 0 .4  0 0 0 -1.8 1.1" result="f"/><feComposite in="f" in2="SourceGraphic" operator="in"/></filter>
+     <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E9E4D5"/><stop offset="1" stop-color="#DCD5C2"/></linearGradient>
+     <linearGradient id="vat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8B6A47"/><stop offset="1" stop-color="#5F452B"/></linearGradient>
+     <linearGradient id="wat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C5D0C6"/><stop offset="1" stop-color="#A9B8AE"/></linearGradient>
+     <linearGradient id="wet" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F4F2EA"/><stop offset=".6" stop-color="#E6E7DE"/><stop offset="1" stop-color="#D6DAD0"/></linearGradient>
+     <linearGradient id="y1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EDBF5C"/><stop offset="1" stop-color="#DFA33A"/></linearGradient>
+     <linearGradient id="b1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4B6680"/><stop offset="1" stop-color="#3A536B"/></linearGradient>
+     <linearGradient id="r1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E3A7A0"/><stop offset="1" stop-color="#D38E87"/></linearGradient>
+     <linearGradient id="k1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4A4A44"/><stop offset="1" stop-color="#36362F"/></linearGradient>
+     <linearGradient id="c1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FBF8EF"/><stop offset="1" stop-color="#EFE9DA"/></linearGradient>
+     <radialGradient id="flr" cx=".5" cy="0" r="1"><stop offset="0" stop-color="#CFC6B0"/><stop offset="1" stop-color="#B9AE95"/></radialGradient>
+    </defs>
+    <rect width="1200" height="500" fill="url(#wall)"/>
+    <rect y="398" width="1200" height="102" fill="url(#flr)"/>
+    <!-- window light -->
+    <path d="M760 0h300l-120 398H600z" fill="#FFFFFF" opacity=".22"/>
+    <!-- line -->
+    <path d="M0 64c300 18 900 18 1200 0" fill="none" stroke="#6E5A42" stroke-width="2"/>
+    <!-- hanging sheets -->
+    <g>
+     <path d="M60 70l170 6 4 236-176-6z" fill="url(#c1)"/><path d="M60 70l170 6 4 236-176-6z" fill="#000" filter="url(#fib)" opacity=".35"/>
+     <path d="M250 76l160 4 2 212-164-4z" fill="url(#y1)"/><path d="M250 76l160 4 2 212-164-4z" fill="#000" filter="url(#fib)" opacity=".3"/>
+     <path d="M800 80l150-3 2 220-154 3z" fill="url(#b1)"/><path d="M800 80l150-3 2 220-154 3z" fill="#000" filter="url(#fib)" opacity=".25"/>
+     <path d="M968 76l150-5 4 200-156 5z" fill="url(#r1)"/><path d="M968 76l150-5 4 200-156 5z" fill="#000" filter="url(#fib)" opacity=".3"/>
+     <path d="M1136 70l70-2v170l-70 2z" fill="url(#k1)"/>
+     <g fill="#9C7B52"><rect x="136" y="62" width="8" height="22" rx="2"/><rect x="326" y="66" width="8" height="22" rx="2"/><rect x="870" y="68" width="8" height="22" rx="2"/><rect x="1040" y="64" width="8" height="22" rx="2"/></g>
+     <path d="M232 312l2-236" stroke="#C9C0AA" stroke-width="1"/>
+    </g>
+    <!-- vat -->
+    <path d="M330 356h560l-24 120H354z" fill="url(#vat)"/>
+    <rect x="318" y="340" width="584" height="22" rx="4" fill="#9A7853"/>
+    <path d="M330 362h560" stroke="#4E3822" stroke-width="2"/>
+    <g stroke="#4E3822" stroke-width="1.5" opacity=".5"><path d="M420 364l-6 110"/><path d="M520 364l-3 110"/><path d="M620 364v110"/><path d="M720 364l3 110"/><path d="M820 364l6 110"/></g>
+    <ellipse cx="610" cy="351" rx="282" ry="8" fill="url(#wat)"/>
+    <!-- mould frame (bal) lifted, tilted -->
+    <g transform="translate(610 232) rotate(-6)">
+     <rect x="-250" y="-96" width="500" height="200" rx="4" fill="#B8925D"/>
+     <rect x="-238" y="-86" width="476" height="180" fill="#D9BF8A"/>
+     <g stroke="#B08D58" stroke-width="1.2">
+      <path d="M-238-74h476M-238-62h476M-238-50h476M-238-38h476M-238-26h476M-238-14h476M-238-2h476M-238 10h476M-238 22h476M-238 34h476M-238 46h476M-238 58h476M-238 70h476M-238 82h476"/>
+     </g>
+     <rect x="-232" y="-80" width="464" height="168" fill="url(#wet)"/>
+     <rect x="-232" y="-80" width="464" height="168" fill="#000" filter="url(#fib2)" opacity=".38"/>
+     <path d="M-232-80h464" stroke="#FFFFFF" stroke-width="3" opacity=".7"/>
+     <path d="M-180-40c60 10 160 4 300-12" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" opacity=".45" fill="none"/>
+     <rect x="-262" y="-14" width="14" height="40" rx="4" fill="#8A6A40"/>
+     <rect x="248" y="-14" width="14" height="40" rx="4" fill="#8A6A40"/>
+    </g>
+    <!-- drips -->
+    <g fill="#B5C3B9">
+     <path d="M420 300c3 6 5 10 0 12-5-2-3-6 0-12z"/><path d="M500 312c3 6 5 10 0 12-5-2-3-6 0-12z"/><path d="M640 316c3 6 5 10 0 12-5-2-3-6 0-12z"/><path d="M760 300c3 6 5 10 0 12-5-2-3-6 0-12z"/>
+    </g>
+    <g fill="none" stroke="#96A89C" stroke-width="2" opacity=".8"><ellipse cx="500" cy="352" rx="18" ry="3"/><ellipse cx="640" cy="353" rx="24" ry="3.5"/><ellipse cx="420" cy="350" rx="12" ry="2"/></g>
+    <!-- stack of finished sheets -->
+    <g transform="translate(960 330)">
+     <rect x="0" y="40" width="210" height="10" fill="#E9E3D2"/><rect x="4" y="30" width="206" height="10" fill="#F4EFE2"/><rect x="-2" y="20" width="210" height="10" fill="#EDE7D7"/><rect x="2" y="10" width="208" height="10" fill="#F7F3E8"/><rect x="0" y="0" width="210" height="10" fill="#EFE9DA"/>
+     <path d="M0 50h210v14H0z" fill="#8B6A47"/>
+     <rect x="70" y="-10" width="70" height="24" rx="2" fill="#E0A53A" transform="rotate(-4 105 2)"/>
+    </g>
+    <!-- dak bark bundle -->
+    <g transform="translate(80 380)">
+     <g stroke="#7E6447" stroke-width="7" stroke-linecap="round"><path d="M0 40l180-20"/><path d="M6 50l176-14"/><path d="M10 30l170-22"/></g>
+     <g stroke="#CDBE9C" stroke-width="3" stroke-linecap="round"><path d="M20 36l140-16"/><path d="M24 46l140-12"/></g>
+     <path d="M82 18c4 14 4 28 0 40" stroke="#55613F" stroke-width="5" fill="none"/>
+    </g>
+   </svg>
+  </div>
+ </div>
+ <div class="strip">
+  <div class="w">
+   <div><b>외발뜨기</b>가로세로 섬유가 엇갈리게</div>
+   <div><b>잿물 삶기</b>메밀대 태운 재로</div>
+   <div><b>일광 표백</b>약품 표백 없이</div>
+   <div><b>3만 원 이상</b>무료 배송 · 원통 포장</div>
+  </div>
+ </div>
+</section>
+
+<section class="sec reveal" id="shop">
+ <div class="w">
+  <div class="shop-top">
+   <div><p class="kick">종이 고르기</p><h2>쓰임새대로 골라 보세요</h2></div>
+   <div class="tabs" role="tablist" aria-label="용도">
+    <button class="tab" role="tab" aria-selected="true" data-f="all">전체</button>
+    <button class="tab" role="tab" aria-selected="false" data-f="seo">서예 · 그림</button>
+    <button class="tab" role="tab" aria-selected="false" data-f="chang">창호 · 인테리어</button>
+    <button class="tab" role="tab" aria-selected="false" data-f="craft">공예 · 포장</button>
+   </div>
+  </div>
+  <div class="grid" id="grid">
+   <article class="card big" data-c="seo chang">
+    <div class="ph" style="background:#E3DDCB"><svg viewBox="0 0 600 420" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+     <rect width="600" height="420" fill="#E3DDCB"/>
+     <g transform="rotate(-5 300 210)"><rect x="90" y="70" width="420" height="300" fill="#F2EDE0"/><rect x="100" y="60" width="420" height="300" fill="#F7F3E8"/><rect x="100" y="60" width="420" height="300" fill="#000" filter="url(#fib)" opacity=".22"/>
+     <path d="M100 60v300" stroke="#E2DACA" stroke-width="2"/><path d="M520 60l-10 300" stroke="#DCD3C0" stroke-width="1.5"/></g>
+     <g transform="rotate(-5 300 210)"><path d="M170 196c40-14 120-22 200-18 30 2 52 8 62 18-8 10-30 14-60 12-70-4-150 4-196 6-10 0-14-12-6-18z" fill="#23241F" opacity=".92"/><path d="M220 190c40-6 90-8 140-6M240 208c50-4 100-4 150 0" stroke="#F7F3E8" stroke-width="2" opacity=".35" fill="none"/><path d="M196 252c50-6 110-10 170-8 20 1 34 6 40 12-6 8-22 10-44 9-56-3-112 1-160 4-12 1-16-12-6-17z" fill="#23241F" opacity=".88"/><rect x="430" y="280" width="34" height="34" rx="3" fill="#B5432F"/><path d="M438 290h18M438 298h18M447 290v20M438 306h18" stroke="#F7E9DD" stroke-width="2.4"/></g>
+     <g transform="rotate(-24 300 360)"><rect x="150" y="352" width="230" height="12" rx="6" fill="#4F3A28"/><path d="M380 350c20-2 44 2 60 8-16 6-40 10-60 8z" fill="#2D2A24"/><rect x="372" y="350" width="10" height="16" rx="2" fill="#B9A27A"/></g>
+    </svg></div>
+    <div class="bd">
+     <p class="use">서예 · 창호 겸용</p>
+     <h3>외발 장지 2합</h3>
+     <p>두 장을 붙여 질긴 기본 한지. 먹이 번지지 않고 문에 발라도 오래 갑니다. 64×94cm</p>
+     <div class="ft"><span class="pr">6,500원 <small>/ 1장</small></span><button class="add" type="button" data-n="외발 장지 2합">담기</button></div>
+    </div>
+   </article>
+   <article class="card" data-c="seo">
+    <div class="ph"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="300" fill="#E9E4D6"/><g><rect x="70" y="80" width="260" height="150" fill="#EFEAD9"/><rect x="62" y="72" width="260" height="150" fill="#F4F0E3"/><rect x="54" y="64" width="260" height="150" fill="#FAF7EE"/><rect x="54" y="64" width="260" height="150" fill="#000" filter="url(#fib)" opacity=".2"/></g><g stroke="#C9BFA6" stroke-width="1"><path d="M94 64v150M134 64v150M174 64v150M214 64v150M254 64v150M294 64v150"/></g></svg></div>
+    <div class="bd"><p class="use">서예 연습</p><h3>화선지 연습용 50장</h3><p>얇고 먹을 잘 먹는 낱장. 35×135cm</p><div class="ft"><span class="pr">22,000원</span><button class="add" type="button" data-n="화선지 연습용 50장">담기</button></div></div>
+   </article>
+   <article class="card" data-c="chang">
+    <div class="ph"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="300" fill="#C9BBA0"/><rect x="80" y="30" width="240" height="250" fill="#6E5236"/><rect x="92" y="42" width="216" height="226" fill="#F8F3E4"/><rect x="92" y="42" width="216" height="226" fill="#000" filter="url(#fib)" opacity=".18"/><g stroke="#6E5236" stroke-width="7"><path d="M164 42v226M236 42v226M92 117h216M92 192h216"/></g><path d="M300 42l8 0v226h-8z" fill="#FFFFFF" opacity=".4"/></svg></div>
+    <div class="bd"><p class="use">문 · 창</p><h3>창호지 10장 묶음</h3><p>빛이 고르게 비치는 얇은 1합. 60×90cm</p><div class="ft"><span class="pr">18,000원</span><button class="add" type="button" data-n="창호지 10장 묶음">담기</button></div></div>
+   </article>
+   <article class="card" data-c="craft">
+    <div class="ph"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="300" fill="#ECE6D6"/><g transform="rotate(-8 200 150)"><rect x="70" y="70" width="110" height="150" fill="#DFA33A"/><rect x="120" y="80" width="110" height="150" fill="#3A536B"/><rect x="170" y="70" width="110" height="150" fill="#D38E87"/><rect x="220" y="84" width="110" height="150" fill="#6E7D58"/><rect x="70" y="70" width="260" height="164" fill="#000" filter="url(#fib)" opacity=".18"/></g></svg></div>
+    <div class="bd"><p class="use">공예 · 카드</p><h3>천연 염색 색한지 8색</h3><p>색마다 3장씩 24장. 30×40cm</p><div class="ft"><span class="pr">24,000원</span><button class="add" type="button" data-n="천연 염색 색한지 8색">담기</button></div></div>
+   </article>
+   <article class="card" data-c="craft">
+    <div class="ph"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="300" fill="#E2DCCB"/><rect x="110" y="70" width="180" height="160" rx="4" fill="#F5F0E3"/><rect x="110" y="70" width="180" height="160" rx="4" fill="#000" filter="url(#fib)" opacity=".2"/><path d="M110 150h180M200 70v160" stroke="#DFA33A" stroke-width="10"/><path d="M200 150c-30-30-50-10-30 0M200 150c30-30 50-10 30 0" fill="none" stroke="#C98C22" stroke-width="6" stroke-linecap="round"/></svg></div>
+    <div class="bd"><p class="use">선물 포장</p><h3>포장용 순지 롤</h3><p>폭 50cm × 5m, 끈 함께</p><div class="ft"><span class="pr">15,000원</span><button class="add" type="button" data-n="포장용 순지 롤">담기</button></div></div>
+   </article>
+   <article class="card wide" data-c="craft seo">
+    <div class="ph"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="300" fill="#E8E2D2"/><rect x="90" y="60" width="220" height="180" rx="6" fill="#8B6A47"/><rect x="104" y="74" width="192" height="152" fill="#D9BF8A"/><g stroke="#B08D58" stroke-width="1.2"><path d="M104 90h192M104 106h192M104 122h192M104 138h192M104 154h192M104 170h192M104 186h192M104 202h192M104 218h192"/></g><rect x="300" y="200" width="70" height="50" rx="4" fill="#F7F3E8"/><path d="M310 214c10-6 30-6 50 0M310 228c12-4 28-4 46 0" stroke="#7E6447" stroke-width="3" fill="none" stroke-linecap="round"/></svg></div>
+    <div class="bd"><p class="use">집에서 뜨기</p><h3>엽서 한지 뜨기 키트</h3><p>엽서 크기 발틀과 닥 섬유, 닥풀 가루가 들어 있어 세숫대야 하나로 엽서 12장을 떠 볼 수 있습니다. 뜨는 순서는 그림 설명서로 넣어 드려요.</p><div class="ft"><span class="pr">38,000원</span><button class="add" type="button" data-n="엽서 한지 뜨기 키트">담기</button></div></div>
+   </article>
+  </div>
+ </div>
+</section>
+
+<section class="sec dye reveal" id="dye">
+ <div class="w dye-g">
+  <div>
+   <p class="kick">천연 염색 색한지</p>
+   <h2>열매와 꽃, 쪽잎으로 물들인 여덟 가지 색</h2>
+   <p>화학 염료 대신 치자 열매, 쪽 잎, 홍화 꽃잎을 우려 물들입니다. 염색 날의 날씨에 따라 같은 색도 조금씩 다르게 나와요. 견본을 눌러 색을 확인해 보세요.</p>
+   <div class="sw" role="group" aria-label="색 견본">
+    <button type="button" aria-pressed="true" data-i="0"><i style="background:#DFA33A"></i><span>치자</span></button>
+    <button type="button" aria-pressed="false" data-i="1"><i style="background:#3A536B"></i><span>쪽</span></button>
+    <button type="button" aria-pressed="false" data-i="2"><i style="background:#D38E87"></i><span>홍화</span></button>
+    <button type="button" aria-pressed="false" data-i="3"><i style="background:#6E7D58"></i><span>쑥</span></button>
+    <button type="button" aria-pressed="false" data-i="4"><i style="background:#9A4A3A"></i><span>소목</span></button>
+    <button type="button" aria-pressed="false" data-i="5"><i style="background:#B9A27A"></i><span>도토리</span></button>
+    <button type="button" aria-pressed="false" data-i="6"><i style="background:#8C8F86"></i><span>먹물</span></button>
+    <button type="button" aria-pressed="false" data-i="7"><i style="background:#C8B95E"></i><span>황벽</span></button>
+   </div>
+  </div>
+  <div class="dye-big">
+   <svg viewBox="0 0 700 520" role="img" aria-label="선택한 색으로 물들인 한지 한 장이 책상 위에 놓여 있다">
+    <rect width="700" height="520" fill="#E3DDCB"/>
+    <g transform="translate(0 -20) rotate(4 350 250)">
+     <rect x="128" y="62" width="440" height="330" fill="#000" opacity=".08"/>
+     <rect id="dyeSheet" x="120" y="54" width="440" height="330" fill="#DFA33A"/>
+     <rect x="120" y="54" width="440" height="330" fill="#000" filter="url(#fib)" opacity=".28"/>
+     <path d="M120 54c2 110-2 220 0 330" stroke="#FFFFFF" stroke-width="3" opacity=".35" fill="none"/>
+    </g>
+    <g transform="translate(568 36)"><ellipse cx="60" cy="70" rx="64" ry="14" fill="#000" opacity=".08"/><path d="M0 20h120l-10 50H10z" fill="#F4F0E6" stroke="#D6CEBC"/><ellipse cx="60" cy="20" rx="60" ry="10" fill="#FBF9F2" stroke="#D6CEBC"/><ellipse id="dyeBowl" cx="60" cy="21" rx="50" ry="7" fill="#DFA33A" opacity=".85"/></g>
+   </svg>
+   <div class="dye-cap" aria-live="polite"><h3 id="dyeN">치자 · 노랑</h3><p id="dyeD">말린 치자 열매를 하룻밤 우려 세 번 담급니다. 햇빛에 오래 두면 조금 옅어져요.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="sec reveal" id="process">
+ <div class="w">
+  <div class="proc-top">
+   <div><p class="kick">한 장이 되기까지</p><h2>닥나무 베는 날부터 보름</h2></div>
+   <p>겨울에 벤 1년생 닥나무 껍질로만 뜹니다. 지소 두 사람이 하루에 뜨는 장지는 150장 남짓이라, 큰 주문은 날짜를 넉넉히 잡아 주세요.</p>
+  </div>
+  <ol class="proc">
+   <li><h3>껍질 벗기기</h3><p>찐 닥나무에서 겉껍질을 긁어 흰 속껍질만 남깁니다</p><p class="d">1–2일</p></li>
+   <li><h3>잿물에 삶기</h3><p>메밀대 재를 우린 물에 서너 시간 삶아 섬유를 풉니다</p><p class="d">1일</p></li>
+   <li><h3>두드리기</h3><p>돌판 위에서 방망이로 두드려 섬유를 가늘게 펴요</p><p class="d">1일</p></li>
+   <li><h3>외발로 뜨기</h3><p>닥풀을 섞은 지통 물을 앞뒤, 좌우로 흘려 결을 엇갈립니다</p><p class="d">하루 150장</p></li>
+   <li><h3>말리기</h3><p>한 장씩 떼어 햇볕 드는 벽에 붙여 말립니다</p><p class="d">7–10일</p></li>
+  </ol>
+ </div>
+</section>
+
+<section class="sec wt reveal">
+ <div class="w wt-g">
+  <div>
+   <p class="kick">두께 비교</p>
+   <h2>얇은 창호지부터 두꺼운 공예지까지</h2>
+   <p>한지는 몇 장을 겹쳐 붙였는지(합)로 두께를 말합니다. 그림과 서예는 1합, 문 바르기는 1–2합, 상자나 등갓은 3합 이상을 권합니다.</p>
+  </div>
+  <div class="layers">
+   <div class="layer"><b>1합 박지</b><div class="bar" style="--h:4px"></div><span>약 25g/㎡</span></div>
+   <div class="layer"><b>1합 창호지</b><div class="bar" style="--h:7px"></div><span>약 40g/㎡</span></div>
+   <div class="layer"><b>2합 장지</b><div class="bar" style="--h:12px"></div><span>약 75g/㎡</span></div>
+   <div class="layer"><b>3합 공예지</b><div class="bar" style="--h:20px"></div><span>약 120g/㎡</span></div>
+   <div class="layer"><b>5합 배접지</b><div class="bar" style="--h:32px"></div><span>약 200g/㎡</span></div>
+  </div>
+ </div>
+</section>
+
+<section class="sec reveal" id="order">
+ <div class="w">
+  <p class="kick">주문 안내</p>
+  <h2>접지 않고 말아서 보내 드려요</h2>
+  <div class="ord-g">
+   <div class="ord"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="6" y="14" width="28" height="12" rx="6"/><ellipse cx="8" cy="20" rx="2" ry="6"/><path d="M14 14v12M26 14v12"/></svg><h3>원통 포장</h3><p>전지는 지름 8cm 종이 원통에 말아 보냅니다. 낱장 엽서는 두꺼운 판지 사이에 끼워요.</p></div>
+   <div class="ord"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 12h20v16H4zM24 18h7l5 5v5H24z"/><circle cx="11" cy="30" r="3"/><circle cx="29" cy="30" r="3"/></svg><h3>배송</h3><p>평일 14시까지 결제하면 그날 보냅니다. 3만 원 이상 무료, 그 아래는 4,000원입니다.</p></div>
+   <div class="ord"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 6h24v28H8z"/><path d="M13 13h14M13 19h14M13 25h8"/></svg><h3>교환과 반품</h3><p>받은 날부터 7일 안에, 쓰지 않은 종이는 반품됩니다. 색 차이는 손염색 특성상 교환 대상이 아니에요.</p></div>
+  </div>
+  <div class="bulk">
+   <div><h3>표구사·공방 대량 주문</h3><p>장지 100장 이상, 맞춤 크기와 색은 견적을 따로 드립니다. 카카오톡 ID: example</p></div>
+   <a class="btn gard" href="#top">견적 문의하기</a>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="w">
+  <div><b>닥결 한지상회</b><br>전북 완주군 OO면 OO길 00 · 063-000-0000</div>
+  <div><span style="white-space:nowrap">통신판매업 제0000-전북완주-0000호</span> · <span style="white-space:nowrap">사업자 000-00-00000</span></div>
+ </div>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+ var n=0,cn=document.getElementById('cartN'),to=document.getElementById('toast'),tt;
+ document.querySelectorAll('.add').forEach(function(b){b.addEventListener('click',function(){
+  n++;cn.textContent=n;b.textContent='담았어요';b.classList.add('ok');
+  to.textContent=b.dataset.n+'을(를) 장바구니에 담았습니다';to.classList.add('on');clearTimeout(tt);tt=setTimeout(function(){to.classList.remove('on')},2200);
+  setTimeout(function(){b.textContent='담기';b.classList.remove('ok')},1600);
+ })});
+ var tabs=document.querySelectorAll('.tab'),cards=document.querySelectorAll('#grid .card');
+ tabs.forEach(function(t){t.addEventListener('click',function(){
+  tabs.forEach(function(x){x.setAttribute('aria-selected','false')});t.setAttribute('aria-selected','true');
+  var f=t.dataset.f;cards.forEach(function(c){c.hidden=!(f==='all'||c.dataset.c.split(' ').indexOf(f)>-1)});
+ })});
+ var D=[['#DFA33A','치자 · 노랑','말린 치자 열매를 하룻밤 우려 세 번 담급니다. 햇빛에 오래 두면 조금 옅어져요.'],
+  ['#3A536B','쪽 · 남색','여름에 거둔 쪽잎을 삭혀 만든 쪽물에 여러 번 담가 깊은 남색을 냅니다.'],
+  ['#D38E87','홍화 · 분홍','홍화 꽃잎의 붉은 물만 골라 냅니다. 연한 분홍이라 편지지로 많이 찾으세요.'],
+  ['#6E7D58','쑥 · 풀빛','봄 쑥을 끓여 백반으로 색을 잡습니다. 은은한 풀빛이 납니다.'],
+  ['#9A4A3A','소목 · 팥색','소목 나무 조각을 달여 차분한 팥색을 냅니다. 상자 겉지로 잘 어울려요.'],
+  ['#B9A27A','도토리 · 흙빛','도토리 깍지를 끓인 물로 물들인 흙빛입니다. 책 표지에 많이 씁니다.'],
+  ['#8C8F86','먹물 · 회색','먹을 묽게 풀어 담근 회색. 농도를 세 단계로 고를 수 있어요.'],
+  ['#C8B95E','황벽 · 연두빛 노랑','황벽나무 속껍질로 물들인, 치자보다 푸른 기운이 도는 노랑입니다.']];
+ var sws=document.querySelectorAll('.sw button');
+ sws.forEach(function(b){b.addEventListener('click',function(){
+  sws.forEach(function(x){x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true');
+  var d=D[+b.dataset.i];document.getElementById('dyeSheet').setAttribute('fill',d[0]);document.getElementById('dyeBowl').setAttribute('fill',d[0]);
+  document.getElementById('dyeN').textContent=d[1];document.getElementById('dyeD').textContent=d[2];
+ })});
+ var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}})},{threshold:.12}):null;
+ document.querySelectorAll('.reveal').forEach(function(el){io?io.observe(el):el.classList.add('on')});
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>달각 경양식 · 손으로 다지는 철판 함박스테이크</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@500;600&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#F4EDE2;--paper:#FBF7F0;--ink:#2B1D16;--mute:#5E4C41;--line:rgba(43,29,22,.14);--wine:#7A2433;--wine-d:#5E1A26;--wood:#8A5A36;--demi:#4A2414}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;background:var(--cream)}
+body{font-family:'Noto Sans KR',sans-serif;color:var(--ink);background:var(--cream);font-size:16px;line-height:1.7;word-break:keep-all;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit}
+.w{max-width:1200px;margin:0 auto;padding:0 32px}
+h1,h2,h3{font-family:'Hahmlet',serif;font-weight:600;line-height:1.3;letter-spacing:-.01em}
+h2{font-size:clamp(28px,3.2vw,40px)}
+.sec{padding:96px 0}
+.kick{font-size:14px;font-weight:500;color:var(--wine);margin-bottom:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 24px;border-radius:8px;font-weight:700;font-size:16px;text-decoration:none;border:0;cursor:pointer;font-family:inherit;transition:background-color .2s,color .2s}
+.btn.wine{background:var(--wine);color:#fff}
+.btn.wine:hover{background:var(--wine-d)}
+.btn.line{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.btn.line:hover{background:var(--ink);color:var(--cream)}
+.btn:focus-visible,.opt:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--wine);outline-offset:2px}
+/* header */
+.hd{position:sticky;top:0;z-index:20;background:rgba(244,237,226,.95);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.hd .w{display:flex;align-items:center;justify-content:space-between;height:72px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+.logo svg{width:34px;height:34px}
+.logo b{font-family:'Hahmlet',serif;font-size:22px;font-weight:600;letter-spacing:-.02em}
+.logo span{font-size:13px;color:var(--mute);display:block;line-height:1.2}
+.nav{display:flex;gap:32px;align-items:center}
+.nav a{text-decoration:none;font-size:15px;color:var(--mute)}
+.nav a:hover{color:var(--ink)}
+.nav .btn{height:40px;padding:0 16px;font-size:15px;color:#fff}
+/* hero */
+.hero{position:relative;background:#3A1219;color:#F6EADF;min-height:min(820px,calc(100vh - 72px));overflow:hidden}
+.hero-bg{position:absolute;inset:0}
+.hero-bg svg{display:block;width:100%;height:100%}
+.hero-t{position:relative;padding-top:72px;padding-bottom:300px}
+.hero-t>*{max-width:500px}
+.hero-t .loc{font-size:15px;color:#D9BFB3;margin-bottom:20px;display:flex;align-items:center;gap:8px}
+.hero-t .loc svg{width:16px;height:16px;fill:none;stroke:#D9BFB3;stroke-width:1.8}
+.hero h1{font-size:clamp(36px,3.6vw,54px);line-height:1.22;color:#FBF4EA}
+.hero p.lead{margin-top:24px;font-size:18px;color:#E6D2C6}
+.acts{display:flex;gap:12px;margin-top:40px;flex-wrap:wrap}
+.btn.cream{background:#F6EADF;color:var(--wine-d)}
+.btn.cream:hover{background:#E8D6C6}
+.btn.ghostc{background:transparent;color:#F6EADF;box-shadow:inset 0 0 0 1.5px rgba(246,234,223,.7)}
+.btn.ghostc:hover{background:rgba(246,234,223,.12)}
+/* course */
+.course{background:var(--cream)}
+.course .frame{border:4px double var(--ink);border-radius:4px;padding:56px;background:var(--paper)}
+.course-top{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:48px;align-items:end;margin-bottom:56px}
+.course-top p{color:#4A3A30}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line)}
+.step{padding:28px 24px 8px 0;position:relative}
+.step+.step{padding-left:24px;border-left:1px dotted rgba(43,29,22,.3)}
+.step .n{font-family:'Hahmlet',serif;font-size:14px;color:var(--wine)}
+.step svg{display:block;width:88px;height:64px;margin:16px 0 20px}
+.step h3{font-size:21px}
+.step p{font-size:15px;color:var(--mute);margin-top:8px}
+/* menu */
+.menu-g{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:64px;margin-top:48px}
+.feat{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:40px;border-top:6px solid var(--wine)}
+.feat h3{font-size:28px}
+.feat .price{font-family:'Hahmlet',serif;font-size:32px;font-weight:600;color:var(--wine);margin-top:8px;font-variant-numeric:tabular-nums}
+.feat p{color:#4A3A30;margin-top:12px;font-size:15px}
+.feat ul{list-style:none;margin-top:20px;display:grid;gap:8px;font-size:15px;color:var(--mute)}
+.feat li{display:flex;gap:8px;align-items:baseline}
+.feat li:before{content:"";flex:none;width:6px;height:6px;border-radius:50%;background:var(--wood);transform:translateY(-2px)}
+.sub-feat{margin-top:24px;display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.sub-feat div{border-top:2px solid var(--ink);padding-top:16px}
+.sub-feat h3{font-size:20px;display:flex;justify-content:space-between;gap:12px}
+.sub-feat h3 span{font-variant-numeric:tabular-nums}
+.sub-feat p{font-size:15px;color:var(--mute);margin-top:4px}
+.list h3{font-size:18px;margin-bottom:8px}
+.list dl{display:grid;gap:0}
+.row{display:flex;align-items:baseline;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.row dt{font-weight:500}
+.row dt small{display:block;font-size:13px;color:var(--mute);font-weight:400}
+.row i{flex:1;border-bottom:1.5px dotted rgba(43,29,22,.32);transform:translateY(-4px);min-width:24px}
+.row dd{font-variant-numeric:tabular-nums;font-weight:500}
+.list .grp+.grp{margin-top:40px}
+.side{margin-top:40px}
+.side h3{font-size:18px;margin-bottom:8px}
+/* sauce */
+.sauce{background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.sauce-g{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:64px;align-items:center}
+.opts{display:flex;gap:8px;margin-top:32px;flex-wrap:wrap}
+.opt{height:44px;padding:0 20px;border-radius:8px;border:1.5px solid var(--line);background:transparent;font-family:inherit;font-size:15px;font-weight:500;color:var(--ink);cursor:pointer;transition:background-color .2s,border-color .2s,color .2s}
+.opt:hover{border-color:var(--ink)}
+.opt[aria-pressed="true"]{background:var(--ink);color:var(--cream);border-color:var(--ink)}
+.sauce-d{margin-top:24px;min-height:120px}
+.sauce-d h3{font-size:22px}
+.sauce-d p{color:#4A3A30;margin-top:8px}
+.sauce-d .pair{font-size:14px;color:var(--mute);margin-top:12px}
+.boat{background:var(--cream);border-radius:16px;border:1px solid var(--line);padding:16px;display:flex;align-items:center;justify-content:center}
+.boat svg{width:100%;max-width:560px;height:auto}
+#sauceFill,#sauceHi{transition:fill .35s}
+/* story */
+.story-g{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:64px;align-items:start}
+.story-g p{color:#4A3A30;margin-top:20px}
+.ratio{border:1px solid var(--line);border-radius:16px;background:var(--paper);padding:32px}
+.ratio .bar{display:flex;height:56px;border-radius:8px;overflow:hidden;margin:20px 0 12px}
+.ratio .bar span{display:flex;align-items:center;padding-left:16px;font-size:15px;font-weight:700;color:#fff}
+.ratio .bar span:first-child{flex:7;background:#6E2E21}
+.ratio .bar span:last-child{flex:3;background:#C98E74;color:var(--ink)}
+.ratio dl{display:grid;grid-template-columns:1fr 1fr;gap:20px 24px;margin-top:28px}
+.ratio dt{font-size:14px;color:var(--mute)}
+.ratio dd{font-family:'Hahmlet',serif;font-size:24px;font-weight:600;font-variant-numeric:tabular-nums}
+/* reserve */
+.res{background:var(--wine);color:#F8E9E4}
+.res h2{color:#fff}
+.res .kick{color:#F2C8BF}
+.res-g{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:64px}
+.res-g>div>p{color:#EBCFC8;margin-top:16px}
+.res ul{list-style:none;margin-top:32px;display:grid;gap:12px;font-size:15px;color:#F2DAD4}
+.res li{display:flex;gap:12px}
+.res li svg{flex:none;width:20px;height:20px;fill:none;stroke:#F2C8BF;stroke-width:1.8;margin-top:3px}
+form{background:var(--paper);color:var(--ink);border-radius:16px;padding:40px;display:grid;grid-template-columns:1fr 1fr;gap:20px}
+form .full{grid-column:1/-1}
+label{font-size:14px;font-weight:500;color:var(--mute);display:grid;gap:8px}
+input,select{height:48px;border-radius:8px;border:1.5px solid rgba(43,29,22,.22);background:#fff;padding:0 14px;font-family:inherit;font-size:16px;color:var(--ink)}
+.seats{display:flex;gap:8px;flex-wrap:wrap}
+.seats .opt{min-width:56px;padding:0 12px}
+form .btn{width:100%}
+.done{grid-column:1/-1;display:none;border-radius:8px;background:#EFE6D8;padding:16px 20px;font-size:15px}
+.done.show{display:block}
+.done b{color:var(--wine)}
+/* visit */
+.visit-g{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:48px;align-items:center}
+.map{border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#EAE1D3}
+.map svg{display:block;width:100%;height:auto}
+.info dl{margin-top:24px;display:grid;gap:0}
+.info .row dd{font-weight:400;color:var(--mute);text-align:right}
+footer{border-top:1px solid var(--line);padding:40px 0 48px;font-size:14px;color:var(--mute)}
+footer .w{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+footer b{font-family:'Hahmlet',serif;color:var(--ink);font-size:18px;font-weight:600}
+.reveal{opacity:0;transform:translateY(12px);transition:opacity .6s ease,transform .6s ease}
+.reveal.on{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}*{transition:none!important}}
+@media(max-width:1024px){
+ .nav a:not(.btn){display:none}
+ .hero-t{padding-bottom:360px}
+ .course-top,.menu-g,.sauce-g,.story-g,.res-g,.visit-g{grid-template-columns:1fr;gap:40px}
+ .steps{grid-template-columns:1fr 1fr}
+ .step:nth-child(3){padding-left:0;border-left:0}
+ .step:nth-child(n+3){border-top:1px dotted rgba(43,29,22,.3)}
+}
+@media(max-width:640px){
+ .w{padding:0 20px}
+ .hd .w{height:64px}
+ .logo span{display:none}
+ .hero{min-height:0;background:linear-gradient(#3A1219,#521C26)}
+ .hero .velw{display:none}
+ .hero-t{padding-top:48px;padding-bottom:340px}
+ .hero h1{font-size:34px}
+ .hero p.lead{font-size:17px}
+ .hero-bg svg{position:absolute;bottom:0;left:auto;right:-12px;width:760px;height:433px}
+ .seats{display:grid;grid-template-columns:repeat(5,1fr)}
+ .seats .opt{min-width:0;padding:0}
+ .sec{padding:72px 0}
+ .steps{grid-template-columns:1fr}
+ .step,.step+.step{padding:24px 0 8px;border-left:0}
+ .step+.step{border-top:1px dotted rgba(43,29,22,.3)}
+ .course .frame{padding:32px 20px}
+ .course h2{font-size:24px}
+ .feat{grid-template-columns:1fr;padding:28px 24px}
+ .sub-feat{grid-template-columns:1fr}
+ .boat{padding:16px}
+ form{grid-template-columns:1fr;padding:28px 20px}
+ .ratio{padding:24px}
+}
+</style>
+</head>
+<body>
+
+<header class="hd">
+ <div class="w">
+  <a class="logo" href="#top" aria-label="달각 경양식 처음으로">
+   <svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="15.5" fill="none" stroke="#7A2433" stroke-width="2"/><path d="M12 9v7a2.5 2.5 0 0 0 5 0V9M14.5 9v17" fill="none" stroke="#2B1D16" stroke-width="1.8" stroke-linecap="round"/><path d="M21.5 9c-1.6 1.8-2 5-1.4 8h2.4v9" fill="none" stroke="#2B1D16" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+   <div><b>달각 경양식</b><span>성수동 골목 2층</span></div>
+  </a>
+  <nav class="nav">
+   <a href="#course">코스</a><a href="#menu">메뉴</a><a href="#sauce">소스</a><a href="#visit">오시는 길</a>
+   <a class="btn wine" href="#reserve">자리 예약</a>
+  </nav>
+ </div>
+</header>
+
+<main id="top">
+<section class="hero">
+ <div class="hero-bg" aria-hidden="true">
+  <svg viewBox="0 0 1440 820" preserveAspectRatio="xMaxYMax slice">
+   <defs>
+     <radialGradient id="wd" cx=".45" cy=".35" r=".8"><stop offset="0" stop-color="#B07A4C"/><stop offset=".6" stop-color="#94613A"/><stop offset="1" stop-color="#6E4427"/></radialGradient>
+     <linearGradient id="wdS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5A361E"/><stop offset="1" stop-color="#3E2413"/></linearGradient>
+     <radialGradient id="ir" cx=".5" cy=".3" r=".75"><stop offset="0" stop-color="#3A3431"/><stop offset=".7" stop-color="#211D1B"/><stop offset="1" stop-color="#141110"/></radialGradient>
+     <radialGradient id="dm" cx=".45" cy=".35" r=".7"><stop offset="0" stop-color="#7A3A1A"/><stop offset=".55" stop-color="#58290F"/><stop offset="1" stop-color="#3A1A09"/></radialGradient>
+     <radialGradient id="pt" cx=".42" cy=".3" r=".78"><stop offset="0" stop-color="#9C5B34"/><stop offset=".5" stop-color="#7B4223"/><stop offset="1" stop-color="#4E2814"/></radialGradient>
+     <radialGradient id="yk" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#FFC64A"/><stop offset=".7" stop-color="#F0A21E"/><stop offset="1" stop-color="#D9800F"/></radialGradient>
+     <radialGradient id="eg" cx=".45" cy=".4" r=".7"><stop offset="0" stop-color="#FFFDF7"/><stop offset=".8" stop-color="#F6EFE2"/><stop offset="1" stop-color="#E4D6C0"/></radialGradient>
+     <linearGradient id="pot" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F0CF86"/><stop offset="1" stop-color="#C9973F"/></linearGradient>
+     <radialGradient id="sh" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#2B1D16" stop-opacity=".28"/><stop offset="1" stop-color="#2B1D16" stop-opacity="0"/></radialGradient>
+     <linearGradient id="nap" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E9E1D4"/></linearGradient>
+     <linearGradient id="slv" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8F8A84"/><stop offset=".45" stop-color="#E9E6E1"/><stop offset="1" stop-color="#9C978F"/></linearGradient>
+    
+    <linearGradient id="vel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3A1219"/><stop offset="1" stop-color="#521C26"/></linearGradient>
+    <pattern id="velp" width="28" height="28" patternUnits="userSpaceOnUse"><rect width="28" height="28" fill="none"/><path d="M14 0v28" stroke="#000" stroke-opacity=".12" stroke-width="10"/></pattern>
+    <linearGradient id="cloth" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F7F2E8"/><stop offset="1" stop-color="#E4DACA"/></linearGradient>
+   </defs>
+   <rect class="velw" width="1440" height="820" fill="url(#vel)"/>
+   <rect class="velw" width="1440" height="560" fill="url(#velp)"/>
+   <rect y="560" width="1440" height="16" fill="#6E4427"/><rect y="576" width="1440" height="6" fill="#3E2413"/>
+   <path d="M0 630h1440v190H0z" fill="url(#cloth)"/>
+   <path d="M0 630h1440" stroke="#FFFFFF" stroke-width="3" opacity=".8"/>
+   <g stroke="#D8CDBA" stroke-width="2" fill="none" opacity=".8"><path d="M560 630l-40 190"/><path d="M1000 630l30 190"/><path d="M0 730c400 8 900 5 1440-5"/></g>
+   <path d="M0 618h1440v14H0z" fill="#E9E1D3"/>
+   <g transform="translate(560 40) scale(1.3)">
+    <ellipse cx="400" cy="440" rx="400" ry="120" fill="url(#sh)"/>
+    <!-- board -->
+    <ellipse cx="392" cy="402" rx="352" ry="168" fill="url(#wdS)"/>
+    <ellipse cx="392" cy="384" rx="352" ry="168" fill="url(#wd)"/>
+    <g fill="none" stroke="#6E4427" stroke-opacity=".35" stroke-width="1.6">
+     <path d="M74 360c90-40 230-58 340-50s210 30 300 70"/><path d="M90 420c110-26 250-30 360-22s190 22 270 46"/><path d="M130 300c80-30 180-46 290-44s180 16 250 40"/><path d="M200 500c90-12 200-14 300-6"/>
+    </g>
+    <ellipse cx="392" cy="384" rx="344" ry="161" fill="none" stroke="#C69466" stroke-opacity=".5" stroke-width="2"/>
+    <!-- iron plate -->
+    <ellipse cx="392" cy="372" rx="298" ry="134" fill="#0F0C0B"/>
+    <ellipse cx="392" cy="362" rx="298" ry="134" fill="url(#ir)"/>
+    <ellipse cx="392" cy="362" rx="270" ry="116" fill="none" stroke="#4A4440" stroke-width="3"/>
+    <path d="M140 330c40-50 140-86 250-88" fill="none" stroke="#6B635D" stroke-width="3" stroke-linecap="round" opacity=".7"/>
+    <!-- handle tab -->
+    <path d="M684 344c26-4 52 2 60 14s-6 26-30 30l-34 4z" fill="#1B1716"/>
+    <path d="M690 350c20-2 38 2 44 10" fill="none" stroke="#5A534E" stroke-width="2"/>
+    <!-- sauce pool -->
+    <path d="M168 372c-6-46 70-88 200-96s262 14 282 62c18 46-50 92-190 104s-286-24-292-70z" fill="url(#dm)"/>
+    <path d="M220 336c50-30 150-44 240-36" fill="none" stroke="#B0663A" stroke-width="4" stroke-linecap="round" opacity=".55"/>
+    <path d="M520 420c40-8 80-22 96-40" fill="none" stroke="#9A5530" stroke-width="3" stroke-linecap="round" opacity=".5"/>
+    <g fill="#C27848" opacity=".55"><ellipse cx="250" cy="400" rx="10" ry="4"/><ellipse cx="580" cy="352" rx="8" ry="3"/><ellipse cx="300" cy="430" rx="6" ry="2.5"/><ellipse cx="610" cy="398" rx="5" ry="2"/></g>
+    <!-- patty -->
+    <ellipse cx="380" cy="372" rx="168" ry="70" fill="#3A1D0D"/>
+    <path d="M214 352c0-48 76-86 168-86s166 36 166 86c0 34-74 60-166 60s-168-26-168-60z" fill="url(#pt)"/>
+    <g fill="#5A2E15" opacity=".7"><circle cx="270" cy="340" r="3"/><circle cx="300" cy="312" r="2.4"/><circle cx="462" cy="318" r="2.8"/><circle cx="500" cy="356" r="2.2"/><circle cx="330" cy="372" r="2.6"/><circle cx="440" cy="382" r="2.4"/><circle cx="252" cy="364" r="2"/><circle cx="520" cy="338" r="2"/></g>
+    <g fill="#B97A4E" opacity=".55"><circle cx="284" cy="326" r="2"/><circle cx="480" cy="330" r="2.2"/><circle cx="350" cy="296" r="1.8"/><circle cx="410" cy="388" r="1.8"/></g>
+    <!-- demi glaze on patty -->
+    <path d="M240 344c16-36 80-62 150-62s132 22 146 56c-40 30-110 44-160 40s-112-10-136-34z" fill="#4A1F0B" opacity=".82"/>
+    <path d="M268 330c30-24 84-36 130-34" fill="none" stroke="#C47C4B" stroke-width="5" stroke-linecap="round" opacity=".6"/>
+    <path d="M454 312c20 4 40 14 50 24" fill="none" stroke="#C47C4B" stroke-width="3" stroke-linecap="round" opacity=".45"/>
+    <!-- egg -->
+    <path d="M300 318c-10-28 28-52 74-54 54-2 104 12 108 40 4 26-36 44-92 46-50 2-82-10-90-32z" fill="url(#eg)"/>
+    <path d="M312 322c6 12 30 20 66 20" fill="none" stroke="#D8C7AC" stroke-width="2" opacity=".7"/>
+    <ellipse cx="392" cy="306" rx="40" ry="24" fill="url(#yk)"/>
+    <ellipse cx="380" cy="298" rx="13" ry="6" fill="#FFF3C9" opacity=".8"/>
+    <g fill="#3E6A2E"><circle cx="352" cy="282" r="2.6"/><circle cx="430" cy="290" r="2.2"/><circle cx="420" cy="326" r="2"/><circle cx="362" cy="324" r="1.8"/></g>
+    <!-- potatoes -->
+    <g>
+     <path d="M552 316c18-22 64-22 74 2 8 22-12 40-40 40s-48-20-34-42z" fill="url(#pot)"/>
+     <path d="M566 316c12-10 32-12 44-4" fill="none" stroke="#FCE7B2" stroke-width="3" stroke-linecap="round"/>
+     <path d="M600 372c16-18 54-14 60 6 6 22-18 34-40 32s-32-20-20-38z" fill="url(#pot)"/>
+     <path d="M612 374c10-6 26-6 36 0" fill="none" stroke="#FCE7B2" stroke-width="2.6" stroke-linecap="round"/>
+     <g fill="#8A6324" opacity=".5"><circle cx="584" cy="338" r="1.6"/><circle cx="604" cy="330" r="1.4"/><circle cx="628" cy="392" r="1.4"/></g>
+    </g>
+    <!-- broccoli -->
+    <g>
+     <path d="M190 408c4-10 14-14 22-10l8 20-14 6z" fill="#7FA05A"/>
+     <circle cx="176" cy="394" r="16" fill="#3F6B2D"/><circle cx="196" cy="384" r="17" fill="#4C7C36"/><circle cx="214" cy="398" r="15" fill="#3A6229"/><circle cx="192" cy="402" r="13" fill="#56883E"/>
+     <g fill="#6E9E4E"><circle cx="190" cy="378" r="3"/><circle cx="206" cy="388" r="2.6"/><circle cx="172" cy="390" r="2.6"/><circle cx="198" cy="398" r="2.2"/></g>
+     <path d="M224 432c4-10 14-12 20-8l6 18-12 4z" fill="#7FA05A"/>
+     <circle cx="226" cy="418" r="13" fill="#3F6B2D"/><circle cx="244" cy="412" r="14" fill="#4C7C36"/><circle cx="240" cy="426" r="11" fill="#56883E"/>
+    </g>
+    <!-- corn -->
+    <g>
+     <g fill="#F2C335" stroke="#C9952A" stroke-width="1">
+      <rect x="470" y="420" width="12" height="10" rx="4"/><rect x="484" y="416" width="12" height="10" rx="4"/><rect x="498" y="420" width="12" height="10" rx="4"/><rect x="476" y="430" width="12" height="10" rx="4"/><rect x="490" y="428" width="12" height="10" rx="4"/><rect x="504" y="432" width="12" height="10" rx="4"/><rect x="462" y="432" width="12" height="10" rx="4"/><rect x="512" y="422" width="12" height="10" rx="4"/><rect x="482" y="440" width="12" height="10" rx="4"/><rect x="496" y="442" width="12" height="10" rx="4"/>
+     </g>
+    </g>
+    <!-- carrot glace -->
+    <path d="M276 438c10-12 36-12 44 0 6 10-6 20-22 20s-28-10-22-20z" fill="#E07A35"/>
+    <path d="M286 438c8-4 18-4 26 0" fill="none" stroke="#F5B37E" stroke-width="2" stroke-linecap="round"/>
+    <path d="M330 452c8-10 30-10 36 0 6 8-4 16-18 16s-24-8-18-16z" fill="#D86E2A"/>
+    <!-- steam: static, subtle -->
+    <g fill="none" stroke="#FFFFFF" stroke-opacity=".5" stroke-width="3" stroke-linecap="round">
+     <path d="M330 226c-12-20 12-30 0-52"/><path d="M400 214c-12-20 12-32 0-56"/><path d="M466 230c-10-18 10-28 0-46"/>
+    </g>
+    <!-- napkin + cutlery -->
+    <g transform="translate(624 470) rotate(-14)">
+     <path d="M0 0h150l18 60H18z" fill="url(#nap)" stroke="#D9CDBA" stroke-width="1.5"/>
+     <path d="M30 12h116" stroke="#E2D6C3" stroke-width="2"/>
+     <rect x="20" y="22" width="150" height="9" rx="4.5" fill="url(#slv)"/>
+     <path d="M168 22c14 0 24 2 30 4.5-6 2.5-16 4.5-30 4.5z" fill="#CFCAC3"/>
+     <rect x="24" y="40" width="120" height="8" rx="4" fill="url(#slv)"/>
+     <path d="M144 38h40M144 42h40M144 46h40M144 50h40" stroke="#BDB7AF" stroke-width="2.2" stroke-linecap="round"/>
+     <rect x="0" y="0" width="12" height="60" fill="#7A2433" transform="skewX(16)"/>
+    </g>
+   </g>
+  </svg>
+ </div>
+ <div class="w hero-t">
+  <p class="loc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>서울 성동구 · 1979년 건물 2층</p>
+  <h1>아침에 다진 고기로 굽는 철판 함박스테이크</h1>
+  <p class="lead">크림수프로 시작해 지글거리는 무쇠 철판으로 끝나는 옛날 경양식 코스입니다. 반숙 계란은 철판이 식기 전에 터뜨려 데미 소스와 섞어 드세요.</p>
+  <div class="acts"><a class="btn cream" href="#reserve">자리 예약</a><a class="btn ghostc" href="#menu">메뉴와 가격</a></div>
+ </div>
+</section>
+
+<section class="sec course reveal" id="course">
+ <div class="w"><div class="frame">
+  <div class="course-top">
+   <div><p class="kick">함박 코스 한 상</p><h2>수프부터 커피까지 네 접시</h2></div>
+   <p>코스로 주문하면 아래 순서대로 나갑니다. 단품으로 시키셔도 수프와 모닝빵은 같이 드려요. 점심 코스는 평일 15시까지입니다.</p>
+  </div>
+  <div class="steps">
+   <div class="step"><span class="n">첫 접시</span>
+    <svg viewBox="0 0 88 64" aria-hidden="true"><ellipse cx="44" cy="52" rx="38" ry="8" fill="none" stroke="#8A5A36" stroke-width="2"/><path d="M14 30h60c0 14-12 24-30 24S14 44 14 30z" fill="none" stroke="#2B1D16" stroke-width="2"/><path d="M74 34c8 0 10 8 2 10" fill="none" stroke="#2B1D16" stroke-width="2"/><path d="M36 22c-4-6 4-8 0-14M50 22c-4-6 4-8 0-14" fill="none" stroke="#8A5A36" stroke-width="2" stroke-linecap="round"/></svg>
+    <h3>양송이 크림수프</h3><p>버터에 볶은 밀가루로 매일 끓입니다. 후추는 테이블에서 직접</p></div>
+   <div class="step"><span class="n">둘째 접시</span>
+    <svg viewBox="0 0 88 64" aria-hidden="true"><ellipse cx="44" cy="44" rx="38" ry="14" fill="none" stroke="#2B1D16" stroke-width="2"/><path d="M24 40c6-10 16-12 22-6 6-8 18-6 20 4" fill="none" stroke="#8A5A36" stroke-width="2" stroke-linecap="round"/><circle cx="38" cy="44" r="4" fill="none" stroke="#8A5A36" stroke-width="2"/><circle cx="54" cy="46" r="3" fill="none" stroke="#8A5A36" stroke-width="2"/></svg>
+    <h3>양배추 샐러드</h3><p>가늘게 채 썬 양배추에 사과 드레싱. 리필됩니다</p></div>
+   <div class="step"><span class="n">셋째 접시</span>
+    <svg viewBox="0 0 88 64" aria-hidden="true"><ellipse cx="44" cy="44" rx="40" ry="15" fill="none" stroke="#2B1D16" stroke-width="2"/><ellipse cx="42" cy="38" rx="22" ry="10" fill="none" stroke="#8A5A36" stroke-width="2"/><ellipse cx="42" cy="34" rx="7" ry="4" fill="none" stroke="#2B1D16" stroke-width="2"/><path d="M84 42h-4" stroke="#2B1D16" stroke-width="2"/></svg>
+    <h3>철판 함박스테이크</h3><p>180g 패티, 밥 또는 빵 중에 고르세요</p></div>
+   <div class="step"><span class="n">마지막</span>
+    <svg viewBox="0 0 88 64" aria-hidden="true"><ellipse cx="44" cy="54" rx="30" ry="6" fill="none" stroke="#8A5A36" stroke-width="2"/><path d="M26 28h36l-4 22H30z" fill="none" stroke="#2B1D16" stroke-width="2" stroke-linejoin="round"/><path d="M62 32c8 0 8 10 0 12" fill="none" stroke="#2B1D16" stroke-width="2"/><path d="M40 20c-3-5 3-7 0-12M50 20c-3-5 3-7 0-12" fill="none" stroke="#8A5A36" stroke-width="2" stroke-linecap="round"/></svg>
+    <h3>드립 커피 한 잔</h3><p>식후에 진하게 내립니다. 보리차로 바꿀 수 있어요</p></div>
+  </div>
+ </div></div>
+</section>
+
+<section class="sec reveal" id="menu">
+ <div class="w">
+  <p class="kick">메뉴와 가격</p>
+  <h2>철판으로 나오는 것, 접시로 나오는 것</h2>
+  <div class="menu-g">
+   <div>
+    <div class="feat">
+     <div>
+      <h3>달각 함박 코스</h3>
+      <div class="price">19,500원</div>
+      <p>소고기 7, 돼지고기 3을 아침에 다져 손으로 치대 굽습니다. 반숙 계란과 감자, 당근 글라세, 옥수수 버터볶음이 같이 올라갑니다.</p>
+      <ul><li>크림수프 · 샐러드 · 커피 포함</li><li>밥 또는 버터 모닝빵 두 개</li><li>패티 곱빼기 +6,000원 (360g)</li></ul>
+     </div>
+     
+    </div>
+    <div class="sub-feat">
+     <div><h3>버섯 크림 함박 <span>18,000원</span></h3><p>양송이와 표고를 듬뿍 넣은 크림 소스. 단품</p></div>
+     <div><h3>치즈 함박 <span>17,500원</span></h3><p>패티 속에 체다 치즈를 넣어 굽습니다. 단품</p></div>
+    </div>
+   </div>
+   <div class="list">
+    <div class="grp">
+     <h3>접시 요리</h3>
+     <dl>
+      <div class="row"><dt>비프가스<small>얇게 두드린 소 등심, 데미 소스</small></dt><i></i><dd>16,000원</dd></div>
+      <div class="row"><dt>생선가스<small>대구살, 타르타르 소스</small></dt><i></i><dd>14,500원</dd></div>
+      <div class="row"><dt>오므라이스<small>케첩밥에 얇은 지단, 하이라이스 소스</small></dt><i></i><dd>13,000원</dd></div>
+      <div class="row"><dt>어린이 함박<small>90g 패티, 계란 없이</small></dt><i></i><dd>9,500원</dd></div>
+     </dl>
+    </div>
+    <div class="grp">
+     <h3>곁들임</h3>
+     <dl>
+      <div class="row"><dt>크림수프 추가</dt><i></i><dd>3,000원</dd></div>
+      <div class="row"><dt>반숙 계란 하나 더</dt><i></i><dd>1,500원</dd></div>
+      <div class="row"><dt>병 콜라 · 사이다</dt><i></i><dd>2,500원</dd></div>
+     </dl>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="sec sauce reveal" id="sauce">
+ <div class="w sauce-g">
+  <div>
+   <p class="kick">소스 고르기</p>
+   <h2>함박 위에 무엇을 부을까요</h2>
+   <p style="color:#4A3A30;margin-top:16px">코스와 단품 함박은 세 가지 소스 중 하나를 고를 수 있습니다. 눌러 보시면 소스 그릇 색과 설명이 바뀝니다.</p>
+   <div class="opts" role="group" aria-label="소스 선택">
+    <button class="opt" type="button" aria-pressed="true" data-s="0">데미글라스</button>
+    <button class="opt" type="button" aria-pressed="false" data-s="1">버섯 크림</button>
+    <button class="opt" type="button" aria-pressed="false" data-s="2">간장 버터</button>
+   </div>
+   <div class="sauce-d" aria-live="polite">
+    <h3 id="sName">데미글라스</h3>
+    <p id="sDesc">소뼈와 양파를 이틀 동안 졸여 만든 갈색 소스입니다. 처음 오시는 분께 권하는 기본 맛이에요.</p>
+    <p class="pair" id="sPair">어울리는 곁들임: 버터 모닝빵</p>
+   </div>
+  </div>
+  <div class="boat">
+   <svg viewBox="0 0 560 340" role="img" aria-label="타원 받침 위 은색 소스 보트에 담긴 소스">
+    <defs><linearGradient id="bt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ECE9E4"/><stop offset=".55" stop-color="#BDB7AF"/><stop offset="1" stop-color="#8C867E"/></linearGradient>
+    <linearGradient id="bt2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#A8A29A"/><stop offset=".5" stop-color="#E7E4DF"/><stop offset="1" stop-color="#9C968E"/></linearGradient>
+    <radialGradient id="bsh" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#2B1D16" stop-opacity=".22"/><stop offset="1" stop-color="#2B1D16" stop-opacity="0"/></radialGradient></defs>
+    <ellipse cx="280" cy="286" rx="256" ry="36" fill="url(#bsh)"/>
+    <ellipse cx="280" cy="266" rx="244" ry="48" fill="url(#bt2)"/>
+    <ellipse cx="280" cy="262" rx="210" ry="36" fill="#D6D1CA"/>
+    <ellipse cx="292" cy="250" rx="74" ry="12" fill="#A39D95"/>
+    <path d="M122 150c8 66 76 98 170 98s162-32 170-98z" fill="url(#bt)"/>
+    <path d="M160 186c30 30 80 44 140 46" fill="none" stroke="#F7F5F1" stroke-width="6" stroke-linecap="round" opacity=".7"/>
+    <path d="M440 112c18-52 72-64 86-30 10 26-12 44-34 36-14-6-12-22 0-24" fill="none" stroke="url(#bt2)" stroke-width="11" stroke-linecap="round"/><ellipse cx="440" cy="114" rx="14" ry="9" fill="#C9C4BD"/>
+    <path d="M136 124C98 112 58 98 22 100c10 18 54 52 112 80z" fill="#D2CDC6"/>
+    <ellipse cx="292" cy="148" rx="170" ry="62" fill="#E2DED8"/>
+    <path id="sauceFill" d="M140 146c0-30 68-52 152-52s152 22 152 52-68 52-152 52c-60 0-110-12-136-28C110 150 70 120 40 106c40 4 100 22 100 40z" fill="#4A2414"/>
+    <path id="sauceHi" d="M210 120c46-14 120-14 168-2" fill="none" stroke="#8C4A26" stroke-width="7" stroke-linecap="round"/>
+    <ellipse cx="292" cy="148" rx="170" ry="62" fill="none" stroke="#F4F2EE" stroke-width="4"/>
+   </svg>
+  </div>
+ </div>
+</section>
+
+<section class="sec reveal">
+ <div class="w story-g">
+  <div>
+   <p class="kick">고기를 다지는 아침</p>
+   <h2>9시에 다지고 11시에 빚습니다</h2>
+   <p>정육점에서 받은 소 앞다리살과 돼지 목살을 그날 아침 다집니다. 볶은 양파와 빵가루, 우유를 넣고 손으로 치대 180g씩 빚어 두면, 점심 손님이 들어올 때쯤 고기가 알맞게 차분해집니다.</p>
+   <p>그날 빚은 양이 다 나가면 함박은 마감합니다. 저녁에 오신다면 예약할 때 함박 개수를 미리 적어 주세요.</p>
+  </div>
+  <div class="ratio">
+   <h3 style="font-size:20px">패티 한 장의 구성</h3>
+   <div class="bar" aria-label="소고기 70퍼센트, 돼지고기 30퍼센트"><span>소고기 7</span><span>돼지 3</span></div>
+   <p style="font-size:14px;color:var(--mute)">소 앞다리살 · 돼지 목살, 국내산</p>
+   <dl>
+    <div><dt>한 장 무게</dt><dd>180g</dd></div>
+    <div><dt>하루 빚는 양</dt><dd>90장</dd></div>
+    <div><dt>철판 온도</dt><dd>230℃</dd></div>
+    <div><dt>굽는 시간</dt><dd>약 12분</dd></div>
+   </dl>
+  </div>
+ </div>
+</section>
+
+<section class="sec res reveal" id="reserve">
+ <div class="w res-g">
+  <div>
+   <p class="kick">자리 예약</p>
+   <h2>창가 4인석은 예약이 먼저입니다</h2>
+   <p>테이블 여덟 개의 작은 가게라 주말 저녁은 예약 손님 위주로 받습니다. 예약 확인 문자를 받으시면 완료예요.</p>
+   <ul>
+    <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>예약 시간 15분이 지나면 자리를 다른 손님께 안내할 수 있어요</li>
+    <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V9l8-5 8 5v11"/><path d="M9 20v-6h6v6"/></svg>6인 이상 단체는 전화로 따로 문의해 주세요</li>
+    <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg>함박 개수를 적어 주시면 그만큼 따로 남겨 둡니다</li>
+   </ul>
+  </div>
+  <form id="rf" novalidate>
+   <label>날짜<input type="date" name="d" required></label>
+   <label>시간<select name="t"><option>11:30</option><option>12:30</option><option>13:30</option><option>17:30</option><option selected>18:30</option><option>19:30</option></select></label>
+   <div class="full"><label id="seatL">인원</label>
+    <div class="seats" role="group" aria-labelledby="seatL">
+     <button type="button" class="opt" aria-pressed="false">1명</button><button type="button" class="opt" aria-pressed="true">2명</button><button type="button" class="opt" aria-pressed="false">3명</button><button type="button" class="opt" aria-pressed="false">4명</button><button type="button" class="opt" aria-pressed="false">5명</button>
+    </div>
+   </div>
+   <label>미리 남겨 둘 함박<select name="h"><option>정하지 않음</option><option>1장</option><option selected>2장</option><option>3장</option><option>4장</option></select></label>
+   <label>예약자 이름<input type="text" name="n" placeholder="홍길동" autocomplete="name"></label>
+   <label class="full">휴대폰 번호<input type="tel" name="p" placeholder="010-0000-0000" autocomplete="tel"></label>
+   <div class="full"><button class="btn wine" type="submit">예약 요청 보내기</button></div>
+   <p class="done" id="done" role="status"></p>
+  </form>
+ </div>
+</section>
+
+<section class="sec reveal" id="visit">
+ <div class="w visit-g">
+  <div class="map">
+   <svg viewBox="0 0 700 420" role="img" aria-label="골목 약도: 지하철역에서 나와 오른쪽 두 번째 골목, 붉은 차양 건물 2층">
+    <rect width="700" height="420" fill="#EAE1D3"/>
+    <g fill="#DCD0BE"><rect x="40" y="40" width="200" height="120" rx="8"/><rect x="40" y="200" width="200" height="180" rx="8"/><rect x="290" y="40" width="150" height="120" rx="8"/><rect x="290" y="200" width="150" height="80" rx="8"/><rect x="290" y="310" width="150" height="70" rx="8"/><rect x="490" y="40" width="170" height="340" rx="8"/></g>
+    <g stroke="#FBF7F0" stroke-width="28" stroke-linecap="round"><path d="M265 20v380"/><path d="M20 180h660"/><path d="M465 180v220"/></g>
+    <path d="M110 180h155v115h200" fill="none" stroke="#2B1D16" stroke-width="3" stroke-dasharray="2 8" stroke-linecap="round"/>
+    <rect x="40" y="156" width="130" height="48" rx="8" fill="#2B1D16"/><text x="105" y="189" fill="#FBF7F0" font-family="Noto Sans KR" font-size="28" font-weight="700" text-anchor="middle">3번 출구</text>
+    <rect x="300" y="290" width="130" height="12" fill="#7A2433"/>
+    <g transform="translate(365 252)"><circle r="22" fill="#7A2433"/><path d="M-6-8v8a3 3 0 0 0 6 0v-8M-3-8v18M7-8c-2 2-2.4 6-1.6 9H8v9" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/></g>
+    <text x="365" y="350" fill="#2B1D16" font-family="Noto Sans KR" font-size="28" font-weight="700" text-anchor="middle">달각 경양식 2층</text>
+    <text x="575" y="230" fill="#5E4C41" font-family="Noto Sans KR" font-size="28" text-anchor="middle">공영주차장</text>
+    <text x="140" y="110" fill="#5E4C41" font-family="Noto Sans KR" font-size="28" text-anchor="middle">구두 공방 거리</text>
+   </svg>
+  </div>
+  <div class="info">
+   <p class="kick">오시는 길</p>
+   <h2>붉은 차양 건물 2층</h2>
+   <dl>
+    <div class="row"><dt>주소</dt><i></i><dd>서울 성동구 OO로 00, 2층</dd></div>
+    <div class="row"><dt>영업</dt><i></i><dd>화–일 11:30–21:30</dd></div>
+    <div class="row"><dt>쉬는 시간</dt><i></i><dd>15:00–17:00</dd></div>
+    <div class="row"><dt>전화</dt><i></i><dd>02-000-0000</dd></div>
+    <div class="row"><dt>주차</dt><i></i><dd>옆 공영주차장 이용</dd></div>
+   </dl>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="w">
+  <div><b>달각 경양식</b><br>서울 성동구 OO로 00, 2층 · 02-000-0000</div>
+  <div>인스타그램 @example · 사업자 정보 000-00-00000</div>
+ </div>
+</footer>
+
+<script>
+(function(){
+ var S=[
+  {n:'데미글라스',d:'소뼈와 양파를 이틀 동안 졸여 만든 갈색 소스입니다. 처음 오시는 분께 권하는 기본 맛이에요.',p:'어울리는 곁들임: 버터 모닝빵',f:'#4A2414',h:'#8C4A26'},
+  {n:'버섯 크림',d:'양송이와 표고를 버터에 볶아 생크림으로 끓였습니다. 부드럽고 짠맛이 덜해 아이와 같이 드시기 좋아요.',p:'어울리는 곁들임: 흰밥',f:'#D9C6A4',h:'#F2E6CF'},
+  {n:'간장 버터',d:'양조간장에 버터와 간 무를 올린 맑은 소스입니다. 고기 맛이 가장 잘 느껴지는 조합이에요.',p:'어울리는 곁들임: 흰밥과 반숙 계란 하나 더',f:'#6B3A1A',h:'#B07A43'}
+ ];
+ var bs=document.querySelectorAll('.opts .opt');
+ bs.forEach(function(b){b.addEventListener('click',function(){
+  bs.forEach(function(x){x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true');
+  var s=S[+b.dataset.s];document.getElementById('sName').textContent=s.n;document.getElementById('sDesc').textContent=s.d;document.getElementById('sPair').textContent=s.p;
+  document.getElementById('sauceFill').setAttribute('fill',s.f);document.getElementById('sauceHi').setAttribute('stroke',s.h);
+ })});
+ var seats=document.querySelectorAll('.seats .opt');
+ seats.forEach(function(b){b.addEventListener('click',function(){seats.forEach(function(x){x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true')})});
+ var f=document.getElementById('rf'),dn=document.getElementById('done');
+ var t=new Date();t.setDate(t.getDate()+1);f.d.value=t.toISOString().slice(0,10);
+ f.addEventListener('submit',function(e){e.preventDefault();
+  var who=document.querySelector('.seats .opt[aria-pressed="true"]').textContent;
+  var nm=f.n.value.trim()||'손님';
+  dn.innerHTML='<b>'+nm+'</b>님, '+f.d.value.replace(/-/g,'.')+' '+f.t.value+' '+who+' 예약 요청을 받았습니다. 함박 '+f.h.value+' 기준으로 확인 문자를 보내 드릴게요.';
+  dn.classList.add('show');
+ });
+ var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}})},{threshold:.12}):null;
+ document.querySelectorAll('.reveal').forEach(function(el){io?io.observe(el):el.classList.add('on')});
+})();
+</script>
+</body>
+</html>
