@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>고요틈 방음 · 12월 무료 소음 측정</title>
+<meta name="description" content="방 한 칸 벽·문·창 방음 시공. 12월에는 방문 소음 측정이 무료이고 시공비를 10% 할인합니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --felt:#E6E2DA;--felt-2:#EFECE6;--felt-3:#DAD5CB;--line:#C9C3B7;
+  --ink:#23262A;--ink-2:#45484C;--mute:#585B5E;
+  --graph:#2A2D31;--graph-2:#34383D;
+  --green:#2F4A6D;--green-d:#233A57;--green-soft:#D6DEE8;
+  --paper:#F6F4EF;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;background:var(--felt)}
+body{font-family:'IBM Plex Sans KR',sans-serif;color:var(--ink);background:var(--felt);line-height:1.6;font-size:16px;word-break:keep-all;-webkit-font-smoothing:antialiased;overflow-x:clip}
+.num,.mono{font-family:'IBM Plex Mono',monospace;font-variant-numeric:tabular-nums}
+a{color:inherit}
+.wrap{max-width:1200px;margin:0 auto;padding:0 40px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 24px;border-radius:8px;font:600 16px/1 'IBM Plex Sans KR',sans-serif;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:background-color .2s,border-color .2s,color .2s;white-space:nowrap}
+.btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.btn-main{background:var(--green);color:#fff}
+.btn-main:hover{background:var(--green-d)}
+.btn-sub{background:transparent;color:var(--ink);border-color:#A9A397}
+.btn-sub:hover{background:var(--felt-2);border-color:var(--ink)}
+:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+
+/* header */
+header{position:sticky;top:0;z-index:20;background:rgba(230,226,218,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:72px;gap:24px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+.logo svg{width:32px;height:32px;flex:none}
+.logo b{font-weight:700;font-size:20px;letter-spacing:-.2px;line-height:1.2;display:block}
+.logo small{display:block;font-size:12px;color:var(--mute);line-height:1.3}
+.nav ul{display:flex;gap:32px;list-style:none}
+.nav ul a{text-decoration:none;font-size:15px;color:var(--ink-2);padding:12px 0;transition:color .2s}
+.nav ul a:hover{color:var(--green)}
+.nav .btn{height:40px;padding:0 16px;font-size:15px}
+
+/* hero */
+.hero{padding:72px 0 96px}
+.hero-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:56px;align-items:center}
+.kicker{display:flex;align-items:center;gap:12px;font-size:15px;color:var(--ink-2);font-weight:500}
+.kicker:before{content:"";width:32px;height:1px;background:var(--ink-2)}
+h1,h2{text-wrap:balance}
+h1{font-weight:700;font-size:clamp(34px,3.6vw,50px);line-height:1.22;letter-spacing:-1px;margin-top:20px}
+h1 em{font-style:normal;color:var(--green)}
+.lead{font-size:18px;color:var(--ink-2);margin-top:24px;max-width:520px;line-height:1.7}
+.hero .acts{display:flex;gap:12px;margin-top:32px;flex-wrap:wrap}
+.offerline{margin-top:40px;padding-top:20px;border-top:1px solid var(--line);font-size:16px;color:var(--ink-2)}
+.nw{white-space:nowrap}
+.offerline b{color:var(--ink);font-weight:600}
+.fig{background:var(--felt-3);border-radius:24px;padding:24px 24px 20px;border:1px solid var(--line)}
+.fig svg{display:block;width:100%;height:auto}
+.legend{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:16px;font-size:14px;color:var(--ink-2)}
+.legend span{display:flex;align-items:center;gap:8px}
+.legend i{font-style:normal;font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:600;width:20px;height:20px;border-radius:50%;background:var(--ink);color:var(--paper);display:grid;place-items:center;flex:none}
+.legend .cap{width:100%;font-size:13px;color:var(--mute);border-top:1px solid var(--line);padding-top:12px;margin-top:4px}
+
+/* sections */
+section.blk{padding:112px 0}
+.sec-h{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:56px;align-items:end;margin-bottom:48px}
+.sec-h small{font-size:14px;color:var(--mute);font-weight:500;display:block;margin-bottom:12px}
+h2{font-weight:700;font-size:clamp(28px,3vw,40px);line-height:1.3;letter-spacing:-.6px}
+.sec-h p{font-size:17px;color:var(--ink-2);line-height:1.7}
+
+/* picker */
+.pick{background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:24px}
+.tab{min-height:64px;padding:12px 16px;border:1px solid var(--line);background:var(--felt-2);border-radius:12px;font:500 16px/1.4 'IBM Plex Sans KR',sans-serif;color:var(--ink);text-align:left;cursor:pointer;display:flex;align-items:center;gap:12px;transition:background-color .2s,border-color .2s}
+.tab:hover{border-color:#A9A397}
+.tab .mono{font-size:13px;color:var(--mute)}
+.tab[aria-selected="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.tab[aria-selected="true"] .mono{color:#BFC4BC}
+.panel{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:0;border:1px solid var(--line);border-radius:20px;overflow:hidden;background:var(--felt-2)}
+.room{background:var(--felt);padding:32px;border-right:1px solid var(--line)}
+.room{display:flex;align-items:center;justify-content:center}
+.room svg{display:block;width:100%;max-width:460px;height:auto}
+.room .r-el{transition:fill .25s,stroke .25s}
+.room .on{fill:url(#hatchOn)!important}
+.room .on-s{stroke:var(--green)!important}
+.arr{opacity:0;transition:opacity .25s}
+.arr.show{opacity:1}
+.ptext{padding:40px}
+.ptext h3{font-size:24px;font-weight:700;line-height:1.35;letter-spacing:-.3px}
+.ptext .via{font-size:14px;color:var(--mute);margin-top:8px}
+.ptext p{margin-top:16px;color:var(--ink-2);font-size:16px;line-height:1.75}
+.rec{margin-top:24px;border-top:1px solid var(--line);padding-top:20px}
+.rec b{font-size:14px;color:var(--mute);font-weight:500;display:block;margin-bottom:12px}
+.rec ul{list-style:none;display:flex;flex-direction:column;gap:8px}
+.rec li{display:flex;align-items:center;gap:12px;font-size:16px;font-weight:600}
+.rec li:before{content:"";width:12px;height:12px;border-radius:2px;background:var(--green);flex:none}
+.rec li span{font-weight:400;color:var(--mute);font-size:14px}
+
+/* works */
+.works{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:24px;align-items:start}
+.card{background:var(--felt-2);border:1px solid var(--line);border-radius:20px;padding:32px}
+.card.main{padding:40px;align-self:stretch;display:flex;flex-direction:column;gap:28px}
+.card.main .mtop{margin-bottom:0}
+.mtop{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:32px;align-items:start;margin-bottom:24px}
+.plan svg{width:100%;height:auto;display:block}
+.plan figcaption{font-size:13px;text-align:left;color:var(--mute);margin-top:8px;line-height:1.5}
+.why{font-size:15px;color:var(--ink-2);line-height:1.75;max-width:560px}
+.card h3{font-size:22px;font-weight:700;line-height:1.35}
+.card .base{font-size:14px;color:var(--mute);margin-top:4px}
+.price{margin-top:24px;display:flex;flex-direction:column;gap:4px}
+.price s{font-family:'IBM Plex Mono',monospace;font-size:15px;color:var(--mute)}
+.price strong{font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:30px;letter-spacing:-.5px;font-variant-numeric:tabular-nums}
+.price strong small{font-family:'IBM Plex Sans KR',sans-serif;font-size:16px;font-weight:500;margin-left:4px}
+.price em{font-style:normal;font-size:13px;color:var(--green);font-weight:600}
+.card ul{list-style:none;margin-top:24px;border-top:1px solid var(--line)}
+.card li{padding:12px 0;border-bottom:1px solid var(--line);font-size:15px;color:var(--ink-2);display:flex;justify-content:space-between;gap:16px}
+.card li b{font-weight:500;color:var(--ink)}
+.side-cards{display:flex;flex-direction:column;gap:16px;align-self:stretch}
+.side-cards .card{padding:24px 32px;flex:1;display:flex;flex-direction:column}
+.side-cards .card .price{margin-top:16px}
+.side-cards .card ul{margin-top:auto;padding-top:0}
+.side-cards .card .price{margin-bottom:20px}
+.side-cards .card .row{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+.side-cards .card .row svg{width:64px;height:64px;flex:none}
+.note{margin-top:24px;font-size:15px;color:var(--ink-2);display:flex;gap:12px;align-items:flex-start}
+.note svg{width:20px;height:20px;flex:none;margin-top:2px;fill:none;stroke:var(--ink-2);stroke-width:1.8}
+
+/* offer */
+.offer{background:var(--graph);color:#ECE9E2}
+.offer h2{color:#F4F2EC}
+.offer .sec-h small{color:#A9ADA7}
+.offer .sec-h p{color:#C8CBC4}
+.offer-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.ocard{background:var(--graph-2);border:1px solid #474C52;border-radius:20px;padding:32px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px;align-items:start}
+.bign{min-width:132px;border-right:1px solid #474C52;padding-right:28px}
+.bign small{display:block;font-size:13px;color:#A9ADA7}
+.bign b{display:block;font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:56px;line-height:1.1;color:#F4F2EC;letter-spacing:-2px;margin-top:8px}
+.bign b span{font-family:'IBM Plex Sans KR',sans-serif;font-size:22px;letter-spacing:0;margin-left:4px;font-weight:500}
+.ocard h3{font-size:20px;font-weight:700;line-height:1.4;color:#F4F2EC}
+.ocard p{font-size:15px;color:#C8CBC4;margin-top:8px;line-height:1.7}
+.terms{margin-top:32px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;border-top:1px solid #474C52;padding-top:24px}
+.terms div{font-size:14px;color:#C8CBC4;line-height:1.6}
+.terms b{display:block;font-size:13px;color:#A9ADA7;font-weight:500;margin-bottom:4px}
+.terms .mono{color:#F4F2EC;font-size:16px}
+
+/* steps */
+.steps{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:2px solid var(--ink)}
+.steps li{padding:24px 24px 0 0;position:relative;display:flex;flex-direction:column;align-items:flex-start}
+.steps li+li{padding-left:24px;border-left:1px solid var(--line)}
+.steps .mono{font-size:14px;color:var(--mute);font-weight:500}
+.steps h3{font-size:19px;font-weight:700;margin-top:12px;line-height:1.4}
+.steps p{font-size:15px;color:var(--ink-2);margin-top:8px;margin-bottom:16px;line-height:1.7}
+.steps .t{display:inline-block;margin-top:auto;font-size:13px;color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:4px 8px;background:var(--felt-2)}
+
+/* form */
+.form-sec{background:var(--paper);border-top:1px solid var(--line)}
+.form-grid{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:56px;align-items:start}
+.form-grid>div:first-child{position:sticky;top:96px}
+.slip{margin-top:32px;background:#FBFAF7;border:1px solid var(--line);border-top:4px solid var(--green);border-radius:4px 4px 12px 12px;padding:20px 24px}
+.slip-h{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px dashed #B9B3A7;padding-bottom:12px}
+.slip-h b{font-size:16px;font-weight:700}
+.slip-h span{font-size:13px;color:var(--mute)}
+.slip table{width:100%;border-collapse:collapse;margin-top:8px;font-size:14px}
+.slip th{text-align:left;font-weight:500;color:var(--mute);font-size:13px;padding:8px 0}
+.slip th+th,.slip td+td{text-align:right}
+.slip td{padding:8px 0;border-top:1px solid #E4E0D8;color:var(--ink-2)}
+.slip td.mono{color:#8C8F92}
+.slip p{font-size:13px;color:var(--mute);margin-top:12px}
+.contact{display:flex;flex-direction:column;gap:0;margin-top:32px;border-top:1px solid var(--line)}
+.contact div{padding:16px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;font-size:15px}
+.contact span{color:var(--mute)}
+.contact b{font-weight:600}
+form{background:var(--felt-2);border:1px solid var(--line);border-radius:20px;padding:40px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 24px}
+.f{display:flex;flex-direction:column;gap:8px}
+.f.full{grid-column:1/-1}
+label,.lbl{font-size:14px;font-weight:600;color:var(--ink)}
+input[type=text],input[type=tel],input[type=date],select,textarea{font:400 16px/1.5 'IBM Plex Sans KR',sans-serif;color:var(--ink);background:var(--paper);border:1px solid #B9B3A7;border-radius:8px;height:48px;padding:0 16px;width:100%;transition:border-color .2s}
+textarea{height:96px;padding:12px 16px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 3px var(--green-soft)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{position:relative;font-weight:500;font-size:15px}
+.chips input{position:absolute;opacity:0;width:1px;height:1px}
+.chips span{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid #B9B3A7;border-radius:8px;background:var(--paper);cursor:pointer;transition:background-color .2s,border-color .2s,color .2s}
+.chips input:checked+span{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.chips input:focus-visible+span{outline:3px solid var(--green);outline-offset:2px}
+.agree{grid-column:1/-1;display:flex;gap:12px;align-items:flex-start;font-size:14px;color:var(--ink-2);font-weight:400;min-height:44px;cursor:pointer}
+.agree input{width:20px;height:20px;margin-top:2px;accent-color:var(--green);flex:none}
+.form-foot{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:20px}
+.form-foot p{font-size:14px;color:var(--mute)}
+.err{color:#A3402E;font-size:14px}
+.err:empty{display:none}
+.form-foot .btn{margin-left:auto}
+.done{display:none;grid-column:1/-1;background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--green);border-radius:12px;padding:24px}
+.done h3{font-size:19px;font-weight:700}
+.done p{font-size:15px;color:var(--ink-2);margin-top:8px}
+
+/* faq */
+.faq{max-width:880px}
+.faq details{border-bottom:1px solid var(--line)}
+.faq details:first-child{border-top:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:24px;padding:24px 0;font-size:18px;font-weight:600;line-height:1.45;min-height:44px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary svg{width:20px;height:20px;flex:none;fill:none;stroke:var(--ink);stroke-width:2;transition:transform .2s}
+.faq details[open] summary svg{transform:rotate(45deg)}
+.faq details p{padding:0 48px 24px 0;color:var(--ink-2);font-size:16px;line-height:1.75}
+
+footer{background:var(--ink);color:#C8CBC4;padding:56px 0 48px;font-size:14px}
+.foot{display:flex;justify-content:space-between;gap:32px;flex-wrap:wrap;align-items:flex-start}
+footer .logo b{color:#F4F2EC}
+footer .logo small{color:#A9ADA7}
+footer dl{display:grid;grid-template-columns:auto auto;gap:8px 24px}
+footer dt{color:#9EA29C}
+footer .copy{margin-top:40px;padding-top:20px;border-top:1px solid #3E4247;color:#9EA29C;font-size:13px}
+
+.rv{opacity:0;transform:translateY(12px);transition:opacity .5s ease,transform .5s ease}
+.rv.in{opacity:1;transform:none}
+
+@media (max-width:1080px){
+  .nav ul{display:none}
+  .hero-grid,.sec-h,.form-grid{grid-template-columns:1fr;gap:40px}
+  .form-grid>div:first-child{position:static}
+  .slip{display:none}
+  .works{grid-template-columns:1fr}
+  .terms{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr));border-top:0}
+  .steps li,.steps li+li{border-top:2px solid var(--ink);padding:24px 24px 32px 0;border-left:0}
+  .steps li:nth-child(even){padding-left:24px;border-left:1px solid var(--line)}
+}
+@media (max-width:760px){
+  .wrap{padding:0 20px}
+  .nav{height:64px}
+  .hero{padding:48px 0 80px}
+  section.blk{padding:80px 0}
+  .sec-h{margin-bottom:32px}
+  .lead{font-size:17px}
+  .fig{padding:16px 12px 16px;border-radius:20px}
+  .tabs{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tab{font-size:15px;padding:12px}
+  .panel{grid-template-columns:1fr}
+  .room{border-right:0;border-bottom:1px solid var(--line);padding:20px}
+  .ptext{padding:24px}
+  .card,.card.main{padding:24px}
+  .mtop{grid-template-columns:1fr;margin-bottom:16px}
+  .plan{display:none}
+  .offer-grid{grid-template-columns:1fr}
+  .ocard{grid-template-columns:1fr;padding:24px;gap:20px}
+  .bign{border-right:0;padding-right:0;border-bottom:1px solid #474C52;padding-bottom:16px}
+  .terms{grid-template-columns:1fr 1fr;gap:20px}
+  .steps{grid-template-columns:1fr}
+  .steps li,.steps li+li,.steps li:nth-child(even){padding:24px 0 32px;border-left:0}
+  form{grid-template-columns:1fr;padding:24px}
+  .form-foot .btn{width:100%}
+  .faq summary{font-size:17px}
+  .faq details p{padding-right:0}
+  .hero .acts .btn{flex:1 1 auto}
+}
+@media (max-width:420px){
+  .terms{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*:before,*:after{transition:none!important;animation:none!important}
+  .rv{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap nav">
+  <a class="logo" href="#top" aria-label="고요틈 방음 처음으로">
+   <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="6" fill="#23262A"/><path d="M8 16h3l2-6 3 12 2-6h6" fill="none" stroke="#E6E2DA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M24 9v14" stroke="#2F4A6D" stroke-width="2.5" stroke-linecap="round"/></svg>
+   <span><b>고요틈</b><small>방 한 칸 방음 시공</small></span>
+  </a>
+  <ul>
+   <li><a href="#hear">들리는 소리</a></li>
+   <li><a href="#works">시공 비용</a></li>
+   <li><a href="#offer">12월 혜택</a></li>
+   <li><a href="#steps">방문 순서</a></li>
+   <li><a href="#faq">자주 묻는 질문</a></li>
+  </ul>
+  <a class="btn btn-main" href="#apply">측정 예약</a>
+ </div>
+</header>
+
+<main id="top">
+<section class="hero">
+ <div class="wrap hero-grid">
+  <div>
+   <p class="kicker">12월 한 달 · 서울·경기 방문</p>
+   <h1>벽 너머 소리부터 <em>재고</em>,<br>방 한 칸을 막습니다</h1>
+   <p class="lead">소음계를 들고 찾아가 어느 벽, 어느 틈으로 소리가 들어오는지 먼저 잽니다. 12월에는 측정 방문이 무료이고, 시공을 맡기시면 공사비에서 10%를 빼 드립니다.</p>
+   <div class="acts">
+    <a class="btn btn-main" href="#apply">무료 측정 예약 <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <a class="btn btn-sub" href="#works">시공 비용 보기</a>
+   </div>
+   <p class="offerline"><b>12월 31일까지</b> 신청하시면 <span class="nw">측정 0원</span> · <span class="nw">시공비 10% 할인</span></p>
+  </div>
+  <figure class="fig">
+   <svg viewBox="0 0 640 500" role="img" aria-label="왼쪽에서 들어온 크고 거친 소리 파형이 콘크리트 벽, 차음시트, 흡음재, 석고보드 두 겹으로 된 벽 단면을 지나 오른쪽에서 작고 잔잔한 초록 파형으로 바뀌는 그림과, 벽 앞에서 58.2 데시벨을 표시한 소음계 예시 화면">
+    <defs>
+     <pattern id="conc" width="14" height="14" patternUnits="userSpaceOnUse"><rect width="14" height="14" fill="#B4AEA3"/><circle cx="3" cy="4" r="1.3" fill="#8F897F"/><circle cx="10" cy="9" r="1" fill="#9C968B"/><circle cx="6" cy="12" r=".8" fill="#C8C2B7"/><circle cx="12" cy="2" r=".9" fill="#C8C2B7"/></pattern>
+     <pattern id="felt" width="40" height="12" patternUnits="userSpaceOnUse"><rect width="40" height="12" fill="#CBBFA6"/><path d="M0 6c5-4 10 4 15 0s10-4 15 0 7 3 10 0" fill="none" stroke="#B4A688" stroke-width="1.4"/><path d="M0 11c6-3 12 3 18 0s12-3 22 0" fill="none" stroke="#DCD2BE" stroke-width="1"/></pattern>
+     <linearGradient id="gyp" x1="0" x2="1"><stop offset="0" stop-color="#F3F0EA"/><stop offset="1" stop-color="#E2DED6"/></linearGradient>
+     <linearGradient id="body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3A3E43"/><stop offset="1" stop-color="#25282C"/></linearGradient>
+     <linearGradient id="wallShade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".12"/></linearGradient>
+    </defs>
+    <!-- baseline -->
+    <path d="M24 210H252M388 210H616" stroke="#ACA699" stroke-width="1.5" stroke-dasharray="4 6"/>
+    <!-- noisy wave -->
+    <path d="M24,173.9 L27,213.3 L30,263.9 L33,238.8 L36,213.1 L39,185.0 L42,181.1 L45,197.9 L48,172.3 L51,180.7 L54,204.0 L57,249.7 L60,263.6 L63,228.7 L66,161.2 L69,159.6 L72,197.6 L75,223.0 L78,210.1 L81,211.3 L84,252.6 L87,239.3 L90,234.9 L93,173.5 L96,152.8 L99,177.1 L102,215.4 L105,238.3 L108,211.7 L111,220.7 L114,227.8 L117,214.6 L120,198.5 L123,170.4 L126,180.1 L129,207.5 L132,233.3 L135,220.2 L138,206.3 L141,210.7 L144,208.1 L147,201.3 L150,210.6 L153,208.9 L156,203.7 L159,219.5 L162,217.5 L165,221.6 L168,213.3 L171,201.0 L174,222.1 L177,198.0 L180,205.7 L183,217.2 L186,205.3 L189,217.3 L192,200.0 L195,208.6 L198,207.3 L201,206.8 L204,222.0 L207,207.6 L210,217.6 L213,219.8 L216,226.5 L219,217.6 L222,207.5 L225,194.1 L228,189.6 L231,220.9 L234,219.6 L237,231.6 L240,220.1 L243,231.4 L246,227.0 L249,191.9 L252,167.5" fill="none" stroke="#2A2D31" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+    <!-- wall section -->
+    <g>
+     <rect x="258" y="56" width="38" height="308" fill="url(#conc)"/>
+     <rect x="296" y="56" width="8" height="308" fill="#2E3134"/>
+     <rect x="304" y="56" width="44" height="308" fill="url(#felt)"/>
+     <rect x="348" y="56" width="16" height="308" fill="url(#gyp)" stroke="#C3BDB1" stroke-width="1"/>
+     <rect x="364" y="56" width="16" height="308" fill="url(#gyp)" stroke="#C3BDB1" stroke-width="1"/>
+     <rect x="258" y="56" width="122" height="308" fill="url(#wallShade)"/>
+     <path d="M252 56H386M252 364H386" stroke="#6E6A62" stroke-width="2"/>
+     <path d="M252 56l-8-8M262 56l-8-8M272 56l-8-8M282 56l-8-8M292 56l-8-8M302 56l-8-8M312 56l-8-8M322 56l-8-8M332 56l-8-8M342 56l-8-8M352 56l-8-8M362 56l-8-8M372 56l-8-8M382 56l-8-8" stroke="#8F897F" stroke-width="1.2"/>
+     <path d="M252 364l8 8M262 364l8 8M272 364l8 8M282 364l8 8M292 364l8 8M302 364l8 8M312 364l8 8M322 364l8 8M332 364l8 8M342 364l8 8M352 364l8 8M362 364l8 8M372 364l8 8" stroke="#8F897F" stroke-width="1.2"/>
+     <!-- markers -->
+     <g font-family="IBM Plex Mono,monospace" font-size="26" font-weight="600" text-anchor="middle">
+      <circle cx="277" cy="400" r="17" fill="#23262A"/><text x="277" y="408" fill="#F6F4EF">1</text>
+      <circle cx="300" cy="438" r="17" fill="#23262A"/><text x="300" y="446" fill="#F6F4EF">2</text>
+      <circle cx="326" cy="400" r="17" fill="#23262A"/><text x="326" y="408" fill="#F6F4EF">3</text>
+      <circle cx="364" cy="438" r="17" fill="#23262A"/><text x="364" y="446" fill="#F6F4EF">4</text>
+      <path d="M277 383v-10M300 421v-48M326 383v-10M364 421v-48" stroke="#23262A" stroke-width="1.5"/>
+     </g>
+    </g>
+    <!-- calm wave -->
+    <path d="M388,206.4 L391,205.5 L394,203.9 L397,202.0 L400,200.4 L403,199.7 L406,200.6 L409,203.1 L412,206.9 L415,211.2 L418,215.1 L421,217.9 L424,219.1 L427,218.9 L430,217.7 L433,216.4 L436,215.4 L439,215.0 L442,214.9 L445,214.6 L448,213.7 L451,211.5 L454,208.4 L457,204.6 L460,201.1 L463,198.8 L466,198.1 L469,199.2 L472,201.8 L475,205.1 L478,208.2 L481,210.6 L484,212.1 L487,212.7 L490,213.2 L493,213.9 L496,215.2 L499,217.0 L502,219.0 L505,220.2 L508,220.1 L511,218.4 L514,215.2 L517,211.0 L520,206.8 L523,203.4 L526,201.5 L529,201.0 L532,201.8 L535,203.0 L538,204.1 L541,204.8 L544,204.9 L547,205.0 L550,205.5 L553,207.1 L556,209.8 L559,213.4 L562,217.2 L565,220.2 L568,221.8 L571,221.6 L574,219.6 L577,216.6 L580,213.3 L583,210.6 L586,208.7 L589,207.7 L592,207.3 L595,206.7 L598,205.6 L601,203.9 L604,201.9 L607,200.2 L610,199.5 L613,200.4 L616,203.0" fill="none" stroke="#2F4A6D" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- labels -->
+    <text x="24" y="40" font-family="IBM Plex Sans KR,sans-serif" font-size="26" font-weight="600" fill="#45484C">옆집 쪽</text>
+    <text x="616" y="40" text-anchor="end" font-family="IBM Plex Sans KR,sans-serif" font-size="26" font-weight="600" fill="#2F4A6D">내 방 쪽</text>
+    <!-- sound meter -->
+    <g transform="translate(24 312)">
+     <rect x="0" y="34" width="208" height="150" rx="16" fill="url(#body)"/>
+     <rect x="16" y="48" width="176" height="96" rx="6" fill="#16191C" stroke="#4A4F55" stroke-width="1.5"/>
+     <text x="28" y="76" font-family="IBM Plex Mono,monospace" font-size="26" fill="#B9BEC6" font-weight="600">LAeq</text>
+     <text x="182" y="130" text-anchor="end" font-family="IBM Plex Mono,monospace" font-size="48" font-weight="600" fill="#EDEAE3">58.2</text>
+     <text x="182" y="76" text-anchor="end" font-family="IBM Plex Mono,monospace" font-size="26" fill="#B9BEC6" font-weight="600">dB(A)</text>
+     <circle cx="44" cy="164" r="6" fill="#4A4F55"/><circle cx="68" cy="164" r="6" fill="#4A4F55"/><rect x="132" y="159" width="44" height="10" rx="5" fill="#2F4A6D"/>
+     <rect x="88" y="10" width="32" height="26" fill="#3A3E43"/>
+     <circle cx="104" cy="12" r="14" fill="#55595F"/>
+     <path d="M94 6h20M92 12h24M94 18h20" stroke="#6A6F75" stroke-width="1.5"/>
+    </g>
+    <!-- meter beam -->
+    <path d="M128 316C140 290 160 280 196 262" fill="none" stroke="#8F897F" stroke-width="1.5" stroke-dasharray="3 5"/>
+
+   </svg>
+   <div class="legend">
+    <span><i>1</i>콘크리트 벽</span><span><i>2</i>차음시트</span><span><i>3</i>흡음재</span><span><i>4</i>석고보드 2겹</span>
+    <p class="cap">시공 뒤에도 같은 자리에서 다시 잽니다. 소음계 숫자는 측정 화면 예시입니다. 실제 숫자는 방과 소리 종류에 따라 다릅니다.</p>
+   </div>
+  </figure>
+ </div>
+</section>
+
+<section class="blk pick" id="hear">
+ <div class="wrap">
+  <div class="sec-h rv">
+   <div><small>무엇이 들리나요</small><h2>소리마다 들어오는 길이 다릅니다</h2></div>
+   <p>들리는 소리를 고르면 그 소리가 주로 지나오는 자리와 먼저 볼 시공을 보여 드립니다. 방문 측정에서는 이 자리를 소음계로 하나씩 확인합니다.</p>
+  </div>
+  <div class="tabs" role="tablist" aria-label="들리는 소리 고르기">
+   <button class="tab" role="tab" aria-selected="true" data-k="talk"><span class="mono">01</span>옆집 말소리·TV</button>
+   <button class="tab" role="tab" aria-selected="false" data-k="step"><span class="mono">02</span>위층 발소리</button>
+   <button class="tab" role="tab" aria-selected="false" data-k="road"><span class="mono">03</span>창밖 도로·오토바이</button>
+   <button class="tab" role="tab" aria-selected="false" data-k="play"><span class="mono">04</span>내 악기·노래 연습</button>
+  </div>
+  <div class="panel" role="tabpanel">
+   <div class="room">
+    <svg viewBox="0 0 440 320" role="img" aria-label="방 단면도. 왼쪽 옆집 벽, 위 천장, 오른쪽 창, 가운데 방문이 있고 고른 소리가 지나오는 자리가 초록으로 표시됨">
+     <defs><pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#BDB7AC"/><path d="M0 0v8" stroke="#A39D92" stroke-width="2"/></pattern><pattern id="hatchOn" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#D6DEE8"/><path d="M0 0v8" stroke="#2F4A6D" stroke-width="3"/></pattern></defs>
+     <!-- ceiling slab -->
+     <rect id="r-ceil" class="r-el" x="40" y="28" width="360" height="28" fill="url(#hatch)"/>
+     <!-- floor -->
+     <rect x="40" y="276" width="360" height="20" fill="#BDB7AC"/>
+     <!-- left wall -->
+     <rect id="r-wall" class="r-el" x="40" y="56" width="32" height="220" fill="url(#hatch)"/>
+     <!-- right wall with window -->
+     <rect x="368" y="56" width="32" height="64" fill="url(#hatch)"/>
+     <rect x="368" y="212" width="32" height="64" fill="url(#hatch)"/>
+     <rect id="r-win" class="r-el" x="372" y="120" width="24" height="92" fill="#DCE3E0" stroke="#6E6A62" stroke-width="2"/>
+     <path d="M384 120v92" stroke="#6E6A62" stroke-width="1.5"/>
+     <!-- room interior -->
+     <rect x="72" y="56" width="296" height="220" fill="#EFECE6"/>
+     <!-- door -->
+     <rect id="r-door" class="r-el" x="150" y="128" width="72" height="148" fill="#D3CCBE" stroke="#6E6A62" stroke-width="2"/>
+     <circle cx="210" cy="206" r="4" fill="#45484C"/>
+     <!-- furniture: desk + chair -->
+     <path d="M262 226h80M270 226v50M334 226v50" stroke="#6E6A62" stroke-width="3" stroke-linecap="round"/>
+     <rect x="282" y="206" width="36" height="20" rx="2" fill="#A9A397"/>
+     <!-- labels -->
+     <g font-family="IBM Plex Sans KR,sans-serif" font-size="20" fill="#45484C" font-weight="500">
+      <text x="56" y="316" text-anchor="middle">벽</text>
+      <text x="220" y="20" text-anchor="middle">천장</text>
+      <text x="186" y="118" text-anchor="middle">방문</text>
+      <text x="384" y="316" text-anchor="middle">창</text>
+     </g>
+     <!-- arrows -->
+     <g fill="none" stroke="#2F4A6D" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+      <g class="arr" data-a="talk"><path d="M4 150h52M44 140l12 10-12 10"/><path d="M4 190h52M44 180l12 10-12 10"/></g>
+      <g class="arr" data-a="step"><path d="M180 0v44M170 32l10 12 10-12"/><path d="M260 0v44M250 32l10 12 10-12"/></g>
+      <g class="arr" data-a="road"><path d="M436 150h-52M396 140l-12 10 12 10"/><path d="M436 182h-52M396 172l-12 10 12 10"/></g>
+      <g class="arr" data-a="play"><path d="M120 170H20M32 160l-12 10 12 10"/></g>
+     </g>
+     <g class="arr" data-a="play"><circle cx="300" cy="180" r="10" fill="none" stroke="#2F4A6D" stroke-width="3"/><path d="M310 180v-30l14 6" fill="none" stroke="#2F4A6D" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g>
+    </svg>
+   </div>
+   <div class="ptext" aria-live="polite">
+    <h3 id="p-t">옆집 말소리·TV</h3>
+    <p class="via" id="p-v">주로 지나오는 자리 · 맞닿은 벽, 콘센트 구멍</p>
+    <p id="p-d"></p>
+    <div class="rec"><b>먼저 볼 시공</b><ul id="p-r"></ul></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="blk" id="works">
+ <div class="wrap">
+  <div class="sec-h rv">
+   <div><small>시공 비용</small><h2>벽, 문, 창 가운데 필요한 곳만</h2></div>
+   <p>표시한 가격은 기준 크기 한 곳의 자재와 시공비를 합친 금액입니다. 측정 결과와 실제 크기로 견적서를 따로 드리고, 12월 할인가는 그 견적서에 적용됩니다.</p>
+  </div>
+  <div class="works">
+   <article class="card main rv">
+    <div class="mtop">
+     <div>
+      <h3>벽 방음</h3>
+      <p class="base">벽 한 면 · 폭 3.6m × 높이 2.4m 기준</p>
+      <div class="price"><s>1,480,000원부터</s><strong>1,332,000<small>원부터</small></strong><em>12월 10% 할인가</em></div>
+     </div>
+     <figure class="plan">
+      <svg viewBox="0 0 300 132" role="img" aria-label="위에서 본 벽 평면. 기존 벽 안쪽에 새 방음층이 붙고 방 쪽으로 약 9cm 두꺼워짐">
+       <rect x="4" y="10" width="216" height="36" fill="url(#conc)"/>
+       <rect x="4" y="46" width="216" height="4" fill="#2E3134"/>
+       <rect x="4" y="50" width="216" height="22" fill="url(#felt)"/>
+       <rect x="4" y="72" width="216" height="6" fill="#F3F0EA" stroke="#C3BDB1" stroke-width=".8"/>
+       <rect x="4" y="78" width="216" height="6" fill="#ECE8E1" stroke="#C3BDB1" stroke-width=".8"/>
+       <rect x="4" y="84" width="216" height="40" fill="#E9E5DD"/>
+       <path d="M4 84H220" stroke="#45484C" stroke-width="1.5"/>
+       <path d="M4 46H220" stroke="#6E6A62" stroke-width="1"/>
+       <path d="M224 46H252M224 84H252" stroke="#2F4A6D" stroke-width="1" stroke-dasharray="2 3"/>
+       <path d="M244 46V84" stroke="#2F4A6D" stroke-width="1.5"/>
+       <path d="M238 46H250M238 84H250" stroke="#2F4A6D" stroke-width="2"/>
+       <text x="256" y="71" font-family="IBM Plex Mono,monospace" font-size="17" font-weight="600" fill="#2F4A6D">9cm</text>
+       <text x="12" y="104" font-family="IBM Plex Sans KR,sans-serif" font-size="16" fill="#585B5E">방 쪽</text>
+      </svg>
+      <figcaption>위에서 본 벽 · 방 쪽으로 약 9cm 두꺼워집니다</figcaption>
+     </figure>
+    </div>
+    <p class="why">차음시트가 소리를 되돌려 보내고, 흡음재가 벽 속에서 울리는 소리를 잡습니다. 석고보드를 두 겹 붙이는 건 벽을 무겁게 해 덜 떨리게 하려는 것입니다.</p>
+    <ul>
+     <li><b>구성</b>차음시트 + 흡음재 50mm + 석고보드 2겹</li>
+     <li><b>공사 기간</b>하루</li>
+     <li><b>늘어나는 벽 두께</b>약 9cm</li>
+     <li><b>마감</b>도배 또는 페인트 선택</li>
+    </ul>
+   </article>
+   <div class="side-cards">
+    <article class="card rv">
+     <div class="row">
+      <div><h3>방음문 교체</h3><p class="base">방문 한 짝 · 문틀 포함</p></div>
+      <svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="#23262A" stroke-width="2"><rect x="16" y="6" width="32" height="52"/><path d="M12 58h40"/><circle cx="42" cy="34" r="2" fill="#23262A"/><path d="M18 56h28" stroke="#2F4A6D" stroke-width="3"/></svg>
+     </div>
+     <div class="price"><s>690,000원부터</s><strong>621,000<small>원부터</small></strong><em>12월 10% 할인가</em></div>
+     <ul><li><b>구성</b>속 채운 문짝 + 3면 고무 개스킷 + 하부 자동 실링</li></ul>
+    </article>
+    <article class="card rv">
+     <div class="row">
+      <div><h3>이중 내창</h3><p class="base">창 한 개 · 폭 1.8m 기준</p></div>
+      <svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="#23262A" stroke-width="2"><rect x="6" y="12" width="52" height="40"/><rect x="11" y="17" width="42" height="30"/><path d="M32 17v30"/><path d="M6 52h52" stroke="#2F4A6D" stroke-width="3"/></svg>
+     </div>
+     <div class="price"><s>890,000원부터</s><strong>801,000<small>원부터</small></strong><em>12월 10% 할인가</em></div>
+     <ul><li><b>구성</b>기존 창 안쪽에 내창 한 겹 + 창틀 틈 실링</li></ul>
+    </article>
+   </div>
+  </div>
+  <p class="note rv"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5" stroke-linecap="round"/></svg>시공을 맡기시면 같은 방의 콘센트·배관 구멍 틈 실링은 따로 비용을 받지 않습니다.</p>
+ </div>
+</section>
+
+<section class="blk offer" id="offer">
+ <div class="wrap">
+  <div class="sec-h rv">
+   <div><small>12월 혜택</small><h2>측정은 무료로, 시공은 10% 덜 받습니다</h2></div>
+   <p>측정만 받고 시공을 하지 않으셔도 비용은 없습니다. 측정 기록지는 그대로 드립니다.</p>
+  </div>
+  <div class="offer-grid">
+   <div class="ocard rv">
+    <div class="bign"><small>방문 측정비</small><b>0<span>원</span></b></div>
+    <div><h3>방문 소음 측정</h3><p>원래 50,000원인 출장 측정을 12월 신청분은 받지 않습니다. 소리가 나는 시간대에 맞춰 찾아가 벽·문·창·콘센트 자리를 차례로 재고, 40분 정도 걸립니다.</p></div>
+   </div>
+   <div class="ocard rv">
+    <div class="bign"><small>시공비 할인</small><b>10<span>%</span></b></div>
+    <div><h3>방음 시공 10% 할인</h3><p>측정 후 받은 견적서 금액에서 10%를 뺍니다. 벽·문·창 어느 시공이든, 한 곳만 맡기셔도 같은 할인이 적용됩니다.</p></div>
+   </div>
+  </div>
+  <div class="terms rv">
+   <div><b>측정 신청</b><span class="mono">2026.12.31</span>까지</div>
+   <div><b>시공 확정</b><span class="mono">2027.01.15</span>까지</div>
+   <div><b>방문 지역</b>서울·경기 전 지역</div>
+   <div><b>함께 쓰기</b>다른 할인과는 함께 쓸 수 없습니다</div>
+  </div>
+ </div>
+</section>
+
+<section class="blk" id="steps">
+ <div class="wrap">
+  <div class="sec-h rv">
+   <div><small>방문 순서</small><h2>예약부터 다시 재기까지 네 단계</h2></div>
+   <p>측정 날 견적을 바로 정하지 않아도 됩니다. 기록지와 견적서를 받아 보시고 천천히 정하세요.</p>
+  </div>
+  <ol class="steps rv">
+   <li><span class="mono">01</span><h3>예약</h3><p>전화나 카카오톡, 아래 양식으로 들리는 소리와 들리는 시간대를 알려 주세요.</p><span class="t">당일 연락</span></li>
+   <li><span class="mono">02</span><h3>방문 측정</h3><p>소음계로 벽·문·창·콘센트 자리를 재고, 벽 두께와 창 크기를 실측합니다.</p><span class="t">약 40분</span></li>
+   <li><span class="mono">03</span><h3>기록지와 견적서</h3><p>자리별 측정 숫자를 적은 기록지와 시공 범위, 금액을 정리해 보내 드립니다.</p><span class="t">2일 안에</span></li>
+   <li><span class="mono">04</span><h3>시공 후 재측정</h3><p>시공을 마치면 처음 쟀던 자리에서 같은 방법으로 다시 재고 기록지에 나란히 적어 드립니다.</p><span class="t">하루~이틀 공사</span></li>
+  </ol>
+ </div>
+</section>
+
+<section class="blk form-sec" id="apply">
+ <div class="wrap form-grid">
+  <div class="rv">
+   <small style="font-size:14px;color:var(--mute);font-weight:500;display:block;margin-bottom:12px">무료 측정 신청</small>
+   <h2>들리는 소리와 시간대를 알려 주세요</h2>
+   <p style="font-size:17px;color:var(--ink-2);margin-top:16px;line-height:1.7">신청을 남기시면 상담 시간 안에 연락드려 방문 날짜를 정합니다.</p>
+   <div class="contact">
+    <div><span>전화</span><b class="mono">000-0000-0000</b></div>
+    <div><span>카카오톡</span><b>ID: example</b></div>
+    <div><span>상담 시간</span><b>평일 09:00–19:00 · 토 10:00–15:00</b></div>
+   </div>
+   <div class="slip" aria-label="방문 때 채워 드리는 측정 기록지 양식">
+    <div class="slip-h"><b>측정 기록지</b><span class="mono">No. ____</span></div>
+    <table>
+     <thead><tr><th>측정 자리</th><th>시공 전</th><th>시공 후</th></tr></thead>
+     <tbody>
+      <tr><td>맞닿은 벽 가운데</td><td class="mono">__ dB</td><td class="mono">__ dB</td></tr>
+      <tr><td>콘센트 앞</td><td class="mono">__ dB</td><td class="mono">__ dB</td></tr>
+      <tr><td>방문 아래 틈</td><td class="mono">__ dB</td><td class="mono">__ dB</td></tr>
+      <tr><td>창틀 옆</td><td class="mono">__ dB</td><td class="mono">__ dB</td></tr>
+     </tbody>
+    </table>
+    <p>방문한 날 이 양식에 자리별 숫자를 적어 드립니다</p>
+   </div>
+  </div>
+  <form id="f" novalidate class="rv">
+   <div class="f"><label for="nm">이름</label><input id="nm" type="text" autocomplete="name" placeholder="홍길동"></div>
+   <div class="f"><label for="ph">연락처</label><input id="ph" type="tel" inputmode="tel" placeholder="000-0000-0000"></div>
+   <div class="f"><label for="ar">지역</label><select id="ar"><option value="">선택해 주세요</option><option>서울</option><option>경기 남부</option><option>경기 북부</option></select></div>
+   <div class="f"><label for="rm">방 종류</label><select id="rm"><option>아파트 방</option><option>원룸·오피스텔</option><option>빌라·주택 방</option><option>작업실·연습실</option></select></div>
+   <div class="f full"><span class="lbl">들리는 소리 <span style="font-weight:400;color:var(--mute)">(여러 개 고를 수 있어요)</span></span>
+    <div class="chips">
+     <label><input type="checkbox" name="s" value="옆집 말소리·TV"><span>옆집 말소리·TV</span></label>
+     <label><input type="checkbox" name="s" value="위층 발소리"><span>위층 발소리</span></label>
+     <label><input type="checkbox" name="s" value="창밖 도로"><span>창밖 도로</span></label>
+     <label><input type="checkbox" name="s" value="내 악기·노래"><span>내 악기·노래</span></label>
+     <label><input type="checkbox" name="s" value="잘 모르겠음"><span>잘 모르겠음</span></label>
+    </div>
+   </div>
+   <div class="f"><label for="dt">희망 방문일</label><input id="dt" type="text" placeholder="예: 12월 14일 저녁"></div>
+   <div class="f"><label for="tm">소리가 심한 시간대</label><select id="tm"><option>저녁 6시–10시</option><option>밤 10시 이후</option><option>오전</option><option>낮</option><option>일정하지 않음</option></select></div>
+   <div class="f full"><label for="mm">남길 말 <span style="font-weight:400;color:var(--mute)">(선택)</span></label><textarea id="mm" placeholder="예: 안방 침대 쪽 벽에서 옆집 TV 소리가 들려요"></textarea></div>
+   <label class="agree"><input type="checkbox" id="ag"><span>상담을 위한 이름·연락처 수집에 동의합니다. 상담이 끝나면 지웁니다.</span></label>
+   <div class="form-foot"><p class="err" id="er" role="alert"></p><button class="btn btn-main" type="submit">무료 측정 신청하기</button></div>
+   <div class="done" id="dn"><h3>신청이 접수되었습니다</h3><p id="dn-p"></p></div>
+  </form>
+ </div>
+</section>
+
+<section class="blk" id="faq">
+ <div class="wrap">
+  <div class="sec-h rv" style="grid-template-columns:1fr"><div><small>자주 묻는 질문</small><h2>시공 전에 많이 물으시는 것</h2></div></div>
+  <div class="faq rv">
+   <details open><summary>측정만 받고 시공은 안 해도 되나요?<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></summary><p>네. 12월 신청분은 측정비가 없고, 측정 기록지도 그대로 드립니다. 시공 권유 연락은 따로 드리지 않습니다.</p></details>
+   <details><summary>시공하면 소리가 얼마나 줄어드나요?<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></summary><p>벽 구조, 소리 종류, 틈의 위치에 따라 달라서 미리 숫자를 약속하지 않습니다. 대신 시공 전후를 같은 자리, 같은 방법으로 재서 기록지에 나란히 적어 드립니다.</p></details>
+   <details><summary>위층 발소리도 막을 수 있나요?<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></summary><p>발소리는 위층 바닥을 타고 내려오는 소리라 아래층 천장 시공만으로 줄일 수 있는 폭이 작습니다. 측정해 보고 천장 보강이 의미가 없다고 판단되면 그대로 말씀드립니다.</p></details>
+   <details><summary>세입자인데 벽 시공을 해도 되나요?<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></summary><p>집주인 동의가 필요합니다. 벽에 구멍을 줄이고 나중에 떼어 낼 수 있는 방식도 있으니 측정 때 함께 상의해 주세요.</p></details>
+   <details><summary>공사 날 집에 있어야 하나요?<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></summary><p>시작과 마무리 확인 때만 계시면 됩니다. 공사 중에는 방 안 가구를 옮기고 바닥과 문을 보양재로 덮어 둡니다.</p></details>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="wrap">
+  <div class="foot">
+   <a class="logo" href="#top"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="6" fill="#E6E2DA"/><path d="M8 16h3l2-6 3 12 2-6h6" fill="none" stroke="#23262A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M24 9v14" stroke="#2F4A6D" stroke-width="2.5" stroke-linecap="round"/></svg><span><b>고요틈 방음</b><small>방 한 칸 벽·문·창 방음 시공</small></span></a>
+   <dl>
+    <dt>전화</dt><dd class="mono">000-0000-0000</dd>
+    <dt>카카오톡</dt><dd>ID: example</dd>
+    <dt>사업자등록번호</dt><dd class="mono">000-00-00000</dd>
+    <dt>주소</dt><dd>OO시 OO구 OO로 00</dd>
+   </dl>
+  </div>
+  <p class="copy">© 2026 고요틈 방음</p>
+ </div>
+</footer>
+
+<script>
+(function(){
+ var D={
+  talk:{t:'옆집 말소리·TV',v:'주로 지나오는 자리 · 맞닿은 벽, 콘센트 구멍',d:'말소리와 TV 소리는 공기를 타고 벽과 콘센트 구멍으로 넘어옵니다. 벽 한가운데보다 콘센트 자리에서 숫자가 더 높게 나오는 일이 잦아, 틈을 먼저 막고 벽을 덧댑니다.',r:[['벽 방음','1,332,000원부터'],['콘센트·배관 틈 실링','시공 시 무료']],el:['r-wall']},
+  step:{t:'위층 발소리',v:'주로 지나오는 자리 · 위층 바닥과 천장',d:'발소리는 위층 바닥을 두드려 건물 뼈대를 타고 내려옵니다. 방 안 천장 시공만으로 줄일 수 있는 폭이 작아서, 측정 숫자를 보고 천장 보강이 의미가 있는지부터 솔직하게 말씀드립니다.',r:[['방문 측정 후 판단','측정 0원'],['천장 흡음 보강','측정 후 견적']],el:['r-ceil']},
+  road:{t:'창밖 도로·오토바이',v:'주로 지나오는 자리 · 창유리, 창틀 틈',d:'도로 소리는 벽보다 창으로 훨씬 많이 들어옵니다. 기존 창은 그대로 두고 안쪽에 창을 한 겹 더 달아 공기층을 만들고, 창틀 틈을 실링합니다.',r:[['이중 내창','801,000원부터'],['창틀 틈 실링','시공 시 무료']],el:['r-win']},
+  play:{t:'내 악기·노래 연습',v:'주로 새는 자리 · 방문, 이웃과 맞닿은 벽',d:'밖으로 새는 소리를 막는 경우입니다. 소리가 가장 쉽게 빠지는 문부터 바꾸고 이웃과 맞닿은 벽을 덧댑니다. 연습하는 시간대에 맞춰 측정하면 새는 자리를 더 정확히 찾습니다.',r:[['방음문 교체','621,000원부터'],['벽 방음','1,332,000원부터']],el:['r-door','r-wall']}
+ };
+ var tabs=document.querySelectorAll('.tab');
+ function show(k){
+  var o=D[k];
+  document.getElementById('p-t').textContent=o.t;
+  document.getElementById('p-v').textContent=o.v;
+  document.getElementById('p-d').textContent=o.d;
+  document.getElementById('p-r').innerHTML=o.r.map(function(x){return '<li>'+x[0]+' <span>'+x[1]+'</span></li>'}).join('');
+  ['r-wall','r-ceil','r-win','r-door'].forEach(function(id){document.getElementById(id).classList.toggle('on',o.el.indexOf(id)>-1)});
+  document.querySelectorAll('.arr').forEach(function(a){a.classList.toggle('show',a.getAttribute('data-a')===k)});
+  tabs.forEach(function(t){t.setAttribute('aria-selected',t.getAttribute('data-k')===k?'true':'false')});
+ }
+ tabs.forEach(function(t){t.addEventListener('click',function(){show(t.getAttribute('data-k'))})});
+ show('talk');
+
+ var f=document.getElementById('f');
+ f.addEventListener('submit',function(e){
+  e.preventDefault();
+  var er=document.getElementById('er'),nm=document.getElementById('nm').value.trim(),ph=document.getElementById('ph').value.trim();
+  if(!nm){er.textContent='이름을 적어 주세요';return}
+  if(ph.replace(/\D/g,'').length<9){er.textContent='연락처를 확인해 주세요';return}
+  if(!document.getElementById('ag').checked){er.textContent='수집 동의에 체크해 주세요';return}
+  er.textContent='';
+  var s=[].slice.call(f.querySelectorAll('input[name=s]:checked')).map(function(i){return i.value});
+  var dt=document.getElementById('dt').value;
+  document.getElementById('dn-p').textContent=nm+'님, '+(s.length?s.join(', ')+' 소리로 ':'')+'측정 신청을 받았습니다. '+(dt?dt+' 방문을 기준으로 ':'')+'상담 시간 안에 '+ph+' 번호로 연락드리겠습니다.';
+  [].forEach.call(f.children,function(c){if(c.id!=='dn')c.style.display='none'});
+  document.getElementById('dn').style.display='block';
+ });
+
+ if('IntersectionObserver' in window){
+  var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}})},{threshold:.12});
+  document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});
+ }else{document.querySelectorAll('.rv').forEach(function(el){el.classList.add('in')})}
+})();
+</script>
+</body>
+</html>
