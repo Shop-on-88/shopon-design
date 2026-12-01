@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>셔터골목 · 실측 점검 중고 필름카메라</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#F0EDE6;--card:#F8F6F1;--ink:#1B1E1C;--mute:#525853;--line:rgba(27,30,28,.14);--mat:#2D5646;--mat2:#24483A;--amber:#E2A13B;--amberd:#B87A1C}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;background:var(--paper)}
+body{font-family:'IBM Plex Sans KR',sans-serif;color:var(--ink);background:var(--paper);font-size:16px;line-height:1.65;word-break:keep-all;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit}
+.mono{font-family:'IBM Plex Mono',monospace;font-variant-numeric:tabular-nums}
+.w{max-width:1200px;margin:0 auto;padding:0 32px}
+h1,h2,h3{font-weight:600;line-height:1.3;letter-spacing:-.015em}
+h2{font-size:clamp(28px,3.2vw,38px)}
+.sec{padding:96px 0}
+.lbl{font-size:14px;font-weight:500;color:var(--mute);margin-bottom:12px}
+.hd{position:sticky;top:0;z-index:20;background:rgba(240,237,230,.95);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.hd .w{display:flex;align-items:center;justify-content:space-between;height:64px;gap:24px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:700;font-size:20px}
+.logo svg{width:30px;height:30px}
+.nav{display:flex;gap:28px;align-items:center}
+.nav a{text-decoration:none;font-size:15px;color:var(--mute)}
+.nav a:hover{color:var(--ink)}
+.cart{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 14px;border:1px solid var(--line);border-radius:8px;background:var(--card);font:inherit;font-size:15px;cursor:pointer;color:var(--ink)}
+.cart svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8}
+.cart b{font-family:'IBM Plex Mono';font-weight:600}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 22px;border-radius:8px;font:inherit;font-weight:600;font-size:16px;text-decoration:none;border:0;cursor:pointer;transition:background-color .2s,color .2s}
+.btn.am{background:var(--amber);color:#1B1E1C}
+.btn.am:hover{background:#D08F2A}
+.btn.ln{background:transparent;color:#F0EDE6;box-shadow:inset 0 0 0 1.5px rgba(240,237,230,.6)}
+.btn.ln:hover{background:rgba(240,237,230,.12)}
+/* hero */
+.hero{background:var(--mat);color:#EEF1EC;position:relative;overflow:hidden}
+.hero .grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(rgba(255,255,255,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.12) 1px,transparent 1px);background-size:24px 24px,24px 24px,120px 120px,120px 120px;background-position:-1px -1px}
+.hero .w{position:relative;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px;align-items:center;min-height:calc(100vh - 64px);max-height:860px;padding-top:64px;padding-bottom:64px}
+.hero h1{font-size:clamp(36px,3.6vw,52px);line-height:1.22}
+.hero p.lead{margin-top:24px;font-size:18px;color:#CFD8D2;max-width:460px}
+.hero .acts{display:flex;gap:12px;margin-top:36px;flex-wrap:wrap}
+.hero .sub{margin-top:40px;font-size:14px;color:#AFC0B7;display:flex;gap:24px;flex-wrap:wrap}
+.hero .sub span{display:flex;gap:8px;align-items:center}
+.hero .sub svg{width:16px;height:16px;fill:none;stroke:var(--amber);stroke-width:2}
+.cam{position:relative}
+.cam svg{display:block;width:100%;height:auto}
+.co-l{display:none;list-style:none}
+/* measure */
+.ms-g{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:64px;align-items:start}
+.ms-g p.d{margin-top:20px;color:#3D433F}
+.sheet{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.sheet .top{display:flex;justify-content:space-between;align-items:center;padding:16px 24px;border-bottom:1px solid var(--line);font-size:14px;color:var(--mute);gap:16px;flex-wrap:wrap}
+.sheet .top b{color:var(--ink);font-weight:600}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:12px 24px;border-bottom:1px solid var(--line)}
+th{font-weight:500;color:var(--mute);font-size:14px;background:#F2EFE8}
+td.mono{font-size:15px}
+.ok{color:#2D6A4C;font-weight:600}
+.dev{display:inline-block;min-width:64px}
+.bar{display:inline-block;vertical-align:middle;width:120px;height:6px;background:#E3DED3;border-radius:3px;position:relative;margin-left:12px}
+.bar i{position:absolute;top:-3px;width:2px;height:12px;background:var(--ink)}
+.bar:before{content:"";position:absolute;left:30%;right:30%;top:0;bottom:0;background:rgba(45,106,76,.25);border-radius:3px}
+.sheet .foot{padding:16px 24px;font-size:14px;color:var(--mute)}
+/* stock */
+.stock{background:#E8E4DB;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.st-head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.filters button{font:inherit;font-size:15px;height:40px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--card);cursor:pointer;color:var(--ink)}
+.filters button[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.st-g{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:24px;margin-top:40px}
+.big{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.big .pic{background:#DCD7CB;aspect-ratio:4/3}
+.big .pic svg{width:100%;height:100%;display:block}
+.big .b{padding:24px;display:grid;grid-template-columns:1fr auto;gap:8px 16px}
+.no{font-size:13px;font-variant-numeric:tabular-nums;color:var(--mute)}
+.big h3{font-size:22px}
+.price{font-family:'IBM Plex Mono';font-weight:600;font-size:20px;text-align:right}
+.chips{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.chips span{font-size:13px;font-variant-numeric:tabular-nums;padding:4px 8px;border-radius:6px;background:#ECE8DF;color:#3D433F}
+.add{grid-column:1/-1;margin-top:12px;height:44px;border-radius:8px;border:1.5px solid var(--ink);background:transparent;font:inherit;font-weight:600;font-size:15px;cursor:pointer;color:var(--ink);transition:background-color .2s,color .2s}
+.add:hover,.add.on{background:var(--ink);color:var(--paper)}
+.rows{display:flex;flex-direction:column;gap:12px}
+.row{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;display:grid;grid-template-columns:104px 1fr auto;gap:4px 16px;align-items:center}
+.row svg{grid-row:1/4;width:104px;height:78px;background:#DCD7CB;border-radius:8px}
+.row h3{font-size:17px}
+.row .price{font-size:16px;grid-row:1/3;grid-column:3}
+.row .chips{grid-column:2/4;margin-top:0}
+.row .add{grid-column:3;grid-row:3;margin:0;height:40px;padding:0 14px;font-size:14px}
+.row.hide,.big.hide{display:none}
+/* grade */
+.gr-g{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:48px;border-top:2px solid var(--ink)}
+.gr{padding:28px 28px 8px 0;border-right:1px solid var(--line);margin-right:28px}
+.gr:last-child{border-right:0;margin-right:0}
+.gr b{font-family:'IBM Plex Mono';font-size:40px;font-weight:500;display:block;line-height:1}
+.gr h3{font-size:19px;margin:16px 0 8px}
+.gr p{font-size:15px;color:#3D433F}
+/* warranty */
+.wr{background:var(--ink);color:#E9EAE5}
+.wr .lbl{color:#9DA59F}
+.wr-g{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:64px;align-items:center}
+.wr p.d{color:#C4C9C3;margin-top:20px}
+.tl{list-style:none;border-left:2px solid #3B403C;padding-left:28px;display:flex;flex-direction:column;gap:28px}
+.tl li{position:relative}
+.tl li:before{content:"";position:absolute;left:-36px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--ink);border:2px solid var(--amber)}
+.tl b{display:block;font-size:17px;color:#fff}
+.tl span{font-size:15px;color:#B6BCB6}
+.tl .mono{color:var(--amber);font-size:14px;font-family:'IBM Plex Sans KR';font-weight:600}
+/* sell */
+.sl-g{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:64px;align-items:start}
+.sl-g p.d{color:#3D433F;margin-top:20px}
+.sl-g ul{list-style:none;margin-top:24px;display:flex;flex-direction:column;gap:12px}
+.sl-g li{display:flex;gap:12px;font-size:15px}
+.sl-g li svg{flex:none;width:20px;height:20px;fill:none;stroke:var(--mat);stroke-width:2;margin-top:2px}
+form{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:32px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+label{display:flex;flex-direction:column;gap:8px;font-size:14px;font-weight:500;min-width:0}
+label.full{grid-column:1/-1}
+input,select,textarea{font:inherit;font-size:16px;padding:12px 14px;border:1px solid rgba(27,30,28,.28);border-radius:8px;background:#fff;color:var(--ink);min-height:48px;width:100%;min-width:0}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid var(--mat);outline-offset:1px}
+label.fbtn{flex-direction:row;align-items:center;gap:8px;height:48px;padding:0 16px;border:1px dashed rgba(27,30,28,.4);border-radius:8px;background:#fff;cursor:pointer;font-size:15px;font-weight:600;width:max-content}
+label.fbtn:hover{background:#F2EFE8}
+label.fbtn input{position:absolute;opacity:0;width:1px;height:1px}
+label.fbtn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8}
+.file{grid-column:1/-1;display:grid;grid-template-columns:auto 1fr;gap:8px 16px;align-items:center}
+.file .fl{grid-column:1/-1;font-size:14px;font-weight:500}
+.fst{font-size:14px;color:var(--mute)}
+form .btn{grid-column:1/-1;width:100%;background:var(--mat);color:#fff}
+form .btn:hover{background:var(--mat2)}
+.done{grid-column:1/-1;display:none;background:#E1E8E2;border-radius:8px;padding:16px;font-size:15px}
+.done.show{display:block}
+/* faq */
+.faq{background:#E8E4DB;border-top:1px solid var(--line)}
+.fq-g{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:64px}
+details{border-bottom:1px solid var(--line)}
+details:first-child{border-top:2px solid var(--ink)}
+summary{list-style:none;cursor:pointer;padding:20px 40px 20px 0;font-weight:600;font-size:17px;position:relative}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"";position:absolute;right:8px;top:28px;width:10px;height:10px;border-right:2px solid var(--ink);border-bottom:2px solid var(--ink);transform:rotate(45deg);transition:transform .2s}
+details[open] summary:after{transform:rotate(-135deg);top:32px}
+details p{padding:0 0 20px;color:#3D433F;font-size:15px}
+footer{padding:40px 0 48px;font-size:14px;color:var(--mute);border-top:1px solid var(--line)}
+footer .w{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.rv{opacity:0;transform:translateY(12px);transition:opacity .6s,transform .6s}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+@media(max-width:980px){
+ .hero .w{grid-template-columns:minmax(0,1fr);max-height:none;min-height:0;padding-top:48px}
+ .ms-g,.st-g,.wr-g,.sl-g,.fq-g{grid-template-columns:minmax(0,1fr);gap:40px}
+ .nav a{display:none}
+}
+@media(max-width:620px){
+ .w{padding:0 20px}
+ .sec{padding:64px 0}
+ .hero h1{font-size:34px}
+ .hero p.lead{font-size:17px}
+ .hero .acts .btn{flex:1}
+ .hero .sub{flex-direction:column;gap:8px;margin-top:32px}
+ .big .b{grid-template-columns:1fr}
+ .big .price{text-align:left}
+ .file{grid-template-columns:1fr}
+ th,td{padding:12px 12px}
+ .bar{display:none}
+ .sheet .top{padding:16px 12px}
+ .gr-g{grid-template-columns:1fr}
+ .gr{border-right:0;margin-right:0;border-bottom:1px solid var(--line);padding:24px 0}
+ .row{grid-template-columns:88px 1fr;padding:12px}
+ .row svg{width:88px;height:66px;grid-row:1/3}
+ .row .price{grid-row:auto;grid-column:2;text-align:left}
+ .row .chips{grid-column:1/-1;margin-top:8px}
+ .row .add{grid-column:1/-1;grid-row:auto;width:100%}
+ form{grid-template-columns:minmax(0,1fr);padding:24px 20px}
+ .logo span{display:none}
+ .cam .co{display:none}
+ .co-l{display:grid;gap:8px;margin-top:8px}
+ .co-l li{display:flex;justify-content:space-between;gap:12px;font-size:14px;color:#CFD8D2;border-top:1px solid rgba(255,255,255,.18);padding-top:8px}
+ .co-l b{font-weight:600;color:var(--amber)}
+}
+</style>
+</head>
+<body>
+<header class="hd"><div class="w">
+ <a class="logo" href="#top"><svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="13" fill="none" stroke="#1B1E1C" stroke-width="2"/><g fill="#1B1E1C"><path d="M15 2.5 L19 11 H11Z" transform="rotate(0 15 15)"/><path d="M15 2.5 L19 11 H11Z" transform="rotate(60 15 15)"/><path d="M15 2.5 L19 11 H11Z" transform="rotate(120 15 15)"/><path d="M15 2.5 L19 11 H11Z" transform="rotate(180 15 15)"/><path d="M15 2.5 L19 11 H11Z" transform="rotate(240 15 15)"/><path d="M15 2.5 L19 11 H11Z" transform="rotate(300 15 15)"/></g></svg>셔터골목<span style="font-size:13px;font-weight:400;color:var(--mute)">중고 필름카메라</span></a>
+ <nav class="nav"><a href="#check">점검표</a><a href="#stock">이번 주 입고</a><a href="#grade">등급 기준</a><a href="#sell">카메라 팔기</a><button class="cart" type="button" aria-label="장바구니"><svg viewBox="0 0 24 24"><path d="M3 4h2l2.4 11h11l2-8H6.2"/><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/></svg>담은 카메라 <b id="cnt">0</b></button></nav>
+</div></header>
+
+<section class="hero" id="top"><div class="grid" aria-hidden="true"></div><div class="w">
+ <div>
+  <p class="lbl" style="color:#AFC0B7">수리 작업대에서 바로 올리는 중고 필름카메라</p>
+  <h1>셔터 속도를<br>직접 재서 적어 둔<br>필름카메라만 팝니다</h1>
+  <p class="lead">입고된 카메라는 모두 셔터 테스터로 속도마다 실측하고, 노출계와 거리계를 맞춘 뒤 측정값을 상품 페이지에 그대로 붙입니다.</p>
+  <div class="acts"><a class="btn am" href="#stock">이번 주 입고 보기</a><a class="btn ln" href="#sell">내 카메라 팔기</a></div>
+  <div class="sub"><span><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>셔터 6개월 보증</span><span><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>필름 한 롤 테스트 촬영</span><span><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>7일 안 반품</span></div>
+ </div>
+ <div class="cam">
+  <svg viewBox="0 0 700 520" role="img" aria-label="녹색 커팅 매트 위에 놓인 크롬 상판의 35mm 레인지파인더 카메라와 셔터 실측값 메모">
+   <defs>
+    <linearGradient id="chrome" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F4F5F2"/><stop offset=".35" stop-color="#C9CCC8"/><stop offset=".6" stop-color="#E6E8E4"/><stop offset="1" stop-color="#A9ADA8"/></linearGradient>
+    <linearGradient id="chromeV" x1="0" x2="1"><stop offset="0" stop-color="#9EA29D"/><stop offset=".3" stop-color="#ECEDEA"/><stop offset=".7" stop-color="#C6C9C4"/><stop offset="1" stop-color="#8F938E"/></linearGradient>
+    <pattern id="leather" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="#202321"/><circle cx="1.5" cy="1.5" r="1" fill="#2B2F2C"/><circle cx="4.5" cy="4.2" r=".9" fill="#181A19"/></pattern>
+    <radialGradient id="glass" cx=".38" cy=".35" r=".7"><stop offset="0" stop-color="#5A6F86"/><stop offset=".35" stop-color="#2A3446"/><stop offset=".8" stop-color="#121722"/><stop offset="1" stop-color="#0B0E14"/></radialGradient>
+    <radialGradient id="shadow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#000" stop-opacity=".45"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+   </defs>
+   <ellipse cx="330" cy="420" rx="300" ry="36" fill="url(#shadow)"/>
+   <!-- body -->
+   <rect x="60" y="150" width="540" height="250" rx="26" fill="url(#leather)"/>
+   <path d="M86,150 H574 a26,26 0 0 1 26,26 V206 H60 V176 a26,26 0 0 1 26,-26Z" fill="url(#chrome)"/>
+   <path d="M60,372 H600 V374 a26,26 0 0 1 -26,26 H86 a26,26 0 0 1 -26,-26Z" fill="url(#chrome)"/>
+   <rect x="60" y="204" width="540" height="3" fill="#7E827D"/>
+   <!-- top plate items -->
+   <rect x="110" y="122" width="74" height="30" rx="4" fill="url(#chromeV)"/>
+   <g fill="#5F635F"><rect x="114" y="126" width="2" height="22"/><rect x="122" y="126" width="2" height="22"/><rect x="130" y="126" width="2" height="22"/><rect x="138" y="126" width="2" height="22"/><rect x="146" y="126" width="2" height="22"/><rect x="154" y="126" width="2" height="22"/><rect x="162" y="126" width="2" height="22"/><rect x="170" y="126" width="2" height="22"/><rect x="178" y="126" width="2" height="22"/></g>
+   <rect x="420" y="112" width="84" height="40" rx="5" fill="url(#chromeV)"/>
+   <ellipse cx="462" cy="112" rx="42" ry="8" fill="#DADCD8" stroke="#9EA29D"/>
+   <text x="462" y="116" text-anchor="middle" font-family="IBM Plex Mono" font-size="9" fill="#2A2D2B">500 250 125</text>
+   <rect x="526" y="130" width="34" height="22" rx="4" fill="url(#chromeV)"/>
+   <circle cx="543" cy="128" r="9" fill="#C9CCC8" stroke="#8F938E"/>
+   <!-- windows -->
+   <rect x="96" y="164" width="72" height="30" rx="4" fill="#1A1E22"/><rect x="100" y="168" width="64" height="22" rx="2" fill="#3E4A57"/><path d="M104,170 l18,0 l-12,18 l-8,0z" fill="#fff" opacity=".18"/>
+   <rect x="250" y="166" width="96" height="26" rx="3" fill="#E9EAE5" stroke="#9EA29D"/><g stroke="#B8BBB6"><path d="M256,170 v18 M262,170 v18 M268,170 v18 M274,170 v18 M280,170 v18 M286,170 v18 M292,170 v18 M298,170 v18 M304,170 v18 M310,170 v18 M316,170 v18 M322,170 v18 M328,170 v18 M334,170 v18 M340,170 v18"/></g>
+   <rect x="486" y="164" width="72" height="30" rx="4" fill="#1A1E22"/><rect x="490" y="168" width="64" height="22" rx="2" fill="#4A5868"/><path d="M494,170 l18,0 l-12,18 l-8,0z" fill="#fff" opacity=".18"/>
+   <!-- lens -->
+   <circle cx="330" cy="292" r="104" fill="#151816"/>
+   <circle cx="330" cy="292" r="96" fill="url(#chromeV)"/>
+   <circle cx="330" cy="292" r="84" fill="#1C1F1D"/>
+   <g stroke="#3A3E3B" stroke-width="2"><circle cx="330" cy="292" r="80" fill="none" stroke-dasharray="3 3"/></g>
+   <circle cx="330" cy="292" r="70" fill="url(#chromeV)"/>
+   <circle cx="330" cy="292" r="60" fill="#121412"/>
+   <text font-family="IBM Plex Mono" font-size="8" fill="#C9CCC8"><textPath href="#ring" startOffset="2%">1:2.8  f=40mm  · 0.9  1.2  2  3  5  ∞</textPath></text>
+   <path id="ring" d="M330,292 m-54,0 a54,54 0 1,1 108,0 a54,54 0 1,1 -108,0" fill="none"/>
+   <circle cx="330" cy="292" r="46" fill="url(#glass)"/>
+   <ellipse cx="312" cy="272" rx="16" ry="10" fill="#fff" opacity=".22" transform="rotate(-30 312 272)"/>
+   <circle cx="350" cy="312" r="5" fill="#9DB8D0" opacity=".35"/>
+   <path d="M298,318 a46,46 0 0 0 54,8" stroke="#A3784A" stroke-width="2" fill="none" opacity=".5"/>
+   <!-- strap lugs -->
+   <rect x="48" y="200" width="14" height="22" rx="3" fill="url(#chromeV)"/><rect x="598" y="200" width="14" height="22" rx="3" fill="url(#chromeV)"/>
+   <!-- callouts -->
+   <g class="co" font-family="IBM Plex Mono" font-size="15">
+    <path d="M504,126 L522,94 H660" stroke="#E2A13B" stroke-width="1.5" fill="none"/><circle cx="504" cy="126" r="4" fill="#E2A13B"/>
+    <text x="526" y="46" fill="#E2A13B">1/500 → 1/482</text>
+    <text x="526" y="76" fill="#CFD8D2" font-size="14" font-family="IBM Plex Sans KR">셔터 실측 · −0.05EV</text>
+    <path d="M128,180 L70,96 H20" stroke="#E2A13B" stroke-width="1.5" fill="none"/><circle cx="128" cy="180" r="4" fill="#E2A13B"/>
+    <text x="20" y="62" fill="#E2A13B" font-family="IBM Plex Sans KR" font-weight="600">이중상 일치</text>
+    <text x="20" y="86" fill="#CFD8D2" font-size="14" font-family="IBM Plex Sans KR">∞ · 1m 확인</text>
+    <path d="M410,346 L520,440 H660" stroke="#E2A13B" stroke-width="1.5" fill="none"/><circle cx="410" cy="346" r="4" fill="#E2A13B"/>
+    <text x="526" y="466" fill="#E2A13B" font-family="IBM Plex Sans KR" font-weight="600">곰팡이·흐림 없음</text>
+    <text x="526" y="490" fill="#CFD8D2" font-size="14" font-family="IBM Plex Sans KR">렌즈 손전등 검사</text>
+   </g>
+  </svg>
+  <ul class="co-l"><li><b>1/500 → 1/482</b>셔터 실측 −0.05EV</li><li><b>이중상 일치</b>∞ · 1m 확인</li><li><b>곰팡이·흐림 없음</b>렌즈 손전등 검사</li></ul>
+ </div>
+</div></section>
+
+<section class="sec" id="check"><div class="w ms-g">
+ <div class="rv">
+  <p class="lbl">점검표</p>
+  <h2>상품마다 붙는<br>실측 점검표</h2>
+  <p class="d">표시 속도와 실제 열린 시간의 차이를 EV로 적습니다. ±0.3EV 안이면 컬러 네거티브 필름에서 차이가 거의 보이지 않고, 넘으면 조정하거나 상품 설명에 그대로 씁니다.</p>
+ </div>
+ <div class="sheet rv">
+  <div class="top"><span>입고 번호 <b class="mono">R-1204</b> · 35mm 레인지파인더, 1970년대</span><span>점검 <b class="mono">2026.11.27</b></span></div>
+  <table>
+   <thead><tr><th>표시 속도</th><th>실측</th><th>차이</th><th>판정</th></tr></thead>
+   <tbody>
+    <tr><td class="mono">1/500</td><td class="mono">1/482</td><td class="mono"><span class="dev">−0.05</span><span class="bar"><i style="left:48%"></i></span></td><td class="ok">통과</td></tr>
+    <tr><td class="mono">1/250</td><td class="mono">1/231</td><td class="mono"><span class="dev">−0.11</span><span class="bar"><i style="left:45%"></i></span></td><td class="ok">통과</td></tr>
+    <tr><td class="mono">1/125</td><td class="mono">1/128</td><td class="mono"><span class="dev">+0.03</span><span class="bar"><i style="left:51%"></i></span></td><td class="ok">통과</td></tr>
+    <tr><td class="mono">1/60</td><td class="mono">1/55</td><td class="mono"><span class="dev">−0.13</span><span class="bar"><i style="left:44%"></i></span></td><td class="ok">통과</td></tr>
+    <tr><td class="mono">1/30</td><td class="mono">1/33</td><td class="mono"><span class="dev">+0.14</span><span class="bar"><i style="left:57%"></i></span></td><td class="ok">통과</td></tr>
+    <tr><td class="mono">1/8</td><td class="mono">1/7</td><td class="mono"><span class="dev">−0.19</span><span class="bar"><i style="left:41%"></i></span></td><td class="ok">통과</td></tr>
+    <tr><td>노출계</td><td><span class="mono">EV 12</span> 기준</td><td class="mono"><span class="dev">+0.2</span><span class="bar"><i style="left:56%"></i></span></td><td class="ok">통과</td></tr>
+   </tbody>
+  </table>
+  <p class="foot">거리계 무한대·1m 일치 · 필름실 빛샘 없음(몰트 교체) · 테스트 롤 36컷 현상 확인</p>
+ </div>
+</div></section>
+
+<section class="sec stock" id="stock"><div class="w">
+ <div class="st-head rv">
+  <div><p class="lbl">이번 주 입고 · 11월 넷째 주</p><h2>작업대를 통과한 카메라</h2></div>
+  <div class="filters" role="group" aria-label="종류 거르기"><button type="button" aria-pressed="true" data-f="all">전체</button><button type="button" aria-pressed="false" data-f="rf">레인지파인더</button><button type="button" aria-pressed="false" data-f="slr">일안 반사식</button><button type="button" aria-pressed="false" data-f="mf">중형</button></div>
+ </div>
+ <div class="st-g">
+  <article class="big rv" data-k="rf">
+   <div class="pic"><svg viewBox="0 0 480 360" aria-label="레인지파인더 카메라를 위에서 내려다본 그림: 셔터 다이얼, 되감기 손잡이, 필름 감기 레버" role="img"><rect width="480" height="360" fill="#DCD7CB"/>
+<ellipse cx="244" cy="270" rx="200" ry="22" fill="#000" opacity=".12"/>
+<rect x="50" y="120" width="380" height="96" rx="40" fill="url(#chrome)"/>
+<rect x="50" y="120" width="380" height="96" rx="40" fill="none" stroke="#8F938E" stroke-width="2"/>
+<rect x="56" y="206" width="368" height="10" rx="5" fill="#202321"/>
+<rect x="168" y="214" width="120" height="64" rx="6" fill="url(#chromeV)"/>
+<g stroke="#5F635F" stroke-width="2"><path d="M176,224 v46 M186,224 v46 M196,224 v46 M206,224 v46 M216,224 v46 M226,224 v46 M236,224 v46 M246,224 v46 M256,224 v46 M266,224 v46 M276,224 v46"/></g>
+<rect x="160" y="276" width="136" height="12" rx="3" fill="#151816"/>
+<circle cx="110" cy="152" r="26" fill="url(#chromeV)" stroke="#7E827D" stroke-width="2"/><circle cx="110" cy="152" r="14" fill="#C9CCC8"/><path d="M100,152 h20" stroke="#7E827D" stroke-width="3"/>
+<rect x="210" y="138" width="56" height="40" rx="4" fill="#BFC2BE" stroke="#8F938E"/><rect x="216" y="144" width="44" height="28" rx="2" fill="none" stroke="#8F938E"/>
+<circle cx="336" cy="154" r="30" fill="url(#chromeV)" stroke="#7E827D" stroke-width="2"/>
+<circle cx="336" cy="154" r="20" fill="#E3E5E1"/>
+<text x="336" y="150" text-anchor="middle" font-family="IBM Plex Mono" font-size="9" fill="#2A2D2B">500 250</text><text x="336" y="164" text-anchor="middle" font-family="IBM Plex Mono" font-size="9" fill="#2A2D2B">125 60</text>
+<circle cx="336" cy="154" r="4" fill="#2A2D2B"/>
+<path d="M366,150 C400,140 420,120 432,104" stroke="#9EA29D" stroke-width="12" fill="none" stroke-linecap="round"/><path d="M366,150 C400,140 420,120 432,104" stroke="#E6E8E4" stroke-width="5" fill="none" stroke-linecap="round"/>
+<circle cx="392" cy="182" r="9" fill="#202321"/><text x="392" y="185" text-anchor="middle" font-family="IBM Plex Mono" font-size="8" fill="#E2A13B">12</text>
+</svg></div>
+   <div class="b"><span class="no">R-1204 · A 등급</span><span></span><h3>35mm 레인지파인더, 40mm f2.8 고정 렌즈</h3><span class="price">₩380,000</span><div class="chips"><span>셔터 −0.05~−0.19EV</span><span>노출계 +0.2EV</span><span>몰트 교체</span></div><button class="add" type="button">장바구니에 담기</button></div>
+  </article>
+  <div class="rows">
+   <article class="row rv" data-k="slr"><svg viewBox="0 0 104 78" aria-hidden="true"><path d="M38,18 h28 l6,10 h-40z" fill="#2B2E2C"/><rect x="14" y="28" width="76" height="34" rx="5" fill="#2B2E2C"/><rect x="14" y="28" width="76" height="9" fill="#BFC2BE"/><circle cx="52" cy="48" r="17" fill="#121412"/><circle cx="52" cy="48" r="10" fill="url(#glass)"/></svg><span class="no">S-1198 · A 등급</span><h3>35mm 일안 반사식 수동 바디 + 50mm f1.8</h3><span class="price">₩290,000</span><div class="chips"><span>셔터 ±0.2EV</span><span>미러 완충재 교체</span></div><button class="add" type="button">담기</button></article>
+   <article class="row rv" data-k="mf"><svg viewBox="0 0 104 78" aria-hidden="true"><rect x="32" y="8" width="40" height="64" rx="4" fill="#232624"/><circle cx="52" cy="26" r="10" fill="#121412"/><circle cx="52" cy="26" r="6" fill="url(#glass)"/><circle cx="52" cy="52" r="11" fill="#121412"/><circle cx="52" cy="52" r="7" fill="url(#glass)"/><rect x="32" y="8" width="40" height="6" fill="#BFC2BE"/></svg><span class="no">M-1201 · B 등급</span><h3>중형 6×6 이안 리플렉스, 80mm f3.5</h3><span class="price">₩460,000</span><div class="chips"><span>셔터 −0.25EV</span><span>상판 도장 벗겨짐</span></div><button class="add" type="button">담기</button></article>
+   <article class="row rv" data-k="rf"><svg viewBox="0 0 104 78" aria-hidden="true"><rect x="16" y="24" width="72" height="36" rx="6" fill="#2A2C2B"/><rect x="16" y="24" width="72" height="10" rx="4" fill="#C9CCC8"/><circle cx="40" cy="46" r="11" fill="#121412"/><circle cx="40" cy="46" r="6" fill="url(#glass)"/><rect x="62" y="38" width="18" height="10" rx="2" fill="#3E4A57"/></svg><span class="no">R-1206 · B 등급</span><h3>하프 프레임 자동 노출 카메라, 72컷 촬영</h3><span class="price">₩175,000</span><div class="chips"><span>셀레늄 노출계 정상</span><span>모서리 찍힘</span></div><button class="add" type="button">담기</button></article>
+   <article class="row rv" data-k="mf"><svg viewBox="0 0 104 78" aria-hidden="true"><rect x="58" y="22" width="34" height="40" rx="4" fill="#262927"/><path d="M58,26 L26,32 L26,52 L58,58z" fill="#3A2F27"/><g stroke="#4F4237" stroke-width="1.5"><path d="M34,31 v22 M42,29 v26 M50,28 v28"/></g><rect x="14" y="34" width="14" height="16" rx="3" fill="#121412"/><circle cx="18" cy="42" r="5" fill="url(#glass)"/></svg><span class="no">M-1199 · C 등급</span><h3>자바라 접이식 6×9, 105mm f4.5</h3><span class="price">₩210,000</span><div class="chips"><span>자바라 빛샘 보수</span><span>1/250 느림 −0.4EV</span></div><button class="add" type="button">담기</button></article>
+  </div>
+ </div>
+</div></section>
+
+<section class="sec" id="grade"><div class="w">
+ <p class="lbl rv">등급 기준</p>
+ <h2 class="rv">셔터 오차로 매기는 세 등급</h2>
+ <div class="gr-g rv">
+  <div class="gr"><b>A</b><h3>모든 속도 ±0.3EV 안</h3><p>노출계·거리계 정상, 렌즈 흐림 없음. 겉에 생활 흠집은 있을 수 있습니다.</p></div>
+  <div class="gr"><b>B</b><h3>한두 속도 ±0.5EV 안</h3><p>쓰는 데 지장 없는 오차나 눈에 띄는 외관 흠이 있습니다. 어느 속도인지 표에 적습니다.</p></div>
+  <div class="gr"><b>C</b><h3>알고 쓰면 되는 카메라</h3><p>노출계가 없거나 한 속도가 크게 어긋납니다. 대신 값을 낮췄고, 보증은 3개월입니다.</p></div>
+ </div>
+</div></section>
+
+<section class="sec wr"><div class="w wr-g">
+ <div class="rv">
+  <p class="lbl">보증과 수리</p>
+  <h2>산 뒤에 셔터가 서도<br>같은 작업대로 돌아옵니다</h2>
+  <p class="d">A·B 등급은 셔터와 노출계를 6개월 보증합니다. 보증이 끝난 뒤에도 셔터골목에서 산 카메라는 점검비를 받지 않고 부품값만 받습니다.</p>
+ </div>
+ <ol class="tl rv">
+  <li><span class="mono">받은 날</span><b>테스트 롤과 함께 도착</b><span>점검 때 찍은 36컷 인화 몇 장과 점검표 원본을 상자에 넣어 보냅니다</span></li>
+  <li><span class="mono">7일 안</span><b>마음에 안 들면 반품</b><span>사용감과 상관없이 왕복 택배비만 부담하시면 됩니다</span></li>
+  <li><span class="mono">6개월 안</span><b>셔터·노출계 무상 수리</b><span>보내 주시면 다시 재서 고치고, 새 점검표를 붙여 돌려 드립니다</span></li>
+ </ol>
+</div></section>
+
+<section class="sec" id="sell"><div class="w sl-g">
+ <div class="rv">
+  <p class="lbl">카메라 팔기</p>
+  <h2>서랍 속 필름카메라,<br>작동 안 해도 받습니다</h2>
+  <p class="d">사진 두 장과 아는 만큼만 적어 보내 주세요. 하루 안에 매입가 범위를 알려 드리고, 받아서 재 본 뒤 최종 가격을 정합니다.</p>
+  <ul>
+   <li><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>셔터가 안 눌려도, 렌즈에 곰팡이가 있어도 괜찮습니다</li>
+   <li><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>보내는 택배비는 셔터골목이 냅니다</li>
+   <li><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>가격이 안 맞으면 그대로 돌려보내 드립니다</li>
+  </ul>
+ </div>
+ <form id="sf" class="rv" novalidate>
+  <label>이름<input autocomplete="name" placeholder="홍길동"></label>
+  <label>연락처<input inputmode="tel" placeholder="000-0000-0000"></label>
+  <label>종류<select><option>35mm 레인지파인더</option><option>35mm 일안 반사식</option><option>중형 (120 필름)</option><option>똑딱이·자동 카메라</option><option>잘 모르겠어요</option></select></label>
+  <label>상태<select><option>작동함</option><option>일부만 작동</option><option>작동 안 함</option><option>확인 못 함</option></select></label>
+  <div class="full file"><span class="fl">사진 (앞·위 두 장)</span><label class="fbtn"><input type="file" accept="image/*" multiple id="ph"><svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>사진 고르기</label><span class="fst" id="fst">아직 고른 사진이 없습니다</span></div>
+  <label class="full">아는 내용<textarea rows="3" placeholder="예: 아버지가 쓰시던 카메라, 렌즈 앞에 흠집 있음"></textarea></label>
+  <button class="btn" type="submit">매입가 문의 보내기</button>
+  <p class="done" id="sdone" role="status">문의를 받았습니다. 내일 저녁까지 매입가 범위를 문자로 보내 드립니다.</p>
+ </form>
+</div></section>
+
+<section class="sec faq"><div class="w fq-g">
+ <div class="rv"><p class="lbl">자주 묻는 것</p><h2>사기 전에</h2></div>
+ <div class="rv">
+  <details open><summary>필름은 같이 주나요?</summary><p>상자에 ISO 200 컬러 필름 한 롤이 들어 있습니다. 첫 롤은 현상소 쿠폰도 함께 드립니다.</p></details>
+  <details><summary>배터리가 단종된 카메라는요?</summary><p>수은 전지를 쓰던 카메라는 지금 구할 수 있는 전지로 맞게 보정해 두고, 어떤 전지를 넣는지 점검표에 적습니다.</p></details>
+  <details><summary>직접 보고 살 수 있나요?</summary><p>토요일 오후 1시부터 6시까지 작업실을 엽니다. 미리 입고 번호를 알려 주시면 꺼내 두겠습니다.</p></details>
+  <details><summary>해외로도 보내나요?</summary><p>필리핀·일본·미국으로 보냅니다. 배송비는 무게에 따라 따로 안내합니다.</p></details>
+ </div>
+</div></section>
+
+<footer><div class="w"><span>셔터골목 · 서울 중구 (예시 주소) · 000-0000-0000 · 사업자 정보 자리</span><span>카카오톡 ID: example</span></div></footer>
+
+<script>
+let n=0;const c=document.getElementById('cnt');
+document.querySelectorAll('.add').forEach(b=>b.addEventListener('click',()=>{const on=b.classList.toggle('on');n+=on?1:-1;c.textContent=n;b.textContent=on?'담았습니다':(b.closest('.big')?'장바구니에 담기':'담기')}));
+document.querySelectorAll('.filters button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.filters button').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');const f=b.dataset.f;document.querySelectorAll('[data-k]').forEach(el=>el.classList.toggle('hide',f!=='all'&&el.dataset.k!==f))}));
+document.getElementById('ph').addEventListener('change',e=>{const n=e.target.files.length;document.getElementById('fst').textContent=n?('사진 '+n+'장을 골랐습니다'):'아직 고른 사진이 없습니다'});
+document.getElementById('sf').addEventListener('submit',e=>{e.preventDefault();document.getElementById('sdone').classList.add('show')});
+const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
