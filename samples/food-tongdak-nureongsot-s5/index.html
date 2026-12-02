@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>누렁솥 옛날통닭 · 시장 골목 가마솥 통닭</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Nanum+Pen+Script&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+ --paper:#F1EBDF;--paper2:#E7DECD;--card:#F8F4EC;
+ --ink:#2A231C;--sub:#5E5245;--line:rgba(42,35,28,.16);
+ --gold:#B9752A;--crust:#8E4E1C;--kraft:#C7A276;
+ --tarp:#1F5AA0;--tarp-d:#174679;
+}
+html{scroll-behavior:smooth;background:var(--paper)}
+body{font-family:'IBM Plex Sans KR',sans-serif;color:var(--ink);background:var(--paper);font-size:16px;line-height:1.6;word-break:keep-all;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit}
+img,svg{display:block}
+.in{max-width:1200px;margin:0 auto;padding:0 32px}
+.pen{font-family:'Nanum Pen Script',cursive;font-weight:400}
+.tnum{font-variant-numeric:tabular-nums}
+
+/* top */
+.top{position:sticky;top:0;z-index:20;background:rgba(241,235,223,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.top .in{display:flex;align-items:center;justify-content:space-between;height:64px;gap:24px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+.logo svg{width:36px;height:36px}
+.logo b{font-size:20px;font-weight:700;letter-spacing:-.01em}
+.logo span{font-size:13px;color:var(--sub);display:block;line-height:1.2}
+.nav{display:flex;gap:28px;font-size:15px}
+.nav a{text-decoration:none;color:var(--sub);padding:8px 0}
+.nav a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 20px;border-radius:8px;font:600 15px/1 'IBM Plex Sans KR',sans-serif;text-decoration:none;border:0;cursor:pointer;transition:background-color .2s,color .2s}
+.btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.btn.p{background:var(--tarp);color:#fff}
+.btn.p:hover{background:var(--tarp-d)}
+.btn.g{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.btn.g:hover{background:var(--paper2)}
+.btn:focus-visible,a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #E3A33D;outline-offset:2px}
+
+/* hero */
+.hero{padding:56px 0 64px;position:relative}
+.hero .in{display:grid;grid-template-columns:minmax(0,11fr) minmax(0,13fr);gap:40px;align-items:center}
+.where{font-size:15px;color:var(--sub);display:flex;align-items:center;gap:8px;margin-bottom:20px}
+.where i{width:8px;height:8px;border-radius:2px;background:var(--tarp);display:inline-block}
+.hero h1{font-size:clamp(34px,4vw,54px);line-height:1.18;font-weight:700;letter-spacing:-.02em}
+.hero h1 em{font-style:normal;color:var(--crust)}
+.hero p.lead{font-size:18px;color:#46392D;margin-top:24px;max-width:30em}
+.hero .acts{display:flex;gap:12px;margin-top:32px;flex-wrap:wrap}
+.hero .acts .btn{height:48px;padding:0 24px;font-size:16px}
+.hero .facts{display:flex;gap:32px;margin-top:40px;padding-top:24px;border-top:1px solid var(--line)}
+.hero .facts div{font-size:14px;color:var(--sub)}
+.hero .facts b{display:block;font-size:22px;color:var(--ink);font-weight:600;line-height:1.3}
+.art{position:relative;aspect-ratio:7/6}
+.art svg{width:100%;height:100%}
+.sign{position:absolute;right:2%;top:4%;width:30%;transform:rotate(4deg);background:#D6B98E;border-radius:4px;padding:16px 16px 12px;box-shadow:0 2px 0 rgba(60,40,20,.25),0 12px 24px -12px rgba(60,40,20,.4);color:#2E2216}
+.sign::before{content:"";position:absolute;left:50%;top:-12px;width:2px;height:16px;background:#6E5A44}
+.sign .pen{font-size:28px;line-height:1.05;display:block}
+.sign .big{font-size:52px;color:#8A2B12;line-height:1}
+.sign small{display:block;font-size:13px;margin-top:4px;color:#4A3826}
+
+/* batch strip */
+.batch{background:var(--ink);color:#EFE6D6}
+.batch .in{display:grid;grid-template-columns:auto 1fr auto;gap:32px;align-items:center;padding-top:24px;padding-bottom:24px}
+.batch h2{font-size:18px;font-weight:600}
+.batch h2 small{display:block;font-size:14px;font-weight:400;color:#BFB09B}
+.slots{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px}
+.slot{border:1px solid rgba(239,230,214,.22);border-radius:6px;padding:8px 4px;text-align:center;font-size:15px;color:#CDBFA9}
+.slot.done{color:#857868;text-decoration:line-through;text-decoration-color:rgba(239,230,214,.35);border-style:dashed}
+.slot.now{background:var(--tarp);border-color:var(--tarp);color:#fff;font-weight:600}
+.batch .note{font-size:14px;color:#BFB09B;max-width:15em}
+
+section{padding:96px 0}
+.sh{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px;align-items:end;margin-bottom:48px}
+.sh h2{font-size:clamp(28px,3.2vw,40px);line-height:1.25;font-weight:700;letter-spacing:-.015em}
+.sh p{font-size:17px;color:var(--sub);max-width:34em}
+.kicker{font-size:15px;color:var(--crust);font-weight:600;margin-bottom:12px;display:block}
+
+/* menu board */
+.menu{background:var(--paper2)}
+.board{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:24px}
+.main-item{background:var(--card);border-radius:16px;border:1px solid var(--line);overflow:hidden;display:grid;grid-template-rows:auto 1fr}
+.main-item .pic{background:#E2D6C2;aspect-ratio:16/8}
+.main-item .pic svg{width:100%;height:100%}
+.main-item .tx{padding:28px 32px 32px;display:grid;grid-template-columns:1fr auto;gap:8px 24px;align-items:start}
+.main-item h3{font-size:28px;font-weight:700}
+.main-item p{font-size:16px;color:var(--sub);grid-column:1/2}
+.price{font-size:28px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.price small{font-size:15px;font-weight:500;color:var(--sub);margin-left:2px}
+.main-item .opts{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.opt{font-size:14px;padding:6px 12px;border-radius:6px;background:var(--paper2);color:#4A3E31}
+.list{background:var(--card);border-radius:16px;border:1px solid var(--line);padding:8px 28px}
+.row{display:grid;grid-template-columns:1fr auto;gap:4px 16px;padding:20px 0;border-bottom:1px dashed rgba(42,35,28,.2)}
+.row:last-child{border-bottom:0}
+.row h4{font-size:18px;font-weight:600}
+.row p{font-size:14px;color:var(--sub);grid-column:1/2}
+.row .price{font-size:20px}
+.side-note{display:flex;gap:16px;margin-top:24px;font-size:15px;color:var(--sub);flex-wrap:wrap}
+.side-note span{display:flex;align-items:center;gap:8px}
+.side-note svg{width:18px;height:18px;fill:none;stroke:var(--sub);stroke-width:1.75}
+
+/* process */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:2px solid var(--ink)}
+.step{padding:28px 24px 8px 0;position:relative}
+.step + .step{padding-left:24px;border-left:1px solid var(--line)}
+.step .n{font-size:15px;color:var(--crust);font-weight:600;font-variant-numeric:tabular-nums}
+.step h3{font-size:20px;font-weight:600;margin:8px 0}
+.step p{font-size:15px;color:var(--sub)}
+.step .t{display:inline-block;margin-top:16px;font-size:14px;color:#4A3E31;background:var(--paper2);padding:4px 10px;border-radius:6px}
+
+/* order */
+.order{background:var(--card);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.order .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px;align-items:start}
+.order h2{font-size:clamp(28px,3.2vw,40px);line-height:1.25;font-weight:700;letter-spacing:-.015em}
+.order .lead{font-size:17px;color:var(--sub);margin-top:16px}
+.order .in > div:first-child{display:flex;flex-direction:column;align-self:stretch}
+.bag{margin-top:auto;padding-top:32px;width:240px}
+.pick{list-style:none;margin-top:28px;display:grid;gap:12px;font-size:15px;color:#46392D}
+.pick li{display:grid;grid-template-columns:28px 1fr;gap:8px}
+.pick b{font-weight:600;color:var(--tarp);font-variant-numeric:tabular-nums}
+form{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:32px}
+.f{margin-bottom:24px}
+.f > label,.f > span.lb{display:block;font-size:15px;font-weight:600;margin-bottom:8px}
+.qty{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.qty:last-of-type{border-bottom:0}
+.qty b{font-weight:500;font-size:16px}
+.qty small{display:block;font-size:14px;color:var(--sub)}
+.stepper{display:flex;align-items:center;border:1px solid rgba(42,35,28,.3);border-radius:8px;overflow:hidden}
+.stepper button{width:44px;height:44px;border:0;background:transparent;font-size:20px;color:var(--ink);cursor:pointer}
+.stepper button:hover{background:var(--paper2)}
+.stepper output{width:36px;text-align:center;font-size:16px;font-weight:600;font-variant-numeric:tabular-nums}
+.times{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.times input{position:absolute;opacity:0;pointer-events:none}
+.times label{display:flex;align-items:center;justify-content:center;height:44px;border-radius:8px;border:1px solid rgba(42,35,28,.3);font-size:15px;cursor:pointer;font-variant-numeric:tabular-nums;transition:background-color .2s}
+.times label:hover{background:var(--paper2)}
+.times input:checked + label{background:var(--tarp);border-color:var(--tarp);color:#fff;font-weight:600}
+.times input:disabled + label{color:#A39787;border-style:dashed;cursor:not-allowed;background:transparent}
+.f input[type=text],.f input[type=tel]{width:100%;height:48px;border:1px solid rgba(42,35,28,.3);border-radius:8px;padding:0 16px;font:16px 'IBM Plex Sans KR',sans-serif;background:#fff;color:var(--ink)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.sum{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-top:20px;border-top:2px solid var(--ink);flex-wrap:wrap}
+.sum div{font-size:15px;color:var(--sub)}
+.sum b{display:block;font-size:28px;color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
+.done-msg{display:none;margin-top:20px;padding:16px 20px;border-radius:8px;background:#E3ECF6;color:#16365E;font-size:15px}
+.done-msg.on{display:block}
+
+/* delivery + map */
+.two-col{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:32px}
+.box h3{font-size:22px;font-weight:600;margin-bottom:16px}
+.dl{display:grid;grid-template-columns:auto 1fr;gap:12px 24px;font-size:16px}
+.dl dt{color:var(--sub)}
+.dl dd{font-variant-numeric:tabular-nums}
+.map{padding:0;overflow:hidden}
+.map svg{width:100%;height:auto}
+.map .cap{padding:20px 32px 28px;font-size:15px;color:var(--sub)}
+.map .cap b{color:var(--ink);font-weight:600;font-size:17px;display:block}
+
+footer{background:var(--ink);color:#CDBFA9;padding:48px 0 40px;font-size:14px}
+footer .in{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+footer b{color:#F1EBDF;font-size:18px;font-weight:600;display:block;margin-bottom:8px}
+
+.mbar{display:none}
+.rise{animation:rise .6s ease-out both}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+@media(max-width:1020px){
+ .nav{display:none}
+ .hero .in,.sh,.order .in{grid-template-columns:1fr}
+ .board{grid-template-columns:1fr}
+ .batch .in{grid-template-columns:1fr;gap:16px}
+ .steps{grid-template-columns:1fr 1fr}
+ .step:nth-child(3){padding-left:0;border-left:0}
+ .step{border-top:1px solid var(--line)}
+}
+@media(max-width:640px){
+ .in{padding:0 16px}
+ .top .btn{display:none}
+ .hero{padding:32px 0 48px}
+ .hero .in{gap:24px}
+ .hero p.lead{font-size:17px}
+ .hero .facts{gap:20px;flex-wrap:wrap}
+ .hero .acts .btn{flex:1 1 auto}
+ .sign{width:38%;padding:12px 12px 8px}
+ .sign .pen{font-size:22px}.sign .big{font-size:36px}.sign small{font-size:12px}
+ .slots{grid-template-columns:repeat(4,minmax(0,1fr))}
+ section{padding:64px 0}
+ .sh{margin-bottom:32px;gap:16px}
+ .main-item .tx{padding:20px;grid-template-columns:1fr}
+ .main-item .price{grid-row:2}
+ .list{padding:4px 20px}
+ .steps{grid-template-columns:1fr}
+ .step,.step + .step{padding:24px 0 8px;border-left:0}
+ form{padding:20px}
+ .times{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .two,.two-col{grid-template-columns:1fr}
+ .box{padding:24px}
+ .map .cap{padding:16px 20px 24px}
+ .bag{display:none}
+ body{padding-bottom:76px}
+ .mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:30;gap:8px;padding:12px 16px;background:var(--paper);border-top:1px solid var(--line)}
+ .mbar .btn{flex:1;height:48px}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+ <div class="in">
+  <a class="logo" href="#">
+   <svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="8" fill="#2A231C"/><path d="M8 15h20l-2.2 10.4a3 3 0 0 1-2.9 2.4H13.1a3 3 0 0 1-2.9-2.4z" fill="#B9752A"/><path d="M6.5 15h23" stroke="#F1EBDF" stroke-width="2" stroke-linecap="round"/><path d="M14 11.5c0-1.6 1.2-1.6 1.2-3.2M20.5 11.5c0-1.6 1.2-1.6 1.2-3.2" stroke="#F1EBDF" stroke-width="1.6" stroke-linecap="round" fill="none"/></svg>
+   <div><b>누렁솥 옛날통닭</b><span>중앙시장 닭전 골목</span></div>
+  </a>
+  <nav class="nav" aria-label="주요 메뉴">
+   <a href="#menu">차림표</a><a href="#how">튀기는 순서</a><a href="#order">포장 예약</a><a href="#visit">오시는 길</a>
+  </nav>
+  <a class="btn p" href="#order">포장 예약하기</a>
+ </div>
+</header>
+
+<main>
+<section class="hero" style="padding-top:56px">
+ <div class="in">
+  <div class="rise">
+   <p class="where"><i></i>중앙시장 3번 출입구에서 왼쪽 셋째 집</p>
+   <h1>생닭 한 마리를 통째로,<br><em>가마솥</em>에서 바로 건져 드립니다</h1>
+   <p class="lead">아침에 들어온 국내산 생닭을 칼집만 내서 염지하고, 콩기름 가마솥에 한 마리씩 넣어 튀깁니다. 누런 종이봉투에 담아 고무줄로 묶어 드려요.</p>
+   <div class="acts">
+    <a class="btn p" href="#order">포장 예약하기 <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <a class="btn g" href="#menu">차림표 보기</a>
+   </div>
+   <div class="facts">
+    <div><b class="tnum">16,000원</b>옛날통닭 한 마리</div>
+    <div><b class="tnum">25분</b>한 솥 튀기는 시간</div>
+    <div><b>월요일</b>쉬는 날</div>
+   </div>
+  </div>
+
+  <div class="art rise" style="animation-delay:.1s">
+   <svg viewBox="0 0 700 600" aria-label="누런 종이봉투 위 신문지에 올린 노릇한 옛날통닭 한 마리와 무 한 접시">
+    <defs>
+     <radialGradient id="skin" cx="45%" cy="35%" r="70%">
+      <stop offset="0" stop-color="#E9B460"/><stop offset=".45" stop-color="#C9842F"/><stop offset=".8" stop-color="#9A5419"/><stop offset="1" stop-color="#6E3510"/>
+     </radialGradient>
+     <radialGradient id="leg" cx="40%" cy="30%" r="75%">
+      <stop offset="0" stop-color="#E6AE58"/><stop offset=".55" stop-color="#B86F25"/><stop offset="1" stop-color="#6A3310"/>
+     </radialGradient>
+     <linearGradient id="kraft" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#D2AE80"/><stop offset=".6" stop-color="#BF9666"/><stop offset="1" stop-color="#A47A4C"/>
+     </linearGradient>
+     <linearGradient id="news" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#EEE7D8"/><stop offset="1" stop-color="#DCD2BF"/>
+     </linearGradient>
+     <filter id="crackle" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="3" seed="7" result="n"/>
+      <feColorMatrix in="n" type="matrix" values="0 0 0 0 .35  0 0 0 0 .17  0 0 0 0 .04  0 0 0 -2.2 1.35" result="spots"/>
+      <feComposite in="spots" in2="SourceGraphic" operator="in" result="sp"/>
+      <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="sp"/></feMerge>
+     </filter>
+     <filter id="soft"><feGaussianBlur stdDeviation="10"/></filter>
+     <filter id="paperTx"><feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="2" seed="3"/><feColorMatrix type="matrix" values="0 0 0 0 .4 0 0 0 0 .3 0 0 0 0 .2 0 0 0 .12 0"/><feComposite in2="SourceGraphic" operator="in"/><feBlend in2="SourceGraphic" mode="multiply"/></filter>
+     <clipPath id="newsClip"><path d="M150 300 L590 250 L640 470 L190 530 Z"/></clipPath>
+    </defs>
+
+    <!-- kraft bag lying -->
+    <ellipse cx="380" cy="545" rx="300" ry="26" fill="#3A2A1A" opacity=".18" filter="url(#soft)"/>
+    <path d="M70 380 L520 300 L640 520 L150 560 Z" fill="url(#kraft)" filter="url(#paperTx)"/>
+    <path d="M70 380 L520 300 L536 330 L88 412 Z" fill="#B48A5B"/>
+    <path d="M88 412 L536 330" stroke="#9C7346" stroke-width="2"/>
+    <path d="M120 470 L590 410" stroke="#A98053" stroke-width="1.5" opacity=".5"/>
+    <!-- newspaper -->
+    <g filter="url(#paperTx)">
+     <path d="M150 300 L590 250 L640 470 L190 530 Z" fill="url(#news)"/>
+     <g clip-path="url(#newsClip)" stroke="#9A9183" stroke-width="3" opacity=".55">
+      <path d="M180 330 L580 286" stroke-width="10" stroke="#6F675B" opacity=".6"/>
+      <path d="M186 356 L380 335M188 372 L380 351M190 388 L382 367M192 404 L384 383M196 420 L386 399M198 436 L388 415M200 452 L390 431M204 468 L392 447M206 484 L394 463"/>
+      <path d="M402 330 L586 310M404 346 L588 326M406 362 L590 342M410 378 L594 358M412 394 L598 374M416 410 L602 390M420 426 L606 406M422 442 L610 422M426 458 L614 438"/>
+      <rect x="0" y="0" width="0" height="0"/>
+     </g>
+     <path d="M150 300 L590 250 L640 470 L190 530 Z" fill="none" stroke="#C9BFAD" stroke-width="2"/>
+     <!-- oil stains -->
+     <ellipse cx="400" cy="420" rx="150" ry="56" fill="#C99A4A" opacity=".22" transform="rotate(-7 400 420)"/>
+     <ellipse cx="470" cy="440" rx="70" ry="26" fill="#B98436" opacity=".2" transform="rotate(-7 470 440)"/>
+    </g>
+
+    <!-- chicken shadow -->
+    <ellipse cx="395" cy="440" rx="190" ry="40" fill="#5A3A18" opacity=".35" filter="url(#soft)"/>
+
+    <!-- far leg -->
+    <g transform="rotate(-18 520 330)">
+     <path d="M470 300 C520 270 590 285 600 330 C608 368 566 390 520 380 C490 374 462 344 470 300 Z" fill="url(#leg)" filter="url(#crackle)"/>
+     <path d="M596 322 C618 312 640 318 646 330 C650 342 636 350 618 344" fill="#E8D4B0" stroke="#C9AE84" stroke-width="2"/>
+     <circle cx="648" cy="324" r="10" fill="#F0E2C6" stroke="#C9AE84" stroke-width="2"/>
+     <circle cx="646" cy="342" r="9" fill="#F0E2C6" stroke="#C9AE84" stroke-width="2"/>
+    </g>
+    <!-- body -->
+    <path d="M220 330 C230 240 330 196 430 206 C530 216 590 270 580 350 C572 420 500 460 400 462 C300 464 212 420 220 330 Z" fill="url(#skin)" filter="url(#crackle)"/>
+    <!-- breast ridge highlight -->
+    <path d="M300 250 C360 226 450 228 510 262" stroke="#F3C877" stroke-width="10" stroke-linecap="round" fill="none" opacity=".55"/>
+    <path d="M330 236 C380 222 430 222 470 232" stroke="#FFE2A3" stroke-width="5" stroke-linecap="round" fill="none" opacity=".6"/>
+    <!-- fried batter bumps -->
+    <g><ellipse cx="316.1" cy="268.9" rx="6.0" ry="4.2" fill="#F3C878" opacity="0.55"/><ellipse cx="509.4" cy="294.1" rx="6.6" ry="4.6" fill="#F3C878" opacity="0.55"/><ellipse cx="491.3" cy="330.5" rx="6.7" ry="4.7" fill="#F3C878" opacity="0.55"/><ellipse cx="323.5" cy="255.0" rx="2.6" ry="1.8" fill="#F3C878" opacity="0.55"/><ellipse cx="333.7" cy="328.2" rx="4.7" ry="3.3" fill="#F3C878" opacity="0.55"/><ellipse cx="386.1" cy="315.6" rx="3.1" ry="2.2" fill="#F3C878" opacity="0.55"/><ellipse cx="376.0" cy="400.0" rx="5.8" ry="4.1" fill="#F3C878" opacity="0.55"/><ellipse cx="465.3" cy="384.0" rx="2.7" ry="1.9" fill="#F3C878" opacity="0.55"/><ellipse cx="364.2" cy="299.6" rx="2.0" ry="1.4" fill="#F3C878" opacity="0.55"/><ellipse cx="443.0" cy="291.9" rx="3.1" ry="2.2" fill="#F3C878" opacity="0.55"/><ellipse cx="526.3" cy="311.2" rx="3.4" ry="2.4" fill="#F3C878" opacity="0.55"/><ellipse cx="497.0" cy="305.0" rx="5.4" ry="3.8" fill="#F3C878" opacity="0.55"/><ellipse cx="437.0" cy="399.1" rx="5.5" ry="3.8" fill="#F3C878" opacity="0.55"/><ellipse cx="525.7" cy="303.2" rx="3.5" ry="2.4" fill="#F3C878" opacity="0.55"/><ellipse cx="364.4" cy="346.5" rx="2.7" ry="1.9" fill="#F3C878" opacity="0.55"/><ellipse cx="468.5" cy="338.6" rx="5.0" ry="3.5" fill="#F3C878" opacity="0.55"/><ellipse cx="512.0" cy="321.5" rx="3.7" ry="2.6" fill="#F3C878" opacity="0.55"/><ellipse cx="354.7" cy="391.5" rx="4.4" ry="3.1" fill="#F3C878" opacity="0.55"/><ellipse cx="362.1" cy="374.0" rx="5.5" ry="3.9" fill="#F3C878" opacity="0.55"/><ellipse cx="525.8" cy="349.4" rx="2.1" ry="1.5" fill="#F3C878" opacity="0.55"/><ellipse cx="399.8" cy="241.9" rx="2.1" ry="1.5" fill="#F3C878" opacity="0.55"/><ellipse cx="419.3" cy="270.0" rx="4.9" ry="3.4" fill="#F3C878" opacity="0.55"/><ellipse cx="429.4" cy="321.0" rx="2.9" ry="2.0" fill="#F3C878" opacity="0.55"/><ellipse cx="457.9" cy="309.5" rx="5.8" ry="4.0" fill="#F3C878" opacity="0.55"/><ellipse cx="519.3" cy="284.7" rx="3.7" ry="2.6" fill="#F3C878" opacity="0.55"/><ellipse cx="339.7" cy="368.7" rx="5.9" ry="4.1" fill="#F3C878" opacity="0.55"/><ellipse cx="491.6" cy="366.2" rx="6.0" ry="4.2" fill="#F3C878" opacity="0.55"/><ellipse cx="416.6" cy="307.4" rx="6.7" ry="4.7" fill="#F3C878" opacity="0.55"/><ellipse cx="466.7" cy="346.9" rx="5.1" ry="3.5" fill="#F3C878" opacity="0.55"/><ellipse cx="469.0" cy="295.6" rx="6.6" ry="4.6" fill="#F3C878" opacity="0.55"/><ellipse cx="327.0" cy="306.7" rx="3.6" ry="2.5" fill="#F3C878" opacity="0.55"/><ellipse cx="416.7" cy="341.3" rx="2.7" ry="1.9" fill="#F3C878" opacity="0.55"/><ellipse cx="349.4" cy="241.3" rx="2.8" ry="2.0" fill="#F3C878" opacity="0.55"/><ellipse cx="528.9" cy="345.4" rx="4.7" ry="3.3" fill="#F3C878" opacity="0.55"/><ellipse cx="345.0" cy="343.1" rx="5.0" ry="3.5" fill="#F3C878" opacity="0.55"/><ellipse cx="442.3" cy="269.1" rx="4.1" ry="2.9" fill="#F3C878" opacity="0.55"/><ellipse cx="522.3" cy="347.9" rx="2.2" ry="1.5" fill="#F3C878" opacity="0.55"/><ellipse cx="275.6" cy="323.1" rx="2.7" ry="1.9" fill="#F3C878" opacity="0.55"/><ellipse cx="384.8" cy="237.7" rx="5.2" ry="3.6" fill="#F3C878" opacity="0.55"/><ellipse cx="410.5" cy="293.0" rx="4.2" ry="2.9" fill="#F3C878" opacity="0.55"/><ellipse cx="473.9" cy="383.0" rx="3.5" ry="2.4" fill="#F3C878" opacity="0.55"/><ellipse cx="269.9" cy="344.7" rx="6.3" ry="4.4" fill="#F3C878" opacity="0.55"/><ellipse cx="490.6" cy="311.4" rx="4.4" ry="3.1" fill="#F3C878" opacity="0.55"/><ellipse cx="387.9" cy="261.7" rx="3.5" ry="2.4" fill="#F3C878" opacity="0.55"/><ellipse cx="357.2" cy="338.5" rx="3.9" ry="2.7" fill="#F3C878" opacity="0.55"/><ellipse cx="532.9" cy="313.9" rx="5.1" ry="3.6" fill="#F3C878" opacity="0.55"/><ellipse cx="320.9" cy="320.2" rx="2.4" ry="1.7" fill="#F3C878" opacity="0.55"/><ellipse cx="383.2" cy="394.4" rx="6.3" ry="4.4" fill="#F3C878" opacity="0.55"/><ellipse cx="322.4" cy="377.7" rx="5.9" ry="4.1" fill="#F3C878" opacity="0.55"/><ellipse cx="362.2" cy="254.9" rx="5.8" ry="4.1" fill="#F3C878" opacity="0.55"/><ellipse cx="325.4" cy="374.0" rx="3.4" ry="2.4" fill="#F3C878" opacity="0.55"/><ellipse cx="281.2" cy="326.7" rx="5.5" ry="3.8" fill="#F3C878" opacity="0.55"/><ellipse cx="364.0" cy="399.5" rx="5.2" ry="3.7" fill="#F3C878" opacity="0.55"/><ellipse cx="387.2" cy="315.6" rx="4.7" ry="3.3" fill="#F3C878" opacity="0.55"/><ellipse cx="399.5" cy="389.7" rx="4.3" ry="3.0" fill="#F3C878" opacity="0.55"/><ellipse cx="444.5" cy="257.5" rx="6.0" ry="4.2" fill="#F3C878" opacity="0.55"/><ellipse cx="337.0" cy="375.7" rx="5.7" ry="4.0" fill="#F3C878" opacity="0.55"/><ellipse cx="438.0" cy="275.7" rx="6.2" ry="4.4" fill="#F3C878" opacity="0.55"/><ellipse cx="477.2" cy="268.6" rx="6.9" ry="4.8" fill="#F3C878" opacity="0.55"/><ellipse cx="494.3" cy="303.5" rx="4.6" ry="3.3" fill="#F3C878" opacity="0.55"/><ellipse cx="462.5" cy="387.2" rx="6.7" ry="4.7" fill="#F3C878" opacity="0.55"/><ellipse cx="288.1" cy="330.1" rx="5.6" ry="3.9" fill="#F3C878" opacity="0.55"/><ellipse cx="393.1" cy="285.0" rx="5.9" ry="4.1" fill="#F3C878" opacity="0.55"/><ellipse cx="303.1" cy="286.3" rx="4.1" ry="2.9" fill="#F3C878" opacity="0.55"/><ellipse cx="314.7" cy="267.5" rx="5.2" ry="3.6" fill="#F3C878" opacity="0.55"/><ellipse cx="395.8" cy="306.1" rx="2.8" ry="2.0" fill="#F3C878" opacity="0.55"/><ellipse cx="297.8" cy="344.8" rx="3.1" ry="2.2" fill="#F3C878" opacity="0.55"/><ellipse cx="357.7" cy="257.9" rx="2.2" ry="1.5" fill="#F3C878" opacity="0.55"/><ellipse cx="336.3" cy="327.2" rx="2.3" ry="1.6" fill="#F3C878" opacity="0.55"/><ellipse cx="451.2" cy="355.6" rx="2.9" ry="2.0" fill="#F3C878" opacity="0.55"/><ellipse cx="409.2" cy="345.8" rx="3.4" ry="2.4" fill="#7A3A10" opacity="0.35"/><ellipse cx="319.9" cy="377.7" rx="3.8" ry="2.6" fill="#7A3A10" opacity="0.35"/><ellipse cx="410.2" cy="414.6" rx="2.0" ry="1.4" fill="#7A3A10" opacity="0.35"/><ellipse cx="338.7" cy="356.4" rx="3.2" ry="2.3" fill="#7A3A10" opacity="0.35"/><ellipse cx="495.9" cy="383.8" rx="3.1" ry="2.2" fill="#7A3A10" opacity="0.35"/><ellipse cx="507.1" cy="345.7" rx="2.3" ry="1.6" fill="#7A3A10" opacity="0.35"/><ellipse cx="321.6" cy="315.4" rx="3.7" ry="2.6" fill="#7A3A10" opacity="0.35"/><ellipse cx="522.6" cy="309.1" rx="3.3" ry="2.3" fill="#7A3A10" opacity="0.35"/><ellipse cx="443.3" cy="264.0" rx="3.1" ry="2.2" fill="#7A3A10" opacity="0.35"/><ellipse cx="467.9" cy="383.7" rx="3.7" ry="2.6" fill="#7A3A10" opacity="0.35"/><ellipse cx="533.0" cy="306.7" rx="3.8" ry="2.7" fill="#7A3A10" opacity="0.35"/><ellipse cx="321.3" cy="397.9" rx="2.0" ry="1.4" fill="#7A3A10" opacity="0.35"/><ellipse cx="482.2" cy="372.1" rx="3.8" ry="2.7" fill="#7A3A10" opacity="0.35"/><ellipse cx="470.5" cy="384.8" rx="4.7" ry="3.3" fill="#7A3A10" opacity="0.35"/><ellipse cx="334.5" cy="371.2" rx="2.7" ry="1.9" fill="#7A3A10" opacity="0.35"/><ellipse cx="364.3" cy="415.0" rx="3.1" ry="2.2" fill="#7A3A10" opacity="0.35"/><ellipse cx="530.1" cy="309.4" rx="3.8" ry="2.7" fill="#7A3A10" opacity="0.35"/><ellipse cx="391.4" cy="418.2" rx="3.5" ry="2.4" fill="#7A3A10" opacity="0.35"/><ellipse cx="331.7" cy="355.5" rx="5.0" ry="3.5" fill="#7A3A10" opacity="0.35"/><ellipse cx="325.0" cy="332.5" rx="3.4" ry="2.4" fill="#7A3A10" opacity="0.35"/><ellipse cx="479.7" cy="378.8" rx="3.3" ry="2.3" fill="#7A3A10" opacity="0.35"/><ellipse cx="366.8" cy="406.0" rx="4.5" ry="3.1" fill="#7A3A10" opacity="0.35"/><ellipse cx="502.0" cy="335.4" rx="2.8" ry="2.0" fill="#7A3A10" opacity="0.35"/><ellipse cx="513.9" cy="298.8" rx="2.7" ry="1.9" fill="#7A3A10" opacity="0.35"/><ellipse cx="393.9" cy="364.9" rx="5.0" ry="3.5" fill="#7A3A10" opacity="0.35"/><ellipse cx="370.7" cy="397.0" rx="3.4" ry="2.4" fill="#7A3A10" opacity="0.35"/><ellipse cx="333.1" cy="275.2" rx="4.2" ry="3.0" fill="#7A3A10" opacity="0.35"/><ellipse cx="490.1" cy="382.6" rx="2.9" ry="2.0" fill="#7A3A10" opacity="0.35"/><ellipse cx="320.5" cy="319.2" rx="2.9" ry="2.0" fill="#7A3A10" opacity="0.35"/><ellipse cx="306.1" cy="318.7" rx="3.1" ry="2.2" fill="#7A3A10" opacity="0.35"/><ellipse cx="396.6" cy="261.4" rx="2.1" ry="1.5" fill="#7A3A10" opacity="0.35"/><ellipse cx="398.6" cy="390.2" rx="4.7" ry="3.3" fill="#7A3A10" opacity="0.35"/><ellipse cx="479.0" cy="287.3" rx="2.0" ry="1.4" fill="#7A3A10" opacity="0.35"/><ellipse cx="416.3" cy="272.6" rx="3.7" ry="2.6" fill="#7A3A10" opacity="0.35"/><ellipse cx="371.0" cy="261.5" rx="3.4" ry="2.4" fill="#7A3A10" opacity="0.35"/><ellipse cx="474.0" cy="300.8" rx="3.2" ry="2.2" fill="#7A3A10" opacity="0.35"/><ellipse cx="437.1" cy="298.3" rx="2.9" ry="2.0" fill="#7A3A10" opacity="0.35"/><ellipse cx="417.4" cy="309.9" rx="4.5" ry="3.2" fill="#7A3A10" opacity="0.35"/><ellipse cx="368.5" cy="274.8" rx="2.9" ry="2.0" fill="#7A3A10" opacity="0.35"/><ellipse cx="425.7" cy="246.4" rx="2.4" ry="1.7" fill="#7A3A10" opacity="0.35"/><ellipse cx="297.0" cy="338.9" rx="3.5" ry="2.4" fill="#7A3A10" opacity="0.35"/><ellipse cx="373.3" cy="360.6" rx="3.8" ry="2.6" fill="#7A3A10" opacity="0.35"/><ellipse cx="413.9" cy="308.4" rx="2.7" ry="1.9" fill="#7A3A10" opacity="0.35"/><ellipse cx="452.8" cy="258.1" rx="4.0" ry="2.8" fill="#7A3A10" opacity="0.35"/><ellipse cx="517.7" cy="342.1" rx="4.9" ry="3.5" fill="#7A3A10" opacity="0.35"/><ellipse cx="517.4" cy="329.2" rx="2.1" ry="1.5" fill="#7A3A10" opacity="0.35"/><ellipse cx="435.9" cy="295.0" rx="3.9" ry="2.8" fill="#7A3A10" opacity="0.35"/><ellipse cx="513.1" cy="307.7" rx="2.4" ry="1.7" fill="#7A3A10" opacity="0.35"/><ellipse cx="364.5" cy="412.5" rx="2.4" ry="1.7" fill="#7A3A10" opacity="0.35"/><ellipse cx="330.7" cy="293.2" rx="2.5" ry="1.7" fill="#7A3A10" opacity="0.35"/></g>
+    <!-- tail point -->
+    <path d="M572 318 C596 312 610 322 604 338 C598 350 582 352 572 344 Z" fill="#9A5419" filter="url(#crackle)"/>
+    <!-- wing tucked -->
+    <path d="M232 340 C220 300 250 268 290 270 C320 272 330 300 318 330 C306 360 270 380 248 372 C238 366 234 352 232 340 Z" fill="url(#leg)" filter="url(#crackle)" opacity=".95"/>
+    <path d="M250 300 C262 288 282 286 296 292" stroke="#F0C06C" stroke-width="5" stroke-linecap="round" fill="none" opacity=".6"/>
+    <!-- near leg -->
+    <path d="M380 380 C430 352 520 360 540 410 C556 450 520 488 460 484 C410 480 366 450 380 380 Z" fill="url(#leg)" filter="url(#crackle)"/>
+    <g><ellipse cx="451.1" cy="420.1" rx="2.4" ry="1.7" fill="#F3C878" opacity="0.5"/><ellipse cx="448.4" cy="431.3" rx="2.2" ry="1.6" fill="#F3C878" opacity="0.5"/><ellipse cx="414.4" cy="411.7" rx="5.5" ry="3.9" fill="#F3C878" opacity="0.5"/><ellipse cx="486.0" cy="441.7" rx="3.3" ry="2.3" fill="#F3C878" opacity="0.5"/><ellipse cx="426.4" cy="411.0" rx="5.8" ry="4.0" fill="#F3C878" opacity="0.5"/><ellipse cx="450.1" cy="430.7" rx="4.8" ry="3.4" fill="#F3C878" opacity="0.5"/><ellipse cx="487.5" cy="447.0" rx="4.0" ry="2.8" fill="#F3C878" opacity="0.5"/><ellipse cx="497.5" cy="411.5" rx="4.5" ry="3.1" fill="#F3C878" opacity="0.5"/><ellipse cx="456.3" cy="450.2" rx="3.0" ry="2.1" fill="#F3C878" opacity="0.5"/><ellipse cx="460.2" cy="400.6" rx="2.5" ry="1.8" fill="#F3C878" opacity="0.5"/><ellipse cx="463.5" cy="445.6" rx="4.9" ry="3.5" fill="#F3C878" opacity="0.5"/><ellipse cx="481.6" cy="450.9" rx="4.6" ry="3.2" fill="#F3C878" opacity="0.5"/><ellipse cx="501.8" cy="439.2" rx="2.4" ry="1.7" fill="#F3C878" opacity="0.5"/><ellipse cx="492.5" cy="443.5" rx="3.0" ry="2.1" fill="#F3C878" opacity="0.5"/><ellipse cx="489.5" cy="408.5" rx="3.3" ry="2.3" fill="#F3C878" opacity="0.5"/><ellipse cx="462.9" cy="419.4" rx="4.9" ry="3.4" fill="#F3C878" opacity="0.5"/><ellipse cx="481.8" cy="429.4" rx="5.8" ry="4.1" fill="#F3C878" opacity="0.5"/><ellipse cx="448.2" cy="410.4" rx="2.5" ry="1.7" fill="#F3C878" opacity="0.5"/><ellipse cx="507.8" cy="420.3" rx="5.3" ry="3.7" fill="#F3C878" opacity="0.5"/><ellipse cx="490.0" cy="445.7" rx="3.4" ry="2.4" fill="#F3C878" opacity="0.5"/><ellipse cx="463.2" cy="444.5" rx="4.5" ry="3.1" fill="#F3C878" opacity="0.5"/><ellipse cx="438.5" cy="442.2" rx="2.5" ry="1.8" fill="#F3C878" opacity="0.5"/><ellipse cx="483.4" cy="401.1" rx="5.2" ry="3.7" fill="#F3C878" opacity="0.5"/><ellipse cx="409.8" cy="437.8" rx="4.1" ry="2.8" fill="#F3C878" opacity="0.5"/><ellipse cx="422.4" cy="410.8" rx="5.0" ry="3.5" fill="#F3C878" opacity="0.5"/><ellipse cx="445.3" cy="431.5" rx="2.1" ry="1.5" fill="#F3C878" opacity="0.5"/><ellipse cx="463.5" cy="436.5" rx="3.8" ry="2.6" fill="#7A3A10" opacity="0.35"/><ellipse cx="408.5" cy="433.5" rx="2.0" ry="1.4" fill="#7A3A10" opacity="0.35"/><ellipse cx="404.9" cy="436.0" rx="3.2" ry="2.3" fill="#7A3A10" opacity="0.35"/><ellipse cx="423.4" cy="440.1" rx="2.2" ry="1.5" fill="#7A3A10" opacity="0.35"/><ellipse cx="473.4" cy="441.2" rx="2.7" ry="1.9" fill="#7A3A10" opacity="0.35"/><ellipse cx="418.0" cy="451.0" rx="2.3" ry="1.6" fill="#7A3A10" opacity="0.35"/><ellipse cx="459.2" cy="447.9" rx="2.3" ry="1.6" fill="#7A3A10" opacity="0.35"/><ellipse cx="453.3" cy="446.0" rx="3.0" ry="2.1" fill="#7A3A10" opacity="0.35"/><ellipse cx="516.1" cy="436.5" rx="2.7" ry="1.9" fill="#7A3A10" opacity="0.35"/><ellipse cx="505.6" cy="419.3" rx="3.3" ry="2.3" fill="#7A3A10" opacity="0.35"/><ellipse cx="403.1" cy="435.8" rx="2.2" ry="1.6" fill="#7A3A10" opacity="0.35"/><ellipse cx="444.3" cy="414.0" rx="3.3" ry="2.3" fill="#7A3A10" opacity="0.35"/><ellipse cx="456.9" cy="416.4" rx="2.4" ry="1.7" fill="#7A3A10" opacity="0.35"/><ellipse cx="488.2" cy="432.5" rx="2.2" ry="1.5" fill="#7A3A10" opacity="0.35"/><ellipse cx="412.3" cy="449.5" rx="2.7" ry="1.9" fill="#7A3A10" opacity="0.35"/><ellipse cx="444.6" cy="451.5" rx="2.6" ry="1.8" fill="#7A3A10" opacity="0.35"/></g>
+    <path d="M410 392 C440 376 490 378 512 398" stroke="#F5CB7C" stroke-width="7" stroke-linecap="round" fill="none" opacity=".55"/>
+    <path d="M532 440 C560 444 586 456 594 472 C600 486 588 494 572 488" fill="#E8D4B0" stroke="#C9AE84" stroke-width="2"/>
+    <circle cx="600" cy="470" r="11" fill="#F0E2C6" stroke="#C9AE84" stroke-width="2"/>
+    <circle cx="590" cy="490" r="10" fill="#F0E2C6" stroke="#C9AE84" stroke-width="2"/>
+    <!-- crumbs -->
+    <g fill="#C78A3A">
+     <circle cx="250" cy="470" r="4"/><circle cx="268" cy="486" r="3"/><circle cx="612" cy="420" r="3.5"/><circle cx="560" cy="500" r="3"/><circle cx="300" cy="500" r="2.5"/><circle cx="240" cy="440" r="2.5"/>
+    </g>
+    <!-- rubber band -->
+    <path d="M100 404 C140 430 160 470 172 520" stroke="#C8463A" stroke-width="3" fill="none" opacity=".85"/>
+
+    <!-- radish dish -->
+    <g transform="translate(70 448)">
+     <ellipse cx="70" cy="62" rx="74" ry="18" fill="#3A2A1A" opacity=".25" filter="url(#soft)"/>
+     <ellipse cx="70" cy="48" rx="70" ry="26" fill="#F7F4EE" stroke="#CFC6B6" stroke-width="2"/>
+     <ellipse cx="70" cy="44" rx="54" ry="17" fill="#EDE8DE"/>
+     <g stroke="#E3DAC6" stroke-width="1.5">
+      <rect x="34" y="28" width="22" height="18" rx="2" fill="#FBFAF2" transform="rotate(-10 45 37)"/>
+      <rect x="56" y="24" width="22" height="18" rx="2" fill="#FFFFF7" transform="rotate(8 67 33)"/>
+      <rect x="78" y="30" width="22" height="18" rx="2" fill="#F8F6EA" transform="rotate(-4 89 39)"/>
+      <rect x="46" y="40" width="22" height="18" rx="2" fill="#FFFEF4" transform="rotate(12 57 49)"/>
+      <rect x="70" y="42" width="22" height="18" rx="2" fill="#FAF8EC" transform="rotate(-14 81 51)"/>
+     </g>
+    </g>
+   </svg>
+   <div class="sign" aria-hidden="true">
+    <span class="pen">옛날통닭</span>
+    <span class="pen big tnum">16,000</span>
+    <small>한 마리 · 무 포함</small>
+   </div>
+  </div>
+ </div>
+</section>
+
+<div class="batch" aria-label="오늘 가마솥 시간표">
+ <div class="in">
+  <h2>오늘 솥 시간표<small>정각과 30분마다 한 솥 여섯 마리</small></h2>
+  <div class="slots tnum" id="slots"></div>
+  <p class="note">예약하신 시각 솥에서 먼저 건져 봉투에 이름을 적어 둡니다</p>
+ </div>
+</div>
+
+<section class="menu" id="menu">
+ <div class="in">
+  <div class="sh">
+   <div><span class="kicker">차림표</span><h2>통닭 한 마리와<br>곁들이 몇 가지</h2></div>
+   <p>통닭은 모두 국내산 생닭 10호(1kg 안팎)를 씁니다. 양념은 따로 담아 드려서 집에 가는 동안 눅눅해지지 않아요.</p>
+  </div>
+  <div class="board">
+   <article class="main-item">
+    <div class="pic">
+     <svg viewBox="0 0 640 320" aria-label="신문지 위에 놓인 통닭 조각: 닭다리 두 개, 날개, 단면이 보이는 가슴살, 소금 종지">
+      <defs>
+       <linearGradient id="bg2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E6DBC7"/><stop offset="1" stop-color="#D6C7AE"/></linearGradient>
+       <radialGradient id="cr" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#E3A452"/><stop offset=".6" stop-color="#B46A24"/><stop offset="1" stop-color="#7A3C12"/></radialGradient>
+       <radialGradient id="meat2" cx="45%" cy="40%" r="60%"><stop offset="0" stop-color="#FBF4E6"/><stop offset="1" stop-color="#E6D2B0"/></radialGradient>
+       <filter id="crk"><feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="4" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 .3 0 0 0 0 .14 0 0 0 0 .03 0 0 0 -2 1.25" result="sp"/><feComposite in="sp" in2="SourceGraphic" operator="in" result="s2"/><feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="s2"/></feMerge></filter>
+       <filter id="bl" x="-50%" y="-100%" width="200%" height="300%"><feGaussianBlur stdDeviation="8"/></filter>
+      </defs>
+      <rect width="640" height="320" fill="url(#bg2)"/>
+      <path d="M70 40 L590 22 L610 300 L50 306 Z" fill="#EEE7D8"/>
+      <g stroke="#A79E8E" stroke-width="3" opacity=".45"><path d="M100 70 L560 56" stroke-width="9" opacity=".5"/><path d="M100 96 L300 90M100 112 L300 106M102 128 L300 122M102 144 L302 138"/><path d="M340 88 L566 82M340 104 L566 98M342 120 L568 114M342 136 L568 130"/></g>
+      <ellipse cx="330" cy="200" rx="230" ry="80" fill="#C99A4A" opacity=".18"/>
+      <g transform="translate(300 180)">
+       <ellipse cx="6" cy="44" rx="86" ry="16" fill="#4A2E14" opacity=".28" filter="url(#bl)"/>
+       <path d="M75.3 -10.6 L75.5 -2.9 L69.4 4.4 L67.5 11.6 L66.9 19.6 L63.3 27.3 L54.4 32.7 L45.3 37.4 L39.1 45.0 L26.0 43.8 L16.7 46.9 L7.5 53.2 L-3.2 51.9 L-13.0 49.5 L-24.0 51.4 L-35.5 51.8 L-42.6 45.8 L-49.7 40.8 L-54.9 34.7 L-60.4 29.2 L-71.5 25.6 L-71.4 17.5 L-77.1 10.8 L-69.6 2.7 L-70.1 -4.5 L-65.9 -11.4 L-64.8 -18.9 L-56.9 -24.6 L-51.9 -31.2 L-45.2 -37.3 L-36.2 -41.6 L-26.1 -44.0 L-16.6 -46.8 L-7.6 -54.4 L3.1 -50.4 L13.7 -52.4 L23.6 -50.5 L33.7 -49.1 L40.4 -43.4 L49.5 -40.6 L55.0 -34.8 L64.0 -30.9 L71.7 -25.6 L72.3 -17.7 Z" fill="url(#cr)" filter="url(#crk)"/>
+       <ellipse cx="-37.2" cy="-32.0" rx="4.9" ry="3.4" fill="#F4CB7C" opacity="0.6"/><ellipse cx="-20.6" cy="-23.4" rx="5.2" ry="3.7" fill="#F4CB7C" opacity="0.6"/><ellipse cx="-25.3" cy="-3.4" rx="2.3" ry="1.6" fill="#F4CB7C" opacity="0.6"/><ellipse cx="-3.4" cy="2.2" rx="4.7" ry="3.3" fill="#F4CB7C" opacity="0.6"/><ellipse cx="-16.4" cy="-3.3" rx="5.1" ry="3.5" fill="#F4CB7C" opacity="0.6"/><ellipse cx="-20.6" cy="-11.6" rx="2.2" ry="1.5" fill="#F4CB7C" opacity="0.6"/><ellipse cx="3.4" cy="1.9" rx="5.4" ry="3.8" fill="#F4CB7C" opacity="0.6"/><ellipse cx="17.6" cy="-16.7" rx="2.9" ry="2.0" fill="#F4CB7C" opacity="0.6"/><ellipse cx="-37.1" cy="-2.9" rx="3.3" ry="2.3" fill="#F4CB7C" opacity="0.6"/><ellipse cx="18.4" cy="-8.4" rx="5.3" ry="3.7" fill="#F4CB7C" opacity="0.6"/><ellipse cx="-15.9" cy="-18.3" rx="4.1" ry="2.9" fill="#F4CB7C" opacity="0.6"/><ellipse cx="3.0" cy="10.2" rx="3.8" ry="2.6" fill="#F4CB7C" opacity="0.6"/><ellipse cx="21.1" cy="-19.1" rx="2.5" ry="1.7" fill="#F4CB7C" opacity="0.6"/><ellipse cx="-30.6" cy="13.7" rx="3.8" ry="2.7" fill="#F4CB7C" opacity="0.6"/><ellipse cx="-39.9" cy="-2.7" rx="5.1" ry="3.5" fill="#F4CB7C" opacity="0.6"/><ellipse cx="14.6" cy="-17.7" rx="5.9" ry="4.1" fill="#F4CB7C" opacity="0.6"/><ellipse cx="-25.3" cy="-15.0" rx="5.3" ry="3.7" fill="#F4CB7C" opacity="0.6"/><ellipse cx="-22.5" cy="-7.0" rx="5.9" ry="4.1" fill="#F4CB7C" opacity="0.6"/><ellipse cx="17.6" cy="-5.8" rx="3.9" ry="2.7" fill="#F4CB7C" opacity="0.6"/><ellipse cx="5.6" cy="-21.5" rx="2.9" ry="2.0" fill="#F4CB7C" opacity="0.6"/><ellipse cx="-17.2" cy="2.0" rx="4.2" ry="3.0" fill="#F4CB7C" opacity="0.6"/><ellipse cx="-36.9" cy="8.4" rx="3.0" ry="2.1" fill="#F4CB7C" opacity="0.6"/><ellipse cx="-26.6" cy="0.9" rx="5.9" ry="4.2" fill="#F4CB7C" opacity="0.6"/><ellipse cx="7.0" cy="-31.2" rx="4.5" ry="3.1" fill="#F4CB7C" opacity="0.6"/>
+       <path d="M51.0 0.2 L48.6 4.5 L47.2 8.4 L47.8 12.5 L45.4 16.3 L42.7 20.1 L38.5 23.1 L35.0 26.6 L30.5 29.4 L25.5 32.1 L19.3 32.1 L13.9 33.6 L8.2 35.2 L2.8 33.4 L-2.4 32.5 L-7.8 31.8 L-12.0 29.6 L-18.1 29.0 L-22.2 26.3 L-23.8 22.3 L-25.5 18.7 L-27.0 15.1 L-28.6 11.4 L-28.1 7.5 L-28.8 3.5 L-27.9 -0.5 L-24.5 -4.0 L-21.1 -7.3 L-19.5 -11.7 L-13.6 -13.4 L-9.4 -16.2 L-4.6 -18.5 L0.6 -20.3 L6.3 -20.6 L11.8 -22.0 L17.3 -21.6 L23.2 -22.2 L28.2 -20.5 L33.9 -19.6 L37.8 -16.7 L42.0 -14.2 L44.7 -10.7 L46.7 -7.1 L49.9 -3.8 Z" fill="url(#meat2)"/>
+       <g stroke="#E3CFAB" stroke-width="2" fill="none"><path d="M-14 0 C0 -6 20 -6 34 2"/><path d="M-12 14 C4 8 22 10 36 16"/></g>
+      </g>
+      <g transform="translate(150 220) rotate(-18) scale(1)">
+       <ellipse cx="10" cy="30" rx="80" ry="16" fill="#4A2E14" opacity=".28" filter="url(#bl)"/>
+       <rect x="40" y="-9" width="52" height="18" rx="9" fill="#EADBC0" stroke="#C8B28C" stroke-width="2"/>
+       <circle cx="96" cy="-8" r="11" fill="#F2E6CE" stroke="#C8B28C" stroke-width="2"/><circle cx="96" cy="9" r="10" fill="#F2E6CE" stroke="#C8B28C" stroke-width="2"/>
+       <path d="M57.1 0.0 L54.1 5.4 L58.6 11.9 L52.7 16.6 L45.2 20.0 L41.5 24.8 L35.5 28.3 L32.4 34.8 L25.6 38.7 L15.6 36.5 L8.6 41.5 L0.0 38.9 L-8.5 40.8 L-17.3 40.6 L-24.6 37.1 L-32.9 35.3 L-37.2 29.6 L-40.4 24.1 L-48.9 21.7 L-53.5 16.8 L-52.8 10.7 L-56.4 5.6 L-56.3 0.0 L-53.1 -5.3 L-54.0 -10.9 L-51.8 -16.3 L-48.6 -21.5 L-45.3 -27.0 L-37.4 -29.7 L-33.8 -36.2 L-25.3 -38.2 L-17.4 -41.0 L-8.5 -40.8 L-0.0 -41.1 L8.3 -39.8 L17.1 -40.2 L23.6 -35.6 L31.8 -34.2 L39.1 -31.1 L44.0 -26.3 L47.1 -20.9 L49.2 -15.5 L52.0 -10.5 L56.1 -5.6 Z" fill="url(#cr)" filter="url(#crk)"/>
+       <ellipse cx="-35.1" cy="-12.8" rx="4.9" ry="3.4" fill="#F4CB7C" opacity="0.6"/><ellipse cx="-17.7" cy="21.0" rx="3.1" ry="2.2" fill="#F4CB7C" opacity="0.6"/><ellipse cx="-6.3" cy="-8.7" rx="5.0" ry="3.5" fill="#F4CB7C" opacity="0.6"/><ellipse cx="-23.2" cy="-23.9" rx="5.6" ry="3.9" fill="#F4CB7C" opacity="0.6"/><ellipse cx="-18.3" cy="-23.6" rx="5.0" ry="3.5" fill="#F4CB7C" opacity="0.6"/><ellipse cx="-18.3" cy="-9.5" rx="4.1" ry="2.8" fill="#F4CB7C" opacity="0.6"/><ellipse cx="11.8" cy="-9.6" rx="5.9" ry="4.1" fill="#F4CB7C" opacity="0.6"/><ellipse cx="-28.6" cy="-6.4" rx="2.0" ry="1.4" fill="#F4CB7C" opacity="0.6"/><ellipse cx="-17.3" cy="4.9" rx="4.6" ry="3.2" fill="#F4CB7C" opacity="0.6"/><ellipse cx="27.4" cy="-16.4" rx="4.5" ry="3.1" fill="#F4CB7C" opacity="0.6"/><ellipse cx="-14.2" cy="3.5" rx="4.8" ry="3.3" fill="#F4CB7C" opacity="0.6"/><ellipse cx="-36.6" cy="-9.1" rx="3.5" ry="2.4" fill="#F4CB7C" opacity="0.6"/><ellipse cx="10.3" cy="-9.7" rx="3.2" ry="2.3" fill="#F4CB7C" opacity="0.6"/><ellipse cx="-7.6" cy="18.0" rx="5.6" ry="3.9" fill="#F4CB7C" opacity="0.6"/><ellipse cx="12.1" cy="15.6" rx="5.1" ry="3.5" fill="#F4CB7C" opacity="0.6"/><ellipse cx="-2.4" cy="4.3" rx="4.3" ry="3.0" fill="#F4CB7C" opacity="0.6"/><ellipse cx="14.5" cy="-22.9" rx="4.9" ry="3.4" fill="#F4CB7C" opacity="0.6"/><ellipse cx="-27.1" cy="6.3" rx="4.1" ry="2.9" fill="#F4CB7C" opacity="0.6"/><ellipse cx="14.5" cy="-9.9" rx="3.1" ry="2.2" fill="#F4CB7C" opacity="0.6"/><ellipse cx="-35.6" cy="-17.4" rx="2.7" ry="1.9" fill="#F4CB7C" opacity="0.6"/><ellipse cx="9.6" cy="-0.3" rx="4.3" ry="3.0" fill="#F4CB7C" opacity="0.6"/><ellipse cx="-17.9" cy="-8.6" rx="2.8" ry="1.9" fill="#F4CB7C" opacity="0.6"/><ellipse cx="-28.3" cy="-8.2" rx="3.4" ry="2.4" fill="#6E3510" opacity="0.35"/><ellipse cx="-1.4" cy="-2.7" rx="3.0" ry="2.1" fill="#6E3510" opacity="0.35"/><ellipse cx="21.1" cy="-18.9" rx="2.6" ry="1.8" fill="#6E3510" opacity="0.35"/><ellipse cx="20.1" cy="-13.6" rx="3.9" ry="2.7" fill="#6E3510" opacity="0.35"/><ellipse cx="4.7" cy="26.5" rx="3.7" ry="2.6" fill="#6E3510" opacity="0.35"/><ellipse cx="-13.3" cy="5.3" rx="2.4" ry="1.7" fill="#6E3510" opacity="0.35"/><ellipse cx="7.2" cy="10.9" rx="2.3" ry="1.6" fill="#6E3510" opacity="0.35"/><ellipse cx="-10.3" cy="-1.9" rx="3.5" ry="2.5" fill="#6E3510" opacity="0.35"/><ellipse cx="-3.3" cy="-20.5" rx="3.6" ry="2.5" fill="#6E3510" opacity="0.35"/><ellipse cx="-9.4" cy="-21.4" rx="3.9" ry="2.7" fill="#6E3510" opacity="0.35"/><ellipse cx="-29.5" cy="-14.9" rx="2.2" ry="1.5" fill="#6E3510" opacity="0.35"/><ellipse cx="8.6" cy="8.2" rx="2.4" ry="1.7" fill="#6E3510" opacity="0.35"/>
+      </g>
+      <g transform="translate(470 150) rotate(200) scale(0.95)">
+       <ellipse cx="10" cy="30" rx="80" ry="16" fill="#4A2E14" opacity=".28" filter="url(#bl)"/>
+       <rect x="40" y="-9" width="52" height="18" rx="9" fill="#EADBC0" stroke="#C8B28C" stroke-width="2"/>
+       <circle cx="96" cy="-8" r="11" fill="#F2E6CE" stroke="#C8B28C" stroke-width="2"/><circle cx="96" cy="9" r="10" fill="#F2E6CE" stroke="#C8B28C" stroke-width="2"/>
+       <path d="M56.8 0.0 L57.0 5.7 L57.3 11.6 L54.8 17.3 L45.5 20.2 L43.2 25.8 L38.2 30.4 L30.7 33.0 L22.6 34.2 L16.6 39.0 L8.1 38.8 L0.0 41.2 L-8.2 39.6 L-17.6 41.2 L-25.8 39.0 L-29.2 31.3 L-39.6 31.5 L-45.4 27.1 L-47.2 20.9 L-49.5 15.6 L-55.5 11.2 L-56.1 5.6 L-60.2 0.0 L-61.3 -6.1 L-54.6 -11.1 L-51.0 -16.1 L-48.8 -21.6 L-45.2 -27.0 L-39.7 -31.6 L-31.7 -34.1 L-23.3 -35.2 L-15.9 -37.4 L-8.7 -41.8 L-0.0 -40.1 L7.7 -36.7 L16.1 -37.9 L23.1 -34.9 L32.2 -34.5 L35.4 -28.2 L42.2 -25.2 L45.6 -20.2 L52.6 -16.6 L60.0 -12.1 L57.8 -5.7 Z" fill="url(#cr)" filter="url(#crk)"/>
+       <ellipse cx="-33.8" cy="14.1" rx="2.4" ry="1.7" fill="#F4CB7C" opacity="0.6"/><ellipse cx="-26.7" cy="16.1" rx="2.0" ry="1.4" fill="#F4CB7C" opacity="0.6"/><ellipse cx="-1.6" cy="-17.2" rx="2.1" ry="1.4" fill="#F4CB7C" opacity="0.6"/><ellipse cx="-4.1" cy="15.3" rx="3.5" ry="2.5" fill="#F4CB7C" opacity="0.6"/><ellipse cx="-13.4" cy="-2.6" rx="2.9" ry="2.0" fill="#F4CB7C" opacity="0.6"/><ellipse cx="22.8" cy="-4.7" rx="3.9" ry="2.7" fill="#F4CB7C" opacity="0.6"/><ellipse cx="14.5" cy="4.9" rx="5.8" ry="4.1" fill="#F4CB7C" opacity="0.6"/><ellipse cx="-15.2" cy="-18.8" rx="2.2" ry="1.5" fill="#F4CB7C" opacity="0.6"/><ellipse cx="-32.1" cy="12.0" rx="3.7" ry="2.6" fill="#F4CB7C" opacity="0.6"/><ellipse cx="-36.3" cy="-15.4" rx="4.6" ry="3.2" fill="#F4CB7C" opacity="0.6"/><ellipse cx="-9.1" cy="-5.6" rx="2.1" ry="1.5" fill="#F4CB7C" opacity="0.6"/><ellipse cx="-0.8" cy="-18.3" rx="5.5" ry="3.8" fill="#F4CB7C" opacity="0.6"/><ellipse cx="13.9" cy="-23.7" rx="3.5" ry="2.5" fill="#F4CB7C" opacity="0.6"/><ellipse cx="31.5" cy="-2.1" rx="5.6" ry="3.9" fill="#F4CB7C" opacity="0.6"/><ellipse cx="17.5" cy="16.1" rx="3.7" ry="2.6" fill="#F4CB7C" opacity="0.6"/><ellipse cx="36.1" cy="-6.4" rx="2.9" ry="2.0" fill="#F4CB7C" opacity="0.6"/><ellipse cx="-22.7" cy="4.3" rx="3.9" ry="2.7" fill="#F4CB7C" opacity="0.6"/><ellipse cx="-11.6" cy="18.3" rx="2.5" ry="1.7" fill="#F4CB7C" opacity="0.6"/><ellipse cx="9.4" cy="13.1" rx="2.3" ry="1.6" fill="#F4CB7C" opacity="0.6"/><ellipse cx="-32.4" cy="14.4" rx="5.5" ry="3.9" fill="#F4CB7C" opacity="0.6"/><ellipse cx="-2.2" cy="1.3" rx="5.3" ry="3.7" fill="#F4CB7C" opacity="0.6"/><ellipse cx="26.6" cy="-6.8" rx="2.5" ry="1.8" fill="#F4CB7C" opacity="0.6"/><ellipse cx="3.4" cy="30.0" rx="3.9" ry="2.7" fill="#6E3510" opacity="0.35"/><ellipse cx="17.9" cy="6.3" rx="2.9" ry="2.0" fill="#6E3510" opacity="0.35"/><ellipse cx="-3.9" cy="27.5" rx="2.7" ry="1.9" fill="#6E3510" opacity="0.35"/><ellipse cx="2.6" cy="-6.5" rx="3.0" ry="2.1" fill="#6E3510" opacity="0.35"/><ellipse cx="35.2" cy="0.4" rx="2.2" ry="1.5" fill="#6E3510" opacity="0.35"/><ellipse cx="26.1" cy="18.0" rx="2.7" ry="1.9" fill="#6E3510" opacity="0.35"/><ellipse cx="-19.9" cy="17.8" rx="3.2" ry="2.2" fill="#6E3510" opacity="0.35"/><ellipse cx="20.4" cy="1.2" rx="3.1" ry="2.2" fill="#6E3510" opacity="0.35"/><ellipse cx="-2.6" cy="24.0" rx="3.5" ry="2.4" fill="#6E3510" opacity="0.35"/><ellipse cx="19.7" cy="18.0" rx="3.4" ry="2.4" fill="#6E3510" opacity="0.35"/><ellipse cx="37.3" cy="5.2" rx="2.8" ry="2.0" fill="#6E3510" opacity="0.35"/><ellipse cx="-33.2" cy="3.4" rx="3.6" ry="2.5" fill="#6E3510" opacity="0.35"/>
+      </g>
+      <g transform="translate(430 236) rotate(-10)">
+       <ellipse cx="24" cy="34" rx="70" ry="14" fill="#4A2E14" opacity=".28" filter="url(#bl)"/>
+       <path d="M77.2 32.0 L74.3 33.7 L70.9 34.8 L69.2 37.2 L64.5 36.6 L61.0 37.2 L58.5 39.9 L53.4 37.5 L49.4 38.4 L44.8 34.2 L40.7 32.3 L36.8 29.9 L31.3 29.4 L27.9 26.0 L26.6 21.9 L23.7 18.9 L17.6 16.1 L17.2 12.5 L13.8 8.7 L17.6 6.4 L14.4 2.4 L17.5 0.6 L15.4 -3.7 L17.7 -5.7 L20.1 -7.6 L24.5 -7.5 L25.1 -11.6 L31.4 -8.5 L35.2 -8.3 L38.2 -10.5 L43.1 -7.1 L47.2 -5.7 L51.7 -5.4 L56.3 -3.8 L61.1 -1.8 L64.6 1.7 L65.7 6.0 L71.0 8.5 L74.5 11.9 L72.8 15.4 L77.6 19.2 L75.6 21.9 L75.9 25.0 L73.8 27.1 Z" fill="url(#cr)" filter="url(#crk)"/><path d="M36.8 0.0 L39.6 3.7 L35.2 6.7 L35.6 10.6 L32.7 13.7 L27.6 15.6 L25.2 18.9 L21.4 21.7 L17.1 24.3 L12.1 26.9 L5.6 25.1 L0.0 26.1 L-5.9 26.7 L-12.2 26.9 L-18.0 25.6 L-23.5 23.8 L-25.3 18.9 L-28.4 16.0 L-36.3 15.1 L-33.6 10.0 L-38.0 7.3 L-41.3 3.9 L-40.2 0.0 L-38.8 -3.6 L-41.3 -7.9 L-35.1 -10.4 L-34.0 -14.2 L-32.0 -18.0 L-24.5 -18.4 L-21.0 -21.3 L-16.6 -23.6 L-11.4 -25.2 L-5.4 -24.4 L-0.0 -25.8 L5.2 -23.7 L10.4 -23.1 L16.1 -23.0 L20.2 -20.5 L28.4 -21.3 L28.9 -16.3 L32.3 -13.5 L38.2 -11.4 L40.0 -7.6 L37.9 -3.5 Z" fill="url(#cr)" filter="url(#crk)"/>
+       <ellipse cx="21.6" cy="-9.9" rx="4.7" ry="3.3" fill="#F4CB7C" opacity="0.6"/><ellipse cx="3.0" cy="7.9" rx="2.6" ry="1.9" fill="#F4CB7C" opacity="0.6"/><ellipse cx="16.4" cy="27.4" rx="2.6" ry="1.8" fill="#F4CB7C" opacity="0.6"/><ellipse cx="42.3" cy="12.9" rx="2.2" ry="1.6" fill="#F4CB7C" opacity="0.6"/><ellipse cx="-11.1" cy="13.9" rx="4.0" ry="2.8" fill="#F4CB7C" opacity="0.6"/><ellipse cx="27.5" cy="13.3" rx="3.5" ry="2.4" fill="#F4CB7C" opacity="0.6"/><ellipse cx="8.6" cy="-7.6" rx="3.7" ry="2.6" fill="#F4CB7C" opacity="0.6"/><ellipse cx="34.3" cy="1.6" rx="2.8" ry="2.0" fill="#F4CB7C" opacity="0.6"/><ellipse cx="-12.3" cy="6.6" rx="4.7" ry="3.3" fill="#F4CB7C" opacity="0.6"/><ellipse cx="-13.8" cy="-0.1" rx="3.3" ry="2.3" fill="#F4CB7C" opacity="0.6"/><ellipse cx="28.6" cy="-13.7" rx="2.9" ry="2.0" fill="#F4CB7C" opacity="0.6"/><ellipse cx="37.5" cy="13.1" rx="3.1" ry="2.2" fill="#F4CB7C" opacity="0.6"/><ellipse cx="37.5" cy="-1.3" rx="3.9" ry="2.7" fill="#F4CB7C" opacity="0.6"/><ellipse cx="-7.4" cy="-10.7" rx="2.3" ry="1.6" fill="#F4CB7C" opacity="0.6"/><ellipse cx="23.2" cy="-6.7" rx="2.3" ry="1.6" fill="#F4CB7C" opacity="0.6"/><ellipse cx="-7.4" cy="-9.0" rx="3.7" ry="2.6" fill="#F4CB7C" opacity="0.6"/><ellipse cx="61.5" cy="12.7" rx="3.2" ry="2.2" fill="#F4CB7C" opacity="0.6"/><ellipse cx="-4.6" cy="-8.2" rx="2.8" ry="1.9" fill="#F4CB7C" opacity="0.6"/><ellipse cx="-1.3" cy="12.9" rx="2.3" ry="1.6" fill="#F4CB7C" opacity="0.6"/><ellipse cx="54.4" cy="13.4" rx="3.2" ry="2.3" fill="#F4CB7C" opacity="0.6"/><ellipse cx="27.6" cy="2.0" rx="2.9" ry="2.0" fill="#F4CB7C" opacity="0.6"/><ellipse cx="38.2" cy="25.4" rx="4.4" ry="3.1" fill="#F4CB7C" opacity="0.6"/>
+      </g>
+      <g transform="translate(560 250)"><ellipse cx="0" cy="12" rx="34" ry="8" fill="#4A2E14" opacity=".2"/><ellipse cx="0" cy="0" rx="30" ry="12" fill="#F7F4EE" stroke="#CFC6B6" stroke-width="2"/><ellipse cx="0" cy="-1" rx="22" ry="7" fill="#E9E3D7"/><g fill="#fff"><circle cx="-6" cy="-2" r="1.6"/><circle cx="3" cy="0" r="1.6"/><circle cx="8" cy="-3" r="1.4"/><circle cx="-1" cy="-4" r="1.3"/></g></g>
+     </svg>
+    </div>
+    <div class="tx">
+     <h3>옛날통닭</h3>
+     <div class="price">16,000<small>원</small></div>
+     <p>한 마리를 통째로 튀겨서 드리고, 원하시면 그 자리에서 가위로 잘라 드립니다. 소금과 무가 같이 나가요.</p>
+     <div class="opts"><span class="opt">통째로 / 잘라서</span><span class="opt">양념 소스 +1,000원</span><span class="opt">마늘 간장 +1,000원</span></div>
+    </div>
+   </article>
+   <div>
+    <div class="list">
+     <div class="row"><h4>두 마리 묶음</h4><div class="price tnum">30,000원</div><p>봉투 하나에 두 마리, 하나는 잘라서 하나는 통째로도 가능</p></div>
+     <div class="row"><h4>반 마리</h4><div class="price tnum">9,000원</div><p>혼자 드시는 분들이 많이 찾으세요</p></div>
+     <div class="row"><h4>똥집 튀김</h4><div class="price tnum">10,000원</div><p>마늘 후레이크와 같이 볶아 냅니다</p></div>
+     <div class="row"><h4>닭껍질 튀김 한 봉</h4><div class="price tnum">5,000원</div><p>통닭 튀기고 남은 껍질로 저녁 솥에만</p></div>
+     <div class="row"><h4>무 · 양배추 샐러드</h4><div class="price tnum">1,000원</div><p>한 마리에 무 한 통은 기본으로 들어갑니다</p></div>
+    </div>
+    <div class="side-note">
+     <span><svg viewBox="0 0 24 24"><path d="M12 3v18M5 8h14M7 8l-2 8h4zM17 8l-2 8h4z" stroke-linejoin="round" stroke-linecap="round"/></svg>닭: 국내산</span>
+     <span><svg viewBox="0 0 24 24"><path d="M7 4h10l-1 16H8z" stroke-linejoin="round"/><path d="M7 9h10"/></svg>기름: 콩기름, 하루 두 번 교체</span>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="how">
+ <div class="in">
+  <div class="sh">
+   <div><span class="kicker">튀기는 순서</span><h2>아침 일곱 시에 닭이 들어오면</h2></div>
+   <p>가게 앞에서 다 보이는 자리에 가마솥을 걸어 두었습니다. 지나가시다 솥 앞에 서서 보셔도 됩니다.</p>
+  </div>
+  <div class="steps">
+   <div class="step"><span class="n">01</span><h3>손질</h3><p>생닭 기름기를 떼고 다리와 가슴에 칼집을 세 줄씩 넣습니다.</p><span class="t tnum">07:00 – 09:00</span></div>
+   <div class="step"><span class="n">02</span><h3>염지</h3><p>소금, 마늘, 후추 물에 두 시간 재워서 속까지 간이 배게 합니다.</p><span class="t tnum">2시간</span></div>
+   <div class="step"><span class="n">03</span><h3>가마솥</h3><p>얇은 반죽만 묻혀 170도 콩기름에 한 솥 여섯 마리를 넣습니다.</p><span class="t tnum">25분</span></div>
+   <div class="step"><span class="n">04</span><h3>기름 빼기</h3><p>철망에 세워 기름을 빼고 신문지를 깐 봉투에 담아 묶습니다.</p><span class="t tnum">3분</span></div>
+  </div>
+ </div>
+</section>
+
+<section class="order" id="order">
+ <div class="in">
+  <div>
+   <span class="kicker">포장 예약</span>
+   <h2>나올 시각에 맞춰<br>봉투에 이름을 적어 둡니다</h2>
+   <p class="lead">솥 시각을 고르고 오시면 기다리지 않고 바로 받아 가실 수 있어요. 결제는 가게에서 현금이나 카드로 하시면 됩니다.</p>
+   <ol class="pick"><li><b>1</b>메뉴와 솥 시각을 고르고 이름을 남깁니다</li><li><b>2</b>그 솥에서 건진 통닭을 이름 적은 봉투에 담아 둡니다</li><li><b>3</b>가게 앞 선반에서 이름을 보고 바로 가져가세요</li></ol>
+   <svg class="bag" viewBox="0 0 220 240" aria-hidden="true">
+    <defs><linearGradient id="bagG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#BE9564"/><stop offset=".5" stop-color="#D3AF82"/><stop offset="1" stop-color="#B68B5A"/></linearGradient></defs>
+    <ellipse cx="110" cy="228" rx="80" ry="8" fill="#3A2A1A" opacity=".15"/>
+    <path d="M40 60 L180 60 L172 226 L48 226 Z" fill="url(#bagG)"/>
+    <path d="M40 60 L60 20 L160 20 L180 60 Z" fill="#C9A273"/>
+    <path d="M60 20 L70 60 M160 20 L150 60" stroke="#A9814F" stroke-width="2"/>
+    <path d="M44 74 L176 74" stroke="#C8463A" stroke-width="4"/>
+    <rect x="66" y="110" width="88" height="56" rx="4" fill="#F4EEDF" transform="rotate(-3 110 138)"/>
+    <text x="110" y="148" text-anchor="middle" font-family="Nanum Pen Script" font-size="30" fill="#1F5AA0" transform="rotate(-3 110 138)">13시 솥</text>
+   </svg>
+  </div>
+  <form id="f" novalidate>
+   <div class="f">
+    <span class="lb">무엇을 담을까요</span>
+    <div class="qty"><div><b>옛날통닭 한 마리</b><small class="tnum">16,000원</small></div><div class="stepper" data-p="16000"><button type="button" aria-label="한 마리 빼기">−</button><output class="tnum">1</output><button type="button" aria-label="한 마리 더하기">+</button></div></div>
+    <div class="qty"><div><b>반 마리</b><small class="tnum">9,000원</small></div><div class="stepper" data-p="9000"><button type="button" aria-label="반 마리 빼기">−</button><output class="tnum">0</output><button type="button" aria-label="반 마리 더하기">+</button></div></div>
+    <div class="qty"><div><b>똥집 튀김</b><small class="tnum">10,000원</small></div><div class="stepper" data-p="10000"><button type="button" aria-label="똥집 튀김 빼기">−</button><output class="tnum">0</output><button type="button" aria-label="똥집 튀김 더하기">+</button></div></div>
+   </div>
+   <div class="f">
+    <span class="lb">찾으러 오실 솥 시각</span>
+    <div class="times" id="times"></div>
+   </div>
+   <div class="f two">
+    <div><label for="nm">봉투에 적을 이름</label><input id="nm" type="text" placeholder="예: 김○○" autocomplete="off"></div>
+    <div><label for="ph">연락처</label><input id="ph" type="tel" placeholder="000-0000-0000" autocomplete="off"></div>
+   </div>
+   <div class="sum">
+    <div>합계<b id="total">16,000원</b></div>
+    <button class="btn p" type="submit" style="height:48px;padding:0 28px;font-size:16px">이 시각으로 예약하기</button>
+   </div>
+   <p class="done-msg" id="msg" role="status"></p>
+  </form>
+ </div>
+</section>
+
+<section id="visit">
+ <div class="in">
+  <div class="sh">
+   <div><span class="kicker">배달과 오시는 길</span><h2>시장 안 닭전 골목,<br>파란 천막 아래 가마솥</h2></div>
+   <p>시장 공영주차장에 세우시면 가게에서 주차권 30분을 드립니다. 동네 배달은 두 마리부터 갑니다.</p>
+  </div>
+  <div class="two-col">
+   <div class="box">
+    <h3>여는 시간과 배달</h3>
+    <dl class="dl">
+     <dt>여는 시간</dt><dd>화–일 11:00 – 21:00</dd>
+     <dt>마지막 솥</dt><dd>20:30</dd>
+     <dt>쉬는 날</dt><dd>매주 월요일, 설·추석 당일</dd>
+     <dt>동네 배달</dt><dd>두 마리부터, 시장 반경 2km</dd>
+     <dt>배달비</dt><dd>2,000원</dd>
+     <dt>전화</dt><dd>000-0000-0000</dd>
+    </dl>
+   </div>
+   <div class="box map">
+    <svg viewBox="0 0 600 300" id="mapSvg" aria-label="시장 골목 약도: 3번 문으로 들어와 첫 골목에서 왼쪽으로 꺾어 셋째 집이 누렁솥">
+     <rect width="600" height="300" fill="#E7DECD"/>
+     <rect x="24" y="24" width="552" height="240" rx="8" fill="#DCD1BC"/>
+     <rect x="24" y="118" width="552" height="48" fill="#F1EBDF"/>
+     <rect x="276" y="24" width="48" height="276" fill="#F1EBDF"/>
+     <g fill="#CFC2A9" stroke="#BCAE94">
+      <rect x="40" y="40" width="70" height="64" rx="4"/><rect x="118" y="40" width="70" height="64" rx="4"/><rect x="196" y="40" width="68" height="64" rx="4"/>
+      <rect x="336" y="40" width="70" height="64" rx="4"/><rect x="414" y="40" width="70" height="64" rx="4"/><rect x="492" y="40" width="68" height="64" rx="4"/>
+      <rect x="118" y="180" width="70" height="68" rx="4"/><rect x="196" y="180" width="68" height="68" rx="4"/>
+      <rect x="336" y="180" width="70" height="68" rx="4"/><rect x="414" y="180" width="70" height="68" rx="4"/><rect x="492" y="180" width="68" height="68" rx="4"/>
+     </g>
+     <g fill="#5E5245" font-family="IBM Plex Sans KR" font-size="22" text-anchor="middle"><text x="153" y="225">2</text><text x="230" y="225">1</text></g>
+     <rect x="40" y="180" width="70" height="68" rx="4" fill="#1F5AA0"/>
+     <text x="75" y="222" text-anchor="middle" font-family="IBM Plex Sans KR" font-size="22" font-weight="600" fill="#fff">누렁솥</text>
+     <path d="M296 262 L296 142 L84 142 L84 168" stroke="#2A231C" stroke-width="3.5" stroke-dasharray="8 7" fill="none"/>
+     <path d="M74 160 L84 172 L94 160" stroke="#2A231C" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+     <rect x="212" y="262" width="96" height="34" rx="4" fill="#2A231C"/>
+     <text x="260" y="286" text-anchor="middle" font-family="IBM Plex Sans KR" font-size="20" fill="#F1EBDF">3번 문</text>
+     <text x="450" y="150" text-anchor="middle" font-family="IBM Plex Sans KR" font-size="22" fill="#5E5245">닭전 골목</text>
+    </svg>
+    <p class="cap"><b>○○시 ○○구 중앙시장 닭전 골목 3호</b>3번 출입구로 들어와 첫 골목에서 왼쪽, 파란 천막 셋째 집입니다.</p>
+   </div>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="in">
+  <div><b>누렁솥 옛날통닭</b>중앙시장 닭전 골목 3호 · 000-0000-0000</div>
+  <div>사업자 정보는 가게에서 확인하실 수 있습니다</div>
+ </div>
+</footer>
+
+<div class="mbar"><a class="btn g" href="tel:000-0000-0000">전화하기</a><a class="btn p" href="#order">포장 예약하기</a></div>
+
+<script>
+(function(){
+ var mq=window.matchMedia('(max-width:640px)'),mp=document.getElementById('mapSvg');
+ function mapFit(){mp.setAttribute('viewBox',mq.matches?'16 16 304 288':'0 0 600 300')}
+ mapFit();if(mq.addEventListener)mq.addEventListener('change',mapFit);
+ var slots=['11:00','11:30','12:00','12:30','13:00','13:30','14:00','14:30'];
+ var now=2; // 12:00 솥이 튀겨지는 중으로 표시
+ var s=document.getElementById('slots');
+ s.innerHTML=slots.map(function(t,i){return '<div class="slot'+(i<now?' done':i===now?' now':'')+'">'+t+'</div>'}).join('');
+ var tm=document.getElementById('times');
+ var opts=['12:00','12:30','13:00','13:30','14:00','14:30','15:00','15:30'];
+ tm.innerHTML=opts.map(function(t,i){var id='t'+i;return '<input type="radio" name="tm" id="'+id+'" value="'+t+'"'+(i===0?' disabled':'')+(i===2?' checked':'')+'><label for="'+id+'">'+t+'</label>'}).join('');
+ function fmt(n){return n.toLocaleString('ko-KR')+'원'}
+ function total(){var t=0;document.querySelectorAll('.stepper').forEach(function(st){t+=(+st.dataset.p)*(+st.querySelector('output').textContent)});document.getElementById('total').textContent=fmt(t);return t}
+ document.querySelectorAll('.stepper').forEach(function(st){
+  var b=st.querySelectorAll('button'),o=st.querySelector('output');
+  b[0].addEventListener('click',function(){o.textContent=Math.max(0,+o.textContent-1);total()});
+  b[1].addEventListener('click',function(){o.textContent=Math.min(9,+o.textContent+1);total()});
+ });
+ document.getElementById('f').addEventListener('submit',function(e){
+  e.preventDefault();
+  var m=document.getElementById('msg'),t=total(),c=document.querySelector('input[name=tm]:checked'),n=document.getElementById('nm').value.trim();
+  if(!t){m.textContent='담을 메뉴를 하나 이상 골라 주세요';m.classList.add('on');return}
+  m.textContent=(n?n+' 님, ':'')+(c?c.value:'')+' 솥으로 예약을 받았습니다. 합계 '+fmt(t)+'은 가게에서 결제하시면 됩니다. (화면 예시)';
+  m.classList.add('on');
+ });
+})();
+</script>
+</body>
+</html>

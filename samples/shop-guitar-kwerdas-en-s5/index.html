@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kwerdas Guitar Workshop · Handmade guitars, Lapu-Lapu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+ --wood:#2B1D17;--wood2:#3A2820;--spruce:#F2E7D3;--spruce2:#E6D7BC;--card:#FAF5EA;
+ --ink:#2B1D17;--sub:#6A584A;--line:rgba(43,29,23,.14);
+ --teal:#1E6B66;--teal-d:#16524E;--on-dark:#EDE2CF;--on-dark2:#BBA990;
+}
+html{scroll-behavior:smooth;background:var(--spruce)}
+body{font-family:'Work Sans',sans-serif;font-size:16px;line-height:1.6;color:var(--ink);background:var(--spruce);-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3{font-family:'Fraunces',serif;font-weight:600;letter-spacing:-.01em}
+a{color:inherit}
+svg{display:block}
+.in{max-width:1200px;margin:0 auto;padding:0 32px}
+.tnum{font-variant-numeric:tabular-nums}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 20px;border-radius:8px;font:600 15px/1 'Work Sans',sans-serif;text-decoration:none;border:0;cursor:pointer;transition:background-color .2s,color .2s}
+.btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.btn.p{background:var(--teal);color:#fff}
+.btn.p:hover{background:var(--teal-d)}
+.btn.g{color:var(--on-dark);box-shadow:inset 0 0 0 1.5px rgba(237,226,207,.5);background:transparent}
+.btn.g:hover{background:rgba(237,226,207,.08)}
+.btn.g.lt{color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.btn.g.lt:hover{background:var(--spruce2)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #D9A441;outline-offset:2px}
+
+/* header + hero (dark) */
+.dark{background:var(--wood);color:var(--on-dark)}
+.top .in{display:flex;align-items:center;justify-content:space-between;height:72px;gap:24px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+.logo svg{width:32px;height:32px}
+.logo b{font-family:'Fraunces',serif;font-weight:600;font-size:21px}
+.nav{display:flex;gap:32px;font-size:15px}
+.nav a{text-decoration:none;color:var(--on-dark2);padding:8px 0}
+.nav a:hover{color:var(--on-dark)}
+.hero{padding:24px 0 0;overflow:hidden}
+.hero .in{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:40px;align-items:center}
+.hero .art{position:relative;aspect-ratio:1/1;margin-bottom:-40px}
+.hero .art svg{width:100%;height:100%}
+.hero .copy{padding-bottom:64px}
+.place{font-size:15px;color:var(--on-dark2);margin-bottom:20px}
+.hero h1{font-size:clamp(38px,4.4vw,58px);line-height:1.1}
+.hero p.lead{font-size:18px;color:#D9CCB6;margin-top:24px}
+.hero .acts{display:flex;gap:12px;margin-top:32px;flex-wrap:wrap}
+.hero .acts .btn{height:48px;padding:0 24px;font-size:16px}
+.spec{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:40px;padding-top:24px;border-top:1px solid rgba(237,226,207,.18)}
+.spec div{font-size:14px;color:var(--on-dark2)}
+.spec b{display:block;font-family:'Fraunces',serif;font-weight:500;font-size:24px;color:var(--on-dark);line-height:1.25}
+
+section{padding:96px 0}
+.sh{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px;align-items:end;margin-bottom:48px}
+.sh h2{font-size:clamp(30px,3.2vw,42px);line-height:1.15}
+.sh p{font-size:17px;color:var(--sub);max-width:34em}
+.kicker{display:block;font-size:15px;font-weight:600;color:var(--teal);margin-bottom:12px}
+
+/* models */
+.models{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:24px}
+.m{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.m .pic{background:var(--spruce2);display:flex;align-items:center;justify-content:center}
+.m.big .pic{aspect-ratio:16/10}
+.m.sm .pic{aspect-ratio:16/6.4}
+.m .pic svg{height:86%;width:auto}
+.m.sm .pic svg{width:84%;height:auto}
+.m .tx{padding:24px 28px 28px;display:grid;grid-template-columns:1fr auto;gap:4px 16px}
+.m h3{font-size:24px}
+.m.sm h3{font-size:21px}
+.m .pr{font-family:'Fraunces',serif;font-weight:500;font-size:24px;white-space:nowrap}
+.m p{grid-column:1/-1;color:var(--sub);font-size:15px}
+.m ul{grid-column:1/-1;list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.m li{font-size:14px;padding:4px 10px;border-radius:6px;background:var(--spruce);color:#54443A}
+.stack{display:grid;gap:24px}
+
+/* builder */
+.builder{background:var(--card);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.bgrid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px;align-items:start}
+.preview{position:sticky;top:24px;background:var(--spruce);border:1px solid var(--line);border-radius:16px;padding:24px;display:grid;justify-items:center}
+.preview svg{width:100%;height:auto}
+.views{width:100%;display:grid;grid-template-columns:1fr 1fr;text-align:center;font-size:14px;color:var(--sub);margin-top:8px}
+.preview .total{width:100%;display:flex;flex-direction:column;align-items:flex-start;border-top:1px solid var(--line);padding-top:16px;margin-top:16px;gap:12px}
+.preview .total span{font-size:15px;color:var(--sub)}
+.preview .total b{font-family:'Fraunces',serif;font-weight:600;font-size:32px}
+.preview .lead-t{width:100%;font-size:14px;color:var(--sub);margin-top:4px}
+fieldset{border:0;margin-bottom:32px}
+legend{font-family:'Fraunces',serif;font-weight:600;font-size:21px;margin-bottom:12px}
+.choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.choices input{position:absolute;opacity:0;pointer-events:none}
+.choices label{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;align-items:center;padding:14px 16px;border:1px solid rgba(43,29,23,.24);border-radius:12px;cursor:pointer;min-height:44px;background:#fff;transition:border-color .2s,background-color .2s}
+.choices label:hover{background:var(--spruce)}
+.choices input:checked + label{border-color:var(--teal);box-shadow:inset 0 0 0 1.5px var(--teal);background:#EEF4F2}
+.choices i{width:28px;height:28px;border-radius:6px;grid-row:span 2;border:1px solid rgba(0,0,0,.12)}
+.choices b{font-weight:600;font-size:15px;line-height:1.3}
+.choices small{font-size:14px;color:var(--sub);font-variant-numeric:tabular-nums}
+.choices.text label{grid-template-columns:1fr}
+
+/* repairs */
+.rep{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 48px}
+.r{display:grid;grid-template-columns:1fr auto;gap:4px 16px;padding:20px 0;border-bottom:1px solid var(--line)}
+.r h3{font-family:'Work Sans',sans-serif;font-weight:600;font-size:17px;letter-spacing:0}
+.r .pr{font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
+.r p{grid-column:1/2;font-size:14px;color:var(--sub)}
+
+/* timeline */
+.time{background:var(--wood);color:var(--on-dark)}
+.time .sh p{color:var(--on-dark2)}
+.time .kicker{color:#7FC0B8}
+.weeks{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));border-top:1px solid rgba(237,226,207,.25)}
+.wk{padding:20px 12px 0 0;border-right:1px solid rgba(237,226,207,.12);min-height:180px}
+.wk:last-child{border-right:0}
+.wk + .wk{padding-left:12px}
+.wk span{font-size:14px;color:var(--on-dark2);font-variant-numeric:tabular-nums}
+.wk h3{font-size:18px;margin:8px 0 6px;line-height:1.25}
+.wk p{font-size:14px;color:#CBBCA4}
+.wk.hl{background:rgba(30,107,102,.22)}
+.wk.hl span{color:#9FD2CB}
+
+/* visit + form */
+.visit .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px;align-items:start}
+.visit h2{font-size:clamp(30px,3.2vw,42px);line-height:1.15}
+.visit .lead{font-size:17px;color:var(--sub);margin-top:16px}
+.dl{display:grid;grid-template-columns:auto 1fr;gap:12px 24px;margin-top:32px;font-size:16px}
+.dl dt{color:var(--sub)}
+form{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:32px}
+.f{margin-bottom:20px}
+.f label{display:block;font-size:15px;font-weight:600;margin-bottom:8px}
+.f input,.f select,.f textarea{width:100%;height:48px;border:1px solid rgba(43,29,23,.28);border-radius:8px;padding:0 16px;font:16px 'Work Sans',sans-serif;background:#fff;color:var(--ink)}
+.f textarea{height:112px;padding:12px 16px;resize:vertical}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+.msg{display:none;margin-top:16px;padding:16px;border-radius:8px;background:#E3EFEC;color:#123F3B;font-size:15px}
+.msg.on{display:block}
+footer{background:var(--wood);color:var(--on-dark2);padding:48px 0 40px;font-size:14px}
+footer .in{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+footer b{display:block;font-family:'Fraunces',serif;font-weight:600;font-size:20px;color:var(--on-dark);margin-bottom:8px}
+.rise{animation:rise .6s ease-out both}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+@media(max-width:1020px){
+ .nav{display:none}
+ .hero .in,.sh,.models,.bgrid,.visit .in{grid-template-columns:1fr}
+ .hero .art{max-width:560px;margin:0 auto -24px;width:100%;order:2}
+ .hero .copy{padding-bottom:0;order:1}
+ .preview{position:static}
+ .weeks{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .wk:nth-child(5){padding-left:0}
+ .wk{border-bottom:1px solid rgba(237,226,207,.12);padding-bottom:20px;min-height:0}
+}
+@media(max-width:640px){
+ .in{padding:0 16px}
+ .top .btn{height:44px;padding:0 14px;font-size:14px}
+ .hero .acts .btn{flex:1 1 auto}
+ .spec b{font-size:20px}
+ section{padding:64px 0}
+ .sh{margin-bottom:32px;gap:16px}
+ .m .tx{padding:20px}
+ .choices{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+ .choices label{grid-template-columns:1fr;padding:12px 10px;gap:4px}
+ .choices i{grid-row:auto;width:24px;height:24px}
+ .choices b{font-size:14px}
+ .choices small{font-size:13px}
+ .rep{grid-template-columns:1fr}
+ .weeks{grid-template-columns:1fr 1fr}
+ .wk:nth-child(odd){padding-left:0}
+ .wk:nth-child(even){padding-left:12px;border-right:0}
+ .wk:nth-child(odd){border-right:1px solid rgba(237,226,207,.12)}
+ form{padding:20px}
+ .two{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<div class="dark">
+ <header class="top">
+  <div class="in">
+   <a class="logo" href="#">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="none" stroke="#EDE2CF" stroke-width="1.5"/><circle cx="16" cy="16" r="9" fill="none" stroke="#1E6B66" stroke-width="3"/><circle cx="16" cy="16" r="5" fill="#EDE2CF"/></svg>
+    <b>Kwerdas</b>
+   </a>
+   <nav class="nav" aria-label="Main">
+    <a href="#models">Guitars</a><a href="#build">Build one</a><a href="#repairs">Repairs</a><a href="#visit">Visit</a>
+   </nav>
+   <a class="btn p" href="#visit">Book a bench visit</a>
+  </div>
+ </header>
+
+ <section class="hero" style="padding-bottom:0">
+  <div class="in">
+   <div class="art rise">
+    <svg viewBox="0 0 640 640" aria-label="An acoustic guitar lying diagonally on a workbench with wood shavings, a spool clamp and a tuning peg">
+     <defs>
+      <linearGradient id="bench" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4A3226"/><stop offset="1" stop-color="#33231B"/></linearGradient>
+      <radialGradient id="top" cx="40%" cy="35%" r="75%"><stop offset="0" stop-color="#F5E3BE"/><stop offset=".6" stop-color="#E4C691"/><stop offset="1" stop-color="#C79B5E"/></radialGradient>
+      <linearGradient id="binding" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5C3A26"/><stop offset="1" stop-color="#2E1A10"/></linearGradient>
+      <linearGradient id="neck" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3B2418"/><stop offset=".5" stop-color="#5A3826"/><stop offset="1" stop-color="#2F1C12"/></linearGradient>
+      <linearGradient id="nacre" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2E8C84"/><stop offset=".35" stop-color="#A7D6C9"/><stop offset=".6" stop-color="#3C7FA0"/><stop offset="1" stop-color="#1E6B66"/></linearGradient>
+      <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".012 .45" numOctaves="2" seed="4"/><feColorMatrix type="matrix" values="0 0 0 0 .55 0 0 0 0 .38 0 0 0 0 .18 0 0 0 .35 0"/><feComposite in2="SourceGraphic" operator="in"/><feBlend in2="SourceGraphic" mode="multiply"/></filter>
+      <filter id="benchgrain"><feTurbulence type="fractalNoise" baseFrequency=".008 .2" numOctaves="3" seed="9"/><feColorMatrix type="matrix" values="0 0 0 0 .1 0 0 0 0 .06 0 0 0 0 .04 0 0 0 .5 0"/><feComposite in2="SourceGraphic" operator="in"/><feBlend in2="SourceGraphic" mode="multiply"/></filter>
+      <filter id="sh" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="12"/></filter>
+      <radialGradient id="fadeG" cx="50%" cy="50%" r="50%"><stop offset=".55" stop-color="#fff"/><stop offset="1" stop-color="#000"/></radialGradient>
+      <mask id="fade"><rect width="640" height="640" fill="url(#fadeG)"/></mask>
+     </defs>
+     <g mask="url(#fade)"><rect width="640" height="640" fill="url(#bench)" filter="url(#benchgrain)"/>
+     <g stroke="#24170F" stroke-width="2" opacity=".6"><path d="M0 160 L640 120"/><path d="M0 360 L640 320"/><path d="M0 560 L640 520"/></g></g>
+     <!-- shavings -->
+     <g fill="none" stroke="#E3C79A" stroke-width="3" opacity=".85" stroke-linecap="round">
+      <path d="M60 520 c20 -30 60 -10 40 14 c-14 16 -36 0 -20 -14"/>
+      <path d="M520 560 c24 -18 56 2 36 22 c-14 12 -30 -2 -18 -14"/>
+      <path d="M90 80 c18 -20 50 -6 34 12"/>
+      <path d="M540 90 c22 -10 40 10 22 22 c-12 8 -22 -4 -12 -10"/>
+     </g>
+     <!-- guitar group rotated -->
+     <g transform="translate(318 352) scale(.84) rotate(-38) translate(-320 -340)">
+      <path d="M320 250 C250 250 214 282 214 330 C214 362 234 380 234 400 C234 418 196 432 196 492 C196 566 256 610 320 610 C384 610 444 566 444 492 C444 432 406 418 406 400 C406 380 426 362 426 330 C426 282 390 250 320 250 Z" fill="#0E0805" opacity=".55" filter="url(#sh)" transform="translate(-14 16)"/>
+      <rect x="296" y="-130" width="48" height="400" fill="#0E0805" opacity=".45" filter="url(#sh)" transform="translate(-14 16)"/>
+      <!-- neck -->
+      <rect x="296" y="-30" width="48" height="330" rx="6" fill="url(#neck)"/>
+      <g stroke="#C9C2B4" stroke-width="2.5">
+       <path d="M297 10 H343"/><path d="M297 52 H343"/><path d="M297 92 H343"/><path d="M297 130 H343"/><path d="M297 166 H343"/><path d="M297 200 H343"/><path d="M297 232 H343"/><path d="M297 262 H343"/>
+      </g>
+      <g fill="#E9E0CC"><circle cx="320" cy="112" r="3.5"/><circle cx="320" cy="183" r="3.5"/><circle cx="320" cy="247" r="3.5"/></g>
+      <!-- headstock -->
+      <path d="M290 -30 L350 -30 L358 -130 L282 -130 Z" fill="#5A3826" stroke="#7A5038" stroke-width="2"/>
+      <g fill="#CFC8B8"><rect x="268" y="-66" width="16" height="12" rx="5"/><rect x="268" y="-96" width="16" height="12" rx="5"/><rect x="268" y="-124" width="16" height="12" rx="5"/><rect x="356" y="-66" width="16" height="12" rx="5"/><rect x="356" y="-96" width="16" height="12" rx="5"/><rect x="356" y="-124" width="16" height="12" rx="5"/></g>
+      <g fill="#D6CFC0"><circle cx="300" cy="-60" r="6"/><circle cx="300" cy="-90" r="6"/><circle cx="300" cy="-118" r="6"/><circle cx="340" cy="-60" r="6"/><circle cx="340" cy="-90" r="6"/><circle cx="340" cy="-118" r="6"/></g>
+      <rect x="292" y="-34" width="56" height="7" fill="#EFE9DC"/>
+      <!-- body outline -->
+      <path id="bodyp" d="M320 250 C250 250 214 282 214 330 C214 362 234 380 234 400 C234 418 196 432 196 492 C196 566 256 610 320 610 C384 610 444 566 444 492 C444 432 406 418 406 400 C406 380 426 362 426 330 C426 282 390 250 320 250 Z" fill="url(#binding)"/>
+      <path d="M320 258 C256 258 222 288 222 330 C222 360 242 378 242 400 C242 422 204 436 204 492 C204 560 260 602 320 602 C380 602 436 560 436 492 C436 436 398 422 398 400 C398 378 418 360 418 330 C418 288 384 258 320 258 Z" fill="url(#top)" filter="url(#grain)"/>
+      <!-- neck over body -->
+      <rect x="296" y="250" width="48" height="96" fill="url(#neck)"/>
+      <g stroke="#C9C2B4" stroke-width="2.5"><path d="M297 290 H343"/><path d="M297 316 H343"/><path d="M297 340 H343"/></g>
+      <!-- rosette + soundhole -->
+      <circle cx="320" cy="404" r="58" fill="none" stroke="#3A2416" stroke-width="3"/>
+      <circle cx="320" cy="404" r="52" fill="none" stroke="url(#nacre)" stroke-width="8"/>
+      <circle cx="320" cy="404" r="46" fill="none" stroke="#3A2416" stroke-width="2"/>
+      <circle cx="320" cy="404" r="42" fill="#1A0F09"/>
+      <!-- bridge -->
+      <rect x="262" y="504" width="116" height="22" rx="8" fill="#2E1B11"/>
+      <rect x="282" y="508" width="76" height="4" rx="2" fill="#EFE9DC"/>
+      <g fill="#EFE9DC"><circle cx="292" cy="518" r="2.5"/><circle cx="303" cy="518" r="2.5"/><circle cx="314" cy="518" r="2.5"/><circle cx="326" cy="518" r="2.5"/><circle cx="337" cy="518" r="2.5"/><circle cx="348" cy="518" r="2.5"/></g>
+      <!-- strings -->
+      <g stroke="#DCD6CA" stroke-width="1.2" opacity=".9">
+       <path d="M302 -30 L292 512"/><path d="M308 -30 L303 512"/><path d="M314 -30 L314 512"/><path d="M326 -30 L326 512"/><path d="M332 -30 L337 512"/><path d="M338 -30 L348 512"/>
+      </g>
+      <!-- highlight on top -->
+      <path d="M250 300 C270 276 300 268 320 268" stroke="#FFF4DA" stroke-width="6" stroke-linecap="round" fill="none" opacity=".45"/>
+     </g>
+     <!-- spool clamp -->
+     <g transform="translate(470 420)">
+      
+      <rect x="36" y="0" width="8" height="100" fill="#9C9A94"/>
+      <rect x="4" y="10" width="72" height="22" rx="6" fill="#B98A57"/>
+      <rect x="4" y="66" width="72" height="22" rx="6" fill="#A47648"/>
+      <rect x="4" y="10" width="72" height="6" rx="3" fill="#D3A876" opacity=".7"/>
+      <path d="M30 40 h20 l-4 18 h-12z" fill="#5A3826"/>
+     </g>
+     <!-- loose tuner -->
+     <g transform="translate(110 420) rotate(20)">
+      <rect x="0" y="0" width="34" height="22" rx="10" fill="#D6CFC0"/>
+      <rect x="32" y="8" width="40" height="6" fill="#B8B1A2"/>
+      <circle cx="78" cy="11" r="9" fill="#C8C1B2"/>
+     </g>
+    </svg>
+   </div>
+   <div class="copy rise" style="animation-delay:.08s">
+    <p class="place">Guitar and ukulele workshop · Lapu-Lapu City</p>
+    <h1>Acacia guitars, braced and voiced by hand at our Maribago bench</h1>
+    <p class="lead">We build acoustic guitars and ukuleles from local acacia and narra, with spruce tops voiced by tapping. Come by the shop, play the ones on the wall, or order one built to your hand.</p>
+    <div class="acts">
+     <a class="btn p" href="#build">Build your guitar <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+     <a class="btn g" href="#models">See the wall</a>
+    </div>
+    <div class="spec">
+     <div><b class="tnum">₱18,500</b>Parlor, from</div>
+     <div><b class="tnum">8 weeks</b>Custom build</div>
+     <div><b>Tue–Sun</b>Shop open</div>
+    </div>
+   </div>
+  </div>
+ </section>
+</div>
+
+<main>
+<section id="models">
+ <div class="in">
+  <div class="sh">
+   <div><span class="kicker">On the wall right now</span><h2>Three bodies we build most often</h2></div>
+   <p>Every instrument leaves the shop with a hard case, a setup for your string gauge, and a free adjustment within the first year.</p>
+  </div>
+  <div class="models">
+   <article class="m big">
+    <div class="pic">
+     <svg viewBox="0 0 300 300" aria-label="Dreadnought guitar body front view, broad shoulders, acacia binding and spruce top">
+      <defs><radialGradient id="t2" cx="40%" cy="35%" r="75%"><stop offset="0" stop-color="#F3DEB3"/><stop offset="1" stop-color="#C89E63"/></radialGradient></defs>
+      <ellipse cx="150" cy="292" rx="110" ry="6" fill="#5A3E2C" opacity=".18"/>
+      <path d="M150 22 C112 22 86 26 74 40 C64 52 64 76 68 100 C72 120 80 132 78 146 C74 164 50 178 48 214 C46 262 92 288 150 288 C208 288 254 262 252 214 C250 178 226 164 222 146 C220 132 228 120 232 100 C236 76 236 52 226 40 C214 26 188 22 150 22 Z" fill="#4A2C1B"/>
+      <path d="M150 22 C112 22 86 26 74 40 C64 52 64 76 68 100 C72 120 80 132 78 146 C74 164 50 178 48 214 C46 262 92 288 150 288 C208 288 254 262 252 214 C250 178 226 164 222 146 C220 132 228 120 232 100 C236 76 236 52 226 40 C214 26 188 22 150 22 Z" fill="url(#t2)" transform="translate(150 155) scale(.955) translate(-150 -155)"/>
+      <rect x="136" y="0" width="28" height="64" fill="#3B2418"/>
+      <g stroke="#C9C2B4" stroke-width="1.4"><path d="M136 14 H164"/><path d="M136 34 H164"/><path d="M136 52 H164"/></g>
+      <circle cx="150" cy="112" r="36" fill="none" stroke="#1E6B66" stroke-width="5"/>
+      <circle cx="150" cy="112" r="30" fill="#1A0F09"/>
+      <path d="M104 214 q6 -10 16 -10 h60 q10 0 16 10 q-6 10 -16 10 h-60 q-10 0 -16 -10z" fill="#2E1B11"/>
+      <rect x="126" y="206" width="48" height="3" rx="1.5" fill="#EFE9DC"/>
+      <g fill="#EFE9DC"><circle cx="132" cy="216" r="2"/><circle cx="139" cy="216" r="2"/><circle cx="146" cy="216" r="2"/><circle cx="154" cy="216" r="2"/><circle cx="161" cy="216" r="2"/><circle cx="168" cy="216" r="2"/></g>
+      <g stroke="#DCD6CA" stroke-width=".9"><path d="M142 0 L132 216"/><path d="M145 0 L139 216"/><path d="M148 0 L146 216"/><path d="M152 0 L154 216"/><path d="M155 0 L161 216"/><path d="M158 0 L168 216"/></g>
+      <path d="M86 70 C96 50 118 42 136 40" stroke="#FFF4DA" stroke-width="5" stroke-linecap="round" fill="none" opacity=".45"/>
+     </svg>
+    </div>
+    <div class="tx">
+     <h3>Dreadnought</h3><div class="pr tnum">₱32,000</div>
+     <p>A full, loud body for strumming and singing over a room. Our most-ordered size for church groups and band players.</p>
+     <ul><li>Acacia back & sides</li><li>Spruce top</li><li>Scale 645 mm</li></ul>
+    </div>
+   </article>
+   <div class="stack">
+    <article class="m sm">
+     <div class="pic">
+      <svg viewBox="0 0 300 130" aria-label="Parlor guitar lying sideways, mahogany-brown sides and pale spruce top">
+       <ellipse cx="150" cy="118" rx="130" ry="8" fill="#5A3E2C" opacity=".18"/>
+       <g transform="translate(296 5) rotate(90) translate(0 0)">
+        <path d="M48 0 L72 0 L76 34 L44 34 Z" fill="#2E1B11"/>
+        <g fill="#D6CFC0"><circle cx="44" cy="8" r="3.2"/><circle cx="76" cy="8" r="3.2"/><circle cx="44" cy="17" r="3.2"/><circle cx="76" cy="17" r="3.2"/><circle cx="44" cy="26" r="3.2"/><circle cx="76" cy="26" r="3.2"/></g>
+        <rect x="51" y="32" width="18" height="120" rx="2" fill="#3B2418"/>
+        <g stroke="#C9C2B4" stroke-width="1.4"><path d="M52 40.0 H68"/><path d="M52 50.7 H68"/><path d="M52 61.3 H68"/><path d="M52 72.0 H68"/><path d="M52 82.7 H68"/><path d="M52 93.3 H68"/><path d="M52 104.0 H68"/><path d="M52 114.7 H68"/><path d="M52 125.3 H68"/></g>
+        <path d="M60 130 C34 130 22 144 22 164 C22 178 30 184 30 194 C30 204 12 212 12 236 C12 266 34 284 60 284 C86 284 108 266 108 236 C108 212 90 204 90 194 C90 184 98 178 98 164 C98 144 86 130 60 130 Z" fill="#6B3F22"/>
+        <path d="M60 135 C37 135 27 147 27 164 C27 178 35 184 35 194 C35 206 17 214 17 236 C17 262 37 279 60 279 C83 279 103 262 103 236 C103 214 85 206 85 194 C85 184 93 178 93 164 C93 147 83 135 60 135 Z" fill="#E7C993"/>
+        <rect x="51" y="130" width="18" height="34" fill="#3B2418"/>
+        <circle cx="60" cy="188" r="17" fill="none" stroke="#1E6B66" stroke-width="3.5"/>
+        <circle cx="60" cy="188" r="13" fill="#1A0F09"/>
+        <rect x="42" y="240" width="36" height="8" rx="3" fill="#2E1B11"/>
+        <g stroke="#E2DCD0" stroke-width=".8"><path d="M55.0 32 L53.0 246"/><path d="M57.0 32 L55.8 246"/><path d="M59.0 32 L58.6 246"/><path d="M61.0 32 L61.4 246"/><path d="M63.0 32 L64.2 246"/><path d="M65.0 32 L67.0 246"/></g>
+        <path d="M34 152 C40 142 50 139 58 139" stroke="#FFF4DA" stroke-width="3" stroke-linecap="round" fill="none" opacity=".4"/>
+       </g>
+      </svg>
+     </div>
+     <div class="tx"><h3>Parlor</h3><div class="pr tnum">₱18,500</div><p>Small and quick to answer. Good for fingerstyle on the porch.</p><ul><li>Narra back & sides</li><li>Scale 610 mm</li></ul></div>
+    </article>
+    <article class="m sm">
+     <div class="pic">
+      <svg viewBox="0 0 300 130" aria-label="Concert ukulele lying sideways: small round acacia body, short neck, four strings, 2+2 tuners">
+       <ellipse cx="150" cy="118" rx="120" ry="7" fill="#5A3E2C" opacity=".18"/>
+       <path d="M30 65 C30 30 58 24 82 34 C98 40 106 46 118 44 C134 40 150 36 162 50 C168 57 168 73 162 80 C150 94 134 90 118 86 C106 84 98 90 82 96 C58 106 30 100 30 65 Z" fill="#5E3A1E"/>
+       <path d="M35 65 C35 34 60 30 82 39 C98 45 106 50 118 49 C133 46 148 42 158 54 C163 60 163 70 158 76 C148 88 133 84 118 81 C106 80 98 85 82 91 C60 100 35 96 35 65 Z" fill="#B57B45"/>
+       <rect x="150" y="58" width="96" height="14" rx="2" fill="#3B2418"/>
+       <g stroke="#C9C2B4" stroke-width="1.2"><path d="M170.0 59 V71"/><path d="M176.2 59 V71"/><path d="M182.4 59 V71"/><path d="M188.6 59 V71"/><path d="M194.8 59 V71"/><path d="M201.0 59 V71"/><path d="M207.2 59 V71"/><path d="M213.4 59 V71"/><path d="M219.6 59 V71"/><path d="M225.8 59 V71"/><path d="M232.0 59 V71"/><path d="M238.2 59 V71"/><path d="M244.4 59 V71"/></g>
+       <path d="M244 56 L284 52 L284 78 L244 74 Z" fill="#2E1B11"/>
+       <g fill="#D6CFC0"><circle cx="258" cy="57" r="3"/><circle cx="274" cy="56" r="3"/><circle cx="258" cy="73" r="3"/><circle cx="274" cy="74" r="3"/></g>
+       <g fill="#CFC8B8"><rect x="254" y="44" width="8" height="10" rx="3"/><rect x="270" y="43" width="8" height="10" rx="3"/><rect x="254" y="76" width="8" height="10" rx="3"/><rect x="270" y="77" width="8" height="10" rx="3"/></g>
+       <circle cx="118" cy="65" r="12" fill="#1A0F09"/>
+       <rect x="54" y="56" width="10" height="18" rx="3" fill="#2E1B11"/>
+       <g stroke="#E2DCD0" stroke-width=".8"><path d="M59 60 L246 61"/><path d="M59 63.5 L246 64"/><path d="M59 66.5 L246 67"/><path d="M59 70 L246 70"/></g>
+       <path d="M48 46 C56 38 68 36 78 38" stroke="#FFF4DA" stroke-width="3" stroke-linecap="round" fill="none" opacity=".4"/>
+      </svg>
+     </div>
+     <div class="tx"><h3>Concert ukulele</h3><div class="pr tnum">₱6,800</div><p>All-acacia, with a gig bag. A first instrument that stays in tune.</p><ul><li>Solid acacia</li><li>Scale 380 mm</li></ul></div>
+    </article>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="builder" id="build">
+ <div class="in">
+  <div class="sh">
+   <div><span class="kicker">Build one</span><h2>Pick the woods, we price it on the spot</h2></div>
+   <p>This is a starting quote. On your bench visit we measure your hand span and tap each top with you before cutting.</p>
+  </div>
+  <div class="bgrid">
+   <div class="preview" aria-live="polite">
+    <svg viewBox="0 0 560 316" id="pv" aria-label="Front and back view of the selected guitar woods">
+     <g transform="translate(0 20)">
+      <path id="pvBackF" d="M150 22 C112 22 86 26 74 40 C64 52 64 76 68 100 C72 120 80 132 78 146 C74 164 50 178 48 214 C46 262 92 288 150 288 C208 288 254 262 252 214 C250 178 226 164 222 146 C220 132 228 120 232 100 C236 76 236 52 226 40 C214 26 188 22 150 22 Z" fill="#6B3F22"/>
+      <path id="pvTop" d="M150 22 C112 22 86 26 74 40 C64 52 64 76 68 100 C72 120 80 132 78 146 C74 164 50 178 48 214 C46 262 92 288 150 288 C208 288 254 262 252 214 C250 178 226 164 222 146 C220 132 228 120 232 100 C236 76 236 52 226 40 C214 26 188 22 150 22 Z" fill="#EBD3A4" transform="translate(150 155) scale(.955) translate(-150 -155)"/>
+      <rect x="136" y="-20" width="28" height="84" fill="#3B2418"/>
+      <circle id="pvRing" cx="150" cy="112" r="36" fill="none" stroke="#1E6B66" stroke-width="6"/>
+      <circle cx="150" cy="112" r="30" fill="#1A0F09"/>
+      <path d="M104 214 q6 -10 16 -10 h60 q10 0 16 10 q-6 10 -16 10 h-60 q-10 0 -16 -10z" fill="#2E1B11"/>
+      <g stroke="#DCD6CA" stroke-width=".9"><path d="M142 -20 L132 216"/><path d="M146 -20 L141 216"/><path d="M150 -20 L150 216"/><path d="M154 -20 L159 216"/><path d="M158 -20 L168 216"/></g>
+     </g>
+     <g transform="translate(260 20)">
+      <path d="M150 22 C112 22 86 26 74 40 C64 52 64 76 68 100 C72 120 80 132 78 146 C74 164 50 178 48 214 C46 262 92 288 150 288 C208 288 254 262 252 214 C250 178 226 164 222 146 C220 132 228 120 232 100 C236 76 236 52 226 40 C214 26 188 22 150 22 Z" fill="#2E1B11"/>
+      <path id="pvBack" d="M150 22 C112 22 86 26 74 40 C64 52 64 76 68 100 C72 120 80 132 78 146 C74 164 50 178 48 214 C46 262 92 288 150 288 C208 288 254 262 252 214 C250 178 226 164 222 146 C220 132 228 120 232 100 C236 76 236 52 226 40 C214 26 188 22 150 22 Z" fill="#6B3F22" transform="translate(150 155) scale(.955) translate(-150 -155)"/>
+      <path d="M150 28 V282" stroke="#EFE4CF" stroke-width="3" opacity=".7"/>
+      <path d="M136 -20 h28 v54 q-14 14 -28 0z" fill="#3B2418"/>
+      <path d="M90 90 C110 70 130 64 148 64" stroke="#FFF4DA" stroke-width="5" stroke-linecap="round" fill="none" opacity=".25"/>
+     </g>
+    </svg>
+    <div class="views"><span>Front</span><span>Back</span></div>
+    <div class="total"><span id="pvName">Dreadnought · acacia · spruce</span><b class="tnum" id="pvPrice">₱32,000</b></div>
+    <p class="lead-t" id="pvLead">Ready in about 8 weeks after the bench visit.</p>
+   </div>
+   <form id="bf" style="background:transparent;border:0;padding:0">
+    <fieldset>
+     <legend>Body</legend>
+     <div class="choices text">
+      <input type="radio" name="body" id="b1" value="Parlor" data-p="18500" data-w="6"><label for="b1"><b>Parlor</b><small>₱18,500</small></label>
+      <input type="radio" name="body" id="b2" value="Dreadnought" data-p="32000" data-w="8" checked><label for="b2"><b>Dreadnought</b><small>₱32,000</small></label>
+      <input type="radio" name="body" id="b3" value="Concert ukulele" data-p="6800" data-w="4"><label for="b3"><b>Ukulele</b><small>₱6,800</small></label>
+     </div>
+    </fieldset>
+    <fieldset>
+     <legend>Back and sides</legend>
+     <div class="choices">
+      <input type="radio" name="back" id="k1" value="acacia" data-p="0" data-c="#6B3F22" checked><label for="k1"><i style="background:#6B3F22"></i><b>Acacia</b><small>included</small></label>
+      <input type="radio" name="back" id="k2" value="narra" data-p="4500" data-c="#8C3B22"><label for="k2"><i style="background:#8C3B22"></i><b>Narra</b><small>+₱4,500</small></label>
+      <input type="radio" name="back" id="k3" value="mango" data-p="3200" data-c="#9C7A48"><label for="k3"><i style="background:#9C7A48"></i><b>Mango wood</b><small>+₱3,200</small></label>
+     </div>
+    </fieldset>
+    <fieldset>
+     <legend>Top</legend>
+     <div class="choices">
+      <input type="radio" name="top" id="t1" value="spruce" data-p="0" data-c="#EBD3A4" checked><label for="t1"><i style="background:#EBD3A4"></i><b>Spruce</b><small>included</small></label>
+      <input type="radio" name="top" id="t3" value="cedar" data-p="2800" data-c="#C98D57"><label for="t3"><i style="background:#C98D57"></i><b>Cedar</b><small>+₱2,800</small></label>
+      <input type="radio" name="top" id="t2" value="solid acacia" data-p="1500" data-c="#7A4A28"><label for="t2"><i style="background:#7A4A28"></i><b>Solid acacia</b><small>+₱1,500</small></label>
+     </div>
+    </fieldset>
+    <fieldset style="margin-bottom:0">
+     <legend>Rosette inlay</legend>
+     <div class="choices">
+      <input type="radio" name="ros" id="r1" value="abalone ring" data-p="0" data-c="#1E6B66" checked><label for="r1"><i style="background:#1E6B66"></i><b>Abalone ring</b><small>included</small></label>
+      <input type="radio" name="ros" id="r2" value="capiz shell" data-p="1200" data-c="#E8DFC9"><label for="r2"><i style="background:#E8DFC9"></i><b>Capiz shell</b><small>+₱1,200</small></label>
+      <input type="radio" name="ros" id="r3" value="plain wood" data-p="0" data-c="#3A2416"><label for="r3"><i style="background:#3A2416"></i><b>Plain wood</b><small>included</small></label>
+     </div>
+    </fieldset>
+   </form>
+  </div>
+ </div>
+</section>
+
+<section id="repairs">
+ <div class="in">
+  <div class="sh">
+   <div><span class="kicker">Repairs</span><h2>Bring any guitar, not just ours</h2></div>
+   <p>Most setups are done the same day if you drop off before noon. Bigger jobs get a written quote first.</p>
+  </div>
+  <div class="rep">
+   <div>
+    <div class="r"><h3>Full setup</h3><span class="pr">₱900</span><p>Neck relief, action, intonation, new strings</p></div>
+    <div class="r"><h3>String change</h3><span class="pr">₱250</span><p>Plus the strings you choose</p></div>
+    <div class="r"><h3>Fret dress and polish</h3><span class="pr">₱1,800</span><p>For buzzing on the first few frets</p></div>
+   </div>
+   <div>
+    <div class="r"><h3>Bridge re-glue</h3><span class="pr">₱1,500</span><p>When the bridge lifts in the humidity</p></div>
+    <div class="r"><h3>Crack repair</h3><span class="pr">from ₱1,200</span><p>Cleated and touched up, priced by length</p></div>
+    <div class="r"><h3>Pickup install</h3><span class="pr">₱1,400</span><p>Labor only, we can source the pickup</p></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="time">
+ <div class="in">
+  <div class="sh">
+   <div><span class="kicker">How a custom build goes</span><h2>Eight weeks on the bench</h2></div>
+   <p>We send you a photo at the end of each week, and you can come by to play it before the finish goes on.</p>
+  </div>
+  <div class="weeks">
+   <div class="wk"><span>Week 1</span><h3>Bench visit</h3><p>Hand span, tone, woods chosen together</p></div>
+   <div class="wk"><span>Week 2</span><h3>Plates</h3><p>Top and back joined, thicknessed</p></div>
+   <div class="wk"><span>Week 3</span><h3>Bracing</h3><p>Braces carved while tapping the top</p></div>
+   <div class="wk"><span>Week 4</span><h3>Sides</h3><p>Bent on a hot pipe, then the box closed</p></div>
+   <div class="wk"><span>Week 5</span><h3>Neck</h3><p>Carved, fretted and fitted</p></div>
+   <div class="wk hl"><span>Week 6</span><h3>First play</h3><p>You come in and play it before the finish</p></div>
+   <div class="wk"><span>Week 7</span><h3>Finish</h3><p>Hand-rubbed oil, cured slowly</p></div>
+   <div class="wk"><span>Week 8</span><h3>Setup</h3><p>Final setup, case, pick-up day</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="visit" id="visit">
+ <div class="in">
+  <div>
+   <span class="kicker">Bench visit</span>
+   <h2>Come play the wall before you decide</h2>
+   <p class="lead">A bench visit takes about 45 minutes. No deposit needed until you choose your woods.</p>
+   <dl class="dl">
+    <dt>Address</dt><dd>Purok 0, Maribago, Lapu-Lapu City</dd>
+    <dt>Hours</dt><dd class="tnum">Tue–Sun, 9:00 am – 6:00 pm</dd>
+    <dt>Closed</dt><dd>Mondays and holidays</dd>
+    <dt>Phone</dt><dd class="tnum">0900 000 0000</dd>
+   </dl>
+  </div>
+  <form id="vf" novalidate>
+   <div class="two">
+    <div class="f"><label for="n">Your name</label><input id="n" type="text" autocomplete="off"></div>
+    <div class="f"><label for="p">Mobile</label><input id="p" type="tel" placeholder="0900 000 0000" autocomplete="off"></div>
+   </div>
+   <div class="two">
+    <div class="f"><label for="d">Preferred day</label><select id="d"><option>Tuesday</option><option>Wednesday</option><option>Thursday</option><option>Friday</option><option selected>Saturday</option><option>Sunday</option></select></div>
+    <div class="f"><label for="w">Time</label><select id="w"><option>9:00 am</option><option>11:00 am</option><option selected>2:00 pm</option><option>4:00 pm</option></select></div>
+   </div>
+   <div class="f"><label for="q">What would you like to play or fix?</label><textarea id="q" placeholder="e.g. a parlor for fingerstyle, or my old guitar buzzes"></textarea></div>
+   <button class="btn p" type="submit" style="height:48px;padding:0 28px;font-size:16px">Request a bench visit</button>
+   <p class="msg" id="vm" role="status"></p>
+  </form>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="in">
+  <div><b>Kwerdas Guitar Workshop</b>Maribago, Lapu-Lapu City · 0900 000 0000</div>
+  <div>Handmade acoustic guitars, ukuleles and repairs</div>
+ </div>
+</footer>
+
+<script>
+(function(){
+ var f=document.getElementById('bf');
+ function peso(n){return '₱'+n.toLocaleString('en-US')}
+ function up(){
+  var b=f.querySelector('[name=body]:checked'),k=f.querySelector('[name=back]:checked'),t=f.querySelector('[name=top]:checked'),r=f.querySelector('[name=ros]:checked');
+  var total=+b.dataset.p+(+k.dataset.p)+(+t.dataset.p)+(+r.dataset.p);
+  if(b.value==='Concert ukulele'){total=+b.dataset.p+Math.round((+k.dataset.p+(+t.dataset.p)+(+r.dataset.p))*.4/100)*100}
+  document.getElementById('pvBack').setAttribute('fill',k.dataset.c);document.getElementById('pvBackF').setAttribute('fill',k.dataset.c);
+  document.getElementById('pvTop').setAttribute('fill',t.dataset.c);
+  document.getElementById('pvRing').setAttribute('stroke',r.dataset.c);
+  
+  document.getElementById('pvName').textContent=b.value+' · '+k.value+' · '+t.value;
+  document.getElementById('pvPrice').textContent=peso(total);
+  document.getElementById('pvLead').textContent='Ready in about '+b.dataset.w+' weeks after the bench visit.';
+ }
+ f.addEventListener('change',up);up();
+ 
+ document.getElementById('vf').addEventListener('submit',function(e){
+  e.preventDefault();
+  var n=document.getElementById('n').value.trim(),m=document.getElementById('vm');
+  m.textContent=(n?'Thanks, '+n+'. ':'Thanks. ')+'We have your request for '+document.getElementById('d').value+', '+document.getElementById('w').value+'. We will text to confirm. (Demo only)';
+  m.classList.add('on');
+ });
+})();
+</script>
+</body>
+</html>
