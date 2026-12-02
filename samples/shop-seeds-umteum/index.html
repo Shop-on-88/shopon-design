@@ -1,0 +1,658 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>움틈 토종씨앗</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;700&family=IBM+Plex+Sans+KR:wght@400;500;600&family=Nanum+Pen+Script&display=swap" rel="stylesheet">
+<style>
+:root{
+  --oat:#ECE6DA; --oat2:#E1D9C8; --card:#F5F1E8; --ink:#261E17; --ink2:#55493D; --line:#CEC4B0;
+  --walnut:#2A1F17; --walnut2:#362920; --cream:#EFE7D6; --cream2:#D3C7B2;
+  --accent:#55722A; --accent-d:#435C1F; --accent-l:#B4C77C;
+  --serif:'Noto Serif KR',serif; --sans:'IBM Plex Sans KR',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--oat);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.6;word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased}
+img,svg{display:block}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer}
+.wrap{max-width:1200px;margin:0 auto;padding:0 40px}
+h1,h2,h3{font-family:var(--serif);font-weight:700;line-height:1.3;letter-spacing:-0.01em}
+h2{font-size:36px}
+h3{font-size:20px;font-weight:600}
+.num{font-variant-numeric:tabular-nums}
+.nw{white-space:nowrap}
+.sec{padding:96px 0}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;margin-bottom:40px}
+.sec-head p{color:var(--ink2);max-width:440px}
+.kicker{font-size:14px;font-weight:600;color:var(--accent);margin-bottom:12px;display:block}
+
+/* header */
+.top{position:sticky;top:0;z-index:20;background:rgba(42,31,23,.97);border-bottom:1px solid #45372B;color:var(--cream)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:24px}
+.logo{display:flex;align-items:center;gap:12px;font-family:var(--serif);font-weight:700;font-size:20px}
+.nav{display:flex;gap:28px;font-size:15px;color:var(--cream2)}
+.nav a:hover{color:var(--cream)}
+.cartbtn{display:flex;align-items:center;gap:8px;height:40px;padding:0 16px;border:0;border-radius:8px;background:var(--walnut2);font-size:15px;color:var(--cream);transition:background .2s}
+.cartbtn:hover{background:#45362A}
+.cartbtn b{font-weight:600;min-width:12px}
+
+/* hero */
+.hero{background:var(--walnut);color:var(--cream);padding:72px 0 0;overflow:hidden}
+.hero-head{display:grid;grid-template-columns:7fr 5fr;gap:56px;align-items:end;margin-bottom:24px}
+.hero h1{font-size:48px}
+.hero h1 em{font-style:normal;color:var(--accent-l)}
+.hero-side p{font-size:17px;color:var(--cream2);margin-bottom:28px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:48px;padding:0 24px;border-radius:8px;font-size:16px;font-weight:600;border:1px solid transparent;transition:background .2s,color .2s}
+.btn-p{background:var(--accent);color:#F7F3E8}
+.btn-p:hover{background:var(--accent-d)}
+.btn-s{border-color:#7A6A58;color:var(--cream)}
+.btn-s:hover{background:var(--walnut2)}
+.hero-art{max-width:1200px;margin:0 auto}
+.hero-art svg{width:100%;height:auto}
+
+/* this month */
+.month{background:var(--oat2)}
+.month-grid{display:grid;grid-template-columns:1.35fr 1fr;gap:24px}
+.feat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:40px;display:grid;grid-template-columns:200px 1fr;gap:32px;align-items:center}
+.feat .fart{width:200px}
+.feat .tag{font-size:13px;color:var(--accent);font-weight:600;margin-bottom:8px}
+.feat h3{font-size:28px;margin-bottom:12px;font-weight:700}
+.feat p{color:var(--ink2);margin-bottom:20px}
+.feat dl{display:grid;grid-template-columns:auto 1fr;gap:8px 16px;font-size:15px;margin-bottom:24px}
+.feat dt{color:var(--ink2)}
+.feat dd{font-weight:500}
+.side-list{display:grid;gap:24px}
+.mini{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;display:grid;grid-template-columns:104px 1fr;gap:20px;align-items:center}
+.mini h3{font-size:19px;margin-bottom:4px}
+.mini p{font-size:14px;color:var(--ink2);margin-bottom:8px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.price{font-family:var(--serif);font-weight:700;font-size:20px}
+.add{height:40px;padding:0 16px;border-radius:8px;border:1px solid var(--ink);background:transparent;font-size:14px;font-weight:600;color:var(--ink);transition:background .2s,color .2s}
+.add:hover,.add.done{background:var(--ink);color:var(--cream)}
+
+/* list */
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.filters button{height:40px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:transparent;font-size:15px;color:var(--ink2);transition:background .2s,color .2s}
+.filters button[aria-pressed="true"]{background:var(--ink);color:var(--cream);border-color:var(--ink)}
+.filters button:hover{border-color:var(--ink)}
+.group{margin-bottom:56px}
+.group:last-child{margin-bottom:0}
+.group.hide{display:none}
+.group-h{display:flex;align-items:baseline;gap:16px;padding-bottom:16px;margin-bottom:24px;border-bottom:1px solid var(--ink)}
+.group-h h3{font-size:22px}
+.group-h span{font-size:14px;color:var(--ink2)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;transition:border-color .2s}
+.card:hover{border-color:#8C7556}
+.card .art{aspect-ratio:1/1;border-bottom:1px solid var(--line)}
+.card .art svg{width:100%;height:100%}
+.card .body{padding:20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card .meta{font-size:13px;color:var(--ink2);display:flex;justify-content:space-between;gap:8px}
+.card h3{font-size:18px}
+.card p{font-size:14px;color:var(--ink2);flex:1}
+.card .row{margin-top:8px;gap:8px}
+.card .price{font-size:18px}
+.card.big{grid-column:span 2;grid-row:span 2}
+.card.big .art{aspect-ratio:auto;flex:1;min-height:0}
+.card.big .body{flex:0 0 auto;padding:24px}
+.card.big h3{font-size:24px}
+.card.big p{font-size:15px}
+.card.wide{grid-column:span 2;flex-direction:row}
+.card.wide .art{aspect-ratio:auto;width:50%;border-bottom:0;border-right:1px solid var(--line)}
+.card.wide .body{padding:24px}
+.card.wide h3{font-size:22px}
+.card.wide p{font-size:15px;flex:0 0 auto}
+.spec{display:grid;grid-template-columns:auto 1fr;gap:8px 16px;font-size:14px;margin:12px 0 8px;padding-top:12px;border-top:1px solid #E1D8C6;flex:1;align-content:start}
+.spec dt{color:var(--ink2)}.spec dd{font-weight:500}
+
+/* calendar */
+.cal{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:32px}
+.cal-in{min-width:0}
+.cal-row{display:grid;grid-template-columns:160px repeat(12,1fr);align-items:center;border-bottom:1px solid #E1D8C6}
+.cal-row:last-child{border-bottom:0}
+.cal-row.head{border-bottom:1px solid var(--line)}
+.cal-row.head div{font-size:13px;color:var(--ink2);text-align:center;padding:8px 0}
+.cal-row.head div:first-child{text-align:left}
+.cal-row.head .now{color:var(--accent);font-weight:600}
+.cal-name{font-size:15px;font-weight:500;padding:12px 0;background:var(--card)}
+.cell{height:44px;display:flex;align-items:center;padding:0}
+.cell.cur{background:rgba(85,114,42,.08)}
+.cell.sl,.cell.hl{padding-left:3px}.cell.sr,.cell.hr{padding-right:3px}
+.cell i{display:block;width:100%;height:16px}
+.cell.s i{background:var(--accent)}
+.cell.h i{background:#A88B66}
+.cell.sl i,.cell.hl i{border-top-left-radius:4px;border-bottom-left-radius:4px}
+.cell.sr i,.cell.hr i{border-top-right-radius:4px;border-bottom-right-radius:4px}
+.legend{display:flex;gap:24px;font-size:14px;color:var(--ink2);margin-top:20px;flex-wrap:wrap}
+.legend span{display:flex;align-items:center;gap:8px}
+.legend i{width:24px;height:12px;border-radius:4px;display:block}
+
+/* envelope back */
+.back-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.back-art svg{width:100%;height:auto}
+.points{list-style:none;display:grid;gap:28px;margin-top:32px}
+.points li{display:grid;grid-template-columns:40px 1fr;gap:16px}
+.points .n{width:32px;height:32px;border-radius:50%;background:var(--accent);color:#F7F3E8;font-family:var(--serif);font-weight:700;display:flex;align-items:center;justify-content:center;font-size:15px}
+.points h3{font-size:18px;margin-bottom:4px}
+.points p{color:var(--ink2);font-size:15px}
+
+/* keep */
+.keep{background:var(--walnut);color:var(--cream)}
+.keep .kicker{color:var(--accent-l)}
+.keep .sec-head p{color:var(--cream2)}
+.keep-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.keep-col{border:1px solid #4A3B2E;border-radius:16px;padding:40px;background:var(--walnut2)}
+.keep-col h3{font-size:22px;margin-bottom:24px;color:var(--cream)}
+.steps{list-style:none;display:grid;gap:20px}
+.steps li{display:grid;grid-template-columns:96px 1fr;gap:16px;padding-bottom:20px;border-bottom:1px solid #4A3B2E}
+.steps li:last-child{border-bottom:0;padding-bottom:0}
+.steps b{font-family:var(--serif);font-weight:600;font-size:16px;color:#EAD9B8}
+.steps p{font-size:15px;color:#D2C5AF}
+
+/* ship */
+.ship-grid{display:grid;grid-template-columns:5fr 7fr;gap:64px}
+.ship-table{border-top:1px solid var(--ink)}
+.ship-table div{display:grid;grid-template-columns:140px 1fr;gap:24px;padding:20px 0;border-bottom:1px solid var(--line)}
+.ship-table dt{font-weight:600}
+.ship-table dd{color:var(--ink2)}
+.contact{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:32px;margin-top:32px}
+.contact h3{margin-bottom:12px}
+.contact p{color:var(--ink2);font-size:15px}
+.contact .tel{font-family:var(--serif);font-size:24px;font-weight:700;color:var(--ink);margin:8px 0}
+
+footer.site{border-top:1px solid var(--line);padding:40px 0 56px;font-size:14px;color:var(--ink2)}
+footer.site .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+footer.site b{font-family:var(--serif);color:var(--ink);font-size:16px}
+
+/* cart drawer */
+.scrim{position:fixed;inset:0;background:rgba(30,22,16,.45);opacity:0;pointer-events:none;transition:opacity .25s;z-index:40}
+.drawer{position:fixed;top:0;right:0;height:100%;width:380px;max-width:100%;background:var(--card);z-index:41;transform:translateX(100%);transition:transform .3s ease;display:flex;flex-direction:column;border-left:1px solid var(--line)}
+.open .scrim{opacity:1;pointer-events:auto}
+.open .drawer{transform:none}
+.drawer header{display:flex;justify-content:space-between;align-items:center;padding:24px;border-bottom:1px solid var(--line)}
+.drawer header h3{font-size:20px}
+.x{width:44px;height:44px;border:0;background:transparent;font-size:24px;color:var(--ink)}
+.items{flex:1;overflow:auto;padding:8px 24px}
+.item{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 0;border-bottom:1px solid #E1D8C6;font-size:15px}
+.item .q{display:flex;align-items:center;gap:4px}
+.item .q button{width:32px;height:32px;border:1px solid var(--line);background:transparent;border-radius:6px;font-size:16px;color:var(--ink)}
+.empty{color:var(--ink2);padding:32px 0;font-size:15px}
+.drawer .foot{border-top:1px solid var(--line);padding:24px;display:grid;gap:12px;font-size:15px}
+.drawer .sum{display:flex;justify-content:space-between}
+.drawer .sum b{font-family:var(--serif);font-size:20px}
+.drawer small{color:var(--ink2);font-size:13px}
+.toast{position:fixed;left:50%;bottom:32px;transform:translate(-50%,16px);background:var(--ink);color:var(--cream);padding:12px 20px;border-radius:8px;font-size:15px;opacity:0;transition:opacity .25s,transform .25s;z-index:50;pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+.rv{opacity:0;transform:translateY(12px);transition:opacity .5s ease,transform .5s ease}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
+
+@media (max-width:1080px){
+  .month-grid{grid-template-columns:1fr}
+  .nav{display:none}
+  .hero-head{grid-template-columns:1fr;gap:24px}
+}
+@media (max-width:760px){
+  .wrap{padding:0 16px}
+  .sec{padding:64px 0}
+  h2{font-size:28px}
+  .sec-head{flex-direction:column;align-items:flex-start;gap:16px;margin-bottom:32px}
+  .top .wrap{height:60px}
+  .logo{font-size:18px}
+  .hero{padding-top:40px}
+  .hero h1{font-size:32px}
+  .hero-side p{font-size:16px}
+  .hero-head{margin-bottom:16px}
+  .hero-art{margin:0 -8px}
+  .feat{grid-template-columns:1fr;padding:24px;gap:20px}
+  .feat .fart{margin:0 auto}
+  .feat h3{font-size:24px}
+  .mini{grid-template-columns:88px 1fr;padding:20px;gap:16px}
+  .grid{grid-template-columns:repeat(2,1fr);gap:12px}
+  .card.big{grid-row:auto}
+  .card.big .art{aspect-ratio:16/10;flex:none}
+  .card.wide{flex-direction:column}
+  .card.wide .art{width:100%;aspect-ratio:16/10;border-right:0;border-bottom:1px solid var(--line)}
+  .card .body,.card.big .body,.card.wide .body{padding:16px;gap:4px}
+  .card h3{font-size:16px}
+  .card.big h3,.card.wide h3{font-size:20px}
+  .card p{display:none}
+  .card.big p,.card.wide p{display:block;font-size:14px}
+  .card .row{flex-direction:column;align-items:stretch;gap:8px}
+  .card.big .row,.card.wide .row{flex-direction:row;align-items:center}
+  .add{height:44px}
+  .group{margin-bottom:48px}
+  .cal{padding:16px 12px}
+  .cal-row{grid-template-columns:80px repeat(12,1fr)}
+  .cal-name{font-size:12px;padding:8px 4px 8px 0;line-height:1.35}
+  .cal-row.head div{font-size:12px;padding:8px 0}
+  .cal-row .m{display:none}
+  .cell{height:40px}
+  .cell.sl,.cell.hl{padding-left:2px}.cell.sr,.cell.hr{padding-right:2px}
+  .cell i{height:12px}
+  .back-grid,.keep-grid,.ship-grid{grid-template-columns:1fr;gap:32px}
+  .keep-col{padding:24px}
+  .steps li{grid-template-columns:1fr;gap:4px}
+  .ship-table div{grid-template-columns:96px 1fr;gap:16px}
+  .drawer{width:100%}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="gKraft" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#D3B387"/><stop offset=".55" stop-color="#C29B6B"/><stop offset="1" stop-color="#AD8455"/></linearGradient>
+    <linearGradient id="gKraftD" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#B08458"/><stop offset="1" stop-color="#7F5B37"/></linearGradient>
+    <linearGradient id="gSsuk" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#D6D2B4"/><stop offset="1" stop-color="#B2AE8A"/></linearGradient>
+    <linearGradient id="gFlapK" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B98F5F"/><stop offset="1" stop-color="#A57B4C"/></linearGradient>
+    <linearGradient id="gFlapD" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#946A40"/><stop offset="1" stop-color="#6E4D2D"/></linearGradient>
+    <linearGradient id="gFlapS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#BDB894"/><stop offset="1" stop-color="#9F9A76"/></linearGradient>
+    <linearGradient id="gWood" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5E3D24"/><stop offset=".2" stop-color="#7C5534"/><stop offset=".5" stop-color="#6E492C"/><stop offset=".8" stop-color="#83603B"/><stop offset="1" stop-color="#583922"/></linearGradient>
+    <linearGradient id="gTop" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9A7046"/><stop offset="1" stop-color="#6B4628"/></linearGradient>
+    <linearGradient id="gDrawer" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#94693F"/><stop offset="1" stop-color="#76502F"/></linearGradient>
+    <linearGradient id="gDrawer2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8A5F38"/><stop offset="1" stop-color="#6E4A2B"/></linearGradient>
+    <linearGradient id="gBrass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E6C77F"/><stop offset=".5" stop-color="#A9823C"/><stop offset="1" stop-color="#D8B567"/></linearGradient>
+    <radialGradient id="gKnob" cx=".38" cy=".32" r=".7"><stop offset="0" stop-color="#F4DD9E"/><stop offset=".6" stop-color="#B48B45"/><stop offset="1" stop-color="#7D5A25"/></radialGradient>
+    <linearGradient id="gCavity" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#170F09"/><stop offset="1" stop-color="#352314"/></linearGradient>
+    <linearGradient id="gInside" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4E331D"/><stop offset="1" stop-color="#7F5735"/></linearGradient>
+    <linearGradient id="gGlass" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#E9F0E4" stop-opacity=".18"/><stop offset=".2" stop-color="#FFFFFF" stop-opacity=".38"/><stop offset=".5" stop-color="#E9F0E4" stop-opacity=".08"/><stop offset="1" stop-color="#E9F0E4" stop-opacity=".22"/></linearGradient>
+    <linearGradient id="gCork" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C9A274"/><stop offset="1" stop-color="#9B7449"/></linearGradient>
+    <radialGradient id="gCorn" cx=".4" cy=".3" r=".75"><stop offset="0" stop-color="#FFF7DC"/><stop offset=".5" stop-color="#EDCF85"/><stop offset="1" stop-color="#C79C4C"/></radialGradient>
+    <radialGradient id="gSorg" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#D2705A"/><stop offset=".55" stop-color="#93311F"/><stop offset="1" stop-color="#5B1A12"/></radialGradient>
+    <radialGradient id="gPeril" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#A88563"/><stop offset="1" stop-color="#5A402C"/></radialGradient>
+    <radialGradient id="gBlack" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#6A645E"/><stop offset="1" stop-color="#141211"/></radialGradient>
+    <radialGradient id="gCuke" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#FFFCF2"/><stop offset="1" stop-color="#E2D5B4"/></radialGradient>
+    <linearGradient id="gLettuce" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7A7064"/><stop offset="1" stop-color="#3A332D"/></linearGradient>
+    <radialGradient id="gPepper" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#FBEDC2"/><stop offset="1" stop-color="#D3B46A"/></radialGradient>
+    <radialGradient id="gTiger" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#F3E7CE"/><stop offset="1" stop-color="#D3BD94"/></radialGradient>
+    <radialGradient id="gCab" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#7A5644"/><stop offset="1" stop-color="#2A1C16"/></radialGradient>
+    <radialGradient id="gShadow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#2A1C10" stop-opacity=".35"/><stop offset="1" stop-color="#2A1C10" stop-opacity="0"/></radialGradient>
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="4" result="n"/>
+      <feColorMatrix in="n" type="matrix" values="0 0 0 0 .32  0 0 0 0 .22  0 0 0 0 .12  0 0 0 .28 0" result="c"/>
+      <feComposite in="c" in2="SourceGraphic" operator="in" result="g"/>
+      <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="g"/></feMerge>
+    </filter>
+    <filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#1A1008" flood-opacity=".3"/></filter>
+  </defs>
+</svg>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#">
+      <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="none" stroke="#EFE7D6" stroke-width="1.5"/><ellipse cx="16" cy="21" rx="4.5" ry="3.2" fill="#EFE7D6"/><path d="M16 18 C16 13 15 10 12 8 M16 14 C17 11 19 9.5 22 9" fill="none" stroke="#EFE7D6" stroke-width="1.5" stroke-linecap="round"/></svg>
+      움틈 토종씨앗
+    </a>
+    <nav class="nav"><a href="#month">12월 씨앗</a><a href="#seeds">씨앗 목록</a><a href="#cal">파종 달력</a><a href="#keep">받는 법·보관</a><a href="#ship">배송</a></nav>
+    <button class="cartbtn" id="cartOpen" aria-label="장바구니 열기">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7h14l-1.5 12h-11z"/><path d="M9 7V5a3 3 0 0 1 6 0v2"/></svg>
+      장바구니 <b id="cartCount" class="num">0</b>
+    </button>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-head">
+    <h1>서랍 한 칸에 한 품종,<br><em>받은 해와 동네</em>를 봉투에 적어 보냅니다</h1>
+    <div class="hero-side">
+      <p>재래 적상추부터 쥐이빨옥수수까지, 텃밭 두세 고랑에 맞게 <span class="nw">30립이나 50립</span> 단위로 나눠 담습니다. 봉투 뒷면에는 파종 시기와 깊이를 손으로 씁니다.</p>
+      <div class="btns"><a class="btn btn-p" href="#seeds">씨앗 고르기</a><a class="btn btn-s" href="#cal">파종 달력 보기</a></div>
+    </div>
+  </div>
+  <div class="hero-art"><svg id="heroSvg" viewBox="0 0 1200 500" role="img" aria-label="칸마다 손글씨 라벨이 붙은 나무 씨앗 서랍장, 위에 놓인 씨앗 봉투와 수수 유리병"></svg></div>
+</section>
+
+<section class="sec month" id="month">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div><span class="kicker">12월의 서랍</span><h2>봄 파종 전에 먼저 받아 두는 씨앗</h2></div>
+      <p>12월은 밭이 쉬는 달입니다. 고추는 2월 말부터 실내에서 모종을 키우니, 겨울 동안 씨앗을 골라 두면 서두르지 않아도 됩니다.</p>
+    </div>
+    <div class="month-grid">
+      <article class="feat rv">
+        <div class="fart" id="featArt"></div>
+        <div>
+          <div class="tag">2월 말 실내 육묘 시작</div>
+          <h3>수비초 재래 고추</h3>
+          <p>껍질이 얇고 길쭉한 재래 고추입니다. 말려서 빻으면 고춧가루 색이 곱게 납니다. 지난가을 붉게 익은 고추에서 씨를 받아 그늘에 말렸습니다.</p>
+          <dl><dt>양</dt><dd class="num">약 50립</dd><dt>육묘</dt><dd>2월 하순, 실내 25℃ 안팎</dd><dt>아주심기</dt><dd>5월 초, 포기 사이 45cm</dd></dl>
+          <div class="row" style="justify-content:flex-start;gap:20px"><span class="price num">4,500원</span><button class="add" data-id="pepper">담기</button></div>
+        </div>
+      </article>
+      <div class="side-list">
+        <article class="mini rv"><div id="miniA"></div><div><h3>호랑이콩</h3><p>3월 말 파종 · 줄무늬 강낭콩 · 약 30립</p><div class="row"><span class="price num">4,000원</span><button class="add" data-id="tiger">담기</button></div></div></article>
+        <article class="mini rv"><div id="miniB"></div><div><h3>재래 적상추</h3><p>3월 파종 · 잎 끝이 붉은 조선상추 · 약 300립</p><div class="row"><span class="price num">3,500원</span><button class="add" data-id="lettuce">담기</button></div></div></article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="seeds">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div><span class="kicker">씨앗 목록</span><h2>서랍에서 꺼낸 열세 가지</h2></div>
+      <div class="filters" role="group" aria-label="분류">
+        <button aria-pressed="true" data-f="all">전체</button>
+        <button aria-pressed="false" data-f="leaf">잎채소</button>
+        <button aria-pressed="false" data-f="fruit">열매채소</button>
+        <button aria-pressed="false" data-f="grain">곡식·콩</button>
+      </div>
+    </div>
+    <div id="groups"></div>
+  </div>
+</section>
+
+<section class="sec month" id="cal">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div><span class="kicker">파종 달력</span><h2>언제 뿌리고, 언제 거두는지</h2></div>
+      <p>중부지방 노지 기준입니다. 남부는 2주쯤 앞당기고, 산간은 2주쯤 늦추면 맞습니다.</p>
+    </div>
+    <div class="cal rv"><div class="cal-in" id="calBox"></div></div>
+    <div class="legend"><span><i style="background:var(--accent)"></i>씨 뿌리기·모종 기르기</span><span><i style="background:#A88B66"></i>거두기</span><span><i style="background:rgba(85,114,42,.16)"></i>이번 달</span></div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap back-grid">
+    <div class="back-art rv"><svg id="backSvg" viewBox="0 0 560 460" role="img" aria-label="손글씨가 적힌 씨앗 봉투 뒷면"></svg></div>
+    <div class="rv">
+      <span class="kicker">봉투 뒷면 읽기</span>
+      <h2>봉투마다 네 줄을 적습니다</h2>
+      <ol class="points">
+        <li><span class="n">1</span><div><h3>품종 이름</h3><p>시장에서 부르던 이름 그대로 씁니다. 같은 이름도 동네마다 모양이 달라 채종지를 함께 적습니다.</p></div></li>
+        <li><span class="n">2</span><div><h3>받은 해와 동네</h3><p>그해 가을에 받은 씨앗을 담고, 받은 동네를 함께 적습니다. 해를 넘긴 씨앗은 봉투 위에 줄을 그어 따로 표시합니다.</p></div></li>
+        <li><span class="n">3</span><div><h3>파종 시기와 깊이</h3><p>씨앗 크기의 두세 배 깊이가 기본입니다. 상추처럼 빛을 보아야 싹이 트는 씨앗은 흙을 얇게 덮으라고 적습니다.</p></div></li>
+        <li><span class="n">4</span><div><h3>포기 사이와 양</h3><p>한 봉투로 몇 포기를 심을 수 있는지 가늠할 수 있게 립 수와 간격을 함께 씁니다.</p></div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="sec keep" id="keep">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div><span class="kicker">씨앗 받는 법·보관법</span><h2>올해 거둔 것에서 내년 씨앗을</h2></div>
+      <p>토종 씨앗은 받아서 다시 심을 수 있습니다. 가장 실하게 자란 포기 하나를 끝까지 남겨 두는 데서 시작합니다.</p>
+    </div>
+    <div class="keep-grid">
+      <div class="keep-col rv">
+        <h3>품종별 씨앗 받는 법</h3>
+        <ol class="steps">
+          <li><b>조선오이</b><p>한 개를 따지 않고 누렇게 늙을 때까지 둡니다. 갈라서 씨를 긁어내고, 이틀쯤 물에 담갔다가 씻어 말립니다.</p></li>
+          <li><b>찰수수</b><p>이삭이 검붉게 익으면 목을 잘라 처마 밑에 거꾸로 매답니다. 바싹 마르면 손으로 비벼 텁니다.</p></li>
+          <li><b>재래 적상추</b><p>꽃대가 올라와 솜털이 생기기 시작하면 꺾어 종이 위에서 말리고, 털어서 체로 거릅니다.</p></li>
+        </ol>
+      </div>
+      <div class="keep-col rv">
+        <h3>서랍에 넣기 전에</h3>
+        <ol class="steps">
+          <li><b>말리기</b><p>바람이 통하는 그늘에서 일주일 넘게 말립니다. 씨앗을 깨물었을 때 딱 소리가 나면 충분합니다.</p></li>
+          <li><b>담기</b><p>종이봉투에 담아 이름·받은 해·동네를 적고, 습기가 많은 철에는 유리병에 봉투째 넣습니다.</p></li>
+          <li><b>두는 곳</b><p>햇빛이 들지 않고 서늘한 곳에 둡니다. 온도 차이가 큰 베란다보다 북쪽 방 서랍이 낫습니다.</p></li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="ship">
+  <div class="wrap ship-grid">
+    <div class="rv">
+      <span class="kicker">배송 안내</span>
+      <h2>봉투째 편지 봉투에 넣어 보냅니다</h2>
+      <div class="contact">
+        <h3>씨앗 상담</h3>
+        <p>심을 자리와 고랑 수를 알려 주시면 맞는 품종과 양을 골라 드립니다.</p>
+        <div class="tel num">000-0000-0000</div>
+        <p>카카오톡 ID: example · <span class="nw">평일 오전 10시~오후 5시</span></p>
+      </div>
+    </div>
+    <dl class="ship-table rv">
+      <div><dt>배송비</dt><dd>3,000원 · 30,000원 이상 주문 시 무료</dd></div>
+      <div><dt>발송</dt><dd>평일 오후 2시 전 주문은 당일 발송합니다. 12월 24일부터 1월 1일까지는 1월 2일에 모아서 보냅니다.</dd></div>
+      <div><dt>포장</dt><dd>씨앗 봉투를 습기 막이 종이에 싸서 두꺼운 편지 봉투에 넣습니다. 우편함으로 받을 수 있습니다.</dd></div>
+      <div><dt>소포장 단위</dt><dd>잎채소 약 100~300립, 열매채소 약 10~50립, 곡식·콩 <span class="nw">약 30립 또는 20g</span></dd></div>
+      <div><dt>교환·반품</dt><dd>봉투를 뜯지 않았다면 받은 날부터 7일 안에 교환할 수 있습니다. 씨앗 특성상 개봉 후에는 교환이 어렵습니다.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<footer class="site">
+  <div class="wrap">
+    <div><b>움틈 토종씨앗</b><br>토종 씨앗 소포장 상회 · 문의 <span class="nw">000-0000-0000</span> · hello@example.com</div>
+    <div><span class="nw">사업자 정보 000-00-00000</span> · <span class="nw">통신판매업 신고 0000-0000-0000</span></div>
+  </div>
+</footer>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="장바구니">
+  <header><h3>장바구니</h3><button class="x" id="cartClose" aria-label="닫기">×</button></header>
+  <div class="items" id="items"></div>
+  <div class="foot">
+    <div class="sum"><span>상품 합계</span><b class="num" id="sum">0원</b></div>
+    <div class="sum"><span>배송비</span><span class="num" id="shipFee">0원</span></div>
+    <small id="shipNote">30,000원 이상 담으면 배송비가 무료입니다</small>
+    <button class="btn btn-p" id="checkout">주문서 작성</button>
+  </div>
+</aside>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+function rng(seed){return function(){seed=(seed*16807)%2147483647;return (seed-1)/2147483646}}
+const SEEDS={
+  corn:(s)=>`<g transform="${s}"><path d="M0,-9 C2.6,-6 5,-1 4.6,4 C4.1,7.6 1.6,8.6 0,8.6 C-1.6,8.6 -4.1,7.6 -4.6,4 C-5,-1 -2.6,-6 0,-9Z" fill="url(#gCorn)" stroke="#B88E43" stroke-width=".5"/><ellipse cx="-1.4" cy="1" rx="1.2" ry="3" fill="#fff" opacity=".45"/></g>`,
+  sorg:(s)=>`<g transform="${s}"><circle r="4.2" fill="url(#gSorg)"/><circle cx="-1.3" cy="-1.4" r="1.1" fill="#fff" opacity=".35"/></g>`,
+  peril:(s)=>`<g transform="${s}"><circle r="2.8" fill="url(#gPeril)"/><circle cx="-.8" cy="-.9" r=".7" fill="#fff" opacity=".3"/></g>`,
+  black:(s)=>`<g transform="${s}"><ellipse rx="4.6" ry="3.6" fill="url(#gBlack)"/><path d="M-1.6,-3 L1.6,-3" stroke="#E9E2D2" stroke-width="1" stroke-linecap="round"/></g>`,
+  cuke:(s)=>`<g transform="${s}"><ellipse rx="2.2" ry="5.4" fill="url(#gCuke)" stroke="#C9BA94" stroke-width=".5"/></g>`,
+  lettuce:(s)=>`<g transform="${s}"><ellipse rx="1.1" ry="4.2" fill="url(#gLettuce)"/></g>`,
+  pepper:(s)=>`<g transform="${s}"><path d="M0,-3.6 C2.8,-3.6 3.8,-1 3.6,1 C3.3,3.2 1.4,3.8 0,3.4 C-.6,2.6 -1.4,2.4 -2.4,2.6 C-3.6,1.6 -3.8,-1 -2.8,-2.4 C-2,-3.3 -1,-3.6 0,-3.6Z" fill="url(#gPepper)" stroke="#BC9C55" stroke-width=".4"/></g>`,
+  tiger:(s)=>`<g transform="${s}"><path d="M-6.4,0 C-6.4,-3.6 -3,-4.6 0,-3.6 C1.6,-3 2.6,-3.8 4,-3.8 C6,-3.6 6.8,-1.6 6.4,.6 C6,3.6 3,4.6 0,4.4 C-3.4,4.4 -6.4,3.2 -6.4,0Z" fill="url(#gTiger)"/><path d="M-4.6,-2 C-3.6,0 -4,2 -3,3.2 M-1.6,-3 C-.6,-.4 -1.4,1.6 -.4,4 M1.6,-3 C2.4,-1 1.8,1.6 2.8,3.6 M4.4,-2.8 C5,-1 4.6,1 5.4,2" stroke="#7A3B26" stroke-width="1" fill="none" stroke-linecap="round" opacity=".85"/></g>`,
+  pumpkin:(s)=>`<g transform="${s}"><ellipse rx="5.6" ry="8.4" fill="#E9D9B0" stroke="#BFA470" stroke-width="1"/><ellipse rx="4" ry="6.6" fill="url(#gCuke)"/><ellipse cx="-1.4" cy="-2" rx="1" ry="2.4" fill="#fff" opacity=".5"/></g>`,
+  cab:(s)=>`<g transform="${s}"><circle r="2" fill="url(#gCab)"/></g>`,
+  mustard:(s)=>`<g transform="${s}"><circle r="1.8" fill="#6E3A2A"/><circle cx="-.5" cy="-.5" r=".5" fill="#fff" opacity=".3"/></g>`,
+  mallow:(s)=>`<g transform="${s}"><path d="M0,-3 C2.6,-3 3.2,0 2.4,2 C1.6,3.4 -1.6,3.4 -2.4,2 C-3.2,0 -2.6,-3 0,-3Z" fill="#7C6A54"/><path d="M0,-2.4 L0,2.4" stroke="#544636" stroke-width=".5"/></g>`
+};
+function pile(type,n,cx,cy,rx,ry,seed,scale){const r=rng(seed);let o='';for(let i=0;i<n;i++){const t=r()*Math.PI*2,d=Math.sqrt(r());const x=cx+Math.cos(t)*rx*d,y=cy+Math.sin(t)*ry*d,a=Math.round(r()*360);o+=SEEDS[type](`translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${a}) scale(${scale||1})`)}return o}
+function scatter(type,n,x0,y0,w,h,seed,scale){const r=rng(seed);let o='';for(let i=0;i<n;i++){const x=x0+r()*w,y=y0+r()*h,a=Math.round(r()*360);o+=SEEDS[type](`translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${a}) scale(${scale||1})`)}return o}
+const STAMP='#55722A';
+
+// ---------- HERO ----------
+const labels=['적상추','조선오이','쥐이빨','수비초','들깨','조선배추','붉은갓','맷돌호박',
+              '호랑이콩','쥐눈이콩','아욱','근대','동부','메밀','차조','개구리참외',
+              '가지','시금치','율무','녹두','찰수수','붉은팥','아주까리','토종생강'];
+const PULL=20;
+let h='';
+// faint wall planks
+// cabinet
+const CX=150,CW=900,TOPY=150;
+h+=`<g filter="url(#soft)"><rect x="${CX}" y="${TOPY+18}" width="${CW}" height="${460-TOPY-18}" fill="url(#gWood)"/></g>`;
+for(let i=0;i<28;i++){const x=CX+8+i*32+((i*7)%11);h+=`<path d="M${x} ${TOPY+22} C${x+6} 260 ${x-4} 360 ${x+5} 458" stroke="#3E2814" stroke-width=".8" opacity=".22" fill="none"/>`}
+h+=`<rect x="${CX-16}" y="${TOPY}" width="${CW+32}" height="24" rx="3" fill="url(#gTop)"/><rect x="${CX-16}" y="${TOPY+20}" width="${CW+32}" height="4" fill="#3E2814" opacity=".5"/>`;
+// plinth
+h+=`<rect x="${CX-8}" y="458" width="${CW+16}" height="42" fill="#4E3320"/><rect x="${CX-8}" y="458" width="${CW+16}" height="4" fill="#7A5534"/>`;
+const DX=174,DY=188,DW=96,DH=82,GX=12,GY=10;
+for(let r=0;r<3;r++)for(let c=0;c<8;c++){
+  const i=r*8+c,x=DX+c*(DW+GX),y=DY+r*(DH+GY);
+  if(i===PULL){h+=`<rect x="${x}" y="${y}" width="${DW}" height="${DH}" fill="url(#gCavity)"/>`;continue}
+  const g=(i%3===1)?'gDrawer2':'gDrawer';
+  h+=`<rect x="${x}" y="${y}" width="${DW}" height="${DH}" rx="2" fill="url(#${g})" stroke="#40291A" stroke-width="1.2"/>`;
+  h+=`<rect x="${x+3}" y="${y+3}" width="${DW-6}" height="${DH-6}" rx="1" fill="none" stroke="#B48A5C" stroke-width=".6" opacity=".45"/>`;
+  h+=`<rect x="${x+14}" y="${y+12}" width="68" height="30" rx="2" fill="url(#gBrass)"/>`;
+  const tilt=((i*37)%5-2)*0.6;
+  h+=`<g transform="rotate(${tilt} ${x+48} ${y+27})"><rect x="${x+18}" y="${y+16}" width="60" height="22" fill="#F3EAD5"/>`;
+  const L=labels[i];const fs=L.length>4?16:L.length>3?18:20;
+  h+=`<text x="${x+48}" y="${y+33}" text-anchor="middle" font-family="Nanum Pen Script" font-size="${fs}" fill="#3A2A1E">${L}</text></g>`;
+  h+=`<circle cx="${x+48}" cy="${y+60}" r="7" fill="url(#gKnob)" stroke="#6B4C1E" stroke-width=".6"/><circle cx="${x+46}" cy="${y+58}" r="1.7" fill="#FFF3CF" opacity=".7"/>`;
+}
+{const c=PULL%8,r=Math.floor(PULL/8),x=DX+c*(DW+GX),y=DY+r*(DH+GY);
+ const fx=x-8,fy=y+30,fw=DW+16,fh=DH+4;
+ h+=`<path d="M${x} ${y+6} L${x+DW} ${y+6} L${fx+fw-4} ${fy+4} L${fx+4} ${fy+4}Z" fill="url(#gInside)"/>`;
+ h+=`<clipPath id="pullClip"><path d="M${x+2} ${y+8} L${x+DW-2} ${y+8} L${fx+fw-6} ${fy+4} L${fx+6} ${fy+4}Z"/></clipPath>`;
+ h+=`<g clip-path="url(#pullClip)">${pile('sorg',90,x+DW/2,y+18,60,14,11,1)}</g>`;
+ h+=`<g filter="url(#soft)"><rect x="${fx}" y="${fy}" width="${fw}" height="${fh}" rx="2" fill="url(#gDrawer)" stroke="#40291A" stroke-width="1.2"/></g>`;
+ h+=`<rect x="${fx+19}" y="${fy+13}" width="74" height="32" rx="2" fill="url(#gBrass)"/><rect x="${fx+23}" y="${fy+17}" width="66" height="24" fill="#F3EAD5"/>`;
+ h+=`<text x="${fx+56}" y="${fy+35}" text-anchor="middle" font-family="Nanum Pen Script" font-size="22" fill="#3A2A1E">찰수수</text>`;
+ h+=`<circle cx="${fx+56}" cy="${fy+64}" r="8" fill="url(#gKnob)" stroke="#6B4C1E" stroke-width=".6"/><circle cx="${fx+54}" cy="${fy+62}" r="1.8" fill="#FFF3CF" opacity=".7"/>`;
+}
+// objects on top of cabinet (surface y=150)
+function standEnv(x,w,hgt,rot,fill,flap,label,sub){
+  const y=TOPY-hgt;
+  return `<g transform="rotate(${rot} ${x+w/2} ${TOPY})" filter="url(#soft)"><g filter="url(#grain)">
+  <path d="M${x} ${y+10} L${x+w} ${y+10} L${x+w} ${TOPY} L${x} ${TOPY}Z" fill="url(#${fill})"/>
+  <path d="M${x} ${y+10} L${x+w/2} ${y-14} L${x+w} ${y+10}Z" fill="url(#${flap})"/></g>
+  <path d="M${x} ${y+10} L${x+w} ${y+10}" stroke="#8E6A42"/>
+  <rect x="${x+12}" y="${y+30}" width="${w-24}" height="52" fill="#F4EBD7" opacity=".94"/>
+  <text x="${x+w/2}" y="${y+54}" text-anchor="middle" font-family="Nanum Pen Script" font-size="22" fill="#2E2219">${label}</text>
+  <text x="${x+w/2}" y="${y+74}" text-anchor="middle" font-family="Nanum Pen Script" font-size="16" fill="#5A493A">${sub}</text>
+  <g transform="translate(${x+w-24} ${TOPY-16}) rotate(-12)"><circle r="12" fill="none" stroke="${STAMP}" stroke-width="1.8" opacity=".85"/><text y="4" text-anchor="middle" font-family="Noto Serif KR" font-weight="700" font-size="10" fill="${STAMP}">움틈</text></g></g>`;
+}
+h+=standEnv(196,112,138,-5,'gKraftD','gFlapD','수비초','2026 · 영양');
+h+=standEnv(300,104,118,4,'gKraft','gFlapK','쥐이빨옥수수','2026 · 정선');
+h+=standEnv(400,96,112,-2,'gSsuk','gFlapS','적상추','2026 · 홍천');
+h+=`<ellipse cx="560" cy="${TOPY+1}" rx="60" ry="5" fill="url(#gShadow)"/>`;
+h+=pile('corn',22,560,TOPY-6,52,5,7,1.2);
+h+=scatter('corn',5,620,TOPY-8,80,4,3,1.1);
+// glass jar with sorghum
+h+=`<ellipse cx="880" cy="${TOPY+1}" rx="64" ry="6" fill="url(#gShadow)"/>`;
+h+=`<clipPath id="jarClip"><path d="M832 ${TOPY-112} L928 ${TOPY-112} Q936 ${TOPY-112} 936 ${TOPY-100} L936 ${TOPY-8} Q936 ${TOPY} 926 ${TOPY} L834 ${TOPY} Q824 ${TOPY} 824 ${TOPY-8} L824 ${TOPY-100} Q824 ${TOPY-112} 832 ${TOPY-112}Z"/></clipPath>`;
+h+=`<g clip-path="url(#jarClip)"><rect x="820" y="${TOPY-74}" width="120" height="80" fill="#5E1C14"/>${scatter('sorg',150,822,TOPY-78,118,80,19,1.1)}</g>`;
+h+=`<path d="M832 ${TOPY-112} L928 ${TOPY-112} Q936 ${TOPY-112} 936 ${TOPY-100} L936 ${TOPY-8} Q936 ${TOPY} 926 ${TOPY} L834 ${TOPY} Q824 ${TOPY} 824 ${TOPY-8} L824 ${TOPY-100} Q824 ${TOPY-112} 832 ${TOPY-112}Z" fill="url(#gGlass)" stroke="#D9E2D2" stroke-opacity=".5" stroke-width="1.5"/>`;
+h+=`<rect x="836" y="${TOPY-132}" width="88" height="24" rx="4" fill="url(#gCork)"/><rect x="836" y="${TOPY-112}" width="88" height="3" fill="#7A5634" opacity=".6"/>`;
+h+=`<g transform="rotate(4 880 ${TOPY-94})"><rect x="848" y="${TOPY-106}" width="64" height="26" fill="#F3EAD5"/><text x="880" y="${TOPY-87}" text-anchor="middle" font-family="Nanum Pen Script" font-size="18" fill="#2E2219">찰수수 2026</text></g>`;
+h+=`<path d="M836 ${TOPY-100} L836 ${TOPY-16}" stroke="#fff" stroke-opacity=".35" stroke-width="4" stroke-linecap="round"/>`;
+// twine bundle of dried sorghum head leaning on right
+h+=`<g transform="rotate(14 1000 ${TOPY})"><path d="M992 ${TOPY} L996 ${TOPY-70}" stroke="#A8865A" stroke-width="4" stroke-linecap="round"/><path d="M1002 ${TOPY} L998 ${TOPY-66}" stroke="#94744C" stroke-width="3" stroke-linecap="round"/>${pile('sorg',38,997,TOPY-92,14,26,23,1)}<rect x="988" y="${TOPY-58}" width="18" height="5" fill="#D9C39A"/></g>`;
+document.getElementById('heroSvg').innerHTML=h;
+if(window.innerWidth<=760)document.getElementById('heroSvg').setAttribute('viewBox','155 0 558 500');
+
+// ---------- PRODUCTS ----------
+const P=[
+ {id:'lettuce',name:'재래 적상추',cat:'leaf',amt:'약 300립',price:3500,seed:'lettuce',n:46,sow:[3,4,8,9],har:[5,6,10,11],desc:'잎 끝이 붉게 물드는 조선상추. 봄가을 두 번 뿌려 쌈 채소로 오래 뜯어 먹습니다.',area:'2026 · 홍천'},
+ {id:'cabbage',name:'조선배추',cat:'leaf',amt:'약 300립',price:3500,seed:'cab',n:60,sow:[8],har:[10,11],desc:'속이 덜 차고 잎이 길쭉한 재래 배추. 겉절이와 국거리에 맞습니다.',area:'2026 · 괴산'},
+ {id:'mustard',name:'붉은갓',cat:'leaf',amt:'약 300립',price:3000,seed:'mustard',n:64,sow:[8,9],har:[10,11],desc:'잎이 자줏빛으로 물드는 갓. 김장 소와 갓김치에 씁니다.',area:'2026 · 여수'},
+ {id:'chard',name:'재래 근대',cat:'leaf',amt:'약 100립',price:3000,seed:'peril',n:30,sow:[3,4,9],har:[5,6,7,10,11],desc:'줄기가 희고 잎이 넓은 근대. 된장국에 넣습니다.',area:'2026 · 청송'},
+ {id:'mallow',name:'재래 아욱',cat:'leaf',amt:'약 200립',price:3000,seed:'mallow',n:40,sow:[4,5,8],har:[6,7,9,10],desc:'잎이 둥글고 줄기가 연한 아욱. 된장 넣고 국을 끓입니다.',area:'2026 · 구례'},
+ {id:'pumpkin',name:'토종 맷돌호박',cat:'fruit',amt:'약 10립',price:4000,seed:'pumpkin',n:9,sow:[4,5],har:[8,9,10],desc:'납작하고 골이 깊은 늙은호박. 덩굴을 넓게 뻗으니 밭 가장자리나 둑에 심고, 거둔 호박은 겨우내 두고 죽을 쑵니다.',area:'2026 · 진안',spec:[['양','약 10립'],['파종','4월 하순~5월, 구덩이마다 2~3립'],['포기 사이','2m 안팎, 덩굴 뻗을 자리'],['거두기','9~10월, 껍질이 단단해지면']]},
+ {id:'pepper',name:'수비초 재래 고추',cat:'fruit',amt:'약 50립',price:4500,seed:'pepper',n:24,sow:[2,3],har:[7,8,9,10],desc:'껍질이 얇고 길쭉한 고추. 2월 말 실내에서 모종을 길러 5월에 옮겨 심습니다.',area:'2026 · 영양'},
+ {id:'cucumber',name:'조선오이',cat:'fruit',amt:'약 30립',price:4000,seed:'cuke',n:22,sow:[4,5],har:[6,7,8],desc:'짧고 굵으며 껍질이 연한 재래 오이. 늙히면 노각이 됩니다.',area:'2026 · 상주'},
+ {id:'corn',name:'쥐이빨옥수수',cat:'grain',amt:'약 30립',price:4500,seed:'corn',n:18,sow:[4,5],har:[8,9],desc:'알이 쥐 이빨처럼 뾰족하고 단단한 재래 옥수수. 튀겨 먹거나 차로 볶습니다.',area:'2026 · 정선'},
+ {id:'sorghum',name:'찰수수',cat:'grain',amt:'약 20g',price:4000,seed:'sorg',n:34,sow:[5],har:[9,10],desc:'이삭이 검붉게 익는 찰수수. 수수팥떡과 잡곡밥에 넣습니다.',area:'2026 · 단양'},
+ {id:'tiger',name:'호랑이콩',cat:'grain',amt:'약 30립',price:4000,seed:'tiger',n:12,sow:[3,4],har:[6,7],desc:'줄무늬가 있는 덩굴 강낭콩. 초여름 밥에 두어 먹습니다.',area:'2026 · 평창'},
+ {id:'black',name:'쥐눈이콩',cat:'grain',amt:'약 20g',price:4000,seed:'black',n:20,sow:[5,6],har:[10],desc:'알이 작고 까만 콩. 콩자반과 콩물에 씁니다.',area:'2026 · 봉화'},
+ {id:'perilla',name:'토종 들깨',cat:'grain',amt:'약 20g',price:3000,seed:'peril',n:56,sow:[5,6],har:[10],desc:'알이 굵고 향이 진한 재래 들깨. 잎도 뜯어 먹습니다.',area:'2026 · 안동'}
+];
+const CATS={leaf:{ko:'잎채소',paper:'gSsuk',flap:'gFlapS',bg:'#E3E1D0',note:'쑥색 종이 봉투 · 5종'},fruit:{ko:'열매채소',paper:'gKraft',flap:'gFlapK',bg:'#EBE1CD',note:'크라프트 봉투 · 3종'},grain:{ko:'곡식·콩',paper:'gKraftD',flap:'gFlapD',bg:'#E5D9C6',note:'짙은 갈색 봉투 · 5종'}};
+const TILT=[-5,4,-2,6,-4,3,-6,2,5,-3,1,-5,4];
+function envArt(p,idx){
+  const C=CATS[p.cat];const tilt=TILT[idx%TILT.length];const open=idx%3!==0;
+  const sc=[1,.9,1.06,.94][idx%4];
+  const w=104*sc,hh=128*sc,x0=100-w/2,x1=100+w/2,bot=170,top=bot-hh;
+  let s=`<svg viewBox="0 0 200 200" preserveAspectRatio="xMidYMid meet" role="img" aria-label="${p.name} 씨앗 봉투"><rect width="200" height="200" fill="${C.bg}"/>`;
+  s+=`<ellipse cx="100" cy="176" rx="78" ry="8" fill="url(#gShadow)"/>`;
+  const seedSc=p.seed==='pumpkin'?1.5:(['cab','mustard','peril','mallow'].includes(p.seed)?1.5:1.4);
+  s+=`<g transform="rotate(${tilt} 100 ${bot})" filter="url(#soft)">`;
+  if(open){
+    s+=`<path d="M${x0} ${top} L100 ${top-30} L${x1} ${top}Z" fill="url(#${C.flap})" opacity=".9"/>`;
+    s+=`<path d="M${x0+4} ${top} L${x1-4} ${top} L${x1-8} ${top+10} L${x0+8} ${top+10}Z" fill="#3B2A1C" opacity=".55"/>`;
+    s+=pile(p.seed,Math.round(p.n*.6),100,top+2,w/2-10,5,idx*13+5,seedSc);
+  }
+  s+=`<g filter="url(#grain)"><path d="M${x0} ${top} L${x1} ${top} L${x1} ${bot} L${x0} ${bot}Z" fill="url(#${C.paper})"/></g>`;
+  if(!open){s+=`<path d="M${x0} ${top} L100 ${top+36} L${x1} ${top}Z" fill="url(#${C.flap})"/><path d="M${x0} ${top} L100 ${top+36} L${x1} ${top}" fill="none" stroke="#5C4430" stroke-width=".7" opacity=".5"/>`}
+  else{s+=`<path d="M${x0} ${top} L${x1} ${top}" stroke="#6E5338" stroke-width="1"/>`}
+  const ly=open?top+18:top+44;
+  s+=`<rect x="${x0+10}" y="${ly}" width="${w-20}" height="42" fill="#F4EBD7"/>`;
+  const nm=p.name.replace('재래 ','').replace(' 재래 고추','').replace('토종 ','');
+  const fs=nm.length>5?16:20;
+  s+=`<text x="100" y="${ly+20}" text-anchor="middle" font-family="Nanum Pen Script" font-size="${fs}" fill="#2E2219">${nm}</text>`;
+  s+=`<text x="100" y="${ly+36}" text-anchor="middle" font-family="Nanum Pen Script" font-size="13" fill="#5A493A">${p.area}</text>`;
+  s+=`<g transform="translate(${x1-22} ${bot-20}) rotate(-10)"><circle r="12" fill="none" stroke="${STAMP}" stroke-width="1.5" opacity=".85"/><text y="3.5" text-anchor="middle" font-family="Noto Serif KR" font-weight="700" font-size="9" fill="${STAMP}">움틈</text></g></g>`;
+  s+=pile(p.seed,p.n,100+((idx%3)-1)*14,182,64,9,idx*31+7,seedSc);
+  s+=`</svg>`;return s;
+}
+const fmt=n=>n.toLocaleString('ko-KR')+'원';
+const byId=Object.fromEntries(P.map(p=>[p.id,p]));
+let gi=0;const gEl=document.getElementById('groups');
+gEl.innerHTML=Object.keys(CATS).map(cat=>{
+  const list=P.filter(p=>p.cat===cat);
+  const cards=list.map((p,j)=>{const idx=gi++;const cls=j===0?(cat==='fruit'?'wide':'big'):'';
+    return `<article class="card rv ${cls}"><div class="art" style="background:${CATS[cat].bg}">${envArt(p,idx)}</div><div class="body"><div class="meta"><span>${CATS[cat].ko}</span><span class="num">${p.amt}</span></div><h3>${p.name}</h3><p>${p.desc}</p>${cls==='wide'&&p.spec?`<dl class="spec">${p.spec.map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('')}</dl>`:''}<div class="row"><span class="price num">${fmt(p.price)}</span><button class="add" data-id="${p.id}">담기</button></div></div></article>`}).join('');
+  return `<div class="group" data-cat="${cat}"><div class="group-h rv"><h3>${CATS[cat].ko}</h3><span>${CATS[cat].note}</span></div><div class="grid">${cards}</div></div>`;
+}).join('');
+if(window.innerWidth>760)document.querySelectorAll('.card.wide .art svg').forEach(v=>v.setAttribute('preserveAspectRatio','xMidYMid slice'));
+document.getElementById('featArt').innerHTML=envArt(byId.pepper,6);
+document.getElementById('miniA').innerHTML=envArt(byId.tiger,1);
+document.getElementById('miniB').innerHTML=envArt(byId.lettuce,3);
+document.querySelectorAll('.filters button').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('.filters button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  const f=b.dataset.f;gEl.querySelectorAll('.group').forEach(g=>g.classList.toggle('hide',f!=='all'&&g.dataset.cat!==f));
+}));
+
+// calendar
+const NOW=12;
+let c=`<div class="cal-row head"><div>품종<span class="m"></span></div>${Array.from({length:12},(_,i)=>`<div class="num${i+1===NOW?' now':''}">${i+1}<span class="m">월</span></div>`).join('')}</div>`;
+P.forEach(p=>{c+=`<div class="cal-row"><div class="cal-name">${p.name.replace(' 재래 고추','')}</div>`;
+  for(let m=1;m<=12;m++){let cls='cell';if(m===NOW)cls+=' cur';
+    if(p.sow.includes(m)){cls+=' s';if(!p.sow.includes(m-1))cls+=' sl';if(!p.sow.includes(m+1))cls+=' sr'}
+    else if(p.har.includes(m)){cls+=' h';if(!p.har.includes(m-1))cls+=' hl';if(!p.har.includes(m+1))cls+=' hr'}
+    c+=`<div class="${cls}"><i></i></div>`}
+  c+=`</div>`});
+document.getElementById('calBox').innerHTML=c;
+
+// envelope back
+let b=`<ellipse cx="280" cy="440" rx="230" ry="14" fill="url(#gShadow)"/>`;
+b+=`<g transform="rotate(-3 280 230)" filter="url(#soft)"><g filter="url(#grain)"><rect x="70" y="40" width="420" height="390" fill="url(#gKraft)"/>
+<path d="M70 40 L280 190 L490 40Z" fill="url(#gFlapK)"/></g>
+<path d="M70 40 L280 190 L490 40" fill="none" stroke="#8E6A42" stroke-width="1.2"/>
+<g font-family="Nanum Pen Script" fill="#2E2219">
+<text x="136" y="252" font-size="38">쥐이빨옥수수</text>
+<text x="136" y="294" font-size="26" fill="#4A3A2C">2026년 가을 채종 · 강원 정선</text>
+<text x="136" y="334" font-size="26" fill="#4A3A2C">4월 하순~5월 파종 · 깊이 3cm</text>
+<text x="136" y="374" font-size="26" fill="#4A3A2C">포기 사이 40cm · 약 30립</text>
+</g>
+<path d="M136 264 C206 260 286 266 356 260" stroke="${STAMP}" stroke-width="1.6" fill="none" opacity=".75"/>
+<g font-family="Noto Serif KR" font-weight="700" font-size="13" fill="#F7F3E8">
+<circle cx="110" cy="240" r="12" fill="${STAMP}"/><text x="110" y="244.5" text-anchor="middle">1</text>
+<circle cx="110" cy="285" r="12" fill="${STAMP}"/><text x="110" y="289.5" text-anchor="middle">2</text>
+<circle cx="110" cy="325" r="12" fill="${STAMP}"/><text x="110" y="329.5" text-anchor="middle">3</text>
+<circle cx="110" cy="365" r="12" fill="${STAMP}"/><text x="110" y="369.5" text-anchor="middle">4</text>
+</g></g>`;
+b+=pile('corn',14,470,436,50,8,3,1.3);
+document.getElementById('backSvg').innerHTML=b;
+
+// cart
+const cart={};const app=document.body;const toast=document.getElementById('toast');let tt;
+function say(t,ms){toast.textContent=t;toast.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('on'),ms||1800)}
+function render(){
+  const ids=Object.keys(cart).filter(k=>cart[k]>0);let sum=0,cnt=0;
+  document.getElementById('items').innerHTML=ids.length?ids.map(id=>{const p=byId[id];sum+=p.price*cart[id];cnt+=cart[id];return `<div class="item"><div>${p.name}<br><span class="num" style="color:var(--ink2);font-size:14px">${fmt(p.price)}</span></div><div class="q"><button data-m="${id}" aria-label="빼기">−</button><span class="num" style="min-width:24px;text-align:center">${cart[id]}</span><button data-p="${id}" aria-label="더하기">+</button></div></div>`}).join(''):'<p class="empty">아직 담은 씨앗이 없습니다</p>';
+  document.getElementById('cartCount').textContent=cnt;
+  document.getElementById('sum').textContent=fmt(sum);
+  const free=sum>=30000;document.getElementById('shipFee').textContent=sum===0?'0원':(free?'무료':'3,000원');
+  document.getElementById('shipNote').textContent=free?'배송비 무료 금액을 채웠습니다':`${fmt(Math.max(0,30000-sum))} 더 담으면 배송비가 무료입니다`;
+  document.querySelectorAll('.add').forEach(a=>{const n=cart[a.dataset.id]||0;a.classList.toggle('done',n>0);a.textContent=n?`담음 ${n}`:'담기'});
+}
+document.addEventListener('click',e=>{
+  const a=e.target.closest('.add');if(a){cart[a.dataset.id]=(cart[a.dataset.id]||0)+1;render();say(`${byId[a.dataset.id].name} 한 봉투를 담았습니다`);return}
+  const m=e.target.closest('[data-m]');if(m){cart[m.dataset.m]--;render();return}
+  const p=e.target.closest('[data-p]');if(p){cart[p.dataset.p]++;render();return}
+});
+document.getElementById('cartOpen').onclick=()=>app.classList.add('open');
+document.getElementById('cartClose').onclick=document.getElementById('scrim').onclick=()=>app.classList.remove('open');
+document.getElementById('checkout').onclick=()=>say('주문서 작성 단계로 넘어갑니다',2200);
+render();
+const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}}),{threshold:.08});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+})();
+</script>
+</body>
+</html>
