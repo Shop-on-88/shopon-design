@@ -1,0 +1,572 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lungib Cave Tours · Guided cave routes in Sagada, Mountain Province</title>
+<meta name="description" content="Local guides leading small groups through the limestone caves of Sagada. Short cave route, cave connection route and a family route, with petromax lanterns, rope sections and rates per guide in pesos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --rock:#151712; --rock2:#1E211B; --rock3:#2A2E26; --stone:#E9E4D8; --stone2:#DCD5C5; --card:#F4F1E9;
+  --ink:#1B1D18; --ink2:#3C4037; --mute:#5C6156; --line:#C9C2B1; --line2:#D9D3C4;
+  --lamp:#E39B2D; --lamp-d:#C98419; --lampink:#8A5408;
+  --pale:#CFC8B6; --pale2:#A9A493;
+  --wrap:1240px; --gut:64px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--stone);color:var(--ink);font-family:'Work Sans',system-ui,sans-serif;font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit}
+svg{display:block}
+button,input,select,textarea{font:inherit;color:inherit}
+.wrap{max-width:calc(var(--wrap) + var(--gut)*2);margin:0 auto;padding:0 var(--gut)}
+h1,h2,h3{font-family:'Fraunces',Georgia,serif;font-weight:600;letter-spacing:-.01em}
+h2{font-size:40px;line-height:1.15}
+h3{font-size:22px;line-height:1.3}
+.num{font-variant-numeric:tabular-nums}
+:focus-visible{outline:2px solid var(--lamp);outline-offset:3px}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 24px;border-radius:8px;font-size:16px;font-weight:600;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:background-color .2s,color .2s,border-color .2s}
+.btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.btn-lamp{background:var(--lamp);color:#1B1408}
+.btn-lamp:hover{background:#F0AE47}
+.btn-ghost{border-color:rgba(233,228,216,.42);color:var(--stone);background:transparent}
+.btn-ghost:hover{border-color:var(--stone);background:rgba(233,228,216,.08)}
+.btn-ink{background:var(--ink);color:var(--stone)}
+.btn-ink:hover{background:var(--rock3)}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:30;background:rgba(21,23,18,.96);border-bottom:1px solid rgba(233,228,216,.1)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:72px;gap:24px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--stone)}
+.logo svg{width:32px;height:32px}
+.logo b{font-family:'Fraunces',serif;font-size:21px;font-weight:600;line-height:1}
+.logo span{display:block;font-size:12px;color:var(--pale2);margin-top:4px;line-height:1.2}
+.nav ul{display:flex;gap:32px;list-style:none}
+.nav ul a{text-decoration:none;font-size:15px;color:var(--pale);padding:12px 0;transition:color .2s}
+.nav ul a:hover{color:var(--lamp)}
+.nav .btn{height:40px;padding:0 16px;font-size:15px}
+
+/* hero */
+.hero{background:var(--rock);color:var(--stone);position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:0 48px;align-items:stretch;min-height:740px;position:static}
+.hero-copy{padding:96px 0 80px;align-self:center;position:relative;z-index:2}
+.where{font-size:15px;color:var(--pale2);margin-bottom:24px;display:flex;align-items:center;gap:12px}
+.where i{width:32px;height:1px;background:var(--pale2)}
+.hero h1{font-size:64px;line-height:1.04;font-weight:500;letter-spacing:-.02em}
+.hero h1 em{font-style:normal;color:var(--lamp)}
+.hero .lede{font-size:18px;line-height:1.7;color:var(--pale);margin-top:24px;max-width:460px}
+.hero .ctas{display:flex;gap:12px;margin-top:40px;flex-wrap:wrap}
+.hero .facts{display:flex;gap:32px;margin-top:48px;padding-top:24px;border-top:1px solid rgba(233,228,216,.14)}
+.hero .facts div{font-size:14px;color:var(--pale2);line-height:1.4}
+.hero .facts b{display:block;font-family:'Fraunces',serif;font-size:28px;font-weight:500;color:var(--stone);margin-bottom:4px}
+.hero-art{position:absolute;top:0;bottom:0;right:0;width:54vw}
+.hero-art svg{position:absolute;inset:0;width:100%;height:100%}
+
+/* routes */
+section{padding:96px 0}
+.sec-head{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px 48px;align-items:end;margin-bottom:48px}
+.sec-head p{font-size:17px;color:var(--ink2);max-width:560px}
+.eyebrow{font-size:14px;color:var(--mute);margin-bottom:12px;display:block}
+.routes{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:24px}
+.route{background:var(--card);border:1px solid var(--line2);border-radius:16px;padding:32px;display:flex;flex-direction:column}
+.route.main{background:var(--rock2);color:var(--stone);border-color:var(--rock2)}
+.route .tag{font-size:13px;color:var(--mute);display:flex;gap:12px;flex-wrap:wrap}
+.route.main .tag{color:var(--pale2)}
+.route h3{margin:12px 0 12px;font-size:26px}
+.route p{font-size:15px;color:var(--ink2)}
+.route.main p{color:var(--pale)}
+.route dl{display:grid;grid-template-columns:auto 1fr;gap:8px 16px;margin:24px 0;font-size:14px;padding-top:20px;border-top:1px solid var(--line2)}
+.route.main dl{border-color:rgba(233,228,216,.14)}
+.route dt{color:var(--mute)}
+.route.main dt{color:var(--pale2)}
+.route dd{font-weight:500}
+.route .price{margin-top:auto;display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding-top:20px;border-top:1px solid var(--line2)}
+.route.main .price{border-color:rgba(233,228,216,.14)}
+.route .price b{font-family:'Fraunces',serif;font-size:32px;font-weight:500}
+.route.main .price b{color:var(--lamp)}
+.route .price span{font-size:13px;color:var(--mute);text-align:right}
+.route.main .price span{color:var(--pale2)}
+.grade{display:inline-flex;gap:4px;align-items:center}
+.grade i{width:12px;height:4px;border-radius:2px;background:var(--line)}
+.grade i.on{background:var(--ink)}
+.route.main .grade i{background:rgba(233,228,216,.2)}
+.route.main .grade i.on{background:var(--lamp)}
+
+/* section map */
+.depth{background:var(--stone2)}
+.depth-grid{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:48px;align-items:start}
+.steps{list-style:none;counter-reset:s;border-left:1px solid var(--line);margin-left:12px}
+.steps li{position:relative;padding:0 0 28px 32px}
+.steps li:last-child{padding-bottom:0}
+.steps li:before{counter-increment:s;content:counter(s);position:absolute;left:-13px;top:0;width:26px;height:26px;border-radius:50%;background:var(--stone2);border:1px solid var(--ink2);font-size:13px;font-weight:600;display:flex;align-items:center;justify-content:center}
+.steps b{display:block;font-weight:600;font-size:16px;margin-bottom:4px}
+.steps span{font-size:15px;color:var(--ink2)}
+.steps small{display:block;font-size:13px;color:var(--mute);margin-top:4px}
+.mapcard{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px;overflow:hidden}
+.mapcard svg{width:100%;height:auto}
+.mapcard .cap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--mute);padding:16px 8px 0}
+
+/* pack */
+.pack-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.pack{padding:32px 24px 32px 0}
+.pack+.pack{padding-left:24px;border-left:1px solid var(--line)}
+.pack svg{width:32px;height:32px;fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;margin-bottom:20px}
+.pack h3{font-size:19px;margin-bottom:8px}
+.pack p{font-size:15px;color:var(--ink2)}
+.note{margin-top:32px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+.note div{background:var(--card);border-radius:12px;padding:24px;border:1px solid var(--line2);font-size:15px;color:var(--ink2)}
+.note b{display:block;color:var(--ink);font-weight:600;margin-bottom:4px;font-size:16px}
+
+/* rates */
+.rates{background:var(--rock);color:var(--stone)}
+.rates .sec-head p{color:var(--pale)}
+.rates .eyebrow{color:var(--pale2)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{font-weight:500;text-align:left;color:var(--pale2);font-size:13px;padding:0 16px 12px 0;border-bottom:1px solid rgba(233,228,216,.2)}
+td{padding:20px 16px 20px 0;border-bottom:1px solid rgba(233,228,216,.1);color:var(--pale);vertical-align:top}
+td:first-child{color:var(--stone);font-weight:500}
+td.r,th.r{text-align:right;padding-right:0}
+td.p{font-family:'Fraunces',serif;font-size:22px;color:var(--stone);white-space:nowrap}
+.rates small{display:block;margin-top:24px;font-size:14px;color:var(--pale2)}
+
+/* booking */
+.book-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px;align-items:start}
+.book-grid>div>p{font-size:17px;color:var(--ink2);margin-top:16px}
+.contact{margin-top:32px;display:grid;gap:12px;font-size:15px}
+.contact div{display:flex;gap:12px;align-items:center}
+.contact svg{width:20px;height:20px;fill:none;stroke:var(--ink2);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+form{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:32px;display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.f{display:flex;flex-direction:column;gap:8px}
+.f.full{grid-column:1/-1}
+label,.lbl{font-size:14px;font-weight:500;color:var(--ink2)}
+input,select{height:48px;border:1px solid var(--line);border-radius:8px;background:#FBFAF6;padding:0 16px;font-size:16px;width:100%}
+input:focus,select:focus{outline:none;border-color:var(--ink)}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.seg button{height:48px;border:1px solid var(--line);border-radius:8px;background:#FBFAF6;font-size:15px;cursor:pointer;transition:background-color .2s,border-color .2s}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--stone);border-color:var(--ink)}
+.stepper{display:flex;align-items:center;gap:0;border:1px solid var(--line);border-radius:8px;background:#FBFAF6;height:48px;width:100%}
+.stepper button{width:48px;height:46px;border:0;background:transparent;font-size:20px;cursor:pointer}
+.stepper output{flex:1;text-align:center;font-weight:600}
+.sum{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding-top:20px;border-top:1px solid var(--line2)}
+.sum p{font-size:14px;color:var(--mute)}
+.sum p b{display:block;font-family:'Fraunces',serif;font-size:28px;font-weight:500;color:var(--ink)}
+.done{grid-column:1/-1;display:none;background:var(--rock2);color:var(--stone);border-radius:12px;padding:20px;font-size:15px}
+.done.show{display:block}
+
+/* faq */
+.faq{background:var(--stone2)}
+.faq-grid{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:48px}
+details{border-bottom:1px solid var(--line)}
+details:first-child{border-top:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;padding:24px 0;font-weight:600;font-size:17px;display:flex;justify-content:space-between;gap:16px;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary svg{width:20px;height:20px;fill:none;stroke:var(--ink);stroke-width:2;flex:none;transition:transform .2s}
+details[open] summary svg{transform:rotate(45deg)}
+details p{padding:0 0 24px;color:var(--ink2);font-size:15px;max-width:640px}
+
+footer{background:var(--rock);color:var(--pale2);padding:56px 0 40px;font-size:14px}
+footer .wrap{display:grid;grid-template-columns:2fr 1fr 1fr;gap:32px}
+footer b{color:var(--stone);font-weight:600;display:block;margin-bottom:8px;font-size:15px}
+footer .logo{margin-bottom:16px}
+footer .fine{grid-column:1/-1;border-top:1px solid rgba(233,228,216,.1);padding-top:24px;margin-top:16px;font-size:13px}
+
+.rise{opacity:0;transform:translateY(12px);transition:opacity .6s ease,transform .6s ease}
+.rise.in{opacity:1;transform:none}
+
+@media (max-width:1100px){
+  :root{--gut:40px}
+  .hero h1{font-size:52px}
+  .routes{grid-template-columns:1fr 1fr}
+  .routes .main{grid-column:1/-1}
+  .pack-grid{grid-template-columns:1fr 1fr}
+  .pack:nth-child(3){padding-left:0;border-left:0}
+  .pack:nth-child(n+3){border-top:1px solid var(--line)}
+}
+@media (max-width:860px){
+  .nav ul{display:none}
+  .hero .wrap{grid-template-columns:1fr;min-height:0}
+  .hero-copy{padding:56px 0 32px}
+  .hero-art{position:relative;width:auto;height:440px;margin:0 calc(var(--gut) * -1)}
+  .sec-head,.depth-grid,.book-grid,.faq-grid{grid-template-columns:1fr}
+  footer .wrap{grid-template-columns:1fr 1fr}
+  footer .wrap>div:first-child{grid-column:1/-1}
+}
+@media (max-width:620px){
+  :root{--gut:16px}
+  section{padding:64px 0}
+  h2{font-size:32px}
+  .hero h1{font-size:42px}
+  .hero .lede{font-size:17px}
+  .hero .facts{gap:24px}
+  .hero .facts b{font-size:24px}
+  .hero-art{height:360px}
+  .hero .ctas .btn{flex:1 1 100%}
+  .routes{grid-template-columns:1fr}
+  .route{padding:24px}
+  .pack-grid{grid-template-columns:1fr}
+  .pack,.pack+.pack{padding:24px 0;border-left:0}
+  .pack+.pack{border-top:1px solid var(--line)}
+  .note{grid-template-columns:1fr}
+  form{grid-template-columns:1fr;padding:24px 20px}
+  .mapcard{padding:12px}
+  .mapcard .mlbl{display:none}
+  .mapcard .dot{transform:scale(2.1)}
+  .rates table thead{display:none}
+  .rates tr{display:grid;grid-template-columns:1fr auto;padding:16px 0;border-bottom:1px solid rgba(233,228,216,.1)}
+  .rates td{border:0;padding:4px 0}
+  .rates td:nth-child(2),.rates td:nth-child(3){grid-column:1;font-size:14px}
+  .rates td.p{grid-column:2;grid-row:1;text-align:right}
+  .nav .btn{padding:0 12px}
+  .logo span{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.rise{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Lungib Cave Tours home">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 28 C5 14 10 6 16 6 C22 6 27 14 29 28 Z" fill="#E9E4D8"/><path d="M10 28 C11 20 13 15 16 15 C19 15 21 20 22 28 Z" fill="#151712"/><circle cx="16" cy="22" r="2.4" fill="#E39B2D"/></svg>
+      <div><b>Lungib</b><span>Cave Tours · Sagada</span></div>
+    </a>
+    <ul>
+      <li><a href="#routes">Routes</a></li>
+      <li><a href="#inside">Inside the cave</a></li>
+      <li><a href="#bring">What to bring</a></li>
+      <li><a href="#rates">Rates</a></li>
+      <li><a href="#faq">FAQ</a></li>
+    </ul>
+    <a class="btn btn-lamp" href="#book">Book a guide</a>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero" style="padding:0">
+  <div class="wrap">
+    <div class="hero-copy">
+      <p class="where"><i></i>Sagada, Mountain Province</p>
+      <h1>Down into the limestone, <em>one lantern</em> at a time</h1>
+      <p class="lede">Our guides grew up walking these caves. They carry the petromax, hold the rope at the slick parts and set a pace your group can keep, from the first step off the trail to the cold pools at the bottom.</p>
+      <div class="ctas">
+        <a class="btn btn-lamp" href="#book">Book a guide <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn btn-ghost" href="#routes">Compare the routes</a>
+      </div>
+      <div class="facts">
+        <div><b class="num">3</b>routes, short to full connection</div>
+        <div><b class="num">4</b>guests per guide, max</div>
+        <div><b class="num">7 AM</b>first group of the day</div>
+      </div>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <svg viewBox="0 0 760 740" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <linearGradient id="rockg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#22251E"/><stop offset="1" stop-color="#121410"/></linearGradient>
+          <linearGradient id="chamber" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3B3A31"/><stop offset=".55" stop-color="#2B2B23"/><stop offset="1" stop-color="#1B1C17"/></linearGradient>
+          <radialGradient id="glow" cx="372" cy="430" r="300" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#F2B25A" stop-opacity=".62"/><stop offset=".28" stop-color="#C7843A" stop-opacity=".32"/><stop offset=".6" stop-color="#6A4A26" stop-opacity=".12"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+          <linearGradient id="flow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D9C9A6"/><stop offset=".6" stop-color="#B49E75"/><stop offset="1" stop-color="#7D6C4E"/></linearGradient>
+          <linearGradient id="flow2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8E7C5A"/><stop offset=".5" stop-color="#CDB98F"/><stop offset="1" stop-color="#8A7655"/></linearGradient>
+          <linearGradient id="pool" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5E7368"/><stop offset="1" stop-color="#26332D"/></linearGradient>
+          <linearGradient id="skyg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3C4A49"/><stop offset="1" stop-color="#5F6A5F"/></linearGradient>
+          <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .28 0"/><feComposite in2="SourceGraphic" operator="in"/></filter>
+          <clipPath id="cave"><path d="M120 250 C160 205 230 196 300 214 C360 230 410 208 470 196 C560 178 640 210 700 260 L760 300 L760 690 C700 668 640 676 590 664 C520 648 470 668 400 664 C330 660 270 676 210 660 C160 646 120 610 104 560 C88 500 96 420 100 360 C102 310 104 270 120 250 Z"/></clipPath>
+        </defs>
+        <!-- surface strip -->
+        <rect width="760" height="120" fill="url(#skyg)"/>
+        <path d="M0 96 C80 80 140 92 210 72 C280 52 330 74 400 66 C480 56 540 34 620 48 C680 58 720 52 760 44 L760 140 L0 140 Z" fill="#2E3A2F"/>
+        <g fill="#1F2A21">
+          <path d="M520 58 l10 -34 l10 34 z M546 54 l8 -28 l8 28 z M600 50 l11 -38 l11 38 z M628 52 l8 -26 l8 26 z M690 50 l9 -30 l9 30 z M60 92 l9 -30 l9 30 z M86 88 l7 -22 l7 22 z M300 70 l8 -26 l8 26 z"/>
+        </g>
+        <!-- rock body -->
+        <rect y="110" width="760" height="630" fill="url(#rockg)"/>
+        <g stroke="#2D3128" stroke-width="2" fill="none" opacity=".9">
+          <path d="M0 150 C140 140 260 162 420 148 C560 136 660 150 760 142"/>
+          <path d="M0 186 C120 178 220 196 360 188 C500 180 620 192 760 182"/>
+          <path d="M0 700 C160 690 300 712 460 702 C600 694 700 708 760 700"/>
+          <path d="M0 724 C180 716 340 732 520 724 C640 718 720 726 760 722"/>
+        </g>
+        <!-- entrance shaft from surface -->
+        <path d="M84 104 C92 120 88 140 100 160 C110 178 104 200 116 222 L124 250 L168 222 C156 204 160 186 150 168 C140 150 146 128 134 104 Z" fill="#33332A"/><path d="M100 104 C106 124 104 142 112 160 C120 178 116 198 126 220 L136 236 L150 226 C142 208 146 188 138 170 C130 152 134 128 124 104 Z" fill="#1A1B16"/>
+        <!-- chamber -->
+        <path d="M120 250 C160 205 230 196 300 214 C360 230 410 208 470 196 C560 178 640 210 700 260 L760 300 L760 690 C700 668 640 676 590 664 C520 648 470 668 400 664 C330 660 270 676 210 660 C160 646 120 610 104 560 C88 500 96 420 100 360 C102 310 104 270 120 250 Z" fill="url(#chamber)"/>
+        <g clip-path="url(#cave)">
+          <!-- strata in chamber -->
+          <g stroke="#45443A" stroke-width="1.5" fill="none" opacity=".7">
+            <path d="M90 300 C220 290 330 312 470 296 C590 284 680 300 760 292"/>
+            <path d="M90 340 C200 334 300 350 440 340 C560 332 660 344 760 336"/>
+          </g>
+          <!-- stalactites -->
+          <g fill="url(#flow2)">
+            <path d="M200 206 l10 0 l-4 58 z"/><path d="M222 204 l8 0 l-3 36 z"/><path d="M246 208 l12 0 l-5 74 z"/>
+            <path d="M282 212 l8 0 l-3 30 z"/><path d="M430 202 l12 0 l-5 64 z"/><path d="M452 198 l8 0 l-3 40 z"/>
+            <path d="M560 190 l14 0 l-6 92 z"/><path d="M584 192 l9 0 l-4 48 z"/><path d="M606 198 l10 0 l-4 62 z"/><path d="M660 226 l9 0 l-4 40 z"/>
+          </g>
+          <!-- flowstone curtain right -->
+          <path d="M640 236 C660 300 650 380 670 450 C684 500 700 560 690 640 L760 660 L760 280 Z" fill="url(#flow)" opacity=".92"/>
+          <g stroke="#8F7D5B" stroke-width="2" fill="none" opacity=".8">
+            <path d="M660 280 C676 350 670 420 690 500 C700 560 708 600 704 650"/>
+            <path d="M690 290 C704 360 700 440 716 520 C724 580 728 620 726 660"/>
+            <path d="M720 300 C730 370 728 450 740 520"/>
+          </g>
+          <!-- big column left -->
+          <path d="M150 248 C168 330 158 420 172 500 C182 560 176 620 190 664 L130 664 C126 600 120 520 124 440 C128 360 130 290 150 248 Z" fill="#6E6249"/>
+          <path d="M150 248 C168 330 158 420 172 500 C182 560 176 620 190 664 L170 664 C160 610 162 540 152 470 C144 400 150 320 150 248 Z" fill="#9C8B66"/>
+          <!-- lantern light -->
+          <rect x="0" y="180" width="760" height="520" fill="url(#glow)"/>
+          <!-- ledge and slope -->
+          <path d="M260 470 C320 456 400 458 470 470 C520 478 560 492 600 520 L620 560 C560 540 500 530 430 528 C360 526 300 532 250 540 Z" fill="#7C6E52"/>
+          <path d="M260 470 C320 456 400 458 470 470 C520 478 560 492 600 520 L596 528 C556 504 512 492 464 484 C400 474 330 474 262 484 Z" fill="#C2AE86"/>
+          <!-- rimstone pools bottom -->
+          <path d="M210 640 C260 620 330 614 400 620 C470 626 540 620 600 632 C640 640 680 650 700 668 L700 700 L190 700 Z" fill="#5C513D"/>
+          <path d="M240 632 C280 618 330 616 380 620 C410 622 420 632 400 640 C360 652 290 652 250 646 C232 642 230 636 240 632 Z" fill="url(#pool)"/>
+          <path d="M440 628 C480 620 540 620 580 630 C600 636 596 646 576 650 C540 656 480 656 446 648 C426 642 426 632 440 628 Z" fill="url(#pool)"/>
+          <path d="M250 632 C290 622 340 620 380 624" stroke="#9DB1A3" stroke-width="2" fill="none" opacity=".7"/>
+          <path d="M452 630 C490 624 540 624 572 632" stroke="#9DB1A3" stroke-width="2" fill="none" opacity=".7"/>
+          <path d="M236 638 C260 650 320 654 370 650 C396 648 410 642 404 636" stroke="#D2BE93" stroke-width="3" fill="none"/>
+          <path d="M438 644 C470 656 540 658 578 650 C594 646 600 640 590 634" stroke="#D2BE93" stroke-width="3" fill="none"/>
+          <!-- stalagmites -->
+          <g fill="#A8956D"><path d="M520 520 l8 -40 l8 40 z"/><path d="M540 528 l5 -24 l5 24 z"/><path d="M300 540 l6 -30 l6 30 z"/></g>
+          <!-- rope down from ledge -->
+          <path d="M596 524 C606 560 612 600 622 640" stroke="#C9A35B" stroke-width="3" fill="none"/>
+          <path d="M596 524 C606 560 612 600 622 640" stroke="#7A5E2C" stroke-width="3" stroke-dasharray="2 6" fill="none"/>
+          <circle cx="596" cy="522" r="5" fill="#3A3A30" stroke="#C9A35B" stroke-width="2"/>
+          <!-- guide figure with petromax -->
+          <g transform="translate(352 382)">
+            <ellipse cx="22" cy="96" rx="34" ry="5" fill="#000" opacity=".35"/>
+            <path d="M10 52 L4 94 L14 94 L20 62 L26 94 L36 94 L32 52 Z" fill="#2B2E26"/>
+            <path d="M6 22 C6 12 14 8 22 8 C30 8 38 12 38 22 L36 56 L8 56 Z" fill="#4F5A47"/>
+            <path d="M6 22 C6 12 14 8 22 8 C26 8 30 9 32 11 L28 56 L8 56 Z" fill="#5F6B55"/>
+            <circle cx="22" cy="0" r="10" fill="#6A4B34"/>
+            <path d="M12 -2 C12 -12 32 -12 32 -2 Z" fill="#2B2E26"/>
+            <path d="M36 24 C44 28 50 30 54 26" stroke="#4F5A47" stroke-width="8" stroke-linecap="round" fill="none"/>
+            <path d="M54 22 L54 36" stroke="#3A3A30" stroke-width="2"/>
+            <!-- petromax -->
+            <g transform="translate(46 34)">
+              <path d="M2 0 L14 0 L12 -4 L4 -4 Z" fill="#B8933F"/>
+              <rect x="1" y="0" width="14" height="18" rx="3" fill="#FFE2A6"/>
+              <rect x="1" y="0" width="14" height="18" rx="3" fill="none" stroke="#B8933F" stroke-width="1.5"/>
+              <path d="M8 4 C11 8 11 12 8 14 C5 12 5 8 8 4 Z" fill="#FFF6DD"/>
+              <path d="M-1 18 L17 18 L15 30 L1 30 Z" fill="#9C7A30"/>
+            </g>
+          </g>
+          <!-- second visitor -->
+          <g transform="translate(462 406)">
+            <path d="M8 44 L4 76 L12 76 L16 54 L20 76 L28 76 L24 44 Z" fill="#26291F"/>
+            <path d="M4 16 C4 8 10 4 16 4 C22 4 28 8 28 16 L27 46 L5 46 Z" fill="#7A3E2B"/>
+            <circle cx="16" cy="-4" r="8" fill="#5A3E2B"/>
+            <path d="M8 -6 C8 -14 24 -14 24 -6 L26 -4 L6 -4 Z" fill="#D8D0BC"/>
+          </g>
+          <rect x="0" y="180" width="760" height="520" filter="url(#grain)" fill="#000"/>
+        </g>
+              </svg>
+    </div>
+  </div>
+</section>
+
+<section id="routes">
+  <div class="wrap">
+    <div class="sec-head rise">
+      <div><span class="eyebrow">Routes</span><h2>Pick how deep you go</h2></div>
+      <p>Every route starts at our office on the main road with a short safety talk and a lantern check. Rates are per guide, not per head, and one guide takes up to four guests.</p>
+    </div>
+    <div class="routes">
+      <article class="route main rise">
+        <div class="tag"><span>Route B</span><span class="grade" aria-label="Difficulty 3 of 3"><i class="on"></i><i class="on"></i><i class="on"></i></span><span>Wet and steep</span></div>
+        <h3>Cave connection</h3>
+        <p>In through the upper cave, down the rope sections and through a narrow squeeze, then out by the lower cave's rimstone pools. Expect to wade to the waist and climb with your hands.</p>
+        <dl><dt>Time</dt><dd class="num">4 to 5 hours</dd><dt>Rope sections</dt><dd>3, guide-held</dd><dt>Age</dt><dd>14 and up, swimmers</dd></dl>
+        <div class="price"><b class="num">₱1,400</b><span>per guide<br>up to 4 guests</span></div>
+      </article>
+      <article class="route rise">
+        <div class="tag"><span>Route A</span><span class="grade" aria-label="Difficulty 2 of 3"><i class="on"></i><i class="on"></i><i></i></span><span>Slippery</span></div>
+        <h3>Lower cave only</h3>
+        <p>Down the stone steps to the big chamber, the flowstone curtain and the cold pools, then back the same way.</p>
+        <dl><dt>Time</dt><dd class="num">2 to 3 hours</dd><dt>Rope sections</dt><dd>1, short</dd><dt>Age</dt><dd>10 and up</dd></dl>
+        <div class="price"><b class="num">₱600</b><span>per guide<br>up to 4 guests</span></div>
+      </article>
+      <article class="route rise">
+        <div class="tag"><span>Route C</span><span class="grade" aria-label="Difficulty 1 of 3"><i class="on"></i><i></i><i></i></span><span>Mostly dry</span></div>
+        <h3>Family chamber</h3>
+        <p>The first chamber and its formations, with time to sit and switch off the lanterns for a minute of full dark.</p>
+        <dl><dt>Time</dt><dd class="num">About 1 hour</dd><dt>Rope sections</dt><dd>None</dd><dt>Age</dt><dd>6 and up with a parent</dd></dl>
+        <div class="price"><b class="num">₱450</b><span>per guide<br>up to 4 guests</span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="depth" id="inside">
+  <div class="wrap">
+    <div class="sec-head rise">
+      <div><span class="eyebrow">Inside the cave</span><h2>What the connection route looks like</h2></div>
+      <p>A side view of Route B from the trailhead down to the lower pools. Your guide stops at each marked point to rest the group and refill the lantern if needed.</p>
+    </div>
+    <div class="depth-grid">
+      <ol class="steps rise">
+        <li><b>Trailhead and upper entrance</b><span>Twenty minutes downhill past the pine ridge.</span><small>Shoes off here, sandals on</small></li>
+        <li><b>First rope, the dry slope</b><span>Sit and slide with the guide holding the line.</span></li>
+        <li><b>The squeeze</b><span>A low gap you crawl through on your side, about three body lengths.</span></li>
+        <li><b>Second and third ropes</b><span>Short drops onto wet flowstone with toe holds.</span></li>
+        <li><b>Rimstone pools and exit</b><span>Wade the cold pools, then climb the stone steps out.</span><small>Dry clothes waiting at the office</small></li>
+      </ol>
+      <figure class="mapcard rise">
+        <svg viewBox="0 0 760 400" role="img" aria-label="Side view of the cave connection route: trailhead at the top left, upper entrance, three rope sections and a crawl squeeze going down to the rimstone pools at the lower right">
+          <defs>
+            <linearGradient id="m-rock" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D3CBB8"/><stop offset="1" stop-color="#BDB39C"/></linearGradient>
+          </defs>
+          <rect width="760" height="400" fill="#F4F1E9"/>
+          <path d="M0 60 C120 50 200 70 300 56 C420 40 520 64 640 52 L760 48 L760 400 L0 400 Z" fill="url(#m-rock)"/>
+          <path d="M0 60 C120 50 200 70 300 56 C420 40 520 64 640 52 L760 48" stroke="#5B6B50" stroke-width="4" fill="none"/>
+          <g stroke="#A99E86" stroke-width="1.2" fill="none"><path d="M0 120 C200 112 400 128 760 116"/><path d="M0 190 C220 182 420 200 760 186"/><path d="M0 270 C200 262 440 280 760 266"/><path d="M0 340 C240 334 460 350 760 338"/></g>
+          <path d="M90 62 C96 90 104 110 120 128 C160 150 200 150 240 170 C268 184 280 210 300 226 C340 250 380 236 420 250 C460 264 470 296 500 312 C540 330 600 326 650 340 C680 348 700 360 720 372" stroke="#2A2E26" stroke-width="34" stroke-linecap="round" fill="none"/>
+          <path d="M90 62 C96 90 104 110 120 128 C160 150 200 150 240 170 C268 184 280 210 300 226 C340 250 380 236 420 250 C460 264 470 296 500 312 C540 330 600 326 650 340 C680 348 700 360 720 372" stroke="#E39B2D" stroke-width="3" stroke-dasharray="1 9" stroke-linecap="round" fill="none"/>
+          <path d="M560 342 C600 336 640 342 680 352" stroke="#7FA092" stroke-width="10" stroke-linecap="round" fill="none" opacity=".9"/>
+          <g font-family="Work Sans, sans-serif" font-size="15" font-weight="600" fill="#1B1D18">
+            <g transform="translate(90 62)"><g class="dot"><circle r="14" fill="#1B1D18"/><text y="5" text-anchor="middle" fill="#F4F1E9">1</text></g></g>
+            <g transform="translate(176 146)"><g class="dot"><circle r="14" fill="#1B1D18"/><text y="5" text-anchor="middle" fill="#F4F1E9">2</text></g></g>
+            <g transform="translate(300 226)"><g class="dot"><circle r="14" fill="#1B1D18"/><text y="5" text-anchor="middle" fill="#F4F1E9">3</text></g></g>
+            <g transform="translate(476 290)"><g class="dot"><circle r="14" fill="#1B1D18"/><text y="5" text-anchor="middle" fill="#F4F1E9">4</text></g></g>
+            <g transform="translate(640 338)"><g class="dot"><circle r="14" fill="#E39B2D"/><text y="5" text-anchor="middle" fill="#1B1408">5</text></g></g>
+          </g>
+          <g class="mlbl" font-family="Work Sans, sans-serif" font-size="14" fill="#3C4037">
+            <text x="118" y="40">Trailhead</text>
+            <text x="200" y="128">Rope 1</text>
+            <text x="320" y="214">Squeeze</text>
+            <text x="500" y="276">Ropes 2–3</text>
+            <text x="560" y="384">Rimstone pools</text>
+          </g>
+          <g class="mlbl" font-family="Work Sans, sans-serif" font-size="13" fill="#5C6156"><text x="20" y="128">−10 m</text><text x="20" y="198">−25 m</text><text x="20" y="278">−40 m</text><text x="20" y="348">−55 m</text></g>
+        </svg>
+        <div class="cap"><span>Not to scale, for planning only</span><span>About 4.5 hours with breaks</span></div>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section id="bring">
+  <div class="wrap">
+    <div class="sec-head rise">
+      <div><span class="eyebrow">What to bring</span><h2>Pack light, pack for wet</h2></div>
+      <p>You will get wet past the knees on Route A and to the waist on Route B. Leave phones without a dry bag at the office, we have lockers.</p>
+    </div>
+    <div class="pack-grid rise">
+      <div class="pack"><svg viewBox="0 0 32 32"><path d="M6 22 C6 18 9 16 13 16 L22 16 C26 16 28 18 28 21 L28 24 L6 24 Z"/><path d="M10 16 L12 10 M18 16 L20 10"/></svg><h3>Rubber sandals</h3><p>With a back strap. We lend pairs in sizes 5 to 11 for free.</p></div>
+      <div class="pack"><svg viewBox="0 0 32 32"><path d="M10 6 L22 6 L26 12 L22 14 L22 26 L10 26 L10 14 L6 12 Z"/></svg><h3>Quick-dry clothes</h3><p>Shorts or leggings and a shirt you do not mind getting muddy.</p></div>
+      <div class="pack"><svg viewBox="0 0 32 32"><rect x="8" y="10" width="16" height="18" rx="3"/><path d="M12 10 L12 6 L20 6 L20 10 M8 16 L24 16"/></svg><h3>Dry bag</h3><p>A small one for your phone and cash. The guide carries the first aid kit.</p></div>
+      <div class="pack"><svg viewBox="0 0 32 32"><path d="M16 4 C16 4 8 14 8 20 C8 24.4 11.6 28 16 28 C20.4 28 24 24.4 24 20 C24 14 16 4 16 4 Z"/></svg><h3>Water and a snack</h3><p>There is no food inside. Eat an hour before, not right before.</p></div>
+    </div>
+    <div class="note">
+      <div class="rise"><b>Lanterns and ropes are ours</b>Each guide carries a petromax and a headlamp as backup. Ropes are checked and logged every morning before the first group.</div>
+      <div class="rise"><b>We may change your route</b>After heavy rain the lower passages fill up. Your guide will switch you to a drier route and the rate difference is refunded on the spot.</div>
+    </div>
+  </div>
+</section>
+
+<section class="rates" id="rates">
+  <div class="wrap">
+    <div class="sec-head rise">
+      <div><span class="eyebrow">Rates</span><h2>Per guide, up to four guests</h2></div>
+      <p>Groups of five or more get a second guide at the same rate. The environmental fee is paid at the tourism office and is not included.</p>
+    </div>
+    <table class="rise">
+      <thead><tr><th>Route</th><th>Time</th><th>Includes</th><th class="r">Rate</th></tr></thead>
+      <tbody>
+        <tr><td>Route C · Family chamber</td><td class="num">About 1 hour</td><td>Lantern, sandals</td><td class="p r num">₱450</td></tr>
+        <tr><td>Route A · Lower cave only</td><td class="num">2 to 3 hours</td><td>Lantern, sandals, locker</td><td class="p r num">₱600</td></tr>
+        <tr><td>Route B · Cave connection</td><td class="num">4 to 5 hours</td><td>Lantern, sandals, locker, rope sections</td><td class="p r num">₱1,400</td></tr>
+        <tr><td>Van pickup from your inn</td><td>Within town</td><td>Round trip, up to 8 people</td><td class="p r num">₱300</td></tr>
+      </tbody>
+    </table>
+    <small>Pay in cash or bank transfer at the office before you go in. Rates valid until May 2027.</small>
+  </div>
+</section>
+
+<section id="book">
+  <div class="wrap book-grid">
+    <div class="rise">
+      <span class="eyebrow">Book a guide</span>
+      <h2>Hold a guide for your date</h2>
+      <p>Send your request and we will reply with a confirmed start time. Walk-ins are fine on weekdays, but weekends and holidays fill by Thursday.</p>
+      <div class="contact">
+        <div><svg viewBox="0 0 24 24"><path d="M5 4 L9 4 L11 9 L8.5 10.5 C9.5 12.8 11.2 14.5 13.5 15.5 L15 13 L20 15 L20 19 C20 20 19 21 18 21 C10.8 20.6 3.4 13.2 3 6 C3 5 4 4 5 4 Z"/></svg><span class="num">0900-000-0000</span></div>
+        <div><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7 L12 13 L21 7"/></svg><span>hello@example.com</span></div>
+        <div><svg viewBox="0 0 24 24"><path d="M12 21 C12 21 5 14.5 5 9.5 C5 5.9 8.1 3 12 3 C15.9 3 19 5.9 19 9.5 C19 14.5 12 21 12 21 Z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>Office on the main road, Sagada · open 6:30 AM to 5 PM</span></div>
+      </div>
+    </div>
+    <form id="bookform" class="rise" novalidate>
+      <div class="f full"><span class="lbl" id="rlbl">Route</span>
+        <div class="seg" role="group" aria-labelledby="rlbl">
+          <button type="button" data-r="450" data-n="Route C" aria-pressed="false">Family</button>
+          <button type="button" data-r="600" data-n="Route A" aria-pressed="true">Lower cave</button>
+          <button type="button" data-r="1400" data-n="Route B" aria-pressed="false">Connection</button>
+        </div>
+      </div>
+      <div class="f"><label for="d">Date</label><input id="d" type="date" required></div>
+      <div class="f"><label for="t">Start time</label><select id="t"><option>7:00 AM</option><option selected>9:00 AM</option><option>11:00 AM</option><option>1:00 PM</option></select></div>
+      <div class="f"><span class="lbl" id="glbl">Guests</span>
+        <div class="stepper" role="group" aria-labelledby="glbl"><button type="button" id="minus" aria-label="Fewer guests">−</button><output id="g" class="num">2</output><button type="button" id="plus" aria-label="More guests">+</button></div>
+      </div>
+      <div class="f"><label for="v">Van pickup</label><select id="v"><option value="0">No, we will walk</option><option value="300">Yes, from our inn</option></select></div>
+      <div class="f full"><label for="n">Name and mobile number</label><input id="n" type="text" placeholder="Juan Dela Cruz · 0900-000-0000" required></div>
+      <div class="sum">
+        <p><span id="sumline">Route A · 1 guide</span><b class="num" id="total">₱600</b></p>
+        <button class="btn btn-ink" type="submit">Send request</button>
+      </div>
+      <div class="done" id="done" role="status">Thanks. Your request is in. We will text you a confirmed start time within the day.</div>
+    </form>
+  </div>
+</section>
+
+<section class="faq" id="faq">
+  <div class="wrap faq-grid">
+    <div class="rise"><span class="eyebrow">FAQ</span><h2>Before you go down</h2></div>
+    <div class="rise">
+      <details><summary>I cannot swim. Can I still join?<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></summary><p>Yes on Route C and Route A. Route B has one pool deeper than standing height for most people, so we ask that guests on that route can swim a few strokes.</p></details>
+      <details><summary>Is it cold inside?<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></summary><p>The air is cool and the water is colder. Most guests are comfortable in a shirt while moving. Bring a dry layer for after.</p></details>
+      <details><summary>Can we take photos?<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></summary><p>Yes, with a dry bag or waterproof case. Please do not touch the formations or step on the rimstone edges for a photo, they break easily.</p></details>
+      <details><summary>What if it rains on our date?<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></summary><p>Light rain is fine. After heavy rain we switch to a drier route or move your booking to another day at no charge.</p></details>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <a class="logo" href="#top"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 28 C5 14 10 6 16 6 C22 6 27 14 29 28 Z" fill="#E9E4D8"/><path d="M10 28 C11 20 13 15 16 15 C19 15 21 20 22 28 Z" fill="#151712"/><circle cx="16" cy="22" r="2.4" fill="#E39B2D"/></svg><div><b>Lungib</b><span>Cave Tours · Sagada</span></div></a>
+      <p>Local guides for the limestone caves of Sagada, Mountain Province.</p>
+    </div>
+    <div><b>Visit</b>Main road, Sagada<br>Daily 6:30 AM – 5 PM</div>
+    <div><b>Contact</b><span class="num">0900-000-0000</span><br>hello@example.com</div>
+    <p class="fine">© 2026 Lungib Cave Tours</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var io='IntersectionObserver' in window ? new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12}) : null;
+  document.querySelectorAll('.rise').forEach(function(el){io?io.observe(el):el.classList.add('in')});
+  var rate=600,name='Route A',guests=2,van=0;
+  var segs=document.querySelectorAll('.seg button');
+  function upd(){
+    var guides=Math.ceil(guests/4);
+    var total=rate*guides+van;
+    document.getElementById('g').textContent=guests;
+    document.getElementById('sumline').textContent=name+' · '+guides+(guides>1?' guides':' guide')+(van?' · van':'');
+    document.getElementById('total').textContent='₱'+total.toLocaleString('en-US');
+  }
+  segs.forEach(function(b){b.addEventListener('click',function(){segs.forEach(function(x){x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true');rate=+b.dataset.r;name=b.dataset.n;upd()})});
+  document.getElementById('minus').onclick=function(){if(guests>1){guests--;upd()}};
+  document.getElementById('plus').onclick=function(){if(guests<12){guests++;upd()}};
+  document.getElementById('v').onchange=function(e){van=+e.target.value;upd()};
+  var d=document.getElementById('d');var t=new Date();t.setDate(t.getDate()+3);d.value=t.toISOString().slice(0,10);
+  document.getElementById('bookform').addEventListener('submit',function(e){e.preventDefault();document.getElementById('done').classList.add('show')});
+  upd();
+})();
+</script>
+</body>
+</html>

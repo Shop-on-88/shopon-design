@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>두물솥 훠궈 · 메뉴판 디자인</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#E9E4DB;--paper:#F5F1EA;--ink:#2A211D;--sub:#5C5048;--ochre:#B42D1B;--line:rgba(42,33,29,.16)}
+html{background:var(--bg)}
+body{font-family:'Noto Sans KR',sans-serif;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased;min-height:100vh;overflow-x:clip;line-height:1.65;word-break:keep-all}
+.wrap{max-width:1180px;margin:0 auto;padding:48px 24px 136px}
+.hd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:24px 48px;align-items:end;padding-bottom:32px;margin-bottom:40px;border-bottom:2px solid var(--ink)}
+.hd small{display:block;font-size:14px;color:var(--sub);font-weight:500}
+.hd h1{font-family:'Do Hyeon',sans-serif;font-weight:400;font-size:clamp(44px,6vw,72px);line-height:1.05;margin-top:8px}
+.hd h1 span{display:block;font-size:.42em;color:var(--sub);margin-bottom:4px}
+.hd p.lead{font-size:clamp(16px,1.6vw,18px);color:#40362F}
+.hd p.lead b{font-weight:700;color:var(--ochre)}
+.facts{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px 24px;font-size:15px;color:var(--sub)}
+.facts span{display:flex;align-items:center;gap:8px}
+.facts svg{width:14px;height:14px;flex:none}
+.view{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:32px;align-items:start}
+figure{background:var(--paper);padding:12px;border-radius:12px;border:1px solid var(--line);box-shadow:0 1px 0 rgba(35,30,25,.08)}
+figure a{display:block;overflow:hidden;border-radius:4px}
+figure img{display:block;width:100%;height:auto;aspect-ratio:2480/3508}
+figcaption{font-size:14px;color:var(--sub);padding:12px 4px 0;display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px}
+figcaption b{color:var(--ink);font-weight:700}
+.side{display:flex;flex-direction:column;gap:20px}
+.zoom{background:var(--paper);padding:8px;border-radius:12px;border:1px solid var(--line)}
+.zoom img{display:block;width:100%;height:auto;border-radius:6px}
+.zoom p{font-size:15px;color:#40362F;padding:12px 8px 4px}
+.zoom p b{display:block;font-family:'Do Hyeon',sans-serif;font-weight:400;font-size:22px;color:var(--ink);margin-bottom:4px;line-height:1.35}
+.palette{display:flex;gap:12px;flex-wrap:wrap;padding:16px;background:var(--paper);border-radius:12px;border:1px solid var(--line)}
+.palette div{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--sub)}
+.palette i{width:24px;height:24px;border-radius:6px;border:1px solid rgba(35,30,25,.2)}
+.cta{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 24px;background:var(--paper);color:var(--ink);font-size:16px;font-weight:700;text-decoration:none;border-radius:8px;transition:background-color .2s;white-space:nowrap}
+.cta:hover{background:#FFFFFF}
+.cta:focus-visible{outline:3px solid #E0A04A;outline-offset:2px}
+.cta svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--ink);border-top:3px solid var(--ochre);padding:12px 20px;display:flex;justify-content:center;align-items:center;gap:20px;flex-wrap:wrap;z-index:10}
+.bar p{font-size:15px;color:#D8CFC6}
+.fade{animation:rise .5s ease-out both}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media(max-width:900px){.view{grid-template-columns:1fr}.hd{grid-template-columns:1fr}}
+@media(max-width:620px){.wrap{padding:28px 16px 112px}.bar p{display:none}.bar .cta{width:100%}figure{padding:6px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <div class="hd fade">
+  <div>
+   <small>메뉴판 디자인 · SD-MN99</small>
+   <h1><span>원앙솥 훠궈</span>두물솥</h1>
+  </div>
+  <p class="lead">한 솥을 S자로 나눠 홍탕과 백탕을 함께 끓이는 동네 훠궈집의 A4 한 장 메뉴판입니다. 위쪽에는 흰 주방 타일 위에 구리 원앙솥을 위에서 내려다본 모습으로 크게 그렸습니다. 아래 차림표는 탕 고르기, 접시 담기, 소스 섞기 세 단계 순서로 읽히게 나눴고, 고추기름 홍색은 홍탕과 맵기 표시, <b>원앙탕 반반 14,000원</b>에만 썼습니다.</p>
+  <div class="facts">
+   <span><svg viewBox="0 0 14 14"><rect x="1" y="1" width="12" height="12" rx="3" fill="#2A211D"/></svg>A4 세로 · 1쪽 · 한국어 · 원화</span>
+   <span><svg viewBox="0 0 14 14"><rect x="1" y="1" width="12" height="12" rx="3" fill="#C8321F"/></svg>주방 타일 미색, 구리, 고추기름 홍</span>
+   <span><svg viewBox="0 0 14 14"><rect x="1" y="1" width="12" height="12" rx="3" fill="#F5F1EA" stroke="#5C5048"/></svg>인쇄용 2480×3508</span>
+  </div>
+ </div>
+ <div class="view">
+  <figure><a href="page1.png" target="_blank" rel="noopener"><img src="page1.png" alt="두물솥 훠궈 A4 메뉴판. 흰 주방 타일 바탕 왼쪽 위에 두물솥 훠궈 이름과 소개 문구, 오른쪽 위에 S자 칸막이로 홍탕과 백탕이 나뉜 구리 원앙솥 탑뷰. 아래 차림표에 1 탕 고르기 네 가지, 2 고기·해물과 채소·면 한 접시 메뉴, 3 소스바와 마실 것, 맨 아래 영업시간과 예약 번호." width="2480" height="3508"></a><figcaption><b>메뉴판 1쪽</b><span>2480 × 3508 · 누르면 원본 크기</span></figcaption></figure>
+  <div class="side">
+   <div class="zoom"><img src="detail-pot.jpg" alt="원앙솥 확대: 고추기름이 뜬 홍탕에 마른 고추와 화자오, 사골 백탕에 대추와 구기자, 표고, 두부, 쪽파, 가운데 구리 S자 칸막이" width="900" height="857" loading="lazy"><p><b>위에서 본 원앙솥</b>홍탕에는 기름방울과 화자오, 백탕에는 대추와 구기자를 띄워 한눈에 두 국물이 갈리게 했습니다.</p></div>
+   <div class="zoom"><img src="detail-broth.jpg" alt="탕 고르기 확대: 원앙탕 반반 14,000원 홍색 가격과 맵기 표시, 홍탕 12,000원 1~3단계" width="900" height="311" loading="lazy"><p><b>첫 주문은 탕부터</b>탕마다 작은 솥 그림과 맵기 막대를 달아 처음 온 손님도 고르기 쉽게 했습니다.</p></div>
+   <div class="palette" aria-label="사용한 색">
+    <div><i style="background:#F2EEE7"></i>주방 타일 미색</div>
+    <div><i style="background:#A65F33"></i>구리</div>
+    <div><i style="background:#C8321F"></i>고추기름 홍</div>
+   </div>
+  </div>
+ </div>
+</div>
+<div class="bar"><p>우리 가게 메뉴판도 이렇게 만들고 싶다면</p><a class="cta" href="https://design.shoponph.online/#inquiry">이 디자인으로 상담하기 <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+</body>
+</html>
