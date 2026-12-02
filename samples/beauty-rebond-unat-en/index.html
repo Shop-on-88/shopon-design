@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unat Rebond Studio · Rebonding and keratin salon</title>
+<meta name="description" content="Japanese rebond, volume rebond, keratin smoothing and root retouch for wavy and frizzy hair. One stylist per client, strand test first.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#EFEAE3;--bg2:#E5DED5;--card:#F8F5F0;--ink:#241B17;--ink2:#4D423B;--mute:#6E625A;
+  --line:rgba(36,27,23,.14);--line2:rgba(36,27,23,.28);
+  --clip:#1F6B66;--clipd:#17544F;--clipl:#D5E6E2;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;background:var(--bg)}
+body{font-family:'Outfit',sans-serif;font-size:16px;line-height:1.6;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased;overflow-x:clip}
+svg{display:block}
+a{color:inherit}
+h1,h2,h3,.serif{font-family:'Fraunces',serif;font-weight:600;letter-spacing:-.01em}
+.num{font-variant-numeric:tabular-nums}
+.wrap{max-width:1180px;margin:0 auto;padding:0 32px}
+section{scroll-margin-top:72px}
+
+.hd{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+.hd .wrap{display:flex;align-items:center;justify-content:space-between;height:72px;gap:24px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+.logo svg{width:32px;height:32px}
+.logo b{font-family:'Fraunces',serif;font-weight:600;font-size:24px;line-height:1}
+.logo span{font-size:14px;color:var(--mute);line-height:1.2}
+.nav{display:flex;align-items:center;gap:28px}
+.nav a{text-decoration:none;font-size:15px;color:var(--ink2)}
+.nav a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 24px;border-radius:8px;font:600 16px/1 'Outfit',sans-serif;text-decoration:none;border:1.5px solid transparent;cursor:pointer;transition:background-color .2s,border-color .2s}
+.btn-clip{background:var(--clip);color:#fff}
+.btn-clip:hover{background:var(--clipd)}
+.btn-line{border-color:var(--ink);color:var(--ink);background:transparent}
+.btn-line:hover{background:var(--card)}
+.btn-sm{height:40px;padding:0 16px;font-size:15px}
+.nav .btn{color:#fff}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,label:focus-within{outline:2px solid var(--clip);outline-offset:2px}
+
+/* hero */
+.hero{padding:48px 0 96px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:56px;align-items:center}
+.where{font-size:15px;color:var(--mute);display:flex;align-items:center;gap:8px}
+.where svg{width:16px;height:16px;fill:none;stroke:var(--clip);stroke-width:1.8}
+.hero h1{font-size:clamp(44px,5.4vw,72px);line-height:1.04;margin:20px 0 24px;max-width:11em}
+.hero h1 em{font-style:normal;color:var(--clip)}
+.lead{font-size:19px;color:var(--ink2);max-width:30em}
+.facts{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:4px 40px;margin:32px 0;padding:20px 0;border-top:1.5px solid var(--ink);border-bottom:1px solid var(--line2)}
+.facts small{display:block;font-size:14px;color:var(--mute)}
+.facts b{font-family:'Fraunces',serif;font-weight:600;font-size:28px;line-height:1.2}
+.ctas{display:flex;gap:12px;flex-wrap:wrap}
+.art{background:var(--bg2);border-radius:24px;overflow:hidden;aspect-ratio:560/640}
+.art svg{width:100%;height:100%}
+
+/* sections */
+.sec{padding:96px 0}
+.sec.alt{background:var(--card);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.sh{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 64px;align-items:end;margin-bottom:48px}
+.sh .k{display:block;font-size:15px;font-weight:600;color:var(--clip);margin-bottom:8px}
+.sh h2{font-size:clamp(32px,3.6vw,48px);line-height:1.1}
+.sh p{color:var(--ink2);font-size:17px;max-width:32em}
+
+/* prices */
+.prices{display:grid;grid-template-columns:240px minmax(0,1fr);gap:48px;align-items:start}
+.lengths{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:24px 16px}
+.lengths svg{width:100%;height:auto}
+.lengths p{font-size:14px;color:var(--mute);margin-top:12px;text-align:center}
+.tbl{width:100%;border-collapse:collapse}
+.tbl th,.tbl td{padding:20px 12px;text-align:right;border-bottom:1px solid var(--line)}
+.tbl thead th{font-size:14px;font-weight:500;color:var(--mute);border-bottom:1.5px solid var(--ink);vertical-align:bottom}
+.tbl thead th b{display:block;font-size:16px;color:var(--ink);font-weight:600}
+.tbl th:first-child,.tbl td:first-child{text-align:left;padding-left:0}
+.tbl tbody th{font-weight:500}
+.tbl tbody th b{display:block;font-family:'Fraunces',serif;font-size:22px;font-weight:600;line-height:1.25}
+.tbl tbody th span{font-size:15px;color:var(--mute);font-weight:400}
+.tbl td{font-size:19px;font-weight:500;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tbl tr.main th b{color:var(--clip)}
+.tbl tr.main td{color:var(--ink)}
+.tbl td.flat{text-align:center;color:var(--ink2)}
+.note{margin-top:20px;font-size:15px;color:var(--mute)}
+
+/* day */
+.ruler{position:relative;margin-bottom:40px}
+.ticks{display:flex;justify-content:space-between;font-size:14px;color:var(--mute);border-bottom:1px solid var(--line2);padding-bottom:8px;margin-bottom:16px}
+.bar{display:flex;height:56px;border-radius:8px;overflow:hidden;gap:2px}
+.bar i{display:block;background:var(--bg2)}
+.bar i.hot{background:var(--clip)}
+.bar i.mid{background:#C9BDB0}
+.steps{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:16px}
+.step{border-top:1.5px solid var(--ink);padding-top:16px}
+.step b{display:block;font-size:16px;font-weight:600;line-height:1.35}
+.step span{display:block;font-size:14px;color:var(--mute);margin:4px 0 8px}
+.step p{font-size:15px;color:var(--ink2);line-height:1.5}
+.step.hot b{color:var(--clip)}
+.bring{margin-top:48px;display:flex;gap:16px;align-items:flex-start;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:20px 24px;max-width:760px}
+.bring svg{width:24px;height:24px;flex:none;fill:none;stroke:var(--ink);stroke-width:1.6;margin-top:2px}
+.bring p{color:var(--ink2)}
+
+/* hair check */
+.check{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:48px;align-items:start}
+.qs{list-style:none;border-top:1.5px solid var(--ink)}
+.qs li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;padding:24px 0;border-bottom:1px solid var(--line)}
+.qs h3{font-family:'Outfit',sans-serif;font-weight:600;font-size:18px;line-height:1.4}
+.qs p{color:var(--ink2);font-size:16px}
+.qs p b{color:var(--ink);font-weight:600}
+.strand{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:32px}
+.strand svg{width:100%;height:auto;margin-bottom:24px}
+.strand h3{font-size:26px;line-height:1.2;margin-bottom:8px}
+.strand p{color:var(--ink2)}
+
+/* aftercare */
+.after{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.ac{background:var(--bg);border-radius:16px;padding:32px 28px;border:1px solid var(--line)}
+.ac:first-child{background:var(--ink);color:#F2ECE5;border-color:var(--ink)}
+.ac:first-child .when{color:#9FD0C9}
+.ac:first-child li{color:#DCD3CA;border-color:rgba(242,236,229,.16)}
+.when{font-size:15px;font-weight:600;color:var(--clip);margin-bottom:8px}
+.ac h3{font-size:26px;line-height:1.2;margin-bottom:20px}
+.ac ul{list-style:none}
+.ac li{padding:12px 0;border-top:1px solid var(--line);color:var(--ink2);font-size:16px}
+
+/* salon */
+.salon{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px}
+.dl{border-top:1.5px solid var(--ink)}
+.dl div{display:grid;grid-template-columns:160px minmax(0,1fr);gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
+.dl dt{color:var(--mute);font-size:15px}
+.dl dd{font-size:16px}
+.chairs{background:var(--bg2);border-radius:20px;padding:28px}
+.chairs svg{width:100%;height:auto}
+.legend{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:16px;font-size:14px;color:var(--ink2)}
+.legend span{display:flex;align-items:center;gap:8px}
+.legend i{display:block;width:16px;height:16px;border-radius:4px}
+.chairs p{font-size:15px;color:var(--ink2);margin-top:16px}
+
+/* book */
+.book{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:56px;align-items:start}
+.book .sh{display:block;margin-bottom:24px}
+.book .sh h2{margin-bottom:16px}
+.form{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:32px}
+.field{margin-bottom:24px}
+.field>label,.field>.lb{display:block;font-size:15px;font-weight:600;margin-bottom:8px}
+select,input[type=text],input[type=tel],input[type=date]{width:100%;height:48px;border:1px solid var(--line2);border-radius:8px;background:#fff;padding:0 16px;font:400 16px 'Outfit',sans-serif;color:var(--ink)}
+.chips{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.chips label{position:relative;display:flex;flex-direction:column;justify-content:center;min-height:56px;padding:8px 12px;border:1px solid var(--line2);border-radius:8px;background:#fff;cursor:pointer;font-size:15px;line-height:1.3;transition:background-color .15s,border-color .15s}
+.chips label small{font-size:13px;color:var(--mute)}
+.chips input{position:absolute;opacity:0;pointer-events:none}
+.chips label:has(input:checked){border-color:var(--clip);background:var(--clipl)}
+.times{grid-template-columns:repeat(5,minmax(0,1fr))}
+.times label{align-items:center;min-height:48px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.est{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:20px 0;margin-bottom:24px;border-top:1.5px solid var(--ink);border-bottom:1px solid var(--line)}
+.est span{color:var(--mute);font-size:15px}
+.est b{font-family:'Fraunces',serif;font-size:32px;font-weight:600;color:var(--clip)}
+.form .btn{width:100%}
+.ok{display:none;margin-top:16px;padding:16px;border-radius:8px;background:var(--clipl);color:var(--clipd);font-size:15px}
+.ok.show{display:block}
+.contact{margin-top:32px;border-top:1px solid var(--line)}
+.contact p{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);color:var(--ink2)}
+.contact svg{width:20px;height:20px;fill:none;stroke:var(--ink);stroke-width:1.6;flex:none}
+
+footer{padding:40px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+.rv{opacity:0;transform:translateY(12px);transition:opacity .5s ease-out,transform .5s ease-out}
+.rv.in{opacity:1;transform:none}
+
+@media(max-width:1020px){
+  .nav a:not(.btn){display:none}
+  .hero .wrap{grid-template-columns:1fr;gap:40px}
+  .art{max-width:520px}
+  .sh{grid-template-columns:1fr}
+  .prices{grid-template-columns:1fr}
+  .lengths{max-width:280px}
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 16px}
+  .check,.salon,.book{grid-template-columns:1fr}
+  .after{grid-template-columns:1fr}
+}
+@media(max-width:640px){
+  .wrap{padding:0 16px}
+  .hd .wrap{height:64px}
+  .logo span{display:none}
+  .hero{padding:32px 0 64px}
+  .lead{font-size:17px}
+  .facts{grid-template-columns:repeat(3,auto);gap:4px 20px}
+  .facts b{font-size:22px}
+  .sec{padding:64px 0}
+  .tbl thead{display:none}
+  .tbl,.tbl tbody{display:block}
+  .tbl tbody tr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px 4px;padding:20px 0;border-bottom:1px solid var(--line)}
+  .tbl tbody tr:first-child{border-top:1.5px solid var(--ink)}
+  .tbl tbody th,.tbl tbody td{display:block;border:0;padding:0;text-align:left}
+  .tbl tbody th{grid-column:1/-1;margin-bottom:4px}
+  .tbl td::before{content:attr(data-l);display:block;font-size:13px;color:var(--mute);font-weight:400}
+  .tbl td.flat{grid-column:1/-1;text-align:left}
+  .tbl tbody th b{font-size:19px}
+  .tbl td{font-size:17px}
+  .qs li{grid-template-columns:1fr;gap:8px}
+  .form,.strand{padding:24px 20px}
+  .chips{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .times{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .two{grid-template-columns:1fr}
+  .dl div{grid-template-columns:1fr;gap:4px}
+  .ac{padding:24px 20px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rv{opacity:1;transform:none;transition:none}.btn,.chips label{transition:none}}
+</style>
+</head>
+<body>
+
+<header class="hd">
+ <div class="wrap">
+  <a class="logo" href="#top" aria-label="Unat Rebond Studio home">
+   <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="8" fill="#241B17"/><path d="M9 7c3 3-3 6 0 9" fill="none" stroke="#C9BDB0" stroke-width="1.8" stroke-linecap="round"/><path d="M13 7v18M17 7v18M21 7v18" stroke="#F8F5F0" stroke-width="1.8" stroke-linecap="round"/><path d="M9 19v6" stroke="#C9BDB0" stroke-width="1.8" stroke-linecap="round"/></svg>
+   <div><b>Unat</b><br><span>Rebond Studio</span></div>
+  </a>
+  <nav class="nav" aria-label="Main">
+   <a href="#prices">Prices</a>
+   <a href="#day">The day</a>
+   <a href="#check">Hair check</a>
+   <a href="#after">Aftercare</a>
+   <a class="btn btn-clip btn-sm" href="#book">Book a chair</a>
+  </nav>
+ </div>
+</header>
+
+<main id="top">
+<section class="hero">
+ <div class="wrap">
+  <div>
+   <p class="where"><svg viewBox="0 0 16 16"><path d="M8 15s5-4.6 5-8.5A5 5 0 0 0 3 6.5C3 10.4 8 15 8 15z"/><circle cx="8" cy="6.5" r="1.8"/></svg>Rebond and keratin salon, Quezon City</p>
+   <h1>Rebonding, one <em style="white-space:nowrap">1-inch section</em> at a time</h1>
+   <p class="lead">Japanese rebond, volume rebond, keratin smoothing and root retouch for wavy and frizzy hair. A long-hair rebond takes four to six hours here, and your stylist stays with you for all of it.</p>
+   <div class="facts">
+    <div><small>Rebond from</small><b class="num">₱2,400</b></div>
+    <div><small>Long hair</small><b class="num">4–6 hrs</b></div>
+    <div><small>Before cream</small><b>Strand test</b></div>
+   </div>
+   <div class="ctas">
+    <a class="btn btn-clip" href="#book">Book a chair</a>
+    <a class="btn btn-line" href="#prices">See prices by length</a>
+   </div>
+  </div>
+
+  <div class="art" role="img" aria-label="Illustration from behind: a woman in a salon cape with long dark hair parted down the middle. The left half is still wavy and held with teal sectioning clips, the right half is straight, with a flat iron pressing one narrow section.">
+   <svg viewBox="0 0 560 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+     <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E9E3DA"/><stop offset="1" stop-color="#DCD3C8"/></linearGradient>
+     <linearGradient id="hairL" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2A1E19"/><stop offset=".6" stop-color="#3A2A22"/><stop offset="1" stop-color="#2E211B"/></linearGradient>
+     <linearGradient id="hairR" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#33241D"/><stop offset=".35" stop-color="#4A362B"/><stop offset=".55" stop-color="#3A2A22"/><stop offset="1" stop-color="#241A15"/></linearGradient>
+     <linearGradient id="cape" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CFC6BB"/><stop offset="1" stop-color="#B8AEA2"/></linearGradient>
+     <linearGradient id="iron" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2B2725"/><stop offset=".5" stop-color="#46403C"/><stop offset="1" stop-color="#25211F"/></linearGradient>
+     <radialGradient id="mirror" cx=".45" cy=".4" r=".7"><stop offset="0" stop-color="#F3EFE9"/><stop offset="1" stop-color="#D7CEC3"/></radialGradient>
+     <filter id="soft" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="6"/></filter>
+    </defs>
+    <rect width="560" height="640" fill="url(#wall)"/>
+    <g stroke="#CFC5B9" stroke-width="1">
+     <path d="M0 96H560M0 192H560"/>
+     <path d="M70 0V192M140 0V192M210 0V192M280 0V192M350 0V192M420 0V192M490 0V192"/>
+    </g>
+    <rect x="0" y="192" width="560" height="448" fill="#DED5CA"/>
+        <!-- cape -->
+    <ellipse cx="280" cy="640" rx="250" ry="40" fill="#A99E91" opacity=".5" filter="url(#soft)"/>
+    <path d="M40 640C48 560 96 506 180 488c40-8 160-8 200 0 84 18 132 72 140 152z" fill="url(#cape)"/>
+    <path d="M150 640c8-60 22-104 40-136M410 640c-8-60-22-104-40-136M280 640V600" stroke="#A89D90" stroke-width="2" fill="none" opacity=".7"/>
+    <!-- neck strip -->
+    <path d="M226 470c30 10 78 10 108 0l6 24c-36 12-84 12-120 0z" fill="#EDE8E1"/>
+    <ellipse cx="282" cy="606" rx="150" ry="22" fill="#8F8478" opacity=".45" filter="url(#soft)"/>
+    <!-- left hair: wavy -->
+    <path d="M280 56C224 56 178 92 168 150c-6 34 4 62-6 92-12 34 10 60 4 92-8 36-30 56-22 96 8 38 30 56 18 96-8 30-28 46-22 80 24 12 62 18 140 20V56z" fill="url(#hairL)"/>
+    <g fill="none" stroke="#5A4335" stroke-width="2" stroke-linecap="round" opacity=".75">
+     <path d="M262 80c-30 24-42 70-40 120 2 40 22 64 12 104-10 36-34 60-28 104 6 40 30 60 20 104-6 26-20 44-16 70"/>
+     <path d="M242 96c-24 28-32 70-30 110 2 40 18 64 6 100-12 36-38 58-34 102 4 40 28 62 16 104-6 24-22 40-20 66"/>
+     <path d="M222 118c-18 30-22 70-18 104 4 34 12 58-2 92-14 34-40 56-38 98 2 40 26 62 12 102-8 22-22 38-22 62"/>
+     <path d="M272 120c-14 40-12 80-4 116 8 34 20 60 10 96-10 34-26 60-22 100 4 40 22 64 14 110"/>
+    </g>
+    <g fill="none" stroke="#7A5E4C" stroke-width="1.2" stroke-linecap="round" opacity=".55">
+     <path d="M254 140c-12 34-10 70-2 100 8 30 14 54 2 86-12 32-28 54-26 92"/>
+     <path d="M200 200c-6 30 0 54-10 82-10 28-28 48-26 84"/>
+    </g>
+    <!-- right hair: straight -->
+    <path d="M280 56c56 0 100 36 110 94 6 34 2 70 2 110v346c-40 10-74 12-112 12V56z" fill="url(#hairR)"/>
+    <g stroke="#6B5141" stroke-width="1.4" opacity=".7">
+     <path d="M296 120V614M312 112V614M328 108V612M344 112V612M360 122V610M376 140V608"/>
+    </g>
+    <g stroke="#A0806A" stroke-width="1" opacity=".55">
+     <path d="M304 150V610M336 150V610M352 160V608M368 170V606"/>
+    </g>
+    <!-- part line -->
+    <path d="M280 58V612" stroke="#E6DCD0" stroke-width="2.4"/>
+    <!-- clips on left -->
+    <g>
+     <g transform="translate(206 168) rotate(-28)">
+      <rect x="0" y="0" width="74" height="12" rx="6" fill="#1F6B66"/>
+      <rect x="6" y="10" width="62" height="7" rx="3.5" fill="#17544F"/>
+      <circle cx="10" cy="6" r="2.4" fill="#D5E6E2"/>
+     </g>
+     <g transform="translate(184 296) rotate(-12)">
+      <rect x="0" y="0" width="70" height="12" rx="6" fill="#1F6B66"/>
+      <rect x="6" y="10" width="58" height="7" rx="3.5" fill="#17544F"/>
+      <circle cx="10" cy="6" r="2.4" fill="#D5E6E2"/>
+     </g>
+    </g>
+    <!-- flat iron on right -->
+    <g>
+     <path d="M346 600c30 20 70 6 96 30" fill="none" stroke="#2B2725" stroke-width="5" stroke-linecap="round"/>
+     <rect x="324" y="300" width="40" height="214" rx="10" fill="url(#iron)"/>
+     <rect x="330" y="306" width="10" height="150" rx="3" fill="#D9CFC4"/>
+     <rect x="348" y="306" width="10" height="150" rx="3" fill="#C8BDB1"/>
+     <rect x="324" y="470" width="40" height="140" rx="12" fill="#2E2A28"/>
+     <rect x="336" y="486" width="16" height="22" rx="3" fill="#1A1716"/>
+     <circle cx="344" cy="494" r="3" fill="#7FC3BA"/>
+     <path d="M344 520v60" stroke="#46403C" stroke-width="2"/>
+    </g>
+    <!-- section edge highlight between plates -->
+    <path d="M344 286V300M344 456V470" stroke="#A0806A" stroke-width="3"/>
+    <!-- comb resting on cape -->
+    <g transform="translate(96 552) rotate(-8)">
+     <rect x="0" y="0" width="120" height="14" rx="4" fill="#241B17"/>
+     <path d="M120 7h70" stroke="#241B17" stroke-width="3" stroke-linecap="round"/>
+     <g stroke="#F3EFE9" stroke-width="1.4"><path d="M8 4v8M16 4v8M24 4v8M32 4v8M40 4v8M48 4v8M56 4v8M64 4v8M72 4v8M80 4v8M88 4v8M96 4v8M104 4v8M112 4v8"/></g>
+    </g>
+   </svg>
+  </div>
+ </div>
+</section>
+
+<section class="sec alt" id="prices">
+ <div class="wrap">
+  <div class="sh rv">
+   <div><span class="k">Prices by hair length</span><h2>Measured at the back, from nape to ends</h2></div>
+   <p>Prices include the strand test, wash, treatment cream and blow-dry. Thick or very long hair may need a second tube of cream, and we tell you before we open it.</p>
+  </div>
+  <div class="prices rv">
+   <div class="lengths" aria-label="Hair length guide">
+    <svg viewBox="0 0 240 300" role="img" aria-label="Back-of-head silhouette with four length marks: short above the shoulder, medium to the shoulder blade, long to mid-back, extra long below mid-back">
+     <path d="M8 300c4-70 30-112 80-124h0c50 12 76 54 80 124z" fill="#CFC6BB"/>
+     <path d="M74 150h28v28H74z" fill="#E2D9CE"/>
+     <path d="M88 18c-30 0-48 22-48 54 0 20 4 34 4 50v164h88V122c0-16 4-30 4-50 0-32-18-54-48-54z" fill="#3A2A22"/>
+     <path d="M88 20v264" stroke="#E6DCD0" stroke-width="1.5"/>
+     <g stroke="#6B5141" stroke-width="1" opacity=".8"><path d="M58 60v224M72 40v244M104 40v244M118 60v224"/></g>
+     <g stroke="#1F6B66" stroke-width="1.5" stroke-dasharray="4 4"><path d="M24 150h212M24 196h212M24 240h212M24 284h212"/></g>
+     <g font-family="Outfit" font-size="14" fill="#241B17" font-weight="500" text-anchor="end"><text x="236" y="143">Short</text><text x="236" y="189">Medium</text><text x="236" y="233">Long</text><text x="236" y="277">Extra long</text></g>
+    </svg>
+    <p>Not sure? Send a photo of your back when you book.</p>
+   </div>
+   <div class="tblwrap">
+    <table class="tbl">
+     <thead><tr><th scope="col"><b>Service</b>what it does</th><th scope="col"><b>Short</b>above shoulder</th><th scope="col"><b>Medium</b>shoulder blade</th><th scope="col"><b>Long</b>mid-back</th><th scope="col"><b>Extra long</b>below</th></tr></thead>
+     <tbody>
+      <tr class="main"><th scope="row"><b>Japanese rebond</b><span>Pin-straight, sleek ends</span></th><td data-l="Short">₱2,400</td><td data-l="Medium">₱2,900</td><td data-l="Long">₱3,500</td><td data-l="Extra long">₱4,200</td></tr>
+      <tr><th scope="row"><b>Volume rebond</b><span>Straight, ends turned under</span></th><td data-l="Short">₱2,800</td><td data-l="Medium">₱3,300</td><td data-l="Long">₱3,900</td><td data-l="Extra long">₱4,600</td></tr>
+      <tr><th scope="row"><b>Keratin smoothing</b><span>Less frizz, keeps some wave</span></th><td data-l="Short">₱1,800</td><td data-l="Medium">₱2,200</td><td data-l="Long">₱2,700</td><td data-l="Extra long">₱3,200</td></tr>
+      <tr><th scope="row"><b>Root retouch</b><span>New growth up to 3 inches</span></th><td class="flat" colspan="4">₱1,600 for any length</td></tr>
+     </tbody>
+    </table>
+   </div>
+  </div>
+  <p class="note rv">Add a trim after any service for ₱200. Bleached hair is quoted after the strand test.</p>
+ </div>
+</section>
+
+<section class="sec" id="day">
+ <div class="wrap">
+  <div class="sh rv">
+   <div><span class="k">How the day goes</span><h2>About five hours for long hair</h2></div>
+   <p>Most of the time goes to ironing. We work in 1-inch sections at a set heat, and we don't skip ahead when the salon gets busy.</p>
+  </div>
+  <div class="ruler rv" aria-hidden="true">
+   <div class="ticks num"><span>0 hr</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5 hr</span></div>
+   <div class="bar"><i style="flex:20"></i><i style="flex:15" class="mid"></i><i style="flex:75"></i><i style="flex:30" class="mid"></i><i style="flex:105" class="hot"></i><i style="flex:30"></i><i style="flex:25" class="mid"></i></div>
+  </div>
+  <div class="steps rv">
+   <div class="step"><b>Consult and strand test</b><span class="num">20 min</span><p>We test cream on a hidden strand behind your ear.</p></div>
+   <div class="step"><b>Wash</b><span class="num">15 min</span><p>Clarifying shampoo only, no conditioner.</p></div>
+   <div class="step"><b>Softening cream</b><span class="num">60–90 min</span><p>Applied section by section, checked every 10 minutes.</p></div>
+   <div class="step"><b>Rinse and blow-dry</b><span class="num">30 min</span><p>Dried fully straight before any iron touches it.</p></div>
+   <div class="step hot"><b>Ironing</b><span class="num">90–120 min</span><p>1-inch sections at 180°C, five slow passes each.</p></div>
+   <div class="step"><b>Neutralizer</b><span class="num">30 min</span><p>Sets the new shape. You keep your head still for this part.</p></div>
+   <div class="step"><b>Rinse and set</b><span class="num">25 min</span><p>Cool rinse, blow-dry, and we show you how to sleep on it.</p></div>
+  </div>
+  <div class="bring rv">
+   <svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>
+   <p>Bring a charger and something to read. Every chair has its own outlet, and we serve merienda at the three-hour mark.</p>
+  </div>
+ </div>
+</section>
+
+<section class="sec alt" id="check">
+ <div class="wrap">
+  <div class="sh rv">
+   <div><span class="k">Before you book</span><h2>Four things we ask about your hair</h2></div>
+   <p>Rebond cream is strong. These answers decide whether we rebond, switch to keratin, or ask you to wait a few weeks.</p>
+  </div>
+  <div class="check">
+   <ul class="qs rv">
+    <li><h3>Bleached or highlighted in the last three months?</h3><p>We test two strands. If they stretch when wet, we suggest <b>keratin smoothing</b> instead of a rebond.</p></li>
+    <li><h3>Colored in the last two weeks?</h3><p>Wait until it has been <b>two full weeks</b>. Color and rebond on the same day is the one thing we don't do.</p></li>
+    <li><h3>Rebonded before?</h3><p>We only treat the new growth. Book a <b>root retouch</b> so the old ends don't get the cream twice.</p></li>
+    <li><h3>Scalp scratches, sunburn or a fresh perm?</h3><p>Please move your booking. We will hold your deposit for 30 days.</p></li>
+   </ul>
+   <div class="strand rv">
+    <svg viewBox="0 0 320 160" role="img" aria-label="Two hair strands side by side on a white card: one wavy before the test, one straight after the test, each held by a teal clip">
+     <rect x="0" y="0" width="320" height="160" rx="12" fill="#EFEAE3"/>
+     <rect x="24" y="20" width="120" height="120" rx="6" fill="#FFFFFF" stroke="#D9CFC4"/>
+     <rect x="176" y="20" width="120" height="120" rx="6" fill="#FFFFFF" stroke="#D9CFC4"/>
+     <rect x="64" y="28" width="40" height="8" rx="4" fill="#1F6B66"/>
+     <rect x="216" y="28" width="40" height="8" rx="4" fill="#1F6B66"/>
+     <g fill="none" stroke="#3A2A22" stroke-width="2" stroke-linecap="round">
+      <path d="M78 36c-10 14 10 22 0 36s10 22 0 36 8 18 2 24"/><path d="M84 36c-10 14 10 22 0 36s10 22 0 36 8 18 2 24"/><path d="M90 36c-10 14 10 22 0 36s10 22 0 36 8 18 2 24"/>
+      <path d="M230 36v96M236 36v96M242 36v96"/>
+     </g>
+     <g font-family="Outfit" font-size="15" fill="#6E625A"><text x="24" y="157">Before</text><text x="176" y="157">After 20 min</text></g>
+    </svg>
+    <h3>The strand test is free</h3>
+    <p>Come in any day before 4 PM, and we test a strand behind your ear while you wait. No booking needed for this.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="sec" id="after">
+ <div class="wrap">
+  <div class="sh rv">
+   <div><span class="k">Aftercare</span><h2>The first three days matter most</h2></div>
+   <p>We print this list and tape it to your receipt. Most bent ends come from a hair tie on day two.</p>
+  </div>
+  <div class="after rv">
+   <div class="ac"><p class="when">Days 1 to 3</p><h3>Leave it alone</h3><ul><li>No washing, no rain, no swimming</li><li>No ties, clips or headbands</li><li>Keep it off your ears and collar</li><li>Sleep on your back, hair over the pillow</li></ul></div>
+   <div class="ac"><p class="when">Weeks 1 to 2</p><h3>Wash gently</h3><ul><li>Sulfate-free shampoo, every other day</li><li>Conditioner from mid-length down</li><li>Blow-dry on cool, comb pointing down</li><li>No color for two weeks</li></ul></div>
+   <div class="ac"><p class="when">Every 5 to 6 months</p><h3>Retouch the roots</h3><ul><li>Book when new growth reaches 2–3 inches</li><li>Root retouch only, not a full rebond</li><li>Trim the ends every 8 weeks</li><li>Tell us about any color in between</li></ul></div>
+  </div>
+ </div>
+</section>
+
+<section class="sec alt" id="salon">
+ <div class="wrap">
+  <div class="sh rv">
+   <div><span class="k">The salon</span><h2>Four chairs, two rebond stylists</h2></div>
+   <p>We take no more than four rebond clients a day, so no one waits an extra hour with cream in their hair.</p>
+  </div>
+  <div class="salon rv">
+   <dl class="dl">
+    <div><dt>Open</dt><dd>Tuesday to Sunday, 10:00 AM – 8:00 PM</dd></div>
+    <div><dt>Last rebond start</dt><dd>2:00 PM, so we finish before closing</dd></div>
+    <div><dt>Deposit</dt><dd>₱500 to hold a chair, taken off your bill</dd></div>
+    <div><dt>At every chair</dt><dd>Outlet, Wi-Fi, a neck pillow and cold water</dd></div>
+    <div><dt>Address</dt><dd>000 Example Street, Quezon City (sent with your booking)</dd></div>
+   </dl>
+   <div class="chairs">
+    <svg viewBox="0 0 480 220" role="img" aria-label="Floor plan of the salon: four styling chairs facing mirrors along one wall, two wash basins at the back, and a waiting bench by the door">
+     <rect x="1" y="1" width="478" height="218" rx="12" fill="#F8F5F0" stroke="#C9BDB0"/>
+     <g fill="#EFEAE3" stroke="#C9BDB0"><rect x="24" y="16" width="88" height="14" rx="3"/><rect x="132" y="16" width="88" height="14" rx="3"/><rect x="240" y="16" width="88" height="14" rx="3"/><rect x="348" y="16" width="88" height="14" rx="3"/></g>
+     <g fill="#241B17"><rect x="52" y="52" width="32" height="32" rx="8"/><rect x="160" y="52" width="32" height="32" rx="8"/><rect x="268" y="52" width="32" height="32" rx="8"/><rect x="376" y="52" width="32" height="32" rx="8"/></g>
+     <g fill="#1F6B66"><rect x="52" y="52" width="32" height="32" rx="8"/><rect x="160" y="52" width="32" height="32" rx="8"/></g>
+     <g fill="#DED5CA" stroke="#C9BDB0"><rect x="24" y="150" width="56" height="44" rx="8"/><rect x="92" y="150" width="56" height="44" rx="8"/></g>
+     <rect x="300" y="168" width="120" height="24" rx="6" fill="#DED5CA" stroke="#C9BDB0"/>
+     <path d="M440 120v80" stroke="#241B17" stroke-width="3"/>
+    </svg>
+    <div class="legend"><span><i style="background:#1F6B66"></i>Rebond chairs</span><span><i style="background:#241B17"></i>Cut and blow-dry</span><span><i style="background:#DED5CA;border:1px solid #C9BDB0"></i>Wash basins · waiting bench</span><span><i style="background:#241B17;width:4px"></i>Door</span></div>
+    <p>Teal chairs are the rebond chairs, next to the outlets and away from the door.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="sec" id="book">
+ <div class="wrap book">
+  <div>
+   <div class="sh rv">
+    <span class="k">Book a chair</span>
+    <h2>Pick your service and length</h2>
+    <p>We reply by text within the day to confirm and send the deposit details. Mornings fill first on weekends.</p>
+   </div>
+   <div class="contact rv">
+    <p><svg viewBox="0 0 24 24"><path d="M5 3h4l2 5-3 2a12 12 0 0 0 6 6l2-3 5 2v4a2 2 0 0 1-2 2A18 18 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg>0900-000-0000</p>
+    <p><svg viewBox="0 0 24 24"><path d="M4 5h16v11H8l-4 4z"/></svg>Message us: @example</p>
+    <p><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Tue–Sun, 10:00 AM – 8:00 PM</p>
+   </div>
+  </div>
+  <form class="form rv" id="f" novalidate>
+   <div class="field">
+    <label for="svc">Service</label>
+    <select id="svc">
+     <option value="0">Japanese rebond</option>
+     <option value="1">Volume rebond</option>
+     <option value="2">Keratin smoothing</option>
+     <option value="3">Root retouch</option>
+    </select>
+   </div>
+   <div class="field">
+    <span class="lb" id="lenlb">Hair length</span>
+    <div class="chips" role="radiogroup" aria-labelledby="lenlb">
+     <label><input type="radio" name="len" value="0">Short<small>above shoulder</small></label>
+     <label><input type="radio" name="len" value="1" checked>Medium<small>shoulder blade</small></label>
+     <label><input type="radio" name="len" value="2">Long<small>mid-back</small></label>
+     <label><input type="radio" name="len" value="3">Extra long<small>below</small></label>
+    </div>
+   </div>
+   <div class="field two">
+    <div><label for="d" style="display:block;font-size:15px;font-weight:600;margin-bottom:8px">Date</label><input type="date" id="d"></div>
+    <div><label for="ph" style="display:block;font-size:15px;font-weight:600;margin-bottom:8px">Mobile number</label><input type="tel" id="ph" placeholder="09xx xxx xxxx"></div>
+   </div>
+   <div class="field">
+    <span class="lb" id="tlb">Start time</span>
+    <div class="chips times" role="radiogroup" aria-labelledby="tlb">
+     <label><input type="radio" name="t" value="10" checked>10 AM</label>
+     <label><input type="radio" name="t" value="11">11 AM</label>
+     <label><input type="radio" name="t" value="12">12 PM</label>
+     <label><input type="radio" name="t" value="13">1 PM</label>
+     <label><input type="radio" name="t" value="14">2 PM</label>
+    </div>
+   </div>
+   <div class="est"><span id="estl">Japanese rebond · Medium</span><b class="num" id="estv">₱2,900</b></div>
+   <button class="btn btn-clip" type="submit">Request this chair</button>
+   <p class="ok" id="ok" role="status">Request noted. We will text you to confirm the time and the ₱500 deposit.</p>
+  </form>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="wrap"><span>Unat Rebond Studio · Quezon City</span><span>Rebond · Keratin · Root retouch</span></div>
+</footer>
+
+<script>
+(function(){
+ var P=[[2400,2900,3500,4200],[2800,3300,3900,4600],[1800,2200,2700,3200],[1600,1600,1600,1600]];
+ var N=['Japanese rebond','Volume rebond','Keratin smoothing','Root retouch'];
+ var L=['Short','Medium','Long','Extra long'];
+ var f=document.getElementById('f'),svc=document.getElementById('svc');
+ function upd(){var s=+svc.value,l=+f.querySelector('input[name=len]:checked').value;
+  document.getElementById('estl').textContent=N[s]+(s===3?' · any length':' · '+L[l]);
+  document.getElementById('estv').textContent='₱'+P[s][l].toLocaleString('en-US');}
+ f.addEventListener('change',upd);
+ f.addEventListener('submit',function(e){e.preventDefault();document.getElementById('ok').classList.add('show');});
+ upd();
+ var els=document.querySelectorAll('.rv');
+ if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}});},{threshold:.12});els.forEach(function(el){io.observe(el);});}
+ else{els.forEach(function(el){el.classList.add('in');});}
+})();
+</script>
+</body>
+</html>
