@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>무심재 사찰음식 · 메뉴판 디자인</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#D6D3CB;--paper:#E8E5DE;--ink:#2B2A27;--sub:#56534D;--red:#3F5A30;--line:rgba(43,42,39,.18)}
+html{background:var(--bg)}
+body{font-family:'Noto Sans KR',sans-serif;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased;min-height:100vh;overflow-x:clip;line-height:1.65;word-break:keep-all}
+.wrap{max-width:1180px;margin:0 auto;padding:48px 24px 136px}
+.hd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:24px 48px;align-items:end;padding-bottom:32px;margin-bottom:40px;border-bottom:2px solid var(--ink)}
+.hd small{display:block;font-size:14px;color:var(--sub);font-weight:500}
+.hd h1{font-family:'Gowun Batang',serif;font-weight:700;font-size:clamp(48px,6.4vw,80px);line-height:1;margin-top:8px}
+.hd h1 span{display:block;font-family:'Noto Sans KR',sans-serif;font-weight:500;font-size:18px;color:var(--sub);margin-bottom:8px}
+.hd p.lead{font-size:clamp(16px,1.6vw,18px);color:#46433E}
+.hd p.lead b{font-weight:700;color:var(--red)}
+.facts{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px 24px;font-size:15px;color:var(--sub)}
+.facts span{display:flex;align-items:center;gap:8px}
+.facts svg{width:14px;height:14px;flex:none}
+.view{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:32px;align-items:start}
+figure{background:var(--paper);padding:12px;border-radius:12px;border:1px solid var(--line)}
+figure a{display:block;overflow:hidden;border-radius:4px}
+figure img{display:block;width:100%;height:auto;aspect-ratio:2480/3508}
+figcaption{font-size:14px;color:var(--sub);padding:12px 4px 0;display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px}
+figcaption b{color:var(--ink);font-weight:700}
+.side{display:flex;flex-direction:column;gap:20px}
+.zoom{background:var(--paper);padding:8px;border-radius:12px;border:1px solid var(--line)}
+.zoom img{display:block;width:100%;height:auto;border-radius:6px}
+.zoom p{font-size:15px;color:#46433E;padding:12px 8px 4px}
+.zoom p b{display:block;font-size:20px;font-weight:700;color:var(--ink);margin-bottom:4px;line-height:1.35}
+.palette{display:flex;gap:12px;flex-wrap:wrap;padding:16px;background:var(--paper);border-radius:12px;border:1px solid var(--line)}
+.palette div{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--sub)}
+.palette i{width:24px;height:24px;border-radius:6px;border:1px solid rgba(27,38,48,.2)}
+.cta{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 24px;background:var(--red);color:#fff;font-size:16px;font-weight:700;text-decoration:none;border-radius:8px;transition:background-color .2s;white-space:nowrap}
+.cta:hover{background:#324A26}
+.cta:focus-visible{outline:3px solid #E8E5DE;outline-offset:2px}
+.cta svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--ink);padding:12px 20px;display:flex;justify-content:center;align-items:center;gap:20px;flex-wrap:wrap;z-index:10}
+.bar p{font-size:15px;color:#CFCBC2}
+.fade{animation:rise .5s ease-out both}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media(max-width:900px){.view{grid-template-columns:1fr}.hd{grid-template-columns:1fr}}
+@media(max-width:620px){.wrap{padding:28px 16px 112px}.bar p{display:none}.bar .cta{width:100%}figure{padding:6px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <div class="hd fade">
+  <div>
+   <small>메뉴판 디자인 · SD-MN103</small>
+   <h1><span>사찰음식 식당</span>무심재</h1>
+  </div>
+  <p class="lead">고기와 오신채 없이 제철 산채로 차리는 사찰음식 식당의 A4 한 장 메뉴판입니다. 위에는 발우수건 위에 펼친 옻칠 발우 네 그릇을 위에서 내려다본 그림으로, 아래에는 한상 두 가지와 한 그릇 · 더 드릴 것 · 차로 나눴습니다. 처음 오는 손님에게 권하는 <b>점심 발우 한상</b> 가격만 연잎색으로 짚었습니다.</p>
+  <div class="facts">
+   <span><svg viewBox="0 0 14 14"><rect x="1" y="1" width="12" height="12" rx="3" fill="#2B2A27"/></svg>A4 세로 · 1쪽 · 한국어 · 원화</span>
+   <span><svg viewBox="0 0 14 14"><rect x="1" y="1" width="12" height="12" rx="3" fill="#3F5A30"/></svg>잿빛 무명, 옻칠 흑갈, 연잎 녹</span>
+   <span><svg viewBox="0 0 14 14"><rect x="1" y="1" width="12" height="12" rx="3" fill="#E8E5DE" stroke="#56534D"/></svg>인쇄용 2480×3508</span>
+  </div>
+ </div>
+ <div class="view">
+  <figure class="fade"><a href="page1.png" target="_blank" rel="noopener"><img src="page1.png" alt="무심재 사찰음식 A4 메뉴판. 맨 위에 무심재 상호와 영업시간, 가운데에 어두운 나무 상 위 발우수건에 펼친 옻칠 발우 네 그릇(오곡밥, 된장 두부국, 나물 세 가지, 장아찌)과 수저집. 아래에 점심 발우 한상 29,000원, 저녁 발우 한상 42,000원, 한 그릇 메뉴 여섯 가지, 더 드릴 것, 차 차림표" width="2480" height="3508"></a><figcaption><b>1쪽 · 전체</b><span>누르면 원본 크기로 열립니다</span></figcaption></figure>
+  <div class="side">
+   <div class="zoom"><img src="detail-bowls.jpg" alt="그림 확대: 위에서 본 옻칠 발우 네 그릇. 보랏빛 낟알이 섞인 오곡밥, 두부와 푸른 잎이 뜬 된장국, 시금치·고사리·무 나물, 깻잎·무·고추 장아찌, 회색 무명 수저집에 나무 수저" width="900" height="520" loading="lazy"><p><b>발우 네 그릇</b>한상에 실제로 나가는 밥, 국, 나물 세 가지를 차림표 설명과 같은 재료로 그렸습니다.</p></div>
+   <div class="zoom"><img src="detail-menu.jpg" alt="차림표 확대: 점심 발우 한상 29,000원과 처음 오시면 이 상을 권해요 표시, 저녁 발우 한상 42,000원, 산채 비빔밥 14,000원부터 도토리묵 무침 13,000원까지 한 그릇 메뉴" width="900" height="608" loading="lazy"><p><b>한상 두 가지와 한 그릇</b>메뉴마다 재료를 한 줄씩 적어, 고기 없이 무엇으로 맛을 내는지 보이게 했습니다.</p></div>
+   <div class="palette" aria-label="사용한 색">
+    <div><i style="background:#DEDBD3"></i>잿빛 무명</div>
+    <div><i style="background:#3E2416"></i>옻칠 흑갈</div>
+    <div><i style="background:#3F5A30"></i>연잎 녹</div>
+   </div>
+  </div>
+ </div>
+</div>
+<div class="bar"><p>우리 가게 메뉴판도 이렇게 만들고 싶다면</p><a class="cta" href="https://design.shoponph.online/#inquiry">이 디자인으로 상담하기 <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+</body>
+</html>
