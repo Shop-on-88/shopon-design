@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>반환점 마라톤 원정 · 해외 마라톤 대회 참가 소그룹 여행</title>
+<meta name="description" content="해외 마라톤 대회 접수 대행, 출발선 가까운 숙소, 코스 답사와 완주 후 회복 일정까지 묶은 러너 전용 소그룹 여행사">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+ --bg:#1F2326;--s1:#262B2E;--s2:#2E3437;--ink:#F1EEE6;--sub:#BDBBB2;--mute:#9A9990;
+ --line:rgba(241,238,230,.12);--acc:#F0C239;--acc-d:#D9AA22;--paper:#F4F1EA;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg);scroll-behavior:smooth}
+body{font-family:'IBM Plex Sans KR',sans-serif;font-size:16px;line-height:1.65;color:var(--ink);background:var(--bg);word-break:keep-all;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit}
+svg{display:block}
+.in{max-width:1240px;margin:0 auto;padding:0 32px}
+h1,h2,h3{font-weight:600;letter-spacing:-.025em;line-height:1.28}
+h2{font-size:clamp(28px,3.4vw,42px)}
+.n{font-family:'Outfit',sans-serif;font-variant-numeric:tabular-nums;letter-spacing:0}
+.kicker{font-size:14px;color:var(--mute);margin-bottom:12px;display:flex;gap:12px;align-items:center}
+.kicker i{display:inline-block;width:8px;height:8px;background:var(--acc);border-radius:1px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 24px;border-radius:6px;font:600 16px 'IBM Plex Sans KR',sans-serif;text-decoration:none;cursor:pointer;border:1px solid transparent;transition:background-color .2s,border-color .2s,color .2s}
+.btn-p{background:var(--acc);color:#1F2326}
+.btn-p:hover{background:#F6D163}
+.btn-g{border-color:rgba(241,238,230,.32);color:var(--ink);background:transparent}
+.btn-g:hover{background:var(--s2)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* header */
+.top{position:sticky;top:0;z-index:30;background:rgba(31,35,38,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .in{height:72px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+.logo svg{width:36px;height:36px}
+.logo b{font-size:19px;font-weight:700;letter-spacing:-.02em}
+.logo small{display:block;font-size:12px;color:var(--mute);line-height:1.2;font-weight:400}
+nav ul{display:flex;gap:32px;list-style:none}
+nav a{text-decoration:none;font-size:15px;color:var(--sub);padding:12px 0}
+nav a:hover{color:var(--ink)}
+.top .btn{height:40px;font-size:15px;padding:0 16px}
+
+/* hero */
+.hero{padding:56px 0 96px}
+.hero .in{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:56px;align-items:center}
+.hero h1{font-size:clamp(36px,4.4vw,58px);margin-bottom:24px}
+.hero h1 .n{font-weight:500;color:var(--acc)}
+.lead{font-size:18px;color:var(--sub);max-width:31em;margin-bottom:32px}
+.acts{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:40px}
+.next{display:grid;grid-template-columns:auto 1fr auto;gap:20px;align-items:center;background:var(--s1);border:1px solid var(--line);border-radius:12px;padding:20px 24px;max-width:520px}
+.next .d{font-size:36px;font-weight:500;color:var(--acc);line-height:1}
+.next .d small{display:block;font-size:13px;color:var(--mute);font-family:'IBM Plex Sans KR';margin-top:4px}
+.next b{font-weight:600;display:block}
+.next span{font-size:14px;color:var(--sub)}
+.next a{font-size:14px;color:var(--ink);text-decoration:none;border-bottom:1px solid rgba(241,238,230,.4);padding:12px 0 2px}
+
+.map{position:relative}
+.mapcard{background:#2A2F33;border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.mapcard .mh{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-bottom:1px solid var(--line);font-size:14px;color:var(--sub)}
+.mapcard .mh b{color:var(--ink);font-weight:600}
+.mapcard svg.course{width:100%;height:auto;aspect-ratio:640/440}
+.elev{padding:12px 20px 16px;border-top:1px solid var(--line)}
+.elev svg{width:100%;height:auto;aspect-ratio:600/96}
+.elev p{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);margin-top:4px}
+.bib{position:absolute;left:-40px;top:96px;width:208px;transform:rotate(-5deg);filter:drop-shadow(0 12px 18px rgba(0,0,0,.35))}
+
+/* trips */
+.sec{padding:96px 0}
+.trips{background:var(--s1);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.trips .hd{display:flex;justify-content:space-between;align-items:end;gap:32px;margin-bottom:32px;flex-wrap:wrap}
+.tabs{display:flex;gap:4px;background:var(--bg);padding:4px;border-radius:8px;border:1px solid var(--line)}
+.tabs button{height:40px;min-width:72px;padding:0 16px;border-radius:6px;border:0;background:transparent;color:var(--sub);font:500 15px 'IBM Plex Sans KR',sans-serif;cursor:pointer;transition:background-color .2s,color .2s}
+.tabs button:hover{color:var(--ink)}
+.tabs button[aria-selected="true"]{background:var(--s2);color:var(--ink);box-shadow:inset 0 -2px 0 var(--acc)}
+.tlist{list-style:none;border-top:1px solid var(--line)}
+.trip{display:grid;grid-template-columns:120px minmax(0,1.5fr) minmax(0,1fr) 160px 132px;gap:24px;align-items:center;padding:24px 0;border-bottom:1px solid var(--line)}
+.trip[hidden]{display:none}
+.trip .when{font-size:28px;font-weight:500;line-height:1}
+.trip .when small{display:block;font-family:'IBM Plex Sans KR';font-size:13px;color:var(--mute);margin-top:6px}
+.trip h3{font-size:20px;margin-bottom:4px}
+.trip p{font-size:14px;color:var(--sub)}
+.dist{display:flex;flex-wrap:wrap;gap:8px}
+.dist span{font-size:13px;padding:4px 10px;border-radius:4px;border:1px solid rgba(241,238,230,.24);color:var(--ink)}
+.trip .pr{text-align:right;font-size:20px;font-weight:500}
+.trip .pr small{display:block;font-family:'IBM Plex Sans KR';font-size:13px;color:var(--mute);font-weight:400}
+.trip .seat{font-size:14px;color:var(--sub);text-align:right}
+.trip .seat b{display:block;font-weight:600;color:var(--ink)}
+.trip.first .when{color:var(--acc)}
+.tnote{margin-top:20px;font-size:14px;color:var(--mute)}
+
+/* included */
+.incl .grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:64px}
+.incl aside p{color:var(--sub);margin-top:16px;font-size:17px}
+.ilist{display:grid;grid-template-columns:1fr 1fr;gap:0 40px}
+.ilist div{padding:24px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:32px 1fr;gap:16px}
+.ilist svg{width:28px;height:28px;fill:none;stroke:var(--acc);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;margin-top:2px}
+.ilist b{display:block;font-size:17px;font-weight:600;margin-bottom:4px}
+.ilist span{font-size:15px;color:var(--sub)}
+.ilist .excl{grid-column:1/-1;border-top:1px solid var(--line);padding-top:20px;font-size:15px;color:var(--mute)}
+.incl aside{position:sticky;top:112px;align-self:start}
+
+/* week */
+.week{padding-top:0}
+.days{display:grid;grid-template-columns:repeat(5,1fr);margin-top:40px;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.day{padding:24px;border-right:1px solid var(--line);background:var(--s1)}
+.day:last-child{border-right:0}
+.day.race{background:var(--paper);color:#1F2326}
+.day .dd{font-size:22px;font-weight:500;margin-bottom:12px;display:flex;justify-content:space-between;align-items:baseline}
+.day .dd small{font-family:'IBM Plex Sans KR';font-size:13px;color:var(--mute);font-weight:400}
+.day.race .dd small{color:#5D5B54}
+.day ul{list-style:none;font-size:14px;color:var(--sub)}
+.day.race ul{color:#3B3A36}
+.day li{padding:8px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:48px 1fr;gap:8px}
+.day.race li{border-color:rgba(31,35,38,.14)}
+.day li .n{color:var(--ink);font-size:14px}
+.day.race li .n{color:#1F2326;font-weight:600}
+
+/* pace */
+.pace{background:var(--s1);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.pace .grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:64px;align-items:start}
+.pace aside p{color:var(--sub);margin:16px 0 32px;font-size:17px}
+.pin{display:flex;gap:12px;flex-wrap:wrap;align-items:end}
+.pin label{display:flex;flex-direction:column;gap:8px;font-size:14px;color:var(--sub)}
+.pin select{height:48px;min-width:112px;border-radius:6px;border:1px solid rgba(241,238,230,.24);background:var(--bg);color:var(--ink);font:500 17px 'Outfit',sans-serif;padding:0 12px}
+.pres{margin-top:32px;padding-top:24px;border-top:1px solid var(--line)}
+.pres small{font-size:14px;color:var(--mute)}
+.pres .big{font-size:56px;font-weight:500;color:var(--acc);line-height:1.1}
+.pres .big span{font-size:20px;color:var(--sub);margin-left:8px;font-family:'IBM Plex Sans KR'}
+.splits{width:100%;border-collapse:collapse;font-size:15px}
+.splits th{text-align:left;font-weight:500;color:var(--mute);font-size:13px;padding:0 0 12px;border-bottom:1px solid rgba(241,238,230,.3)}
+.splits th:last-child,.splits td:last-child{text-align:right}
+.splits td{padding:12px 0;border-bottom:1px solid var(--line)}
+.splits td.n{font-size:16px}
+.splits tr.hl td{color:var(--acc)}
+.splits td .bar{display:block;height:4px;background:rgba(241,238,230,.18);border-radius:2px;margin-top:6px;max-width:220px}
+.splits td .bar i{display:block;height:100%;background:var(--ink);border-radius:2px}
+.splits tr.hl .bar i{background:var(--acc)}
+
+/* faq */
+.faq .grid{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:64px}
+details{border-bottom:1px solid var(--line)}
+details:first-child{border-top:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;padding:20px 40px 20px 0;font-size:17px;font-weight:500;position:relative}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"";position:absolute;right:8px;top:30px;width:14px;height:2px;background:var(--ink)}
+summary:before{content:"";position:absolute;right:14px;top:24px;width:2px;height:14px;background:var(--ink);transition:transform .2s}
+details[open] summary:before{transform:rotate(90deg)}
+details p{padding:0 0 20px;color:var(--sub);font-size:15px;max-width:42em}
+
+/* apply */
+.apply .grid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:64px}
+.apply aside p{color:var(--sub);margin-top:16px;font-size:17px}
+.apply dl{margin-top:32px;display:grid;grid-template-columns:auto 1fr;gap:12px 24px;font-size:15px}
+.apply dt{color:var(--mute)}
+form{background:var(--paper);color:#1F2326;border-radius:16px;padding:32px;display:grid;grid-template-columns:1fr 1fr;gap:20px;position:relative}
+.f{display:flex;flex-direction:column;gap:8px;min-width:0}
+.f.full{grid-column:1/-1}
+.f label,.f .lab{font-size:14px;color:#4A4943;font-weight:500}
+.f input,.f select,.f textarea{width:100%;height:48px;border-radius:6px;border:1px solid #C9C5BA;background:#FBFAF6;color:#1F2326;font:16px 'IBM Plex Sans KR',sans-serif;padding:0 14px}
+.f textarea{height:88px;padding:12px 14px;resize:vertical}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg label{display:inline-flex;align-items:center;height:44px;padding:0 16px;border:1px solid #C9C5BA;border-radius:6px;cursor:pointer;font-size:15px;background:#FBFAF6}
+.seg input{position:absolute;opacity:0;width:1px;height:1px}
+.seg label:has(input:checked){background:#1F2326;color:var(--paper);border-color:#1F2326}
+.seg label:has(input:focus-visible){outline:3px solid #1F2326;outline-offset:2px}
+form .btn{grid-column:1/-1;height:52px;background:#1F2326;color:var(--paper)}
+form .btn:hover{background:#3A4044}
+.ok{grid-column:1/-1;display:none;border-left:4px solid var(--acc-d);background:#FBFAF6;padding:16px;font-size:15px}
+.ok.show{display:block}
+
+footer{border-top:1px solid var(--line);padding:40px 0;font-size:14px;color:var(--mute)}
+footer .in{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+footer b{color:var(--ink);font-weight:600}
+
+@media(max-width:1080px){
+ nav{display:none}
+ .incl aside{position:static}
+ .hero .in,.incl .grid,.pace .grid,.faq .grid,.apply .grid{grid-template-columns:1fr;gap:48px}
+ .bib{left:auto;right:16px;bottom:auto;top:-40px;width:160px}
+ .trip{grid-template-columns:96px 1fr auto;gap:12px 20px}
+ .trip .dist{grid-column:2}
+ .trip .seat{grid-column:3;grid-row:2;text-align:right}
+ .trip .pr{grid-column:3;grid-row:1}
+ .days{grid-template-columns:1fr 1fr;border:0;gap:12px;overflow:visible}
+ .day{border:1px solid var(--line);border-radius:12px}
+ .day.race{grid-column:1/-1}
+}
+@media(max-width:640px){
+ .in{padding:0 20px}
+ .top .in{height:64px}
+ .logo small{display:none}
+ .hero{padding:32px 0 72px}
+ .lead{font-size:17px}
+ .map{margin-top:0}
+ .bib{display:none}
+ .next{grid-template-columns:auto 1fr;padding:16px 20px}
+ .next a{grid-column:1/-1;justify-self:start}
+ .sec{padding:72px 0}
+ .trip{grid-template-columns:1fr auto;gap:12px 16px}
+ .trip .when{grid-column:1;grid-row:1;font-size:24px}
+ .trip .pr{grid-column:2;grid-row:1}
+ .trip .info{grid-column:1/-1}
+ .trip .dist{grid-column:1}
+ .trip .seat{grid-column:2;grid-row:auto}
+ .ilist{grid-template-columns:1fr}
+ .days{grid-template-columns:1fr}
+ .pres .big{font-size:44px}
+ .pin{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+ .pin select{min-width:0;width:100%}
+ form{grid-template-columns:1fr;padding:24px 20px}
+ .tabs{width:100%}
+ .tabs button{flex:1;min-width:0;padding:0 8px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="top">
+ <div class="in">
+  <a class="logo" href="#" aria-label="반환점 마라톤 원정 처음으로">
+   <svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="6" fill="#F0C239"/><path d="M8 26V12h12a6 6 0 0 1 0 12h-6" fill="none" stroke="#1F2326" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M17 21l-3 3 3 3" fill="none" stroke="#1F2326" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+   <div><b>반환점</b><small>마라톤 원정 여행</small></div>
+  </a>
+  <nav aria-label="주요 메뉴"><ul><li><a href="#trips">원정 일정</a></li><li><a href="#incl">포함 내역</a></li><li><a href="#pace">페이스 계산</a></li><li><a href="#faq">자주 묻는 질문</a></li></ul></nav>
+  <a class="btn btn-p" href="#apply">참가 상담</a>
+ </div>
+</header>
+
+<main>
+<section class="hero" aria-labelledby="h1">
+ <div class="in">
+  <div>
+   <p class="kicker"><i></i>해외 마라톤 대회 참가 소그룹 여행사</p>
+   <h1 id="h1"><span class="n">42.195km</span> 원정,<br>출발선 옆 숙소에서<br>같이 출발합니다</h1>
+   <p class="lead">숙소는 모두 출발선에서 걸어서 15분 안쪽입니다. 대회 접수와 배번 수령은 저희가 대신하고, 전날엔 코스 마지막 5km를 함께 천천히 뛰어 봅니다. 한 번에 12명까지만 모집합니다.</p>
+   <div class="acts"><a class="btn btn-p" href="#apply">참가 상담 신청</a><a class="btn btn-g" href="#trips">2027 원정 일정</a></div>
+   <div class="next">
+    <div class="d n">3.12<small>다음 출발</small></div>
+    <div><b>나고야 풀코스 원정 · 4박 5일</b><span>접수 마감 1월 15일 · 5자리 남음</span></div>
+    <a href="#trips">자세히</a>
+   </div>
+  </div>
+  <div class="map">
+   <div class="mapcard">
+    <div class="mh"><b>코스 미리 보기</b><span>나고야 시내 순환 · 풀코스</span></div>
+    <svg class="course" viewBox="0 0 640 440" role="img" aria-label="도시 거리 위를 지나는 마라톤 코스 지도. 노란 선이 출발점에서 강을 따라 북동쪽 반환점까지 갔다가 다른 길로 돌아와 결승점에 닿고, 5km마다 거리 표시가 있다.">
+     <defs>
+      <pattern id="blocks" width="64" height="56" patternUnits="userSpaceOnUse"><rect width="64" height="56" fill="#2A2F33"/><rect x="6" y="6" width="52" height="44" rx="3" fill="#30363A"/></pattern>
+      <linearGradient id="river" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2D4048"/><stop offset="1" stop-color="#33505A"/></linearGradient>
+     </defs>
+     <rect width="640" height="440" fill="url(#blocks)"/>
+     <path d="M-20 300C80 280 140 330 240 300S400 200 470 170 600 100 680 90" fill="none" stroke="url(#river)" stroke-width="34" stroke-linecap="round"/>
+     <path d="M-20 300C80 280 140 330 240 300S400 200 470 170 600 100 680 90" fill="none" stroke="#4A6872" stroke-width="1" stroke-dasharray="2 8" transform="translate(0 -4)"/>
+     <rect x="70" y="62" width="116" height="96" rx="6" fill="#2F3734"/><g fill="#34403A"><circle cx="96" cy="88" r="10"/><circle cx="130" cy="120" r="14"/><circle cx="160" cy="86" r="9"/></g>
+     <path id="route" d="M84 392H232V340H360C388 340 398 318 408 296C424 262 452 236 492 216C524 200 548 172 560 140C566 124 576 98 592 86C604 78 612 92 604 104C590 124 580 144 572 168C562 196 540 234 506 252C470 272 448 288 432 316C418 340 412 368 412 392H320V420H84" fill="none" stroke="#1F2326" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/>
+     <path d="M84 392H232V340H360C388 340 398 318 408 296C424 262 452 236 492 216C524 200 548 172 560 140C566 124 576 98 592 86C604 78 612 92 604 104C590 124 580 144 572 168C562 196 540 234 506 252C470 272 448 288 432 316C418 340 412 368 412 392H320V420H84" fill="none" stroke="#F0C239" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"/>
+     
+     <g id="kms" font-family="Outfit" font-size="15" font-weight="600" text-anchor="middle"></g>
+     <g transform="translate(598 92)"><circle r="14" fill="#F4F1EA"/><path d="M-5 -2l5-5 5 5M0 -7v13" fill="none" stroke="#1F2326" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" transform="rotate(180) translate(0 0)"/></g>
+     <g font-family="IBM Plex Sans KR" fill="#F1EEE6" font-weight="600"><text class="lbl" data-b="16" x="584" y="60" text-anchor="end">반환점 21.1km</text></g>
+     
+     <g transform="translate(84 392)"><circle r="9" fill="#F4F1EA" stroke="#1F2326" stroke-width="3"/></g>
+     <g transform="translate(84 420)"><rect x="-9" y="-9" width="18" height="18" fill="#F0C239" stroke="#1F2326" stroke-width="3"/></g>
+     <g font-family="IBM Plex Sans KR" fill="#F1EEE6"><text class="lbl" data-b="15" x="104" y="380">출발</text></g>
+     <g font-family="IBM Plex Sans KR" fill="#F1EEE6"><text class="lbl" data-b="15" x="68" y="425" text-anchor="end">결승</text></g>
+     
+    </svg>
+    <div class="elev">
+     <svg viewBox="0 0 600 96" role="img" aria-label="코스 고도표. 대부분 평탄하고 25km 부근 다리에서 가장 높은 38m까지 오른다.">
+      <defs><linearGradient id="ef" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F0C239" stop-opacity=".35"/><stop offset="1" stop-color="#F0C239" stop-opacity="0"/></linearGradient></defs>
+      <g stroke="rgba(241,238,230,.1)"><path d="M0 24H600M0 56H600M0 88H600"/></g>
+      <path d="M0 72C40 70 70 66 100 68S160 74 200 70 260 60 300 62 340 58 352 40 368 18 380 20 392 44 408 64 440 66 520 70 560 68 600 72V96H0Z" fill="url(#ef)"/>
+      <path d="M0 72C40 70 70 66 100 68S160 74 200 70 260 60 300 62 340 58 352 40 368 18 380 20 392 44 408 64 440 66 520 70 560 68 600 72" fill="none" stroke="#F0C239" stroke-width="2"/>
+      <path d="M300 8V96" stroke="#F1EEE6" stroke-width="1" stroke-dasharray="3 4" opacity=".6"/>
+      <circle cx="380" cy="20" r="4" fill="#F4F1EA"/>
+     </svg>
+     <p><span class="n">0</span><span class="n">10</span><span>반환</span><span>최고 38m · 25km 다리</span><span class="n">42.2km</span></p>
+    </div>
+   </div>
+   <svg class="bib" viewBox="0 0 208 152" role="img" aria-label="옷핀 네 개로 꽂은 배번표. 번호 0417, 위에 3.14 풀코스라고 적혀 있다.">
+    <rect x="2" y="2" width="204" height="148" rx="6" fill="#F7F5EF"/>
+    <rect x="2" y="2" width="204" height="30" rx="6" fill="#F0C239"/><rect x="2" y="24" width="204" height="8" fill="#F0C239"/>
+    <text x="16" y="23" font-family="IBM Plex Sans KR" font-size="16" font-weight="600" fill="#1F2326">3.14 풀코스</text>
+    <text x="192" y="23" font-family="Outfit" font-size="16" font-weight="500" fill="#1F2326" text-anchor="end">C조</text>
+    <text x="104" y="104" font-family="Outfit" font-size="64" font-weight="600" fill="#1F2326" text-anchor="middle" letter-spacing="2">0417</text>
+    <path d="M24 128H184" stroke="#1F2326" stroke-opacity=".2"/>
+    <g fill="none" stroke="#9DA3A6" stroke-width="2" stroke-linecap="round"><path d="M10 44l18-4M11 48l17-4"/><path d="M180 40l18 4M180 44l17 4"/><path d="M10 112l18 4M11 108l17 4"/><path d="M180 116l18-4M180 112l17-4"/></g>
+    <g fill="#9DA3A6"><circle cx="10" cy="46" r="2.5"/><circle cx="198" cy="44" r="2.5"/><circle cx="10" cy="110" r="2.5"/><circle cx="198" cy="114" r="2.5"/></g>
+   </svg>
+  </div>
+ </div>
+</section>
+
+<section class="sec trips" id="trips" aria-labelledby="trips-h">
+ <div class="in">
+  <div class="hd">
+   <div><p class="kicker"><i></i>2027 원정 일정</p><h2 id="trips-h">올해 함께 서는 출발선</h2></div>
+   <div class="tabs" role="tablist" aria-label="거리별 보기">
+    <button role="tab" aria-selected="true" data-f="all">전체</button>
+    <button role="tab" aria-selected="false" data-f="full">풀</button>
+    <button role="tab" aria-selected="false" data-f="half">하프</button>
+    <button role="tab" aria-selected="false" data-f="ten">10km</button>
+   </div>
+  </div>
+  <ul class="tlist">
+   <li class="trip first" data-d="full">
+    <div class="when n">03.12<small>금 출발 · 4박 5일</small></div>
+    <div class="info"><h3>일본 나고야 시내 순환 코스</h3><p>평탄한 코스, 첫 해외 풀코스로 고르기 좋은 대회</p></div>
+    <div class="dist"><span>풀코스</span></div>
+    <div class="pr n">1,690,000원<small>항공 포함 · 2인 1실</small></div>
+    <div class="seat"><b>5자리 남음</b>접수 마감 1.15</div>
+   </li>
+   <li class="trip" data-d="half ten">
+    <div class="when n">04.16<small>금 출발 · 2박 3일</small></div>
+    <div class="info"><h3>대만 타이베이 강변 코스</h3><p>강변 자전거길 하프·10km, 금요일 하루 연차로 가능</p></div>
+    <div class="dist"><span>하프</span><span>10km</span></div>
+    <div class="pr n">990,000원<small>항공 포함 · 2인 1실</small></div>
+    <div class="seat"><b>8자리 남음</b>접수 마감 2.20</div>
+   </li>
+   <li class="trip" data-d="full half ten">
+    <div class="when n">07.02<small>금 출발 · 5박 6일</small></div>
+    <div class="info"><h3>호주 골드코스트 해안 코스</h3><p>남반구 겨울의 선선한 기온, 5km 가족 레이스도 접수</p></div>
+    <div class="dist"><span>풀코스</span><span>하프</span><span>10km</span></div>
+    <div class="pr n">2,890,000원<small>항공 포함 · 2인 1실</small></div>
+    <div class="seat"><b>12자리 모집</b>접수 마감 4.30</div>
+   </li>
+   <li class="trip" data-d="full">
+    <div class="when n">09.24<small>금 출발 · 6박 8일</small></div>
+    <div class="info"><h3>독일 베를린 시내 코스</h3><p>추첨제 대회, 떨어지면 계약금 전액 환불</p></div>
+    <div class="dist"><span>풀코스</span></div>
+    <div class="pr n">4,350,000원<small>항공 포함 · 2인 1실</small></div>
+    <div class="seat"><b>추첨 신청 중</b>신청 마감 12.20</div>
+   </li>
+  </ul>
+  <p class="tnote">요금은 1인 기준이며 대회 참가비는 대회마다 달라 따로 받습니다. 1인실은 상담 때 안내해 드립니다.</p>
+ </div>
+</section>
+
+<section class="sec incl" id="incl" aria-labelledby="incl-h">
+ <div class="in grid">
+  <aside>
+   <p class="kicker"><i></i>포함 내역</p>
+   <h2 id="incl-h">출발 신호 전까지<br>신경 쓸 일을 덜어 드립니다</h2>
+   <p>뛰는 것만 남기는 게 목표입니다. 기록을 만들어 드릴 수는 없으니, 훈련은 각자의 몫으로 남겨 둡니다.</p>
+  </aside>
+  <div class="ilist">
+   <div><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h4"/></svg><span><b>대회 접수 대행</b>외국어 접수 화면, 기록증 이름 표기, 출발 그룹 배정 신청까지</span></div>
+   <div><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M7 6V4M17 6V4M3 10h18"/><circle cx="8" cy="14" r="1"/></svg><span><b>배번·기념품 수령</b>대회 전날 엑스포에 함께 가거나 저희가 대신 받아 숙소로</span></div>
+   <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18M5 20V9l7-5 7 5v11"/><path d="M10 20v-5h4v5"/></svg><span><b>출발선 가까운 숙소</b>모든 일정에서 출발선까지 걸어서 15분 안쪽 호텔만 씁니다</span></div>
+   <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18c3-6 6-8 8-8s5 2 8 8"/><circle cx="12" cy="6" r="2"/></svg><span><b>전날 코스 답사</b>결승 앞 5km를 다 같이 천천히 뛰며 오르막과 급수 위치 확인</span></div>
+   <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12l-1 8H7z"/><path d="M9 11v10M15 11v10M7 21h10"/></svg><span><b>레이스 날 아침 인솔</b>새벽 식사 장소, 짐 맡기는 곳, 출발 대기 구역까지 같이 이동</span></div>
+   <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21c-4-2-7-5-7-9a4 4 0 0 1 7-2.6A4 4 0 0 1 19 12c0 4-3 7-7 9z"/></svg><span><b>완주 후 회복 일정</b>다음 날은 늦게 일어나는 일정, 대중목욕탕이나 온천 한 곳</span></div>
+   <p class="excl">포함되지 않는 것: 대회 참가비, 여행자 보험, 개인 식사 일부</p>
+  </div>
+ </div>
+</section>
+
+<section class="sec week" aria-labelledby="week-h">
+ <div class="in">
+  <p class="kicker"><i></i>레이스 주간 · 나고야 일정 예시</p>
+  <h2 id="week-h">대회 이틀 전부터 다음 날까지</h2>
+  <div class="days">
+   <div class="day"><div class="dd n">D-2<small>3.12 금</small></div><ul><li><span class="n">09:40</span>인천 출발</li><li><span class="n">15:00</span>호텔 체크인</li><li><span class="n">18:30</span>함께 저녁, 코스 설명</li></ul></div>
+   <div class="day"><div class="dd n">D-1<small>3.13 토</small></div><ul><li><span class="n">07:00</span>결승 앞 5km 답사 조깅</li><li><span class="n">11:00</span>엑스포 배번 수령</li><li><span class="n">21:30</span>짐 점검 후 취침</li></ul></div>
+   <div class="day race"><div class="dd n">D-DAY<small>3.14 일</small></div><ul><li><span class="n">05:30</span>호텔 새벽 식사</li><li><span class="n">07:20</span>출발 대기 구역 인솔</li><li><span class="n">09:10</span>출발</li><li><span class="n">14:00</span>결승 뒤 집결 장소</li></ul></div>
+   <div class="day"><div class="dd n">D+1<small>3.15 월</small></div><ul><li><span class="n">10:00</span>늦은 아침</li><li><span class="n">13:00</span>대중목욕탕 회복</li><li><span class="n">19:00</span>완주 저녁</li></ul></div>
+   <div class="day"><div class="dd n">D+2<small>3.16 화</small></div><ul><li><span class="n">11:00</span>체크아웃</li><li><span class="n">16:30</span>인천 도착</li></ul></div>
+  </div>
+ </div>
+</section>
+
+<section class="sec pace" id="pace" aria-labelledby="pace-h">
+ <div class="in grid">
+  <aside>
+   <p class="kicker"><i></i>페이스 계산</p>
+   <h2 id="pace-h">목표 기록을 고르면<br>5km 구간 시각이 나옵니다</h2>
+   <p>상담 때 이 표로 출발 그룹과 급수 계획을 같이 짭니다. 해외 대회는 제한 시간이 6시간 안팎인 곳이 많아요.</p>
+   <div class="pin">
+    <label>거리<select id="pd"><option value="42.195" selected>풀코스</option><option value="21.0975">하프</option><option value="10">10km</option></select></label>
+    <label>시간<select id="ph"></select></label>
+    <label>분<select id="pm"></select></label>
+   </div>
+   <div class="pres" aria-live="polite"><small>1km 평균 페이스</small><div class="big n" id="pp">5:41<span>/km</span></div></div>
+  </aside>
+  <table class="splits">
+   <thead><tr><th scope="col">구간</th><th scope="col">누적 시각</th></tr></thead>
+   <tbody id="sp"></tbody>
+  </table>
+ </div>
+</section>
+
+<section class="sec faq" id="faq" aria-labelledby="faq-h">
+ <div class="in grid">
+  <div><p class="kicker"><i></i>자주 묻는 질문</p><h2 id="faq-h">상담 전에<br>많이 묻는 것</h2></div>
+  <div>
+   <details open><summary>풀코스를 아직 한 번도 안 뛰어 봤어요</summary><p>하프를 2시간 30분 안쪽으로 완주해 보셨다면 평탄한 해외 풀코스에 도전하시는 분이 많습니다. 처음이라면 같은 일정의 하프나 10km로 접수하고 풀코스 일행과 함께 다녀오셔도 됩니다.</p></details>
+   <details><summary>대회가 취소되면 어떻게 되나요?</summary><p>대회 측 사정으로 취소되면 참가비 환불은 대회 규정을 따르고, 여행 일정은 그대로 진행하거나 계약 조건에 따라 일부를 돌려 드립니다. 계약 전에 조건을 문서로 먼저 보내 드려요.</p></details>
+   <details><summary>혼자 신청해도 되나요?</summary><p>대부분 혼자 오십니다. 2인 1실은 같은 성별 참가자끼리 배정하고, 원하시면 1인실로 바꿀 수 있습니다.</p></details>
+   <details><summary>응원하러 가족이 같이 가도 되나요?</summary><p>됩니다. 동반 가족은 같은 호텔과 항공으로 묶고, 레이스 날에는 응원하기 좋은 지점과 이동 경로를 따로 안내해 드립니다.</p></details>
+  </div>
+ </div>
+</section>
+
+<section class="sec apply" id="apply" aria-labelledby="apply-h" style="padding-top:0">
+ <div class="in grid">
+  <aside>
+   <p class="kicker"><i></i>참가 상담</p>
+   <h2 id="apply-h">어느 출발선에 서고 싶으세요</h2>
+   <p>남겨 주시면 하루 안에 전화나 카카오톡으로 연락드립니다. 대회 일정과 접수 조건, 계약금 규정을 같이 보내 드려요.</p>
+   <dl>
+    <dt>전화</dt><dd class="n">000-0000-0000</dd>
+    <dt>카카오톡</dt><dd>ID: example</dd>
+    <dt>상담 시간</dt><dd>평일 10:00–19:00</dd>
+    <dt>사무실</dt><dd>서울 ○○구 ○○로 00</dd>
+   </dl>
+  </aside>
+  <form id="af" novalidate>
+   <div class="f full"><span class="lab" id="lt">관심 있는 원정</span>
+    <div class="seg" role="radiogroup" aria-labelledby="lt">
+     <label><input type="radio" name="trip" value="ngo" checked>3월 나고야</label>
+     <label><input type="radio" name="trip" value="tpe">4월 타이베이</label>
+     <label><input type="radio" name="trip" value="gc">7월 골드코스트</label>
+     <label><input type="radio" name="trip" value="ber">9월 베를린</label>
+    </div>
+   </div>
+   <div class="f"><label for="an">이름</label><input id="an" autocomplete="name"></div>
+   <div class="f"><label for="ap">연락처</label><input id="ap" inputmode="tel" placeholder="000-0000-0000"></div>
+   <div class="f"><label for="ad">참가 거리</label><select id="ad"><option>풀코스</option><option>하프</option><option>10km</option><option>아직 모르겠어요</option></select></div>
+   <div class="f"><label for="ar">최근 기록 (선택)</label><input id="ar" placeholder="예: 하프 2:05"></div>
+   <div class="f full"><label for="am">궁금한 점 (선택)</label><textarea id="am" placeholder="예: 가족 2명이 응원하러 같이 가요"></textarea></div>
+   <button class="btn" type="submit">상담 신청 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+   <p class="ok" id="ok" role="status">상담 신청을 받았습니다. 하루 안에 대회 일정과 접수 조건을 보내 드릴게요.</p>
+  </form>
+ </div>
+</section>
+</main>
+
+<footer><div class="in"><b>반환점 마라톤 원정</b><span>관광사업 등록번호 0000-000000 · 평일 10:00–19:00</span></div></footer>
+
+<script>
+(function(){
+ /* km markers along route */
+ var r=document.getElementById('route'),g=document.getElementById('kms'),L=r.getTotalLength(),ns='http://www.w3.org/2000/svg';
+ [5,10,15,25,30,35,40].forEach(function(k){
+  var p=r.getPointAtLength(L*k/42.195);
+  var c=document.createElementNS(ns,'circle');c.setAttribute('cx',p.x);c.setAttribute('cy',p.y);c.setAttribute('r',14);c.setAttribute('fill','#F4F1EA');c.setAttribute('stroke','#1F2326');c.setAttribute('stroke-width','2');g.appendChild(c);
+  var t=document.createElementNS(ns,'text');t.setAttribute('x',p.x);t.setAttribute('y',p.y);t.setAttribute('dy','.35em');t.setAttribute('fill','#1F2326');t.textContent=k;g.appendChild(t);
+ });
+ var svg=document.querySelector('svg.course');
+ function sc(){var k=svg.getBoundingClientRect().width/640;if(!k)return;var f=Math.max(15,12.5/k);
+  g.querySelectorAll('circle').forEach(function(c){c.setAttribute('r',(f*.95).toFixed(1))});
+  g.querySelectorAll('text').forEach(function(t){t.setAttribute('font-size',f.toFixed(1))});
+  svg.querySelectorAll('.lbl').forEach(function(t){t.setAttribute('font-size',Math.max(+t.dataset.b,12.5/k).toFixed(1))});}
+ sc();window.addEventListener('resize',sc);
+ /* trip filter */
+ var tabs=document.querySelectorAll('.tabs button'),trips=document.querySelectorAll('.trip');
+ tabs.forEach(function(b){b.addEventListener('click',function(){
+  tabs.forEach(function(x){x.setAttribute('aria-selected',x===b)});
+  trips.forEach(function(t){t.hidden=!(b.dataset.f==='all'||t.dataset.d.split(' ').indexOf(b.dataset.f)>-1)});
+ })});
+ /* pace */
+ var pd=document.getElementById('pd'),ph=document.getElementById('ph'),pm=document.getElementById('pm');
+ function fill(){var d=+pd.value,hs=d>40?[2,3,4,5,6]:d>20?[1,2,3]:[0,1];var cur=+ph.value;ph.innerHTML='';hs.forEach(function(h){var o=document.createElement('option');o.value=h;o.textContent=h;ph.appendChild(o)});
+  ph.value=hs.indexOf(cur)>-1?cur:(d>40?4:d>20?2:1)}
+ for(var m=0;m<60;m+=5){var o=document.createElement('option');o.value=m;o.textContent=(m<10?'0':'')+m;pm.appendChild(o)}
+ function f(s){s=Math.round(s);var h=Math.floor(s/3600),mm=Math.floor(s%3600/60),ss=s%60;return (h?h+':'+(mm<10?'0':''):'')+mm+':'+(ss<10?'0':'')+ss}
+ function calc(){var d=+pd.value,T=(+ph.value)*3600+(+pm.value)*60;if(!T){T=3600;}var p=T/d;
+  document.getElementById('pp').innerHTML=f(p)+'<span>/km</span>';
+  var pts=[];for(var k=5;k<d;k+=5)pts.push(k);if(d>21.1&&d<43){pts.push(21.0975);pts.sort(function(a,b){return a-b})}pts.push(d);
+  var html='';pts.forEach(function(k){var lab=k===d?'결승 '+(d>40?'42.195km':d>20?'21.1km':'10km'):(Math.abs(k-21.0975)<.01?'반환 21.1km':k+'km');
+   var hl=(k===d||Math.abs(k-21.0975)<.01)?' class="hl"':'';
+   html+='<tr'+hl+'><td>'+lab+'<span class="bar"><i style="width:'+(k/d*100).toFixed(1)+'%"></i></span></td><td class="n">'+f(p*k)+'</td></tr>'});
+  document.getElementById('sp').innerHTML=html}
+ pd.addEventListener('change',function(){fill();calc()});ph.addEventListener('change',calc);pm.addEventListener('change',calc);
+ fill();ph.value=4;calc();
+ document.getElementById('af').addEventListener('submit',function(e){e.preventDefault();document.getElementById('ok').classList.add('show')});
+})();
+</script>
+</body>
+</html>
