@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>손마디 핸드케어 · 파라핀 손 관리 1인 예약제</title>
+<meta name="description" content="하루 종일 손을 쓰는 분을 위한 1인 예약제 핸드케어. 파라핀 온열 팩, 큐티클과 굳은살 정리, 동백기름 손 마사지.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;600&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+ --wax:#F4F0E8;--wax2:#EBE5D9;--card:#FBF9F4;--leaf:#1F2B24;--leaf2:#2A3830;
+ --ink:#232A25;--sub:#535B55;--mute:#6D736E;--red:#A8322D;--red-d:#8C2824;
+ --line:rgba(35,42,37,.14);--line2:rgba(35,42,37,.26)
+}
+html{scroll-behavior:smooth;background:var(--wax)}
+body{font-family:'Noto Sans KR',sans-serif;background:var(--wax);color:var(--ink);font-size:16px;line-height:1.7;word-break:keep-all;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit}
+.in{max-width:1200px;margin:0 auto;padding:0 32px}
+h1,h2,h3{font-family:'Noto Serif KR',serif;font-weight:600;line-height:1.35;letter-spacing:-.015em}
+.ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+
+header{position:sticky;top:0;z-index:30;background:rgba(244,240,232,.95);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+header .in{height:72px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+.logo svg{width:36px;height:36px}
+.logo b{font-family:'Noto Serif KR',serif;font-weight:600;font-size:21px}
+nav{display:flex;gap:32px;font-size:15px}
+nav a{text-decoration:none;color:var(--sub);padding:12px 0;transition:color .2s}
+nav a:hover{color:var(--ink)}
+.hb{display:inline-flex;align-items:center;height:40px;padding:0 18px;border-radius:8px;background:var(--leaf);color:var(--wax);text-decoration:none;font-size:15px;font-weight:500;transition:background-color .2s}
+.hb:hover{background:var(--leaf2)}
+
+/* hero */
+.hero{position:relative;padding:72px 0 96px;overflow:hidden}
+.hero .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px;align-items:center}
+.kick{font-size:15px;color:var(--mute);margin-bottom:24px}
+.kick b{color:var(--ink);font-weight:500}
+.hero h1{font-size:clamp(34px,3.7vw,50px);margin-bottom:24px}
+.hero .lead{font-size:18px;color:var(--sub);max-width:28em}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:40px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 24px;border-radius:8px;font:inherit;font-size:16px;font-weight:700;text-decoration:none;border:0;cursor:pointer;transition:background-color .2s,border-color .2s,color .2s}
+.btn.pri{background:var(--red);color:#FFF}
+.btn.pri:hover{background:var(--red-d)}
+.btn.sec{background:transparent;border:1px solid var(--line2);color:var(--ink)}
+.btn.sec:hover{border-color:var(--ink)}
+.facts{display:flex;gap:24px;flex-wrap:wrap;margin-top:40px;padding-top:24px;border-top:1px solid var(--line);font-size:14px;color:var(--sub)}
+.facts span{display:flex;align-items:center;gap:8px}
+.art{position:relative;margin-right:-160px}
+.art svg{display:block;width:100%;height:auto}
+
+/* sections */
+section{padding:112px 0}
+.sh{display:flex;justify-content:space-between;align-items:end;gap:48px;margin-bottom:56px;flex-wrap:wrap}
+.sh h2{font-size:clamp(28px,2.8vw,38px);max-width:16em}
+.sh p{color:var(--sub);max-width:30em;font-size:17px}
+
+/* hands */
+.hands{background:var(--card);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.hgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--ink)}
+.hgrid div{padding:28px 28px 8px 0}
+.hgrid div+div{padding-left:28px;border-left:1px solid var(--line)}
+.hgrid small{display:block;font-size:13px;color:var(--mute);margin-bottom:12px;font-variant-numeric:tabular-nums}
+.hgrid h3{font-size:20px;margin-bottom:12px}
+.hgrid p{font-size:15px;color:var(--sub)}
+.hgrid em{display:block;font-style:normal;margin-top:16px;font-size:14px;color:var(--ink);font-weight:500}
+
+/* menu */
+.menu{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:24px}
+.main{background:var(--leaf);color:#E9E6DD;border-radius:20px;padding:40px;display:flex;flex-direction:column}
+.main .top{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding-bottom:24px;border-bottom:1px solid rgba(233,230,221,.18)}
+.main h3{font-size:30px;color:#F4F0E8}
+.main .price{font-size:28px;font-weight:700;color:#F4F0E8;font-variant-numeric:tabular-nums;white-space:nowrap}
+.main .meta{font-size:15px;color:#B7BFB7;margin-top:8px}
+.main ul{list-style:none;margin:24px 0 32px}
+.main li{display:grid;grid-template-columns:20px 1fr;gap:12px;padding:10px 0;font-size:16px;color:#D8DCD5}
+.main li svg{color:#E08A82;margin-top:4px}
+.main .rec{margin-top:auto;font-size:14px;color:#B7BFB7;padding-top:24px;border-top:1px solid rgba(233,230,221,.18)}
+.main .rec b{color:#F4F0E8;font-weight:500}
+.subs{display:flex;flex-direction:column;border-top:1px solid var(--ink)}
+.subs div{display:grid;grid-template-columns:1fr auto;gap:4px 16px;padding:24px 0;border-bottom:1px solid var(--line)}
+.subs h3{font-size:20px}
+.subs .p{font-weight:700;font-size:18px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.subs p{grid-column:1/-1;font-size:15px;color:var(--sub)}
+.subs .min{font-size:14px;color:var(--mute);font-weight:400;margin-left:8px;font-family:'Noto Sans KR',sans-serif}
+.subs .note{font-size:14px;color:var(--mute);padding:20px 0 0;border:0;display:block}
+
+/* timeline */
+.flow{background:var(--wax2)}
+.bar{display:grid;grid-template-columns:minmax(150px,5fr) 10fr 10fr 15fr 10fr;height:64px;border-radius:12px;overflow:hidden;border:1px solid var(--line2)}
+.bar div{display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:500;color:var(--ink);background:var(--card);border-right:1px solid var(--line2);white-space:nowrap;font-variant-numeric:tabular-nums}
+.bar div:last-child{border-right:0}
+.bar .hot{background:var(--red);color:#FFF}
+.steps{display:grid;grid-template-columns:minmax(150px,5fr) 10fr 10fr 15fr 10fr;margin-top:24px}
+.steps div{padding-right:20px}
+.steps h3{font-size:18px;margin-bottom:8px}
+.steps p{font-size:14px;color:var(--sub)}
+.steps .hot h3{color:var(--red)}
+
+/* hygiene */
+.clean .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:64px;align-items:start}
+.clean h2{font-size:clamp(28px,2.8vw,38px);margin-bottom:20px}
+.clean .wrap>div>p{color:var(--sub);font-size:17px}
+.clean ol{list-style:none;counter-reset:c}
+.clean li{display:grid;grid-template-columns:48px 1fr;gap:16px;padding:24px 0;border-top:1px solid var(--line2)}
+.clean li:last-child{border-bottom:1px solid var(--line2)}
+.clean li:before{counter-increment:c;content:"0" counter(c);font-family:'Noto Serif KR',serif;font-size:20px;color:var(--red);font-weight:600}
+.clean li b{display:block;font-size:18px;font-family:'Noto Serif KR',serif;font-weight:600;margin-bottom:4px}
+.clean li span{font-size:15px;color:var(--sub)}
+
+/* booking */
+.book{background:var(--leaf);color:#E9E6DD}
+.book .sh h2{color:#F4F0E8}
+.book .sh p{color:#B7BFB7}
+.bk{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:32px;align-items:start}
+.panel{background:var(--card);color:var(--ink);border-radius:20px;padding:32px}
+.grp{margin-bottom:28px}
+.grp:last-of-type{margin-bottom:0}
+.lab{display:block;font-size:14px;font-weight:700;margin-bottom:12px}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.opt{position:relative}
+.opt input{position:absolute;opacity:0;pointer-events:none}
+.opt span{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:56px;padding:12px 16px;border:1px solid var(--line2);border-radius:8px;font-size:15px;cursor:pointer;transition:border-color .2s,background-color .2s;background:#FFF}
+.opt span small{color:var(--mute);font-size:13px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.opt input:checked+span{border-color:var(--red);background:#F8EDEA}
+.opt input:focus-visible+span{outline:3px solid var(--red);outline-offset:2px}
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+.days button,.times button{font:inherit;border:1px solid var(--line2);background:#FFF;border-radius:8px;cursor:pointer;color:var(--ink);transition:border-color .2s,background-color .2s}
+.days button{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:64px;font-size:13px;color:var(--sub)}
+.days button b{font-size:18px;color:var(--ink);font-variant-numeric:tabular-nums}
+.days button[aria-pressed=true],.times button[aria-pressed=true]{border-color:var(--red);background:#F8EDEA}
+.days button:disabled,.times button:disabled{opacity:.45;cursor:not-allowed;text-decoration:line-through}
+.times{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.times button{height:44px;font-size:15px;font-variant-numeric:tabular-nums}
+.who{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.who input{font:inherit;font-size:16px;height:48px;border:1px solid var(--line2);border-radius:8px;padding:0 16px;width:100%;background:#FFF;color:var(--ink)}
+.who input:focus{outline:2px solid var(--red);outline-offset:1px;border-color:transparent}
+.sum{background:var(--leaf2);border:1px solid rgba(233,230,221,.16);border-radius:20px;padding:28px;position:sticky;top:96px}
+.sum h3{font-size:20px;color:#F4F0E8;margin-bottom:16px}
+.sum dl{display:grid;grid-template-columns:auto 1fr;gap:12px 16px;font-size:15px;padding-bottom:20px;border-bottom:1px solid rgba(233,230,221,.16)}
+.sum dt{color:#A9B2AA}
+.sum dd{color:#F4F0E8;text-align:right}
+.sum .tot{display:flex;justify-content:space-between;align-items:baseline;padding:20px 0}
+.sum .tot b{font-size:26px;color:#F4F0E8;font-variant-numeric:tabular-nums}
+.sum .btn{width:100%}
+.sum .msg{font-size:14px;color:#A9B2AA;margin-top:12px;min-height:22px}
+.sum .ok{display:none;margin-top:16px;padding:16px;border-radius:8px;background:#F4F0E8;color:var(--ink);font-size:14px}
+.sum .ok b{display:block;font-size:16px;color:var(--red);margin-bottom:4px}
+
+/* visit */
+.visit .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:1px solid var(--ink)}
+.visit .wrap>div{padding:28px 28px 0 0}
+.visit .wrap>div+div{padding-left:28px;border-left:1px solid var(--line)}
+.visit h3{font-size:19px;margin-bottom:12px}
+.visit p,.visit li{font-size:15px;color:var(--sub)}
+.visit ul{list-style:none}
+.visit li{padding:4px 0}
+.visit li{display:grid;grid-template-columns:96px 1fr;gap:8px}
+.visit li b{color:var(--ink);font-weight:500}
+
+footer{border-top:1px solid var(--line);padding:40px 0 48px;font-size:14px;color:var(--mute)}
+footer .in{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+footer b{font-family:'Noto Serif KR',serif;color:var(--ink);font-size:17px;font-weight:600}
+
+.rv{opacity:0;transform:translateY(12px);transition:opacity .6s ease-out,transform .6s ease-out}
+.rv.on{opacity:1;transform:none}
+
+@media(max-width:1060px){
+ nav{display:none}
+ .hero .in{grid-template-columns:1fr}
+ .art{margin:0 -32px 0 0}
+ .menu,.clean .wrap,.bk{grid-template-columns:1fr}
+ .hgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .hgrid div,.hgrid div+div{padding:24px 20px 24px 0;border-left:0;border-bottom:1px solid var(--line)}
+ .sum{position:static}
+}
+@media(max-width:720px){
+ .in{padding:0 16px}
+ header .in{height:60px}
+ .hero{padding:40px 0 64px}
+ .art{margin:0 -16px}
+ section{padding:80px 0}
+ .sh{margin-bottom:40px}
+ .hgrid{grid-template-columns:1fr}
+ .main{padding:28px 24px}
+ .main h3{font-size:24px}.main .price{font-size:22px}
+ .bar{display:none}
+ .steps{grid-template-columns:1fr;gap:0;margin-top:0;border-top:1px solid var(--line2)}
+ .steps div{padding:16px 0;border-bottom:1px solid var(--line2);display:grid;grid-template-columns:1fr auto;gap:4px 12px}
+ .steps div h3{margin:0}
+ .steps div p{grid-column:1/-1}
+ .steps div:after{content:attr(data-m);grid-row:1;grid-column:2;font-size:14px;font-weight:700;color:var(--sub);font-variant-numeric:tabular-nums}
+ .steps .hot:after{color:var(--red)}
+ .panel{padding:20px}
+ .opts{grid-template-columns:1fr}
+ .days{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .times{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .who{grid-template-columns:1fr}
+ .visit .wrap{grid-template-columns:1fr}
+ .visit .wrap>div,.visit .wrap>div+div{padding:24px 0;border-left:0;border-bottom:1px solid var(--line)}
+ .btns .btn{flex:1 1 100%}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<header>
+ <div class="in">
+  <a class="logo" href="#top" aria-label="손마디 핸드케어 처음으로">
+   <svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="16" fill="#1F2B24"/><ellipse cx="18" cy="19" rx="10" ry="8" fill="#F4F0E8"/><path d="M11 18c3 2 11 2 14 0" stroke="#A8322D" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+   <b>손마디</b>
+  </a>
+  <nav aria-label="주요 메뉴"><a href="#menu">관리 메뉴</a><a href="#flow">관리 순서</a><a href="#clean">위생</a><a href="#visit">오시는 길</a></nav>
+  <a class="hb" href="#book">예약하기</a>
+ </div>
+</header>
+
+<main id="top">
+<div class="hero">
+ <div class="in">
+  <div>
+   <p class="kick"><b>망원동 1인 예약제</b> · 핸드케어 스튜디오</p>
+   <h1>하루 종일 쓴 손, 따뜻한 파라핀에 담가 풀어 드립니다</h1>
+   <p class="lead">칼, 가위, 키보드를 오래 잡는 손을 위해 큐티클과 굳은살을 정리하고 파라핀으로 감싼 뒤 동백기름으로 마사지합니다. 한 번에 한 분만 받습니다.</p>
+   <div class="btns"><a class="btn pri" href="#book">빈 시간 보고 예약</a><a class="btn sec" href="#menu">관리 메뉴 보기</a></div>
+   <div class="facts">
+    <span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>화 – 일 · 월요일 쉼</span>
+    <span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0114 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>망원역 2번 출구 6분</span>
+   </div>
+  </div>
+  <div class="art" aria-hidden="true">
+   <svg viewBox="0 0 760 640">
+    <defs>
+     <linearGradient id="oak" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#D9C4A0"/><stop offset="1" stop-color="#C2A67B"/></linearGradient>
+     <radialGradient id="pot" cx="45%" cy="40%" r="60%"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".7" stop-color="#ECE8E0"/><stop offset="1" stop-color="#CFC8BB"/></radialGradient>
+     <radialGradient id="waxs" cx="42%" cy="38%" r="65%"><stop offset="0" stop-color="#FFFDF6"/><stop offset=".6" stop-color="#F3E9D2"/><stop offset="1" stop-color="#E2D3B4"/></radialGradient>
+     <linearGradient id="towel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F7F4EC"/><stop offset="1" stop-color="#E4DDCE"/></linearGradient>
+     <linearGradient id="leafg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3E5A46"/><stop offset=".55" stop-color="#22362A"/><stop offset="1" stop-color="#16231B"/></linearGradient>
+     <radialGradient id="pet" cx="50%" cy="85%" r="90%"><stop offset="0" stop-color="#7A1A18"/><stop offset=".45" stop-color="#A8322D"/><stop offset="1" stop-color="#C9524A"/></radialGradient>
+     <radialGradient id="amber" cx="40%" cy="35%" r="65%"><stop offset="0" stop-color="#E7A64C"/><stop offset=".6" stop-color="#9C5A1A"/><stop offset="1" stop-color="#5E3410"/></radialGradient>
+     <linearGradient id="steel" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9A9A96"/><stop offset=".5" stop-color="#E6E5E0"/><stop offset="1" stop-color="#8E8E8A"/></linearGradient>
+     <filter id="ds" x="-40%" y="-40%" width="190%" height="190%"><feDropShadow dx="6" dy="12" stdDeviation="12" flood-color="#5A4426" flood-opacity=".32"/></filter>
+     <filter id="ds2" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="3" dy="6" stdDeviation="5" flood-color="#3A2A14" flood-opacity=".35"/></filter>
+     <filter id="grainw"><feTurbulence type="fractalNoise" baseFrequency=".012 .4" numOctaves="2" seed="3"/><feColorMatrix values="0 0 0 0 .45  0 0 0 0 .33  0 0 0 0 .2  0 0 0 .22 0"/></filter>
+     <clipPath id="tbl"><rect x="0" y="0" width="760" height="640" rx="24"/></clipPath>
+     <g id="lf"><path d="M0 0 C22 -20 70 -22 100 0 C70 22 22 20 0 0Z" fill="url(#leafg)"/><path d="M4 0 C34 -2 66 -2 96 0" stroke="#5E7A62" stroke-width="1.6" fill="none" opacity=".8"/><path d="M14 -6 C34 -16 64 -16 86 -4" stroke="#fff" stroke-opacity=".14" stroke-width="3" fill="none"/></g>
+     <g id="fl">
+      <g filter="url(#ds2)">
+       <ellipse rx="26" ry="34" cy="-30" fill="url(#pet)"/>
+       <ellipse rx="26" ry="34" cy="-30" fill="url(#pet)" transform="rotate(72)"/>
+       <ellipse rx="26" ry="34" cy="-30" fill="url(#pet)" transform="rotate(144)"/>
+       <ellipse rx="26" ry="34" cy="-30" fill="url(#pet)" transform="rotate(216)"/>
+       <ellipse rx="26" ry="34" cy="-30" fill="url(#pet)" transform="rotate(288)"/>
+      </g>
+      <g stroke="#7A1A18" stroke-width="1" opacity=".4" fill="none"><path d="M0 -8 L0 -56"/><path d="M0 -8 L0 -56" transform="rotate(72)"/><path d="M0 -8 L0 -56" transform="rotate(144)"/><path d="M0 -8 L0 -56" transform="rotate(216)"/><path d="M0 -8 L0 -56" transform="rotate(288)"/></g>
+      <circle r="16" fill="#F2E7C6"/>
+      <g fill="#E3B23C"><circle cx="0" cy="-10" r="3.2"/><circle cx="9" cy="-4" r="3.2"/><circle cx="7" cy="7" r="3.2"/><circle cx="-5" cy="9" r="3.2"/><circle cx="-10" cy="-2" r="3.2"/><circle cx="-3" cy="-1" r="3"/><circle cx="3" cy="2" r="3"/><circle cx="-4" cy="-9" r="2.6"/><circle cx="12" cy="3" r="2.4"/></g>
+     </g>
+    </defs>
+    <g clip-path="url(#tbl)">
+     <rect width="760" height="640" fill="url(#oak)"/>
+     <rect width="760" height="640" filter="url(#grainw)"/>
+     <g stroke="#A88A5E" stroke-width="1.2" opacity=".35" fill="none"><path d="M0 120 C200 110 520 132 760 116"/><path d="M0 330 C240 320 500 344 760 326"/><path d="M0 520 C220 512 520 532 760 518"/></g>
+     <!-- towel -->
+     <g filter="url(#ds)" transform="rotate(-8 230 470)">
+      <rect x="70" y="380" width="330" height="190" rx="6" fill="url(#towel)"/>
+      <rect x="70" y="380" width="330" height="60" rx="6" fill="#FBF9F3"/>
+      <path d="M70 440 H400" stroke="#D6CDBB" stroke-width="2"/>
+      <path d="M86 400 H384 M86 552 H384" stroke="#A8322D" stroke-width="2" stroke-dasharray="6 5" opacity=".7"/>
+      <g stroke="#E2DACA" stroke-width="1" opacity=".9"><path d="M80 470 H390 M80 490 H390 M80 510 H390 M80 530 H390"/></g>
+     </g>
+     <!-- cuticle pusher on towel -->
+     <g filter="url(#ds2)" transform="rotate(-20 250 500)"><rect x="150" y="494" width="220" height="10" rx="5" fill="url(#steel)"/><path d="M370 494 l24 5 -24 5z" fill="#BDBCB7"/><path d="M150 494 l-18 5 18 5z" fill="#BDBCB7"/></g>
+     <!-- paraffin warmer -->
+     <g filter="url(#ds)">
+      <circle cx="470" cy="250" r="190" fill="url(#pot)"/>
+     </g>
+     <circle cx="470" cy="250" r="190" fill="none" stroke="#BDB5A6" stroke-width="2"/>
+     <circle cx="470" cy="250" r="160" fill="#C9C1B2"/>
+     <circle cx="470" cy="252" r="154" fill="url(#waxs)"/>
+     <g fill="none" stroke="#D9C9A6" stroke-width="2" opacity=".75"><ellipse cx="452" cy="236" rx="40" ry="34"/><ellipse cx="452" cy="236" rx="74" ry="62"/><ellipse cx="452" cy="236" rx="110" ry="94"/></g>
+     <path d="M372 190 C392 150 440 128 488 128" stroke="#fff" stroke-width="10" stroke-linecap="round" fill="none" opacity=".7"/>
+     <!-- dial -->
+     <!-- oil bottle -->
+     <g filter="url(#ds)"><ellipse cx="630" cy="540" rx="74" ry="66" fill="#F7F4EE"/></g>
+     <ellipse cx="630" cy="540" rx="74" ry="66" fill="none" stroke="#D9D2C4" stroke-width="2"/>
+     <ellipse cx="630" cy="544" rx="54" ry="46" fill="#E9E3D8"/>
+     <ellipse cx="632" cy="548" rx="44" ry="36" fill="url(#amber)" opacity=".92"/>
+     <ellipse cx="616" cy="536" rx="16" ry="7" fill="#FFE7B4" opacity=".55"/>
+     <path d="M586 498 C600 486 624 480 646 482" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none" opacity=".8"/>
+     <!-- camellia branch -->
+     <g filter="url(#ds2)">
+      <path d="M760 60 C690 90 640 110 580 120 C540 126 520 140 500 160" stroke="#4A3524" stroke-width="7" fill="none" stroke-linecap="round"/>
+      <path d="M680 92 C690 60 700 40 720 20" stroke="#4A3524" stroke-width="5" fill="none" stroke-linecap="round"/>
+     </g>
+     <use href="#lf" transform="translate(640 104) rotate(-150)"/>
+     <use href="#lf" transform="translate(600 116) rotate(130) scale(.9)"/>
+     <use href="#lf" transform="translate(700 80) rotate(160) scale(1.05)"/>
+     <use href="#lf" transform="translate(690 86) rotate(-60) scale(.85)"/>
+     <use href="#lf" transform="translate(712 30) rotate(-120) scale(.8)"/>
+     <use href="#lf" transform="translate(560 124) rotate(-170) scale(.8)"/>
+     <use href="#fl" transform="translate(528 150) rotate(12)"/>
+     <use href="#fl" transform="translate(735 132) rotate(-20) scale(.82)"/>
+     <!-- fallen petal -->
+     <ellipse cx="300" cy="300" rx="20" ry="26" fill="url(#pet)" transform="rotate(-35 300 300)" filter="url(#ds2)"/>
+     <ellipse cx="210" cy="170" rx="16" ry="22" fill="url(#pet)" transform="rotate(50 210 170)" opacity=".95" filter="url(#ds2)"/>
+     <!-- leaf on table -->
+     <use href="#lf" transform="translate(110 240) rotate(-20) scale(1.1)"/>
+    </g>
+   </svg>
+  </div>
+ </div>
+</div>
+
+<section class="hands">
+ <div class="in">
+  <div class="sh rv"><h2>이런 손을 자주 만납니다</h2><p>많이 써서 거칠어진 손마디와 손바닥을 정리합니다. 젤 네일과 손톱 색칠은 하지 않습니다.</p></div>
+  <div class="hgrid rv">
+   <div><small>주방</small><h3>칼과 물을 오래 쓰는 손</h3><p>검지 옆 굳은살, 물에 불었다 마르기를 반복해 갈라진 손끝</p><em>파라핀 손 관리를 권합니다</em></div>
+   <div><small>미용실 · 꽃집</small><h3>가위를 하루 종일 쥔 손</h3><p>엄지 안쪽이 딱딱해지고 약제와 물기에 손등이 트는 손</p><em>굳은살 정리 + 손 마사지</em></div>
+   <div><small>사무실</small><h3>키보드에 굳은 손</h3><p>손목과 손가락 마디가 뻐근하고 큐티클이 자주 일어나는 손</p><em>큐티클 정리 + 손 마사지</em></div>
+   <div><small>겨울</small><h3>손등이 하얗게 트는 손</h3><p>찬바람에 손등이 당기고 손톱 주변 거스러미가 자꾸 생기는 손</p><em>파라핀 손 관리를 권합니다</em></div>
+  </div>
+ </div>
+</section>
+
+<section id="menu">
+ <div class="in">
+  <div class="sh rv"><h2>관리 메뉴</h2><p>처음 오시면 파라핀 손 관리로 손 상태를 보고, 다음부터 필요한 것만 고르셔도 됩니다.</p></div>
+  <div class="menu">
+   <div class="main rv">
+    <div class="top"><div><h3>파라핀 손 관리</h3><p class="meta">50분 · 양손</p></div><div class="price">48,000원</div></div>
+    <ul>
+     <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg>손 씻기와 손 상태 보기</li>
+     <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg>큐티클 밀기와 거스러미 정리, 손톱 길이·모양 다듬기</li>
+     <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg>손바닥과 손가락 굳은살 정리</li>
+     <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg>따뜻한 파라핀에 세 번 담갔다 비닐과 면장갑으로 감싸 15분</li>
+     <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg>동백기름으로 손가락 마디, 손바닥, 손목까지 마사지</li>
+    </ul>
+    <p class="rec"><b>처음 오시는 분께 권하는 관리입니다.</b> 젤 네일이나 손톱 색칠은 하지 않습니다.</p>
+   </div>
+   <div class="subs rv">
+    <div><h3>큐티클·손톱 정리<span class="min">30분</span></h3><span class="p">25,000원</span><p>큐티클을 밀고 거스러미를 자른 뒤 손톱 길이와 모양을 맞춥니다.</p></div>
+    <div><h3>굳은살 정리<span class="min">40분</span></h3><span class="p">35,000원</span><p>손바닥과 손가락 옆 굳은살을 불려서 얇게 갈아 냅니다.</p></div>
+    <div><h3>손·팔 마사지<span class="min">30분</span></h3><span class="p">30,000원</span><p>동백기름으로 손가락 마디부터 팔꿈치 아래까지 풀어 줍니다.</p></div>
+    <div><h3>발 파라핀 추가<span class="min">+20분</span></h3><span class="p">+20,000원</span><p>손 관리 중 발도 파라핀에 담가 감싸 둡니다. 손 관리와 함께만 받습니다.</p></div>
+    <p class="note">상처나 염증이 있는 부위는 관리하지 않고 피해서 진행합니다.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="flow" class="flow">
+ <div class="in">
+  <div class="sh rv"><h2>파라핀 손 관리 50분은 이렇게 흘러갑니다</h2><p>가장 오래 걸리는 것은 파라핀으로 감싸 두는 시간입니다. 그동안 손은 쉬고 계시면 됩니다.</p></div>
+  <div class="rv">
+   <div class="bar" role="img" aria-label="50분 관리 시간 막대: 상태 보기 5분, 큐티클 10분, 굳은살 10분, 파라핀 15분, 마사지 10분">
+    <div>5분</div><div>10분</div><div>10분</div><div class="hot">15분</div><div>10분</div>
+   </div>
+   <div class="steps">
+    <div data-m="5분"><h3>상태 보기</h3><p>손을 씻고 굳은살, 트인 곳, 상처를 같이 봅니다.</p></div>
+    <div data-m="10분"><h3>큐티클</h3><p>따뜻한 물에 손끝을 불려 큐티클을 밀고 거스러미를 정리합니다.</p></div>
+    <div data-m="10분"><h3>굳은살</h3><p>손바닥과 손가락 옆 굳은살을 얇게 갈아 냅니다.</p></div>
+    <div class="hot" data-m="15분"><h3>파라핀</h3><p>세 번 담가 얇은 막을 만들고 비닐과 면장갑으로 감싸 따뜻하게 둡니다.</p></div>
+    <div data-m="10분"><h3>마사지</h3><p>파라핀을 벗기고 동백기름으로 마디와 손목을 풉니다.</p></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="clean" class="clean">
+ <div class="in wrap">
+  <div class="rv">
+   <h2>손님마다 새로 꺼내는 것</h2>
+   <p>한 번에 한 분만 받기 때문에 손님 사이 30분을 비워 두고 작업대를 처음 상태로 돌려놓습니다.</p>
+  </div>
+  <ol class="rv">
+   <li><div><b>개인 파라핀 봉투</b><span>파라핀은 공용 통에 손을 넣지 않고, 녹인 파라핀을 한 분용 봉투에 덜어 쓰고 버립니다.</span></div></li>
+   <li><div><b>삶아서 말린 무명 수건</b><span>수건과 면장갑은 손님마다 새것을 쓰고 하루 끝에 삶아 말립니다.</span></div></li>
+   <li><div><b>소독한 도구</b><span>큐티클 푸셔와 니퍼는 고온 소독기에서 꺼낸 것을 손님 앞에서 엽니다.</span></div></li>
+  </ol>
+ </div>
+</section>
+
+<section id="book" class="book">
+ <div class="in">
+  <div class="sh rv"><h2>빈 시간 보고 예약하기</h2><p>예약은 남겨 주시면 확인 문자를 드린 뒤 확정됩니다.</p></div>
+  <div class="bk">
+   <form class="panel rv" id="bf" novalidate>
+    <div class="grp"><span class="lab">관리</span>
+     <div class="opts" id="opts">
+      <label class="opt"><input type="radio" name="m" value="파라핀 손 관리" data-p="48000" data-t="50분" checked><span>파라핀 손 관리<small>50분 · 48,000원</small></span></label>
+      <label class="opt"><input type="radio" name="m" value="큐티클·손톱 정리" data-p="25000" data-t="30분"><span>큐티클·손톱 정리<small>30분 · 25,000원</small></span></label>
+      <label class="opt"><input type="radio" name="m" value="굳은살 정리" data-p="35000" data-t="40분"><span>굳은살 정리<small>40분 · 35,000원</small></span></label>
+      <label class="opt"><input type="radio" name="m" value="손·팔 마사지" data-p="30000" data-t="30분"><span>손·팔 마사지<small>30분 · 30,000원</small></span></label>
+     </div>
+    </div>
+    <div class="grp"><span class="lab" id="dl">날짜</span><div class="days" id="days" role="group" aria-labelledby="dl"></div></div>
+    <div class="grp"><span class="lab" id="tl">시간</span><div class="times" id="times" role="group" aria-labelledby="tl"></div></div>
+    <div class="grp"><span class="lab">예약하시는 분</span>
+     <div class="who"><input type="text" id="nm" placeholder="이름" aria-label="이름" autocomplete="name"><input type="tel" id="ph" placeholder="000-0000-0000" aria-label="연락처" autocomplete="tel"></div>
+    </div>
+   </form>
+   <aside class="sum rv" aria-live="polite">
+    <h3>예약 내용</h3>
+    <dl><dt>관리</dt><dd id="sm">파라핀 손 관리</dd><dt>소요</dt><dd id="st">50분</dd><dt>날짜</dt><dd id="sd">고르세요</dd><dt>시간</dt><dd id="sti">고르세요</dd></dl>
+    <div class="tot"><span>결제는 관리 후</span><b id="sp">48,000원</b></div>
+    <button class="btn pri" type="button" id="go">예약 남기기</button>
+    <p class="msg" id="msg"></p>
+    <div class="ok" id="ok"><b>예약을 남겼습니다</b><span id="oktxt"></span></div>
+   </aside>
+  </div>
+ </div>
+</section>
+
+<section id="visit" class="visit">
+ <div class="in">
+  <div class="sh rv"><h2>오시는 길과 안내</h2><p>주차와 예약 변경 방법을 미리 확인해 주세요.</p></div>
+  <div class="wrap rv">
+   <div><h3>스튜디오</h3><p>서울시 마포구 ○○로 00, 2층<br>망원역 2번 출구에서 6분<br>건물 앞 주차 1대 (예약 시 말씀해 주세요)</p></div>
+   <div><h3>여는 시간</h3><ul><li><b>화 – 금</b>12:00 – 21:00</li><li><b>토 · 일</b>11:00 – 19:00</li><li><b>월</b>쉬는 날</li><li><b>마지막 예약</b>마감 1시간 전</li></ul></div>
+   <div><h3>예약 변경</h3><p>전날 저녁 8시까지는 문자로 자유롭게 바꾸실 수 있습니다. 10분 넘게 늦으시면 관리 시간이 줄어들 수 있습니다.</p><p style="margin-top:12px">문의 000-0000-0000</p></div>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="in">
+  <div><b>손마디 핸드케어</b><br>파라핀 손 관리 · 큐티클 · 굳은살 정리</div>
+  <div>서울시 마포구 ○○로 00, 2층 · 000-0000-0000</div>
+ </div>
+</footer>
+
+<script>
+(function(){
+ const fmt=n=>n.toLocaleString('ko-KR')+'원';
+ const $=id=>document.getElementById(id);
+ const st={m:'파라핀 손 관리',p:48000,t:'50분',d:null,ti:null};
+ document.querySelectorAll('#opts input').forEach(r=>r.addEventListener('change',()=>{st.m=r.value;st.p=+r.dataset.p;st.t=r.dataset.t;draw()}));
+ const W=['일','월','화','수','목','금','토'];
+ const base=new Date(2026,11,8);
+ const days=$('days');
+ for(let i=0;i<7;i++){const d=new Date(base);d.setDate(base.getDate()+i);
+  const b=document.createElement('button');b.type='button';b.setAttribute('aria-pressed','false');
+  b.innerHTML=W[d.getDay()]+'<b>'+(d.getMonth()+1)+'.'+d.getDate()+'</b>';
+  if(d.getDay()===1){b.disabled=true;b.setAttribute('aria-label',(d.getMonth()+1)+'월 '+d.getDate()+'일 쉬는 날')}
+  b.onclick=()=>{days.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');st.d=(d.getMonth()+1)+'월 '+d.getDate()+'일 ('+W[d.getDay()]+')';times(i,d.getDay()===0||d.getDay()===6);st.ti=null;draw()};
+  days.appendChild(b)}
+ const T=['12:00','13:30','15:00','16:30','18:00','19:30'],TW=['11:00','12:30','14:00','15:30','17:00'];
+ function times(seed,we){const box=$('times');box.innerHTML='';(we?TW:T).forEach((t,j)=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.setAttribute('aria-pressed','false');if((j+seed)%4===1){b.disabled=true;b.setAttribute('aria-label',t+' 예약 찼음')}
+  b.onclick=()=>{box.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');st.ti=t;draw()};box.appendChild(b)})}
+ times(0);
+ function draw(){$('sm').textContent=st.m;$('st').textContent=st.t;$('sd').textContent=st.d||'고르세요';$('sti').textContent=st.ti||'고르세요';$('sp').textContent=fmt(st.p);$('msg').textContent=''}
+ $('go').onclick=()=>{
+  const nm=$('nm').value.trim(),ph=$('ph').value.trim();
+  if(!st.d){$('msg').textContent='날짜를 골라 주세요';return}
+  if(!st.ti){$('msg').textContent='시간을 골라 주세요';return}
+  if(!nm||!ph){$('msg').textContent='이름과 연락처를 적어 주세요';return}
+  $('oktxt').textContent=nm+'님, '+st.d+' '+st.ti+' '+st.m+'('+st.t+')으로 남겼습니다. '+ph+' 번호로 확인 문자를 드립니다.';
+  $('ok').style.display='block';$('msg').textContent='';
+ };
+ const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('on');io.unobserve(x.target)}}),{threshold:.12}):null;
+ document.querySelectorAll('.rv').forEach(el=>io?io.observe(el):el.classList.add('on'));
+})();
+</script>
+</body>
+</html>

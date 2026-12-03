@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>옛결 사진복원소 · 12월 옛 사진 복원 신청</title>
+<meta name="description" content="접히고 바랜 가족 옛 사진을 스캔해 손으로 복원하고 새 인화지로 뽑아 드립니다. 12월 신청 시 첫 장 손상 진단 무료, 두 장 이상 복원비 20% 할인.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+ --bg:#ECEBE6;--surface:#F6F5F1;--deep:#1F2630;--ink:#1F2630;--sub:#525A63;--mute:#6E747A;
+ --sepia:#8A7356;--blue:#2F5D8C;--blue-d:#24496F;--line:rgba(31,38,48,.14);--line2:rgba(31,38,48,.24)
+}
+html{scroll-behavior:smooth;background:var(--bg)}
+body{font-family:'Noto Sans KR',sans-serif;color:var(--ink);background:var(--bg);font-size:16px;line-height:1.7;word-break:keep-all;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit}
+.in{max-width:1160px;margin:0 auto;padding:0 32px}
+h1,h2,h3{font-family:'Gowun Batang',serif;font-weight:700;line-height:1.3;letter-spacing:-.01em}
+svg.ic{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* header */
+header{position:sticky;top:0;z-index:20;background:rgba(236,235,230,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+header .in{display:flex;align-items:center;justify-content:space-between;height:68px;gap:24px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+.logo svg{width:32px;height:32px}
+.logo b{font-family:'Gowun Batang',serif;font-size:20px;font-weight:700}
+.logo span{font-size:13px;color:var(--mute);display:block;line-height:1.2}
+nav{display:flex;gap:32px;font-size:15px}
+nav a{text-decoration:none;color:var(--sub);padding:12px 0;transition:color .2s}
+nav a:hover{color:var(--ink)}
+.hbtn{display:inline-flex;align-items:center;height:40px;padding:0 16px;border-radius:8px;background:var(--deep);color:#F6F5F1;text-decoration:none;font-size:15px;font-weight:500;transition:background-color .2s}
+.hbtn:hover{background:#2E3846}
+
+/* hero */
+.hero{padding:64px 0 96px}
+.hero .in{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:64px;align-items:center}
+.kick{font-size:15px;color:var(--sepia);font-weight:500;margin-bottom:20px;display:flex;align-items:center;gap:8px}
+.kick:before{content:"";width:24px;height:1px;background:var(--sepia)}
+.hero h1{font-size:clamp(32px,3.6vw,46px);margin-bottom:24px}
+.hero p.lead{font-size:18px;color:var(--sub);max-width:30em}
+.offer{margin:32px 0;border-top:1px solid var(--line2);border-bottom:1px solid var(--line2)}
+.offer div{display:grid;grid-template-columns:96px 1fr;gap:16px;padding:16px 0;align-items:baseline}
+.offer div+div{border-top:1px solid var(--line)}
+.offer dt{font-size:14px;color:var(--mute)}
+.offer dd{font-size:17px;font-weight:500}
+.offer dd b{color:var(--blue);font-weight:700}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 24px;border-radius:8px;font-size:16px;font-weight:700;text-decoration:none;transition:background-color .2s,border-color .2s;border:0;cursor:pointer;font-family:inherit}
+.btn.pri{background:var(--blue);color:#fff}
+.btn.pri:hover{background:var(--blue-d)}
+.btn.sec{background:transparent;color:var(--ink);border:1px solid var(--line2)}
+.btn.sec:hover{border-color:var(--ink)}
+.btn:focus-visible,.hbtn:focus-visible,nav a:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+
+/* compare */
+.compare{position:relative}
+.print{background:#FBFAF6;padding:20px 20px 56px;border-radius:4px;box-shadow:0 1px 0 rgba(31,38,48,.08),0 24px 48px -24px rgba(31,38,48,.35);transform:rotate(-1deg)}
+.frame{position:relative;aspect-ratio:800/560;overflow:hidden;background:#D9CCB4;touch-action:pan-y}
+.frame svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.frame .after{clip-path:inset(0 0 0 var(--x,50%))}
+.handle{position:absolute;top:0;bottom:0;left:var(--x,50%);width:2px;margin-left:-1px;background:#FBFAF6;pointer-events:none}
+.handle i{position:absolute;top:50%;left:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:#FBFAF6;box-shadow:0 2px 8px rgba(31,38,48,.35);display:flex;align-items:center;justify-content:center;color:var(--ink)}
+.frame .handle i svg{position:static;width:22px;height:22px}
+.frame input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.frame input:focus-visible+.handle i{outline:3px solid var(--blue);outline-offset:2px}
+.tagl,.tagr{position:absolute;top:12px;font-size:13px;font-weight:500;padding:4px 8px;border-radius:4px;background:rgba(31,38,48,.72);color:#F6F5F1;pointer-events:none}
+.tagl{left:12px}.tagr{right:12px}
+.caption{position:absolute;left:20px;right:20px;bottom:16px;display:flex;justify-content:space-between;font-family:'Gowun Batang',serif;font-size:15px;color:#5E5446}
+.note{font-size:13px;color:var(--mute);margin-top:20px;text-align:right}
+
+/* sections */
+section{padding:112px 0}
+.sh{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:48px;margin-bottom:56px;align-items:end}
+.sh h2{font-size:clamp(28px,3vw,38px)}
+.sh p{color:var(--sub);font-size:17px;max-width:34em}
+.light{background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+
+/* damage */
+.dmg{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:1px solid var(--ink)}
+.dmg div{padding:24px 24px 8px 0}
+.dmg div+div{padding-left:24px;border-left:1px solid var(--line)}
+.dmg svg{width:48px;height:48px;margin-bottom:16px}
+.dmg h3{font-size:20px;margin-bottom:8px}
+.dmg p{font-size:15px;color:var(--sub)}
+.notake{margin-top:40px;font-size:15px;color:var(--sub);display:flex;gap:12px;align-items:flex-start}
+.notake svg{color:var(--sepia);margin-top:2px}
+
+/* steps */
+.steps{list-style:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;counter-reset:s}
+.steps li{position:relative;padding:0 24px 0 0}
+.steps li:before{counter-increment:s;content:counter(s);display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;border:1px solid var(--ink);font-family:'Gowun Batang',serif;font-weight:700;font-size:18px;background:var(--bg);position:relative;z-index:1;margin-bottom:20px}
+.steps li:after{content:"";position:absolute;left:40px;right:0;top:20px;height:1px;background:var(--line2)}
+.steps li:last-child:after{display:none}
+.steps li.key:before{background:var(--blue);border-color:var(--blue);color:#fff}
+.steps h3{font-size:19px;margin-bottom:8px}
+.steps p{font-size:15px;color:var(--sub)}
+.steps small{display:block;margin-top:12px;font-size:13px;color:var(--mute)}
+
+/* price */
+.price{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr);gap:48px;align-items:start}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:20px 16px;border-bottom:1px solid var(--line);vertical-align:top}
+thead th{font-size:14px;font-weight:500;color:var(--mute);border-bottom:1px solid var(--ink);padding-top:0}
+td:first-child{padding-left:0}
+td b{font-family:'Gowun Batang',serif;font-size:20px;display:block;margin-bottom:4px}
+td span{font-size:14px;color:var(--sub)}
+td.n{white-space:nowrap;font-size:17px;text-align:right}
+td.n s{color:var(--mute)}
+td.n strong{color:var(--blue);font-size:20px}
+th.r{text-align:right}
+.extra{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:24px}
+.extra h3{font-size:19px;margin-bottom:12px}
+.extra ul{list-style:none}
+.extra li{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-top:1px solid var(--line);font-size:15px}
+.extra li span:last-child{font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.extra p{font-size:14px;color:var(--mute);margin-top:12px}
+
+/* keep original */
+.keep{background:var(--deep);color:#E6E8EA}
+.keep .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;align-items:center}
+.keep h2{font-size:clamp(28px,3vw,38px);color:#F6F5F1;margin-bottom:20px}
+.keep p{color:#B9C0C7;font-size:17px}
+.keep ul{list-style:none;display:grid;gap:0}
+.keep li{display:grid;grid-template-columns:32px 1fr;gap:16px;padding:20px 0;border-top:1px solid rgba(230,232,234,.16);font-size:16px;color:#D5DADF}
+.keep li:last-child{border-bottom:1px solid rgba(230,232,234,.16)}
+.keep li svg{color:#9DB6D2}
+.keep li b{display:block;color:#F6F5F1;font-weight:700;margin-bottom:4px}
+
+/* form */
+.formwrap{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);gap:64px;align-items:start}
+.formwrap aside p{color:var(--sub);font-size:16px;margin-top:16px}
+.formwrap aside dl{margin-top:32px;font-size:15px;display:grid;grid-template-columns:auto 1fr;gap:8px 16px}
+.formwrap aside dt{color:var(--mute)}
+form{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:32px;display:grid;grid-template-columns:1fr 1fr;gap:20px 20px}
+.f{display:flex;flex-direction:column;gap:8px}
+.f.full{grid-column:1/-1}
+label,.lab{font-size:14px;font-weight:500;color:var(--ink)}
+input[type=text],input[type=tel],textarea{font:inherit;font-size:16px;height:48px;padding:0 16px;border:1px solid var(--line2);border-radius:8px;background:#fff;color:var(--ink)}
+textarea{height:96px;padding:12px 16px;resize:vertical}
+input:focus,textarea:focus{outline:2px solid var(--blue);outline-offset:1px;border-color:transparent}
+.stepper{display:flex;align-items:center;border:1px solid var(--line2);border-radius:8px;background:#fff;height:48px;width:max-content}
+.stepper button{width:48px;height:46px;border:0;background:none;font-size:20px;color:var(--ink);cursor:pointer}
+.stepper button:hover{background:#F0EFEA}
+.stepper output{min-width:56px;text-align:center;font-weight:700;font-variant-numeric:tabular-nums}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:1px solid var(--line2);border-radius:8px;background:#fff;font-weight:400;font-size:15px;cursor:pointer;transition:border-color .2s,background-color .2s}
+.chips input{accent-color:var(--blue);width:16px;height:16px}
+.chips label:has(input:checked){border-color:var(--blue);background:#EEF2F7}
+.est{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding-top:20px;border-top:1px solid var(--line)}
+.est p{font-size:15px;color:var(--sub)}
+.est p b{color:var(--ink);font-size:18px;font-variant-numeric:tabular-nums}
+.done{grid-column:1/-1;display:none;padding:20px;border-radius:8px;background:#EEF2F7;border:1px solid #C5D3E3;font-size:15px}
+.done b{display:block;font-size:17px;margin-bottom:4px;color:var(--blue-d)}
+.err{font-size:13px;color:#9A3B2E;display:none}
+
+/* faq */
+.faq{max-width:820px}
+details{border-top:1px solid var(--line2)}
+details:last-child{border-bottom:1px solid var(--line2)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:24px 0;font-family:'Gowun Batang',serif;font-weight:700;font-size:19px;min-height:44px}
+summary::-webkit-details-marker{display:none}
+summary svg{transition:transform .2s}
+details[open] summary svg{transform:rotate(45deg)}
+details p{padding:0 0 24px;color:var(--sub);font-size:16px;max-width:40em}
+
+footer{padding:48px 0 56px;border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
+footer .in{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+footer b{color:var(--ink);font-family:'Gowun Batang',serif;font-size:17px}
+
+.rv{opacity:0;transform:translateY(12px);transition:opacity .6s ease-out,transform .6s ease-out}
+.rv.on{opacity:1;transform:none}
+
+@media(max-width:1000px){
+ nav{display:none}
+ .hero .in,.sh,.price,.keep .in,.formwrap{grid-template-columns:1fr;gap:40px}
+ .dmg{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .dmg div,.dmg div+div{padding:24px 16px 24px 0;border-left:0;border-bottom:1px solid var(--line)}
+ .steps{grid-template-columns:1fr;gap:24px}
+ .steps li{display:grid;grid-template-columns:40px 1fr;column-gap:20px;padding:0}
+ .steps li:before{margin:0;grid-row:span 3}
+ .steps li:after{left:20px;right:auto;top:40px;bottom:-24px;width:1px;height:auto}
+}
+@media(max-width:620px){
+ .in{padding:0 16px}
+ header .in{height:60px}
+ .logo span{display:none}
+ .hero{padding:40px 0 72px}
+ section{padding:80px 0}
+ .sh{margin-bottom:40px}
+ .print{padding:12px 12px 44px}
+ .caption{left:12px;right:12px;bottom:12px;font-size:13px}
+ .offer div{grid-template-columns:72px 1fr}
+ .btns .btn{flex:1 1 100%}
+ .dmg{grid-template-columns:1fr}
+ table thead{display:none}
+ table,tbody,tr,td{display:block;width:100%}
+ tr{border-bottom:1px solid var(--line);padding:16px 0}
+ td{border:0;padding:4px 0}
+ td.n{text-align:left}
+ td.n:before{content:attr(data-l);font-size:13px;color:var(--mute);margin-right:8px}
+ form{grid-template-columns:1fr;padding:20px}
+ .est .btn{width:100%}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="in">
+  <a class="logo" href="#top" aria-label="옛결 사진복원소 처음으로">
+   <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="5" width="26" height="22" rx="2" fill="#F6F5F1" stroke="#1F2630" stroke-width="1.75"/><rect x="7" y="9" width="18" height="12" fill="#8A7356"/><path d="M7 18l5-4 4 3 3-2 6 4v2H7z" fill="#1F2630"/><path d="M16 9v12" stroke="#2F5D8C" stroke-width="1.75"/></svg>
+   <div><b>옛결 사진복원소</b><span>옛 사진 복원 · 인화</span></div>
+  </a>
+  <nav aria-label="페이지 안내"><a href="#damage">받는 사진</a><a href="#steps">작업 순서</a><a href="#price">가격</a><a href="#faq">자주 묻는 것</a></nav>
+  <a class="hbtn" href="#apply">복원 신청</a>
+ </div>
+</header>
+
+<main id="top">
+<div class="hero">
+ <div class="in">
+  <div>
+   <p class="kick">12월 한 달 · 연말 가족사진 복원</p>
+   <h1>접히고 바랜 옛 사진, 손으로 고쳐 새 인화지로 뽑아 드립니다</h1>
+   <p class="lead">접힌 자국, 곰팡이 얼룩, 찢어진 귀퉁이를 한 장씩 손으로 메웁니다. 원본은 스캔한 뒤 그대로 돌려드립니다.</p>
+   <dl class="offer">
+    <div><dt>12월 신청</dt><dd>첫 장 손상 진단과 복원 견적 <b>무료</b></dd></div>
+    <div><dt>두 장 이상</dt><dd>맡기는 사진 전부 복원비 <b>20% 할인</b></dd></div>
+    <div><dt>기간</dt><dd>12월 1일 – 12월 31일 접수분</dd></div>
+   </dl>
+   <div class="btns"><a class="btn pri" href="#apply">복원 신청하기</a><a class="btn sec" href="#price">가격 먼저 보기</a></div>
+  </div>
+  <div class="compare">
+   <div class="print">
+    <div class="frame" id="frame" style="--x:50%">
+     <svg viewBox="0 0 800 560" aria-hidden="true" class="before"><use href="#scene" filter="url(#aged)"/>
+      <g id="damage-layer">
+       <rect width="800" height="560" fill="url(#fadeEdge)"/>
+       <path d="M0 214 C200 210 420 222 800 206" stroke="#FFF8E8" stroke-width="5" opacity=".75" fill="none"/>
+       <path d="M0 219 C200 215 420 227 800 211" stroke="#5A4A36" stroke-width="2" opacity=".35" fill="none"/>
+       <path d="M300 0 C306 160 296 380 312 560" stroke="#FFF8E8" stroke-width="4" opacity=".6" fill="none"/>
+       <path d="M60 300 l30 20 l-8 26 l26 18 M90 320 l24 -6 M170 120 l18 30 l-14 22 l20 14 M188 150 l26 -4 M420 380 l22 18 l-6 30 M442 398 l30 -2" stroke="#FFF8E8" stroke-width="1.6" fill="none" opacity=".85"/>
+       <g filter="url(#blot)" opacity=".6"><circle cx="120" cy="90" r="46" fill="#6E6A3C"/><circle cx="210" cy="440" r="34" fill="#7A5E3A"/><circle cx="360" cy="150" r="22" fill="#6E6A3C"/><circle cx="80" cy="470" r="28" fill="#5E4A30"/></g>
+       <path d="M0 470 L46 486 L30 512 L64 530 L52 560 L0 560 Z" fill="#FBFAF6"/>
+       <path d="M0 470 L46 486 L30 512 L64 530 L52 560" fill="none" stroke="#CDBE9F" stroke-width="2"/>
+      </g>
+     </svg>
+     <svg viewBox="0 0 800 560" aria-hidden="true" class="after"><use href="#scene" filter="url(#clean)"/></svg>
+     <span class="tagl">복원 전</span><span class="tagr">복원 후</span>
+     <input type="range" min="0" max="100" value="50" id="slide" aria-label="복원 전후 비교. 왼쪽으로 밀면 복원 후, 오른쪽으로 밀면 복원 전이 더 많이 보입니다">
+     <div class="handle"><i><svg class="ic" viewBox="0 0 24 24"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></i></div>
+    </div>
+    <div class="caption"><span>시골집 마당, 장독대와 감나무</span><span>1978년 가을</span></div>
+   </div>
+   <p class="note">가운데 손잡이를 좌우로 밀어 복원 전후를 비교해 보세요</p>
+  </div>
+ </div>
+</div>
+
+<!-- shared scene -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <defs>
+  <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E6DCC6"/><stop offset="1" stop-color="#F3ECDD"/></linearGradient>
+  <linearGradient id="mt1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B4A386"/><stop offset="1" stop-color="#C9BBA0"/></linearGradient>
+  <linearGradient id="mt2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8E7C61"/><stop offset="1" stop-color="#A5927436"/></linearGradient>
+  <linearGradient id="roof" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3A3127"/><stop offset="1" stop-color="#5A4C3B"/></linearGradient>
+  <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EDE4D2"/><stop offset="1" stop-color="#D8CCB4"/></linearGradient>
+  <linearGradient id="yard" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#BBA988"/><stop offset="1" stop-color="#9C8A6C"/></linearGradient>
+  <radialGradient id="jar" cx="35%" cy="35%" r="70%"><stop offset="0" stop-color="#A08D72"/><stop offset=".55" stop-color="#5E4F3E"/><stop offset="1" stop-color="#3A3127"/></radialGradient>
+  <radialGradient id="leaf" cx="40%" cy="35%" r="65%"><stop offset="0" stop-color="#8C7B60"/><stop offset="1" stop-color="#4E4334"/></radialGradient>
+  <radialGradient id="fadeEdge" cx="50%" cy="50%" r="75%"><stop offset=".55" stop-color="#FFF6E2" stop-opacity="0"/><stop offset="1" stop-color="#FFF6E2" stop-opacity=".7"/></radialGradient>
+  <filter id="aged" x="0" y="0" width="100%" height="100%">
+   <feColorMatrix type="matrix" values=".55 .2 .1 0 .2  .45 .25 .1 0 .18  .3 .2 .1 0 .14  0 0 0 1 0"/>
+   <feComponentTransfer><feFuncR type="linear" slope=".7" intercept=".24"/><feFuncG type="linear" slope=".68" intercept=".22"/><feFuncB type="linear" slope=".62" intercept=".16"/></feComponentTransfer>
+   <feGaussianBlur stdDeviation=".7"/>
+  </filter>
+  <filter id="clean" x="0" y="0" width="100%" height="100%">
+   <feColorMatrix type="matrix" values=".5 .48 .15 0 .0  .47 .46 .14 0 -.01  .42 .41 .13 0 -.03  0 0 0 1 0"/>
+   <feComponentTransfer><feFuncR type="linear" slope="1.22" intercept="-.06"/><feFuncG type="linear" slope="1.2" intercept="-.06"/><feFuncB type="linear" slope="1.16" intercept="-.06"/></feComponentTransfer>
+  </filter>
+  <filter id="blot"><feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="3" seed="4"/><feDisplacementMap in="SourceGraphic" scale="40"/><feGaussianBlur stdDeviation="3"/></filter>
+  <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="9"/><feColorMatrix values="0 0 0 0 .2  0 0 0 0 .16  0 0 0 0 .12  0 0 0 .18 0"/></filter>
+  <g id="scene">
+   <rect width="800" height="560" fill="url(#sky)"/>
+   <path d="M0 210 C90 150 160 170 240 130 C320 92 380 140 460 118 C560 90 640 150 800 120 V300 H0Z" fill="url(#mt1)"/>
+   <path d="M0 250 C120 210 200 236 300 200 C400 168 470 214 560 196 C660 176 720 210 800 190 V320 H0Z" fill="url(#mt2)"/>
+   <rect y="300" width="800" height="260" fill="url(#yard)"/>
+   <!-- stone wall -->
+   <path d="M0 330 H800 V352 H0Z" fill="#7C6C55"/>
+   <g fill="#968569" stroke="#5E5040" stroke-width="1">
+    <rect x="0" y="330" width="60" height="11" rx="4"/><rect x="62" y="330" width="80" height="11" rx="4"/><rect x="144" y="330" width="54" height="11" rx="4"/><rect x="560" y="330" width="70" height="11" rx="4"/><rect x="632" y="330" width="90" height="11" rx="4"/><rect x="724" y="330" width="76" height="11" rx="4"/>
+    <rect x="20" y="341" width="70" height="11" rx="4"/><rect x="92" y="341" width="64" height="11" rx="4"/><rect x="600" y="341" width="80" height="11" rx="4"/><rect x="682" y="341" width="70" height="11" rx="4"/>
+   </g>
+   <!-- house -->
+   <rect x="250" y="210" width="330" height="150" fill="url(#wall)"/>
+   <rect x="250" y="350" width="330" height="22" fill="#6A5B48"/>
+   <g fill="#4A3E31"><rect x="250" y="212" width="12" height="140"/><rect x="356" y="212" width="10" height="140"/><rect x="466" y="212" width="10" height="140"/><rect x="568" y="212" width="12" height="140"/></g>
+   <rect x="262" y="300" width="306" height="8" fill="#5A4C3B"/>
+   <g stroke="#6A5B48" stroke-width="2" fill="#F1E9D8"><rect x="378" y="236" width="76" height="62"/><rect x="274" y="236" width="70" height="62"/><rect x="488" y="236" width="68" height="62"/></g>
+   <g stroke="#8A7A62" stroke-width="1.2"><path d="M397 236v62M416 236v62M435 236v62M378 257h76M378 277h76M297 236v62M321 236v62M274 257h70M274 277h70M511 236v62M534 236v62M488 257h68M488 277h68"/></g>
+   <path d="M208 214 C260 200 300 168 330 150 H500 C530 168 570 200 622 214 C600 222 580 218 560 214 H270 C250 218 230 222 208 214Z" fill="url(#roof)"/>
+   <g stroke="#2A231C" stroke-width="1.4" opacity=".7"><path d="M290 186 L276 214M320 166 L304 214M350 152 L336 214M380 150 L370 214M410 150 L404 214M440 150 L438 214M470 150 L472 214M500 152 L506 214M528 166 L540 214M556 186 L572 214"/></g>
+   <path d="M330 150 C390 140 440 140 500 150" stroke="#2A231C" stroke-width="5" fill="none"/>
+   <rect x="300" y="372" width="230" height="14" fill="#8A7A62"/>
+   <!-- jar platform -->
+   <rect x="586" y="392" width="170" height="26" fill="#857559"/>
+   <rect x="586" y="392" width="170" height="5" fill="#A79676"/>
+   <ellipse cx="626" cy="372" rx="30" ry="30" fill="url(#jar)"/><rect x="608" y="342" width="36" height="8" rx="3" fill="#2A231C"/>
+   <ellipse cx="686" cy="364" rx="38" ry="38" fill="url(#jar)"/><rect x="664" y="326" width="44" height="9" rx="3" fill="#2A231C"/>
+   <ellipse cx="734" cy="378" rx="22" ry="24" fill="url(#jar)"/><rect x="720" y="354" width="28" height="7" rx="3" fill="#2A231C"/>
+   <g fill="#F6EFDF" opacity=".5"><ellipse cx="616" cy="360" rx="6" ry="10"/><ellipse cx="672" cy="350" rx="8" ry="12"/><ellipse cx="727" cy="370" rx="4" ry="7"/></g>
+   <!-- bicycle -->
+   <g stroke="#2E271F" stroke-width="3" fill="none"><circle cx="440" cy="440" r="34"/><circle cx="530" cy="440" r="34"/><path d="M440 440 L470 400 L512 400 L530 440 M470 400 L488 440 L440 440 M512 400 L518 388 M466 392 h14 M488 440 L512 400"/><path d="M518 388 h14"/></g>
+   <g stroke="#6A5B48" stroke-width="1" opacity=".7"><path d="M440 406v68M406 440h68M416 416l48 48M464 416l-48 48M530 406v68M496 440h68M506 416l48 48M554 416l-48 48"/></g>
+   <ellipse cx="486" cy="478" rx="90" ry="7" fill="#5E5040" opacity=".35"/>
+   <!-- persimmon tree -->
+   <path d="M140 560 C150 470 136 420 150 360 C156 330 140 300 120 270 M150 360 C176 320 210 300 236 280 M146 400 C110 380 80 350 60 320 M150 330 C160 280 176 250 170 210" stroke="#3A3127" stroke-width="14" fill="none" stroke-linecap="round"/>
+   <path d="M120 270 C100 250 96 230 100 210 M236 280 C250 266 262 250 266 236 M60 320 C44 304 36 290 34 270" stroke="#3A3127" stroke-width="6" fill="none" stroke-linecap="round"/>
+   <g fill="url(#leaf)" opacity=".95">
+    <circle cx="96" cy="210" r="46"/><circle cx="150" cy="178" r="56"/><circle cx="212" cy="214" r="48"/><circle cx="262" cy="236" r="36"/><circle cx="46" cy="270" r="40"/><circle cx="118" cy="256" r="40"/><circle cx="182" cy="262" r="34"/><circle cx="72" cy="320" r="30"/>
+   </g>
+   <g fill="#2E271F"><circle cx="110" cy="200" r="7"/><circle cx="162" cy="160" r="8"/><circle cx="196" cy="226" r="7"/><circle cx="66" cy="262" r="7"/><circle cx="138" cy="248" r="6"/><circle cx="240" cy="234" r="7"/><circle cx="84" cy="312" r="6"/><circle cx="176" cy="196" r="6"/><circle cx="222" cy="200" r="6"/></g>
+   <g fill="#F3ECDD" opacity=".55"><circle cx="108" cy="197" r="2"/><circle cx="160" cy="157" r="2.4"/><circle cx="194" cy="223" r="2"/><circle cx="64" cy="259" r="2"/><circle cx="238" cy="231" r="2"/></g>
+   <!-- yard texture -->
+   <g stroke="#7C6C55" stroke-width="1.4" opacity=".5"><path d="M20 500 h40 M90 520 h30 M300 470 h50 M600 500 h60 M680 530 h40 M360 530 h44 M240 510 h30"/></g>
+   <rect width="800" height="560" filter="url(#grain)"/>
+  </g>
+ </defs>
+</svg>
+
+<section id="damage" class="light">
+ <div class="in">
+  <div class="sh rv"><h2>이런 상태의 사진을 받습니다</h2><p>필름 없이 인화지 한 장만 남아 있어도 됩니다. 사진관 인화, 즉석 사진, 졸업 앨범에서 뗀 사진 모두 받습니다.</p></div>
+  <div class="dmg rv">
+   <div><svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="#1F2630" stroke-width="1.75" stroke-linejoin="round"><rect x="6" y="10" width="36" height="28" rx="1"/><path d="M6 22 C18 21 30 24 42 22" stroke="#2F5D8C"/></svg><h3>접힌 자국</h3><p>지갑이나 편지 봉투에 넣어 두어 하얗게 갈라진 선</p></div>
+   <div><svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="#1F2630" stroke-width="1.75" stroke-linejoin="round"><path d="M6 10h36v28H18l-4-6 3-5-5-4-6-1z"/><path d="M6 30l6 1 5 4-3 5 4 6" stroke="#2F5D8C" transform="translate(-4 0)"/></svg><h3>찢김·떨어진 귀퉁이</h3><p>없어진 부분은 주변을 보고 이어서 그려 넣습니다</p></div>
+   <div><svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="#1F2630" stroke-width="1.75"><rect x="6" y="10" width="36" height="28" rx="1"/><circle cx="18" cy="20" r="5" stroke="#2F5D8C"/><circle cx="31" cy="29" r="3" stroke="#2F5D8C"/></svg><h3>곰팡이·물 얼룩</h3><p>장마철 앨범에서 번진 점과 물에 젖었다 마른 테두리</p></div>
+   <div><svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="#1F2630" stroke-width="1.75"><rect x="6" y="10" width="36" height="28" rx="1"/><path d="M6 38L42 10" stroke="#2F5D8C" stroke-dasharray="3 3"/></svg><h3>바램·누렇게 변함</h3><p>얼굴이 하얗게 날아갔거나 전체가 누렇게 뜬 사진</p></div>
+   <div><svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="#1F2630" stroke-width="1.75" stroke-linejoin="round"><rect x="4" y="6" width="40" height="36" rx="2"/><rect x="11" y="13" width="26" height="20" stroke="#2F5D8C"/></svg><h3>앨범 비닐에 붙음</h3><p>억지로 떼지 말고 앨범째 가져오세요. 붙은 채로 스캔합니다</p></div>
+  </div>
+  <p class="notake rv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16v.5"/></svg>신분증·증명서 사진의 얼굴을 바꾸거나 다른 사람을 넣는 합성은 하지 않습니다. 있던 모습을 되살리는 작업만 합니다.</p>
+ </div>
+</section>
+
+<section id="steps">
+ <div class="in">
+  <div class="sh rv"><h2>맡기신 날부터 받으실 때까지</h2><p>보통 열흘 안팎 걸립니다. 손상이 심한 사진은 시안을 보내 드릴 때 날짜를 다시 알려 드립니다.</p></div>
+  <ol class="steps rv">
+   <li><h3>접수</h3><p>작업실에 직접 오시거나 등기 우편으로 보내 주세요</p><small>당일</small></li>
+   <li><h3>고해상도 스캔</h3><p>1,200dpi로 스캔하고 원본은 바로 중성지 봉투에 넣어 둡니다</p><small>1일</small></li>
+   <li class="key"><h3>손 복원과 시안</h3><p>얼룩과 접힌 선을 한 겹씩 지우고, 확인용 시안을 휴대폰으로 보내 드립니다</p><small>3 – 7일</small></li>
+   <li><h3>고칠 곳 확인</h3><p>얼굴 윤곽, 옷 색처럼 기억과 다른 곳을 말씀해 주시면 한 번 더 고칩니다</p><small>수정 2회까지 무료</small></li>
+   <li><h3>인화·반송</h3><p>새 인화지 한 장과 원본, 복원 파일을 함께 돌려드립니다</p><small>1 – 2일</small></li>
+  </ol>
+ </div>
+</section>
+
+<section id="price" class="light">
+ <div class="in">
+  <div class="sh rv"><h2>손상 정도에 따른 복원비</h2><p>첫 장은 사진을 보고 단계를 정해 견적을 먼저 드립니다. 12월에는 이 진단이 무료이고, 두 장 이상 맡기시면 아래 가격에서 모두 20% 빠집니다.</p></div>
+  <div class="price">
+   <table class="rv">
+    <thead><tr><th>단계</th><th class="r">한 장</th><th class="r">두 장 이상 · 12월</th></tr></thead>
+    <tbody>
+     <tr><td><b>가벼움</b><span>전체 바램, 작은 얼룩 몇 개, 가는 긁힘</span></td><td class="n" data-l="한 장">25,000원</td><td class="n" data-l="두 장 이상"><strong>20,000원</strong></td></tr>
+     <tr><td><b>보통</b><span>접힌 선이 얼굴을 지나감, 곰팡이 점이 넓게 번짐</span></td><td class="n" data-l="한 장">40,000원</td><td class="n" data-l="두 장 이상"><strong>32,000원</strong></td></tr>
+     <tr><td><b>심함</b><span>찢어져 조각남, 귀퉁이나 얼굴 일부가 없어짐</span></td><td class="n" data-l="한 장">60,000원</td><td class="n" data-l="두 장 이상"><strong>48,000원</strong></td></tr>
+    </tbody>
+   </table>
+   <div class="extra rv">
+    <h3>함께 고르실 것</h3>
+    <ul>
+     <li><span>4×6 인화 1장</span><span>포함</span></li>
+     <li><span>8×10 큰 인화</span><span>8,000원</span></li>
+     <li><span>흑백 사진에 색 입히기</span><span>15,000원</span></li>
+     <li><span>원목 액자 (8×10)</span><span>22,000원</span></li>
+     <li><span>등기 반송</span><span>4,000원</span></li>
+    </ul>
+    <p>추가 항목은 할인에서 빠집니다.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="keep">
+ <div class="in">
+  <div class="rv">
+   <h2>원본에는 손대지 않습니다</h2>
+   <p>복원은 스캔한 파일 위에서만 합니다. 맡기신 사진은 받은 날 그대로 보관했다가 새 인화지와 함께 돌려드립니다.</p>
+  </div>
+  <ul class="rv">
+   <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="6" width="16" height="12" rx="1"/><path d="M4 9h16"/></svg><div><b>중성지 봉투 보관</b>받은 날 한 장씩 봉투에 넣고 접수 번호를 적어 둡니다</div></li>
+   <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg><div><b>앨범은 떼지 않고 스캔</b>비닐에 붙은 사진은 앨범 면째 평판으로 스캔합니다</div></li>
+   <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 20h14"/></svg><div><b>복원 파일도 드립니다</b>인화용 원본 크기 파일을 내려받기 주소로 함께 보내 드립니다</div></li>
+  </ul>
+ </div>
+</section>
+
+<section id="apply">
+ <div class="in formwrap">
+  <aside class="rv">
+   <h2 style="font-size:clamp(28px,3vw,38px)">복원 신청</h2>
+   <p>남겨 주시면 하루 안에 전화를 드려 사진 상태를 여쭙고, 보내실 방법을 안내해 드립니다. 신청만으로 비용이 생기지 않습니다.</p>
+   <dl><dt>작업실</dt><dd>서울시 ○○구 ○○로 00, 2층</dd><dt>여는 시간</dt><dd>화 – 토 10:00 – 18:00</dd><dt>전화</dt><dd>000-0000-0000</dd></dl>
+  </aside>
+  <form id="form" class="rv" novalidate>
+   <div class="f"><label for="nm">이름</label><input type="text" id="nm" autocomplete="name" placeholder="홍길동"><span class="err" id="e1">이름을 적어 주세요</span></div>
+   <div class="f"><label for="ph">연락처</label><input type="tel" id="ph" autocomplete="tel" placeholder="000-0000-0000"><span class="err" id="e2">연락받을 번호를 적어 주세요</span></div>
+   <div class="f full"><span class="lab" id="cntl">맡기실 사진 장수</span>
+    <div class="stepper" role="group" aria-labelledby="cntl"><button type="button" id="minus" aria-label="한 장 줄이기">−</button><output id="cnt" aria-live="polite">1</output><button type="button" id="plus" aria-label="한 장 늘리기">+</button></div>
+   </div>
+   <div class="f full"><span class="lab">사진 상태 (여러 개 고르셔도 됩니다)</span>
+    <div class="chips">
+     <label><input type="checkbox" value="접힌 자국">접힌 자국</label>
+     <label><input type="checkbox" value="찢김">찢김·떨어진 귀퉁이</label>
+     <label><input type="checkbox" value="얼룩">곰팡이·물 얼룩</label>
+     <label><input type="checkbox" value="바램">바램</label>
+     <label><input type="checkbox" value="비닐">앨범 비닐에 붙음</label>
+    </div>
+   </div>
+   <div class="f full"><span class="lab">보내실 방법</span>
+    <div class="chips">
+     <label><input type="radio" name="how" value="방문" checked>작업실 방문</label>
+     <label><input type="radio" name="how" value="등기">등기 우편</label>
+    </div>
+   </div>
+   <div class="f full"><label for="memo">하고 싶은 말 (선택)</label><textarea id="memo" placeholder="예: 돌아가신 할머니 환갑 사진이라 얼굴 부분을 가장 신경 써 주세요"></textarea></div>
+   <div class="est"><p id="estp">12월 첫 장 진단 무료 · <b>할인 없음</b></p><button class="btn pri" type="submit">신청 남기기</button></div>
+   <div class="done" id="done" role="status"><b>신청을 받았습니다</b><span id="donetxt"></span></div>
+  </form>
+ </div>
+</section>
+
+<section id="faq" class="light">
+ <div class="in">
+  <div class="sh rv"><h2>자주 묻는 것</h2><p>여기에 없는 것은 신청서에 적어 주시면 전화로 답해 드립니다.</p></div>
+  <div class="faq rv">
+   <details><summary>사진이 아주 작아도 되나요?<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p>증명사진 크기 정도까지는 스캔해서 4×6으로 키워 뽑을 수 있습니다. 그보다 작으면 얼굴 윤곽이 흐려질 수 있어 시안을 보시고 정하시면 됩니다.</p></details>
+   <details><summary>없어진 얼굴 부분도 그려 주나요?<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p>같은 사람이 나온 다른 사진이 있으면 함께 보내 주세요. 그 사진을 보고 이어서 그립니다. 참고 사진이 없으면 얼굴은 남은 부분까지만 살리고 빈 곳은 배경으로 메웁니다.</p></details>
+   <details><summary>색 입히기는 원래 색과 같나요?<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p>흑백 사진에는 원래 색 정보가 없어서 기억과 다를 수 있습니다. 옷이나 대문 색을 기억하시면 적어 주세요. 시안을 보고 두 번까지 고칠 수 있습니다.</p></details>
+   <details><summary>할인은 언제까지 접수해야 하나요?<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p>12월 31일까지 작업실에 도착한 사진에 적용됩니다. 등기 우편은 소인 날짜가 아니라 도착한 날을 기준으로 합니다.</p></details>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="in">
+  <div><b>옛결 사진복원소</b><br>옛 사진 스캔 · 복원 · 인화</div>
+  <div>서울시 ○○구 ○○로 00, 2층 · 000-0000-0000<br>사업자 정보는 상담 시 안내</div>
+ </div>
+</footer>
+
+<script>
+(function(){
+ const f=document.getElementById('frame'),s=document.getElementById('slide');
+ const set=v=>f.style.setProperty('--x',v+'%');
+ s.addEventListener('input',e=>set(e.target.value));
+ // form
+ let n=1;const cnt=document.getElementById('cnt'),estp=document.getElementById('estp');
+ const upd=()=>{cnt.textContent=n;estp.innerHTML=n>=2?'12월 첫 장 진단 무료 · <b>'+n+'장 모두 20% 할인</b>':'12월 첫 장 진단 무료 · <b>두 장부터 20% 할인</b>'};
+ document.getElementById('minus').onclick=()=>{if(n>1){n--;upd()}};
+ document.getElementById('plus').onclick=()=>{if(n<30){n++;upd()}};
+ upd();
+ const form=document.getElementById('form');
+ form.addEventListener('submit',e=>{e.preventDefault();
+  const nm=document.getElementById('nm'),ph=document.getElementById('ph');
+  let ok=true;[[nm,'e1'],[ph,'e2']].forEach(([el,id])=>{const bad=!el.value.trim();document.getElementById(id).style.display=bad?'block':'none';if(bad)ok=false});
+  if(!ok)return;
+  const how=form.querySelector('input[name=how]:checked').value;
+  document.getElementById('donetxt').textContent=nm.value.trim()+'님, 사진 '+n+'장 '+(how==='방문'?'작업실 방문':'등기 우편')+' 접수로 남겨 두었습니다. 하루 안에 '+ph.value.trim()+' 번호로 연락드립니다. (화면 예시이며 실제로 전송되지 않습니다)';
+  document.getElementById('done').style.display='block';
+ });
+ // reveal
+ const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('on');io.unobserve(x.target)}}),{threshold:.12}):null;
+ document.querySelectorAll('.rv').forEach(el=>io?io.observe(el):el.classList.add('on'));
+})();
+</script>
+</body>
+</html>
