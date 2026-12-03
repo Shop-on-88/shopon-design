@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>밀대 생면식당 · 그날 민 반죽으로 뽑는 생면 파스타</title>
+<meta name="description" content="밀가루 1kg에 노른자 18개. 매일 아침 밀대로 민 반죽으로 그날 쓸 만큼만 생면을 뽑는 18석 파스타 식당.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;600;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+ --flour:#F5F1E9;--stone:#EAE4D8;--stone2:#E0D8C9;--line:rgba(46,42,34,.16);
+ --ink:#2E2A22;--sub:#5C5547;--yolk:#AD5A0C;--yolk-d:#8F4908;--basil:#4C5A31;
+}
+html{scroll-behavior:smooth;background:var(--flour)}
+body{font-family:'Noto Sans KR',sans-serif;color:var(--ink);background:var(--flour);font-size:16px;line-height:1.65;word-break:keep-all;-webkit-font-smoothing:antialiased;overflow-x:clip}
+img,svg{display:block}
+a{color:inherit}
+.serif{font-family:'Noto Serif KR',serif}
+.num{font-variant-numeric:tabular-nums}
+.wrap{max-width:1200px;margin:0 auto;padding:0 40px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 24px;border-radius:8px;font-size:16px;font-weight:700;text-decoration:none;border:1.5px solid transparent;cursor:pointer;font-family:inherit;transition:background-color .2s,color .2s,border-color .2s}
+.btn-main{background:var(--yolk);color:#fff}
+.btn-main:hover{background:var(--yolk-d)}
+.btn-sub{background:transparent;color:var(--ink);border-color:rgba(46,42,34,.4)}
+.btn-sub:hover{background:var(--stone)}
+.btn:focus-visible,a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #E69A2E;outline-offset:2px}
+.btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* header */
+.top{position:sticky;top:0;z-index:20;background:rgba(245,241,233,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:24px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+.logo svg{width:36px;height:36px}
+.logo b{font-family:'Noto Serif KR',serif;font-weight:700;font-size:24px;line-height:1}
+.logo span{font-size:13px;color:var(--sub);display:block;margin-top:4px}
+.nav{display:flex;gap:32px;font-size:15px;font-weight:500}
+.nav a{text-decoration:none;color:var(--sub);padding:8px 0}
+.nav a:hover{color:var(--ink)}
+.top .btn{height:40px;padding:0 16px;font-size:15px}
+
+/* hero */
+.hero{padding:64px 0 88px;background:var(--ink);color:#F2ECE0}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px;align-items:center}
+.hero small{display:block;font-size:15px;color:#CFC4AE;font-weight:500;margin-bottom:20px}
+.hero h1{font-family:'Noto Serif KR',serif;font-weight:700;font-size:clamp(36px,4.4vw,58px);line-height:1.22;letter-spacing:-.01em}
+.hero h1 em{font-style:normal;color:#F2B866}
+.hero p.lead{font-size:18px;color:#D8CDB8;margin-top:24px;max-width:30em}
+.hero .btn-main{background:#E0943A;color:#2E2A22}.hero .btn-main:hover{background:#F2B866}.hero .btn-sub{color:#F2ECE0;border-color:rgba(242,236,224,.45)}.hero .btn-sub:hover{background:#3A352B}
+.hero .quiet{margin-top:32px;font-size:15px;color:#CFC4AE;padding-top:20px;border-top:1px solid rgba(242,236,224,.18)}
+.hero .acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
+.today{display:flex;gap:32px;margin-top:40px;padding-top:24px;border-top:1px solid var(--line)}
+.today div{font-size:14px;color:var(--sub)}
+.today b{display:block;font-family:'Noto Serif KR',serif;font-size:28px;font-weight:600;color:var(--ink);line-height:1.2;margin-bottom:4px}
+.board{position:relative}
+.board svg{width:100%;height:auto}
+.board figcaption{font-size:13px;color:#CFC4AE;margin-top:12px;text-align:right}
+
+/* section shell */
+.sec{padding:96px 0}
+.sec-hd{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px;align-items:end;margin-bottom:48px}
+.sec-hd small{display:block;font-size:14px;font-weight:700;color:var(--yolk);margin-bottom:12px}
+.sec-hd h2{font-family:'Noto Serif KR',serif;font-weight:700;font-size:clamp(28px,3vw,40px);line-height:1.3}
+.sec-hd p{color:#4A4438;font-size:17px;max-width:34em}
+
+/* dough log */
+.log{background:var(--stone)}
+.log-grid{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:40px;align-items:start}
+.card{background:var(--flour);border:1px solid var(--line);border-radius:16px;padding:32px}
+.recipe h3{font-family:'Noto Serif KR',serif;font-size:22px;font-weight:600;margin-bottom:4px}
+.recipe p.s{font-size:14px;color:var(--sub);margin-bottom:20px}
+.recipe dl{display:grid;grid-template-columns:1fr auto;border-top:1px solid var(--line)}
+.recipe dt,.recipe dd{padding:12px 0;border-bottom:1px solid var(--line);font-size:16px}
+.recipe dd{text-align:right;font-variant-numeric:tabular-nums;font-weight:500}
+.recipe dd.k{color:var(--yolk);font-weight:700}
+.recipe .note{font-size:14px;color:var(--sub);margin-top:16px}
+.tl{list-style:none;position:relative}
+.tl li{display:grid;grid-template-columns:96px 24px minmax(0,1fr);gap:0 16px;padding-bottom:24px;position:relative}
+.tl li:last-child{padding-bottom:0}
+.tl time{font-family:'Noto Serif KR',serif;font-size:22px;font-weight:600;font-variant-numeric:tabular-nums;line-height:1.3;text-align:right}
+.tl .dot{position:relative;display:flex;justify-content:center}
+.tl .dot::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--flour);border:2px solid var(--ink);margin-top:8px;position:relative;z-index:1}
+.tl li::after{content:"";position:absolute;left:123px;top:24px;bottom:-4px;width:2px;background:rgba(46,42,34,.2)}
+.tl li:last-child::after{display:none}
+.tl li.on .dot::before{background:var(--yolk);border-color:var(--yolk)}
+.tl h4{font-size:18px;font-weight:700;line-height:1.4}
+.tl p{font-size:15px;color:var(--sub);margin-top:4px}
+
+/* menu */
+.menu-grid{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:24px}
+.feature{grid-row:span 3;background:var(--ink);color:#F2ECE0;border-radius:20px;padding:40px;display:flex;flex-direction:column}
+.feature svg.shape{width:100%;max-width:360px;height:auto;margin:8px 0 32px}
+.feature .tag{font-size:14px;color:#D8CDB8;margin-bottom:8px}
+.feature h3{font-family:'Noto Serif KR',serif;font-size:32px;font-weight:700;line-height:1.3}
+.feature p{color:#D8CDB8;margin-top:12px;font-size:16px}
+.feature .price{margin-top:auto;padding-top:32px;display:flex;align-items:baseline;justify-content:space-between;border-top:1px solid rgba(242,236,224,.2)}
+.feature .price span{font-size:15px;color:#D8CDB8}
+.feature .price b{font-family:'Noto Serif KR',serif;font-size:32px;font-weight:600;color:#F2B866;font-variant-numeric:tabular-nums}
+.item{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:20px;align-items:start;padding:24px;border:1px solid var(--line);border-radius:16px;background:var(--flour);transition:background-color .2s}
+.item:hover{background:var(--stone)}
+.item svg{width:72px;height:72px;fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.item h3{font-size:18px;font-weight:700;line-height:1.4}
+.item h3 span{display:block;font-size:13px;font-weight:500;color:var(--sub);margin-bottom:4px}
+.item p{font-size:15px;color:var(--sub);margin-top:4px}
+.item b{font-family:'Noto Serif KR',serif;font-size:20px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.menu-foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:24px;font-size:14px;color:var(--sub)}
+
+/* dinner */
+.dinner{background:var(--stone2)}
+.dinner-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px;align-items:center}
+.dinner .kick{display:block;font-size:14px;font-weight:700;color:var(--yolk);margin-bottom:12px}
+.dinner h2{font-family:'Noto Serif KR',serif;font-weight:700;font-size:clamp(28px,3vw,40px);line-height:1.3}
+.dinner .lead{margin-top:16px;color:#4A4438;font-size:17px}
+.dinner .total{margin-top:32px;display:flex;align-items:baseline;gap:12px}
+.dinner .total b{font-family:'Noto Serif KR',serif;font-size:44px;font-weight:700;color:var(--yolk);font-variant-numeric:tabular-nums;line-height:1}
+.dinner .total span{color:var(--sub);font-size:15px}
+.course{list-style:none;background:var(--flour);border-radius:20px;border:1px solid var(--line);overflow:hidden}
+.course li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:20px;padding:24px 32px;border-bottom:1px solid var(--line)}
+.course li:last-child{border-bottom:0}
+.course .n{font-family:'Noto Serif KR',serif;font-size:15px;color:var(--sub);padding-top:2px}
+.course h4{font-size:18px;font-weight:700}
+.course p{font-size:15px;color:var(--sub);margin-top:4px}
+
+/* takeaway */
+.take-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.take{border-top:2px solid var(--ink);padding-top:20px}
+.take h3{font-size:18px;font-weight:700}
+.take .w{font-size:14px;color:var(--sub);margin-top:4px}
+.take .p{font-family:'Noto Serif KR',serif;font-size:28px;font-weight:600;margin-top:16px;font-variant-numeric:tabular-nums}
+.take p.d{font-size:15px;color:var(--sub);margin-top:8px}
+.boil{margin-top:48px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px;align-items:center;padding:24px 32px;border:1px dashed rgba(46,42,34,.35);border-radius:16px}
+.boil svg{width:48px;height:48px;fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.boil p{font-size:16px;color:#4A4438}
+.boil b{color:var(--ink)}
+
+/* reserve */
+.reserve{background:var(--ink);color:#F2ECE0}
+.reserve .sec-hd small{color:#F2B866}
+.reserve .sec-hd p{color:#D8CDB8}
+.rv{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:40px;align-items:start}
+.form{background:#3A352B;border-radius:20px;padding:40px;display:grid;gap:28px}
+.field>label,.field>.lb{display:block;font-size:15px;font-weight:700;margin-bottom:12px;color:#F2ECE0}
+.days,.times{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;min-width:72px;padding:8px 16px;border-radius:8px;border:1.5px solid rgba(242,236,224,.3);background:transparent;color:#F2ECE0;font-family:inherit;font-size:15px;font-weight:500;cursor:pointer;transition:background-color .2s,border-color .2s;line-height:1.3}
+.chip small{display:block;font-size:12px;color:#CFC4AE}
+.chip:hover{border-color:rgba(242,236,224,.6)}
+.chip[aria-pressed="true"]{background:#F2ECE0;color:var(--ink);border-color:#F2ECE0}
+.chip[aria-pressed="true"] small{color:var(--sub)}
+.chip:disabled{opacity:.45;cursor:not-allowed;text-decoration:line-through}
+.step{display:inline-flex;align-items:center;border:1.5px solid rgba(242,236,224,.3);border-radius:8px}
+.step button{width:48px;height:48px;background:none;border:0;color:#F2ECE0;font-size:22px;cursor:pointer;font-family:inherit}
+.step output{min-width:64px;text-align:center;font-size:17px;font-weight:700;font-variant-numeric:tabular-nums}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.two input{width:100%;height:48px;border-radius:8px;border:1.5px solid rgba(242,236,224,.3);background:transparent;color:#F2ECE0;font-family:inherit;font-size:16px;padding:0 16px}
+.two input::placeholder{color:#A99F8C}
+.form .btn-main{width:100%;height:52px;font-size:17px;background:#E0943A;color:#2E2A22}
+.form .btn-main:hover{background:#F2B866}
+.done{display:none;padding:20px 24px;border-radius:12px;background:#F2ECE0;color:var(--ink);font-size:16px}
+.done b{display:block;font-size:18px;margin-bottom:4px}
+.done.show{display:block;animation:rise .4s ease-out both}
+.rv-side{display:grid;gap:24px}
+.rv-side .box{border:1px solid rgba(242,236,224,.2);border-radius:16px;padding:28px}
+.rv-side h3{font-size:17px;font-weight:700;margin-bottom:12px}
+.rv-side ul{list-style:none;display:grid;gap:8px}
+.rv-side li{font-size:15px;color:#D8CDB8;padding-left:20px;position:relative}
+.rv-side li::before{content:"";position:absolute;left:0;top:11px;width:8px;height:2px;background:#F2B866}
+.hours{display:grid;grid-template-columns:auto 1fr;gap:8px 24px;font-size:15px;color:#D8CDB8}
+.hours dt{color:#F2ECE0;font-weight:500}
+.hours dd{font-variant-numeric:tabular-nums}
+
+/* visit */
+.visit-grid{display:grid;grid-template-columns:minmax(0,480px) minmax(0,1fr);gap:64px;align-items:center}
+.map{border-radius:20px;overflow:hidden;border:1px solid var(--line);max-width:480px;width:100%}
+.map svg{width:100%;height:auto}
+.visit h2{font-family:'Noto Serif KR',serif;font-weight:700;font-size:clamp(28px,3vw,40px);line-height:1.3;margin-bottom:24px}
+.info{display:grid;gap:20px}
+.info div{display:grid;grid-template-columns:24px minmax(0,1fr);gap:16px;align-items:start}
+.info svg{width:24px;height:24px;fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;margin-top:2px}
+.info b{display:block;font-size:16px}
+.info span{font-size:15px;color:var(--sub)}
+
+footer{border-top:1px solid var(--line);padding:40px 0 48px;font-size:14px;color:var(--sub)}
+footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:center}
+footer b{font-family:'Noto Serif KR',serif;font-size:20px;color:var(--ink)}
+
+.rise{animation:rise .6s ease-out both}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+@media(max-width:1024px){
+ .nav{display:none}
+ .hero .wrap,.sec-hd,.log-grid,.dinner-grid,.rv,.visit-grid{grid-template-columns:1fr}
+ .board{order:-1}
+ .menu-grid{grid-template-columns:1fr}
+ .feature{grid-row:auto}
+}
+@media(max-width:640px){
+ .wrap{padding:0 16px}
+ .top .wrap{height:60px}
+ .logo span{display:none}
+ .hero{padding:24px 0 56px}
+ .hero .wrap{gap:28px}
+ .hero p.lead{font-size:16px}
+ .hero .acts .btn{flex:1 1 auto}
+ .today{gap:20px}
+ .today b{font-size:22px}
+ .sec{padding:64px 0}
+ .sec-hd{margin-bottom:32px;gap:16px}
+ .card{padding:24px}
+ .tl li{grid-template-columns:64px 20px minmax(0,1fr);gap:0 12px}
+ .tl time{font-size:18px}
+ .tl li::after{left:85px}
+ .feature{padding:28px}
+ .feature h3{font-size:26px}
+ .item{grid-template-columns:56px minmax(0,1fr);padding:20px;gap:16px}
+ .item svg{width:56px;height:56px}
+ .item b{grid-column:2;font-size:18px}
+ .course li{padding:20px;grid-template-columns:48px minmax(0,1fr);gap:12px}
+ .take-grid{grid-template-columns:1fr;gap:28px}
+ .boil{grid-template-columns:1fr;padding:20px}
+ .form{padding:24px}
+ .two{grid-template-columns:1fr}
+ .dinner .total b{font-size:36px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header class="top">
+ <div class="wrap">
+  <a class="logo" href="#" aria-label="밀대 생면식당 처음으로">
+   <svg viewBox="0 0 36 36" aria-hidden="true"><rect x="1" y="1" width="34" height="34" rx="8" fill="#2E2A22"/><rect x="7" y="15" width="22" height="6" rx="3" fill="#F5F1E9"/><rect x="3.5" y="16.5" width="5" height="3" rx="1.5" fill="#E69A2E"/><rect x="27.5" y="16.5" width="5" height="3" rx="1.5" fill="#E69A2E"/></svg>
+   <div><b>밀대</b><span>생면식당 · 18석</span></div>
+  </a>
+  <nav class="nav" aria-label="주요 메뉴">
+   <a href="#log">하루 반죽</a><a href="#menu">메뉴</a><a href="#dinner">저녁 상</a><a href="#take">생면 포장</a><a href="#visit">오시는 길</a>
+  </nav>
+  <a class="btn btn-main" href="#reserve">예약</a>
+ </div>
+</header>
+
+<main>
+<section class="hero">
+ <div class="wrap">
+  <div class="rise">
+   <small>생면 파스타 · 점심 11:30 / 저녁 17:30</small>
+   <h1>노른자 반죽을 밀대로 밀어, <em>그날 쓸 만큼만</em> 면을 뽑습니다</h1>
+   <p class="lead">밀가루 1kg에 노른자 18개. 아침 7시 반에 반죽해 40분 쉬게 한 뒤 접시에 나갈 면을 손으로 자릅니다. 반죽이 다 떨어지면 그날 영업도 끝납니다.</p>
+   <div class="acts">
+    <a class="btn btn-main" href="#reserve">저녁 자리 예약 <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <a class="btn btn-sub" href="#menu">면 모양별 메뉴</a>
+   </div>
+   <p class="quiet">오늘 민 반죽 4kg · 면 여섯 가지 · 18석</p>
+  
+  </div>
+
+  <figure class="board rise" style="animation-delay:.1s">
+   <svg viewBox="0 0 720 600" role="img" aria-label="위에서 내려다본 대리석 작업대. 밀가루 더미 가운데 우물에 노른자 네 개가 담겨 있고, 옆에 나무 밀대와 스크래퍼, 썰어서 둥지처럼 감아 둔 탈리아텔레 세 덩이, 바질 잎이 놓여 있다">
+    <defs>
+     <linearGradient id="mb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F1ECE3"/><stop offset=".55" stop-color="#E7E1D6"/><stop offset="1" stop-color="#DCD5C8"/></linearGradient>
+     <radialGradient id="fl" cx=".45" cy=".4" r=".6"><stop offset="0" stop-color="#FFFDF8"/><stop offset=".7" stop-color="#F6F0E2"/><stop offset="1" stop-color="#E9E0CC"/></radialGradient>
+     <radialGradient id="well" cx=".5" cy=".55" r=".55"><stop offset="0" stop-color="#E3D6BB"/><stop offset="1" stop-color="#F3EBDA"/></radialGradient>
+     <radialGradient id="yk" cx=".38" cy=".34" r=".7"><stop offset="0" stop-color="#FFC75A"/><stop offset=".55" stop-color="#F0A12C"/><stop offset="1" stop-color="#C9701A"/></radialGradient>
+     <radialGradient id="white" cx=".5" cy=".5" r=".55"><stop offset="0" stop-color="#FBF5E6" stop-opacity=".95"/><stop offset="1" stop-color="#F3EAD4" stop-opacity=".5"/></radialGradient>
+     <linearGradient id="pin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7A5230"/><stop offset=".22" stop-color="#C79A68"/><stop offset=".5" stop-color="#B0814F"/><stop offset=".85" stop-color="#7F5532"/><stop offset="1" stop-color="#5E3D22"/></linearGradient>
+     <linearGradient id="pinEnd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5C3B20"/><stop offset=".4" stop-color="#9C6E42"/><stop offset="1" stop-color="#4A2F19"/></linearGradient>
+     <linearGradient id="steel" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9AA0A3"/><stop offset=".45" stop-color="#E4E6E5"/><stop offset="1" stop-color="#A3A8AA"/></linearGradient>
+     <linearGradient id="nood" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F4CF86"/><stop offset="1" stop-color="#DDA552"/></linearGradient>
+     <filter id="sh" x="-20%" y="-20%" width="140%" height="160%"><feGaussianBlur in="SourceAlpha" stdDeviation="8"/><feOffset dx="6" dy="10"/><feComponentTransfer><feFuncA type="linear" slope=".22"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+     <filter id="sh2" x="-20%" y="-20%" width="140%" height="160%"><feGaussianBlur in="SourceAlpha" stdDeviation="3"/><feOffset dx="2" dy="4"/><feComponentTransfer><feFuncA type="linear" slope=".25"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+     <filter id="soft"><feGaussianBlur stdDeviation="2.4"/></filter>
+     <clipPath id="slab"><rect x="0" y="0" width="720" height="600" rx="24"/></clipPath>
+    </defs>
+    <g clip-path="url(#slab)">
+     <rect width="720" height="600" fill="url(#mb)"/>
+     <g fill="none" stroke="#B9B0A0" stroke-linecap="round" opacity=".55">
+      <path d="M-20 120 C 90 140, 150 90, 260 130 S 420 210, 520 170 S 680 120, 760 160" stroke-width="1.4"/>
+      <path d="M140 132 C 170 170, 160 210, 210 250" stroke-width=".9"/>
+      <path d="M-30 430 C 80 410, 170 470, 290 450 S 470 380, 560 420 S 700 500, 760 470" stroke-width="1.2"/>
+      <path d="M420 400 C 440 350, 500 330, 530 300" stroke-width=".8"/>
+      <path d="M600 -10 C 590 60, 630 110, 610 180" stroke-width="1"/>
+      <path d="M60 560 C 120 530, 180 560, 230 610" stroke-width=".8"/>
+     </g>
+     <g fill="none" stroke="#CFC7B8" stroke-width="3" opacity=".35"><path d="M-20 300 C 140 280, 260 330, 380 300 S 600 250, 760 290"/></g>
+
+     <!-- flour dusting -->
+     <g fill="#FFFDF7" opacity=".9">
+      <circle cx="120" cy="80" r="2"/><circle cx="160" cy="62" r="1.4"/><circle cx="96" cy="140" r="1.8"/><circle cx="420" cy="70" r="1.6"/><circle cx="470" cy="104" r="2.2"/><circle cx="380" cy="512" r="1.8"/><circle cx="300" cy="548" r="1.4"/><circle cx="560" cy="540" r="2"/><circle cx="640" cy="380" r="1.6"/><circle cx="90" cy="360" r="2.2"/><circle cx="60" cy="300" r="1.4"/><circle cx="508" cy="460" r="1.4"/>
+     </g>
+
+     <!-- flour mound with well -->
+     <g filter="url(#sh)">
+      <path d="M296 132 C 334 122, 372 140, 404 158 C 446 182, 476 230, 470 284 C 480 330, 452 372, 430 400 C 404 436, 356 462, 304 454 C 262 466, 214 446, 182 418 C 146 390, 116 346, 126 296 C 114 250, 140 204, 176 176 C 208 148, 252 128, 296 132 Z" fill="url(#fl)"/>
+      <path d="M150 360 C 170 400, 220 436, 280 446 M440 230 C 456 270, 456 320, 436 360" fill="none" stroke="#E4D9C2" stroke-width="10" stroke-linecap="round" opacity=".55"/>
+     </g>
+     <g fill="none" stroke="#E2D8C2" stroke-width="1.4" opacity=".8">
+      <path d="M180 214 C 196 196, 214 184, 236 176"/><path d="M420 240 C 432 262, 436 290, 430 318"/><path d="M190 380 C 210 402, 240 418, 270 424"/><path d="M370 410 C 392 398, 410 382, 420 362"/>
+     </g>
+     <path d="M300 200 C 360 198, 398 240, 398 294 C 398 350, 356 386, 300 386 C 240 386, 202 348, 204 292 C 206 236, 244 202, 300 200 Z" fill="url(#well)"/>
+     <path d="M300 200 C 360 198, 398 240, 398 294" fill="none" stroke="#D2C29F" stroke-width="2" opacity=".6"/>
+     <!-- egg whites trace + yolks -->
+     <ellipse cx="300" cy="294" rx="82" ry="70" fill="url(#white)"/>
+     <g filter="url(#sh2)">
+      <circle cx="270" cy="268" r="28" fill="url(#yk)"/>
+      <circle cx="334" cy="262" r="27" fill="url(#yk)"/>
+      <circle cx="262" cy="326" r="26" fill="url(#yk)"/>
+      <circle cx="330" cy="328" r="28" fill="url(#yk)"/>
+     </g>
+     <g fill="#FFF2CF" opacity=".85">
+      <ellipse cx="261" cy="258" rx="8" ry="5" transform="rotate(-30 261 258)"/>
+      <ellipse cx="325" cy="252" rx="7.5" ry="4.6" transform="rotate(-30 325 252)"/>
+      <ellipse cx="254" cy="317" rx="7" ry="4.4" transform="rotate(-30 254 317)"/>
+      <ellipse cx="321" cy="318" rx="8" ry="5" transform="rotate(-30 321 318)"/>
+     </g>
+     <!-- fork -->
+     <g transform="translate(486 110) rotate(-32)" filter="url(#sh2)">
+      <rect x="0" y="-7" width="130" height="14" rx="7" fill="url(#steel)"/>
+      <path d="M-6 -16 L -64 -18 M-6 -5 L -66 -6 M-6 5 L -66 6 M-6 16 L -64 18" stroke="#BFC3C4" stroke-width="5" stroke-linecap="round"/>
+      <rect x="-14" y="-20" width="18" height="40" rx="8" fill="#C9CDCD"/>
+     </g>
+
+     <!-- rolling pin -->
+     <g transform="translate(70 540) rotate(-5)" filter="url(#sh)">
+      <rect x="-14" y="-12" width="48" height="24" rx="12" fill="url(#pinEnd)"/>
+      <rect x="22" y="-26" width="300" height="52" rx="26" fill="url(#pin)"/>
+      <rect x="310" y="-12" width="48" height="24" rx="12" fill="url(#pinEnd)"/>
+      <g stroke="#6A4626" stroke-width="1" opacity=".35" fill="none"><path d="M40 -12 C 120 -16, 200 -8, 300 -14"/><path d="M48 10 C 130 6, 210 14, 296 8"/></g>
+      <rect x="60" y="-22" width="200" height="8" rx="4" fill="#F5F1E9" opacity=".35"/>
+     </g>
+
+     <!-- bench scraper -->
+     <g transform="translate(40 52) rotate(-10)" filter="url(#sh2)">
+      <rect x="0" y="0" width="110" height="74" rx="4" fill="url(#steel)"/>
+      <rect x="0" y="0" width="110" height="22" rx="4" fill="#3B3328"/>
+      <rect x="0" y="16" width="110" height="6" fill="#2A241C"/>
+     </g>
+
+     <!-- tagliatelle nests -->
+     <g filter="url(#sh2)"><g transform="translate(596 318) scale(1)"><ellipse cx="4" cy="6" rx="48" ry="42" fill="#000" opacity=".05"/><path d="M32.1 6.5 L29.8 10.7 L26.8 14.5 L23.1 18.0 L18.8 21.1 L14.0 23.5 L8.9 25.4 L3.5 26.6 L-1.9 27.1 L-7.3 26.9 L-12.4 26.1 L-17.2 24.5 L-21.6 22.3 L-25.4 19.5 L-28.5 16.2 L-30.9 12.5 L-32.5 8.5 L-33.2 4.2 L-33.1 -0.2 L-32.1 -4.6 L-30.2 -8.8 L-27.6 -12.9 L-24.3 -16.6 L-20.3 -19.9 L-15.7 -22.7 L-10.8 -24.9 L-5.5 -26.5 L-0.2 -27.4 L5.2 -27.6" fill="none" stroke="#C99A52" stroke-width="10" stroke-linecap="butt" stroke-linejoin="round"/><path d="M32.1 6.5 L29.8 10.7 L26.8 14.5 L23.1 18.0 L18.8 21.1 L14.0 23.5 L8.9 25.4 L3.5 26.6 L-1.9 27.1 L-7.3 26.9 L-12.4 26.1 L-17.2 24.5 L-21.6 22.3 L-25.4 19.5 L-28.5 16.2 L-30.9 12.5 L-32.5 8.5 L-33.2 4.2 L-33.1 -0.2 L-32.1 -4.6 L-30.2 -8.8 L-27.6 -12.9 L-24.3 -16.6 L-20.3 -19.9 L-15.7 -22.7 L-10.8 -24.9 L-5.5 -26.5 L-0.2 -27.4 L5.2 -27.6" fill="none" stroke="#F6E2B0" stroke-width="7" stroke-linecap="butt" stroke-linejoin="round"/><path d="M-21.9 -29.3 L-17.0 -32.4 L-11.4 -34.4 L-5.2 -35.3 L1.3 -34.9 L7.8 -33.3 L14.1 -30.6 L20.0 -26.9 L25.1 -22.3 L29.4 -17.1 L32.5 -11.3 L34.5 -5.3 L35.1 0.7 L34.5 6.4 L32.5 11.7 L29.4 16.3 L25.1 20.1 L20.0 22.8 L14.1 24.4 L7.8 24.8 L1.3 24.0 L-5.2 22.0 L-11.4 18.9 L-17.0 14.9 L-21.9 10.0 L-25.7 4.5 L-28.5 -1.3 L-29.9 -7.4 L-30.1 -13.3" fill="none" stroke="#C99A52" stroke-width="10" stroke-linecap="butt" stroke-linejoin="round"/><path d="M-21.9 -29.3 L-17.0 -32.4 L-11.4 -34.4 L-5.2 -35.3 L1.3 -34.9 L7.8 -33.3 L14.1 -30.6 L20.0 -26.9 L25.1 -22.3 L29.4 -17.1 L32.5 -11.3 L34.5 -5.3 L35.1 0.7 L34.5 6.4 L32.5 11.7 L29.4 16.3 L25.1 20.1 L20.0 22.8 L14.1 24.4 L7.8 24.8 L1.3 24.0 L-5.2 22.0 L-11.4 18.9 L-17.0 14.9 L-21.9 10.0 L-25.7 4.5 L-28.5 -1.3 L-29.9 -7.4 L-30.1 -13.3" fill="none" stroke="#F6E2B0" stroke-width="7" stroke-linecap="butt" stroke-linejoin="round"/><path d="M-20.4 -27.9 L-17.1 -30.8 L-13.6 -33.0 L-9.8 -34.4 L-5.8 -35.1 L-1.8 -35.1 L2.3 -34.3 L6.2 -32.7 L9.9 -30.5 L13.3 -27.6 L16.4 -24.0 L19.0 -20.0 L21.1 -15.6 L22.7 -10.8 L23.8 -5.9 L24.2 -0.8 L24.0 4.2 L23.2 9.1 L21.8 13.8 L19.9 18.1 L17.4 22.0 L14.5 25.3 L11.2 28.1 L7.6 30.1 L3.8 31.5 L-0.2 32.0 L-4.3 31.9 L-8.3 30.9 L-12.1 29.2" fill="none" stroke="#C99A52" stroke-width="10" stroke-linecap="butt" stroke-linejoin="round"/><path d="M-20.4 -27.9 L-17.1 -30.8 L-13.6 -33.0 L-9.8 -34.4 L-5.8 -35.1 L-1.8 -35.1 L2.3 -34.3 L6.2 -32.7 L9.9 -30.5 L13.3 -27.6 L16.4 -24.0 L19.0 -20.0 L21.1 -15.6 L22.7 -10.8 L23.8 -5.9 L24.2 -0.8 L24.0 4.2 L23.2 9.1 L21.8 13.8 L19.9 18.1 L17.4 22.0 L14.5 25.3 L11.2 28.1 L7.6 30.1 L3.8 31.5 L-0.2 32.0 L-4.3 31.9 L-8.3 30.9 L-12.1 29.2" fill="none" stroke="#F6E2B0" stroke-width="7" stroke-linecap="butt" stroke-linejoin="round"/><path d="M2.4 -23.5 L7.0 -23.3 L11.2 -22.5 L15.0 -21.0 L18.1 -19.0 L20.5 -16.4 L22.2 -13.4 L22.9 -10.1 L22.8 -6.5 L21.9 -2.8 L20.1 0.8 L17.5 4.3 L14.2 7.5 L10.3 10.4 L6.0 12.7 L1.4 14.6 L-3.4 15.8 L-8.2 16.4 L-12.8 16.3 L-17.1 15.5 L-20.9 14.1 L-24.1 12.1 L-26.6 9.6 L-28.3 6.6 L-29.2 3.3 L-29.1 -0.2 L-28.3 -3.9 L-26.5 -7.5 L-24.0 -11.0" fill="none" stroke="#C99A52" stroke-width="10" stroke-linecap="butt" stroke-linejoin="round"/><path d="M2.4 -23.5 L7.0 -23.3 L11.2 -22.5 L15.0 -21.0 L18.1 -19.0 L20.5 -16.4 L22.2 -13.4 L22.9 -10.1 L22.8 -6.5 L21.9 -2.8 L20.1 0.8 L17.5 4.3 L14.2 7.5 L10.3 10.4 L6.0 12.7 L1.4 14.6 L-3.4 15.8 L-8.2 16.4 L-12.8 16.3 L-17.1 15.5 L-20.9 14.1 L-24.1 12.1 L-26.6 9.6 L-28.3 6.6 L-29.2 3.3 L-29.1 -0.2 L-28.3 -3.9 L-26.5 -7.5 L-24.0 -11.0" fill="none" stroke="#F3DCA2" stroke-width="7" stroke-linecap="butt" stroke-linejoin="round"/><path d="M-27.1 -3.6 L-25.5 -10.6 L-22.8 -17.1 L-19.1 -22.7 L-14.5 -27.2 L-9.3 -30.5 L-3.6 -32.3 L2.2 -32.7 L8.0 -31.6 L13.4 -28.9 L18.3 -25.0 L22.5 -19.9 L25.7 -13.8 L27.9 -7.0 L28.9 0.2 L28.7 7.5 L27.3 14.6 L24.7 21.2 L21.2 26.9 L16.7 31.7 L11.6 35.2 L6.0 37.3 L0.2 37.9 L-5.6 37.1 L-11.1 34.7 L-16.1 31.0 L-20.4 26.0 L-23.8 20.1 L-26.2 13.4" fill="none" stroke="#C99A52" stroke-width="10" stroke-linecap="butt" stroke-linejoin="round"/><path d="M-27.1 -3.6 L-25.5 -10.6 L-22.8 -17.1 L-19.1 -22.7 L-14.5 -27.2 L-9.3 -30.5 L-3.6 -32.3 L2.2 -32.7 L8.0 -31.6 L13.4 -28.9 L18.3 -25.0 L22.5 -19.9 L25.7 -13.8 L27.9 -7.0 L28.9 0.2 L28.7 7.5 L27.3 14.6 L24.7 21.2 L21.2 26.9 L16.7 31.7 L11.6 35.2 L6.0 37.3 L0.2 37.9 L-5.6 37.1 L-11.1 34.7 L-16.1 31.0 L-20.4 26.0 L-23.8 20.1 L-26.2 13.4" fill="none" stroke="#F3DCA2" stroke-width="7" stroke-linecap="butt" stroke-linejoin="round"/><path d="M20.1 -22.1 L24.5 -17.2 L28.3 -12.0 L31.3 -6.7 L33.4 -1.3 L34.6 3.8 L34.8 8.6 L34.0 12.9 L32.3 16.6 L29.7 19.6 L26.3 21.8 L22.1 23.1 L17.3 23.5 L12.1 23.0 L6.6 21.6 L0.9 19.3 L-4.7 16.2 L-10.2 12.4 L-15.2 8.1 L-19.8 3.2 L-23.7 -1.9 L-26.8 -7.2 L-29.1 -12.5 L-30.4 -17.7 L-30.8 -22.5 L-30.2 -27.0 L-28.7 -30.8 L-26.2 -33.9 L-22.9 -36.2" fill="none" stroke="#C99A52" stroke-width="10" stroke-linecap="butt" stroke-linejoin="round"/><path d="M20.1 -22.1 L24.5 -17.2 L28.3 -12.0 L31.3 -6.7 L33.4 -1.3 L34.6 3.8 L34.8 8.6 L34.0 12.9 L32.3 16.6 L29.7 19.6 L26.3 21.8 L22.1 23.1 L17.3 23.5 L12.1 23.0 L6.6 21.6 L0.9 19.3 L-4.7 16.2 L-10.2 12.4 L-15.2 8.1 L-19.8 3.2 L-23.7 -1.9 L-26.8 -7.2 L-29.1 -12.5 L-30.4 -17.7 L-30.8 -22.5 L-30.2 -27.0 L-28.7 -30.8 L-26.2 -33.9 L-22.9 -36.2" fill="none" stroke="#EFD394" stroke-width="7" stroke-linecap="butt" stroke-linejoin="round"/><path d="M-7.2 29.1 L-12.0 25.7 L-16.1 21.5 L-19.4 16.7 L-21.9 11.3 L-23.3 5.6 L-23.8 -0.2 L-23.2 -6.0 L-21.6 -11.7 L-19.1 -16.9 L-15.7 -21.7 L-11.4 -25.7 L-6.6 -28.9 L-1.2 -31.2 L4.4 -32.5 L10.3 -32.8 L16.1 -32.0 L21.6 -30.3 L26.8 -27.5 L31.5 -23.9 L35.4 -19.6 L38.6 -14.6 L40.8 -9.2 L42.0 -3.4 L42.2 2.5 L41.4 8.3 L39.6 13.8 L36.8 19.0 L33.2 23.5" fill="none" stroke="#C99A52" stroke-width="10" stroke-linecap="butt" stroke-linejoin="round"/><path d="M-7.2 29.1 L-12.0 25.7 L-16.1 21.5 L-19.4 16.7 L-21.9 11.3 L-23.3 5.6 L-23.8 -0.2 L-23.2 -6.0 L-21.6 -11.7 L-19.1 -16.9 L-15.7 -21.7 L-11.4 -25.7 L-6.6 -28.9 L-1.2 -31.2 L4.4 -32.5 L10.3 -32.8 L16.1 -32.0 L21.6 -30.3 L26.8 -27.5 L31.5 -23.9 L35.4 -19.6 L38.6 -14.6 L40.8 -9.2 L42.0 -3.4 L42.2 2.5 L41.4 8.3 L39.6 13.8 L36.8 19.0 L33.2 23.5" fill="none" stroke="#F6E2B0" stroke-width="7" stroke-linecap="butt" stroke-linejoin="round"/><path d="M-18.7 27.6 L-19.8 23.5 L-20.3 19.0 L-20.2 14.0 L-19.4 8.8 L-18.0 3.5 L-16.1 -1.7 L-13.7 -6.8 L-10.8 -11.5 L-7.6 -15.6 L-4.1 -19.2 L-0.5 -22.1 L3.2 -24.2 L6.9 -25.5 L10.4 -25.8 L13.7 -25.3 L16.6 -23.9 L19.1 -21.6 L21.1 -18.6 L22.5 -14.9 L23.3 -10.6 L23.6 -5.9 L23.2 -0.8 L22.1 4.5 L20.5 9.8 L18.4 14.9 L15.8 19.8 L12.8 24.3 L9.4 28.3" fill="none" stroke="#C99A52" stroke-width="10" stroke-linecap="butt" stroke-linejoin="round"/><path d="M-18.7 27.6 L-19.8 23.5 L-20.3 19.0 L-20.2 14.0 L-19.4 8.8 L-18.0 3.5 L-16.1 -1.7 L-13.7 -6.8 L-10.8 -11.5 L-7.6 -15.6 L-4.1 -19.2 L-0.5 -22.1 L3.2 -24.2 L6.9 -25.5 L10.4 -25.8 L13.7 -25.3 L16.6 -23.9 L19.1 -21.6 L21.1 -18.6 L22.5 -14.9 L23.3 -10.6 L23.6 -5.9 L23.2 -0.8 L22.1 4.5 L20.5 9.8 L18.4 14.9 L15.8 19.8 L12.8 24.3 L9.4 28.3" fill="none" stroke="#EFD394" stroke-width="7" stroke-linecap="butt" stroke-linejoin="round"/><path d="M21.9 -15.1 L25.3 -10.2 L28.0 -5.2 L30.1 -0.3 L31.4 4.3 L31.9 8.6 L31.6 12.4 L30.5 15.7 L28.7 18.3 L26.1 20.2 L22.8 21.3 L19.0 21.7 L14.7 21.2 L10.0 20.0 L5.1 18.0 L0.1 15.3 L-5.0 12.0 L-9.9 8.1 L-14.5 3.8 L-18.8 -0.9 L-22.5 -5.8 L-25.7 -10.8 L-28.2 -15.7 L-30.0 -20.5 L-31.0 -25.0 L-31.2 -29.1 L-30.6 -32.7 L-29.2 -35.7 L-27.0 -38.1" fill="none" stroke="#C99A52" stroke-width="10" stroke-linecap="butt" stroke-linejoin="round"/><path d="M21.9 -15.1 L25.3 -10.2 L28.0 -5.2 L30.1 -0.3 L31.4 4.3 L31.9 8.6 L31.6 12.4 L30.5 15.7 L28.7 18.3 L26.1 20.2 L22.8 21.3 L19.0 21.7 L14.7 21.2 L10.0 20.0 L5.1 18.0 L0.1 15.3 L-5.0 12.0 L-9.9 8.1 L-14.5 3.8 L-18.8 -0.9 L-22.5 -5.8 L-25.7 -10.8 L-28.2 -15.7 L-30.0 -20.5 L-31.0 -25.0 L-31.2 -29.1 L-30.6 -32.7 L-29.2 -35.7 L-27.0 -38.1" fill="none" stroke="#F6E2B0" stroke-width="7" stroke-linecap="butt" stroke-linejoin="round"/><circle cx="8" cy="19" r="1.3" fill="#FFF8E6"/><circle cx="31" cy="-3" r="1.3" fill="#FFF8E6"/><circle cx="-13" cy="7" r="1.3" fill="#FFF8E6"/><circle cx="-31" cy="24" r="1.3" fill="#FFF8E6"/><circle cx="35" cy="0" r="1.3" fill="#FFF8E6"/><circle cx="23" cy="-4" r="1.3" fill="#FFF8E6"/><circle cx="1" cy="-0" r="1.3" fill="#FFF8E6"/><circle cx="15" cy="37" r="1.3" fill="#FFF8E6"/><circle cx="-19" cy="-14" r="1.3" fill="#FFF8E6"/><circle cx="6" cy="2" r="1.3" fill="#FFF8E6"/><circle cx="-0" cy="0" r="1.3" fill="#FFF8E6"/><circle cx="-26" cy="-21" r="1.3" fill="#FFF8E6"/><circle cx="-2" cy="2" r="1.3" fill="#FFF8E6"/><circle cx="7" cy="25" r="1.3" fill="#FFF8E6"/></g><g transform="translate(636 448) scale(0.82)"><ellipse cx="4" cy="6" rx="48" ry="42" fill="#000" opacity=".05"/><path d="M15.4 13.7 L12.1 16.1 L8.6 18.0 L4.9 19.2 L1.1 19.8 L-2.7 19.8 L-6.4 19.1 L-10.0 17.9 L-13.2 16.0 L-16.1 13.5 L-18.6 10.6 L-20.6 7.3 L-22.1 3.6 L-23.0 -0.3 L-23.3 -4.3 L-23.0 -8.4 L-22.1 -12.5 L-20.6 -16.3 L-18.6 -19.9 L-16.2 -23.2 L-13.2 -26.1 L-10.0 -28.4 L-6.4 -30.2 L-2.7 -31.4 L1.1 -32.0 L4.9 -31.9 L8.6 -31.2 L12.1 -29.8 L15.4 -27.9" fill="none" stroke="#C99A52" stroke-width="10" stroke-linecap="butt" stroke-linejoin="round"/><path d="M15.4 13.7 L12.1 16.1 L8.6 18.0 L4.9 19.2 L1.1 19.8 L-2.7 19.8 L-6.4 19.1 L-10.0 17.9 L-13.2 16.0 L-16.1 13.5 L-18.6 10.6 L-20.6 7.3 L-22.1 3.6 L-23.0 -0.3 L-23.3 -4.3 L-23.0 -8.4 L-22.1 -12.5 L-20.6 -16.3 L-18.6 -19.9 L-16.2 -23.2 L-13.2 -26.1 L-10.0 -28.4 L-6.4 -30.2 L-2.7 -31.4 L1.1 -32.0 L4.9 -31.9 L8.6 -31.2 L12.1 -29.8 L15.4 -27.9" fill="none" stroke="#EFD394" stroke-width="7" stroke-linecap="butt" stroke-linejoin="round"/><path d="M-19.5 -9.9 L-14.7 -12.5 L-9.4 -14.4 L-3.9 -15.6 L1.6 -16.0 L6.9 -15.7 L11.8 -14.6 L16.1 -12.7 L19.7 -10.2 L22.4 -7.1 L24.2 -3.6 L24.9 0.3 L24.6 4.4 L23.2 8.5 L20.9 12.4 L17.6 16.1 L13.6 19.4 L8.9 22.2 L3.7 24.4 L-1.7 25.8 L-7.2 26.5 L-12.6 26.5 L-17.6 25.6 L-22.2 24.0 L-26.0 21.7 L-29.1 18.8 L-31.2 15.4 L-32.3 11.6 L-32.3 7.6" fill="none" stroke="#C99A52" stroke-width="10" stroke-linecap="butt" stroke-linejoin="round"/><path d="M-19.5 -9.9 L-14.7 -12.5 L-9.4 -14.4 L-3.9 -15.6 L1.6 -16.0 L6.9 -15.7 L11.8 -14.6 L16.1 -12.7 L19.7 -10.2 L22.4 -7.1 L24.2 -3.6 L24.9 0.3 L24.6 4.4 L23.2 8.5 L20.9 12.4 L17.6 16.1 L13.6 19.4 L8.9 22.2 L3.7 24.4 L-1.7 25.8 L-7.2 26.5 L-12.6 26.5 L-17.6 25.6 L-22.2 24.0 L-26.0 21.7 L-29.1 18.8 L-31.2 15.4 L-32.3 11.6 L-32.3 7.6" fill="none" stroke="#F6E2B0" stroke-width="7" stroke-linecap="butt" stroke-linejoin="round"/><path d="M-30.3 -8.5 L-28.8 -13.1 L-26.8 -17.4 L-24.1 -21.2 L-20.9 -24.5 L-17.3 -27.1 L-13.2 -29.1 L-8.9 -30.4 L-4.5 -31.0 L0.1 -30.7 L4.6 -29.8 L9.1 -28.1 L13.2 -25.7 L17.1 -22.7 L20.5 -19.1 L23.4 -15.0 L25.8 -10.6 L27.5 -5.8 L28.6 -0.9 L29.0 4.1 L28.6 9.0 L27.6 13.8 L26.0 18.2 L23.7 22.3 L20.8 26.0 L17.5 29.0 L13.7 31.5 L9.5 33.2 L5.2 34.2" fill="none" stroke="#C99A52" stroke-width="10" stroke-linecap="butt" stroke-linejoin="round"/><path d="M-30.3 -8.5 L-28.8 -13.1 L-26.8 -17.4 L-24.1 -21.2 L-20.9 -24.5 L-17.3 -27.1 L-13.2 -29.1 L-8.9 -30.4 L-4.5 -31.0 L0.1 -30.7 L4.6 -29.8 L9.1 -28.1 L13.2 -25.7 L17.1 -22.7 L20.5 -19.1 L23.4 -15.0 L25.8 -10.6 L27.5 -5.8 L28.6 -0.9 L29.0 4.1 L28.6 9.0 L27.6 13.8 L26.0 18.2 L23.7 22.3 L20.8 26.0 L17.5 29.0 L13.7 31.5 L9.5 33.2 L5.2 34.2" fill="none" stroke="#EFD394" stroke-width="7" stroke-linecap="butt" stroke-linejoin="round"/><path d="M-23.5 18.4 L-25.5 14.0 L-26.8 9.4 L-27.3 4.6 L-27.0 -0.1 L-26.0 -4.7 L-24.3 -9.1 L-21.9 -13.1 L-18.9 -16.7 L-15.3 -19.7 L-11.3 -22.1 L-6.9 -23.8 L-2.2 -24.8 L2.5 -25.0 L7.2 -24.4 L11.9 -23.1 L16.2 -21.1 L20.3 -18.5 L23.8 -15.2 L26.9 -11.4 L29.3 -7.2 L31.0 -2.7 L32.0 2.0 L32.2 6.7 L31.7 11.4 L30.4 16.0 L28.4 20.3 L25.8 24.1 L22.5 27.5" fill="none" stroke="#C99A52" stroke-width="10" stroke-linecap="butt" stroke-linejoin="round"/><path d="M-23.5 18.4 L-25.5 14.0 L-26.8 9.4 L-27.3 4.6 L-27.0 -0.1 L-26.0 -4.7 L-24.3 -9.1 L-21.9 -13.1 L-18.9 -16.7 L-15.3 -19.7 L-11.3 -22.1 L-6.9 -23.8 L-2.2 -24.8 L2.5 -25.0 L7.2 -24.4 L11.9 -23.1 L16.2 -21.1 L20.3 -18.5 L23.8 -15.2 L26.9 -11.4 L29.3 -7.2 L31.0 -2.7 L32.0 2.0 L32.2 6.7 L31.7 11.4 L30.4 16.0 L28.4 20.3 L25.8 24.1 L22.5 27.5" fill="none" stroke="#F6E2B0" stroke-width="7" stroke-linecap="butt" stroke-linejoin="round"/><path d="M-8.1 42.0 L-11.1 38.5 L-13.9 34.1 L-16.3 28.9 L-18.4 22.9 L-20.0 16.4 L-21.1 9.6 L-21.7 2.6 L-21.8 -4.4 L-21.4 -11.3 L-20.5 -17.8 L-19.0 -23.7 L-17.1 -29.0 L-14.8 -33.4 L-12.2 -36.9 L-9.3 -39.3 L-6.1 -40.7 L-2.9 -40.9 L0.4 -40.0 L3.6 -37.9 L6.6 -34.8 L9.5 -30.7 L12.1 -25.8 L14.3 -20.1 L16.1 -13.8 L17.4 -7.1 L18.2 -0.1 L18.5 7.0 L18.3 13.9" fill="none" stroke="#C99A52" stroke-width="10" stroke-linecap="butt" stroke-linejoin="round"/><path d="M-8.1 42.0 L-11.1 38.5 L-13.9 34.1 L-16.3 28.9 L-18.4 22.9 L-20.0 16.4 L-21.1 9.6 L-21.7 2.6 L-21.8 -4.4 L-21.4 -11.3 L-20.5 -17.8 L-19.0 -23.7 L-17.1 -29.0 L-14.8 -33.4 L-12.2 -36.9 L-9.3 -39.3 L-6.1 -40.7 L-2.9 -40.9 L0.4 -40.0 L3.6 -37.9 L6.6 -34.8 L9.5 -30.7 L12.1 -25.8 L14.3 -20.1 L16.1 -13.8 L17.4 -7.1 L18.2 -0.1 L18.5 7.0 L18.3 13.9" fill="none" stroke="#F3DCA2" stroke-width="7" stroke-linecap="butt" stroke-linejoin="round"/><path d="M-14.3 -8.2 L-15.2 -15.1 L-15.5 -21.6 L-15.0 -27.6 L-13.9 -32.9 L-12.1 -37.3 L-9.8 -40.7 L-6.9 -43.0 L-3.6 -44.1 L-0.0 -43.9 L3.7 -42.5 L7.6 -39.9 L11.4 -36.2 L15.0 -31.5 L18.3 -26.0 L21.2 -19.9 L23.6 -13.2 L25.4 -6.4 L26.7 0.5 L27.2 7.2 L27.0 13.4 L26.2 19.1 L24.7 23.9 L22.6 27.7 L19.9 30.5 L16.8 32.1 L13.3 32.4 L9.6 31.6 L5.8 29.4" fill="none" stroke="#C99A52" stroke-width="10" stroke-linecap="butt" stroke-linejoin="round"/><path d="M-14.3 -8.2 L-15.2 -15.1 L-15.5 -21.6 L-15.0 -27.6 L-13.9 -32.9 L-12.1 -37.3 L-9.8 -40.7 L-6.9 -43.0 L-3.6 -44.1 L-0.0 -43.9 L3.7 -42.5 L7.6 -39.9 L11.4 -36.2 L15.0 -31.5 L18.3 -26.0 L21.2 -19.9 L23.6 -13.2 L25.4 -6.4 L26.7 0.5 L27.2 7.2 L27.0 13.4 L26.2 19.1 L24.7 23.9 L22.6 27.7 L19.9 30.5 L16.8 32.1 L13.3 32.4 L9.6 31.6 L5.8 29.4" fill="none" stroke="#F3DCA2" stroke-width="7" stroke-linecap="butt" stroke-linejoin="round"/><path d="M-5.6 -29.6 L-1.5 -28.9 L2.6 -27.1 L6.3 -24.3 L9.7 -20.5 L12.5 -16.0 L14.5 -10.9 L15.8 -5.4 L16.3 0.2 L16.0 5.7 L14.8 10.9 L12.8 15.5 L10.1 19.5 L6.8 22.5 L3.1 24.5 L-0.9 25.4 L-5.1 25.1 L-9.2 23.7 L-13.1 21.3 L-16.6 17.9 L-19.6 13.6 L-22.0 8.7 L-23.6 3.4 L-24.4 -2.2 L-24.4 -7.8 L-23.5 -13.1 L-21.8 -18.0 L-19.4 -22.2 L-16.4 -25.6" fill="none" stroke="#C99A52" stroke-width="10" stroke-linecap="butt" stroke-linejoin="round"/><path d="M-5.6 -29.6 L-1.5 -28.9 L2.6 -27.1 L6.3 -24.3 L9.7 -20.5 L12.5 -16.0 L14.5 -10.9 L15.8 -5.4 L16.3 0.2 L16.0 5.7 L14.8 10.9 L12.8 15.5 L10.1 19.5 L6.8 22.5 L3.1 24.5 L-0.9 25.4 L-5.1 25.1 L-9.2 23.7 L-13.1 21.3 L-16.6 17.9 L-19.6 13.6 L-22.0 8.7 L-23.6 3.4 L-24.4 -2.2 L-24.4 -7.8 L-23.5 -13.1 L-21.8 -18.0 L-19.4 -22.2 L-16.4 -25.6" fill="none" stroke="#F6E2B0" stroke-width="7" stroke-linecap="butt" stroke-linejoin="round"/><path d="M-31.2 -1.2 L-31.0 -4.7 L-30.0 -8.2 L-28.1 -11.7 L-25.4 -15.0 L-22.0 -18.0 L-18.0 -20.6 L-13.6 -22.6 L-8.9 -24.2 L-4.0 -25.0 L0.8 -25.3 L5.4 -24.8 L9.6 -23.8 L13.4 -22.1 L16.4 -19.9 L18.8 -17.2 L20.3 -14.1 L20.9 -10.7 L20.6 -7.2 L19.5 -3.7 L17.5 -0.2 L14.6 3.0 L11.2 6.0 L7.1 8.5 L2.6 10.5 L-2.1 11.9 L-7.0 12.7 L-11.8 12.8 L-16.3 12.3" fill="none" stroke="#C99A52" stroke-width="10" stroke-linecap="butt" stroke-linejoin="round"/><path d="M-31.2 -1.2 L-31.0 -4.7 L-30.0 -8.2 L-28.1 -11.7 L-25.4 -15.0 L-22.0 -18.0 L-18.0 -20.6 L-13.6 -22.6 L-8.9 -24.2 L-4.0 -25.0 L0.8 -25.3 L5.4 -24.8 L9.6 -23.8 L13.4 -22.1 L16.4 -19.9 L18.8 -17.2 L20.3 -14.1 L20.9 -10.7 L20.6 -7.2 L19.5 -3.7 L17.5 -0.2 L14.6 3.0 L11.2 6.0 L7.1 8.5 L2.6 10.5 L-2.1 11.9 L-7.0 12.7 L-11.8 12.8 L-16.3 12.3" fill="none" stroke="#EFD394" stroke-width="7" stroke-linecap="butt" stroke-linejoin="round"/><path d="M-29.6 4.3 L-31.2 0.8 L-32.1 -2.8 L-32.4 -6.4 L-32.1 -10.0 L-31.3 -13.4 L-29.8 -16.6 L-27.7 -19.4 L-25.2 -21.9 L-22.2 -24.0 L-18.8 -25.6 L-15.2 -26.7 L-11.3 -27.2 L-7.3 -27.2 L-3.2 -26.7 L0.8 -25.6 L4.6 -24.0 L8.2 -21.9 L11.4 -19.4 L14.3 -16.5 L16.7 -13.4 L18.5 -9.9 L19.8 -6.4 L20.5 -2.8 L20.6 0.8 L20.0 4.3 L18.9 7.6 L17.2 10.7 L14.9 13.4" fill="none" stroke="#C99A52" stroke-width="10" stroke-linecap="butt" stroke-linejoin="round"/><path d="M-29.6 4.3 L-31.2 0.8 L-32.1 -2.8 L-32.4 -6.4 L-32.1 -10.0 L-31.3 -13.4 L-29.8 -16.6 L-27.7 -19.4 L-25.2 -21.9 L-22.2 -24.0 L-18.8 -25.6 L-15.2 -26.7 L-11.3 -27.2 L-7.3 -27.2 L-3.2 -26.7 L0.8 -25.6 L4.6 -24.0 L8.2 -21.9 L11.4 -19.4 L14.3 -16.5 L16.7 -13.4 L18.5 -9.9 L19.8 -6.4 L20.5 -2.8 L20.6 0.8 L20.0 4.3 L18.9 7.6 L17.2 10.7 L14.9 13.4" fill="none" stroke="#F6E2B0" stroke-width="7" stroke-linecap="butt" stroke-linejoin="round"/><circle cx="-0" cy="-5" r="1.3" fill="#FFF8E6"/><circle cx="13" cy="-3" r="1.3" fill="#FFF8E6"/><circle cx="16" cy="10" r="1.3" fill="#FFF8E6"/><circle cx="30" cy="16" r="1.3" fill="#FFF8E6"/><circle cx="1" cy="-0" r="1.3" fill="#FFF8E6"/><circle cx="-1" cy="0" r="1.3" fill="#FFF8E6"/><circle cx="-8" cy="-13" r="1.3" fill="#FFF8E6"/><circle cx="3" cy="0" r="1.3" fill="#FFF8E6"/><circle cx="4" cy="2" r="1.3" fill="#FFF8E6"/><circle cx="-1" cy="17" r="1.3" fill="#FFF8E6"/><circle cx="-18" cy="33" r="1.3" fill="#FFF8E6"/><circle cx="-6" cy="-17" r="1.3" fill="#FFF8E6"/><circle cx="-21" cy="5" r="1.3" fill="#FFF8E6"/><circle cx="-20" cy="-2" r="1.3" fill="#FFF8E6"/></g><g transform="translate(624 206) scale(0.7)"><ellipse cx="4" cy="6" rx="48" ry="42" fill="#000" opacity=".05"/><path d="M14.9 -24.3 L20.5 -22.9 L25.6 -20.9 L30.2 -18.3 L33.9 -15.4 L36.7 -12.0 L38.5 -8.5 L39.3 -4.8 L38.9 -1.2 L37.4 2.2 L34.9 5.4 L31.4 8.2 L27.1 10.5 L22.1 12.3 L16.6 13.4 L10.8 13.8 L4.9 13.6 L-0.9 12.6 L-6.4 11.1 L-11.4 8.9 L-15.8 6.3 L-19.3 3.2 L-21.8 -0.2 L-23.4 -3.8 L-23.8 -7.5 L-23.1 -11.1 L-21.3 -14.5 L-18.6 -17.5 L-14.9 -20.2" fill="none" stroke="#C99A52" stroke-width="10" stroke-linecap="butt" stroke-linejoin="round"/><path d="M14.9 -24.3 L20.5 -22.9 L25.6 -20.9 L30.2 -18.3 L33.9 -15.4 L36.7 -12.0 L38.5 -8.5 L39.3 -4.8 L38.9 -1.2 L37.4 2.2 L34.9 5.4 L31.4 8.2 L27.1 10.5 L22.1 12.3 L16.6 13.4 L10.8 13.8 L4.9 13.6 L-0.9 12.6 L-6.4 11.1 L-11.4 8.9 L-15.8 6.3 L-19.3 3.2 L-21.8 -0.2 L-23.4 -3.8 L-23.8 -7.5 L-23.1 -11.1 L-21.3 -14.5 L-18.6 -17.5 L-14.9 -20.2" fill="none" stroke="#EFD394" stroke-width="7" stroke-linecap="butt" stroke-linejoin="round"/><path d="M1.3 20.9 L-3.2 17.1 L-7.3 12.6 L-10.9 7.6 L-13.9 2.3 L-16.0 -3.1 L-17.3 -8.5 L-17.7 -13.5 L-17.1 -17.9 L-15.6 -21.7 L-13.2 -24.6 L-10.1 -26.6 L-6.3 -27.4 L-2.1 -27.2 L2.4 -25.9 L7.1 -23.6 L11.7 -20.3 L16.1 -16.2 L20.0 -11.5 L23.3 -6.3 L25.9 -0.9 L27.7 4.5 L28.6 9.7 L28.6 14.5 L27.6 18.7 L25.7 22.1 L23.0 24.6 L19.6 26.1 L15.6 26.5" fill="none" stroke="#C99A52" stroke-width="10" stroke-linecap="butt" stroke-linejoin="round"/><path d="M1.3 20.9 L-3.2 17.1 L-7.3 12.6 L-10.9 7.6 L-13.9 2.3 L-16.0 -3.1 L-17.3 -8.5 L-17.7 -13.5 L-17.1 -17.9 L-15.6 -21.7 L-13.2 -24.6 L-10.1 -26.6 L-6.3 -27.4 L-2.1 -27.2 L2.4 -25.9 L7.1 -23.6 L11.7 -20.3 L16.1 -16.2 L20.0 -11.5 L23.3 -6.3 L25.9 -0.9 L27.7 4.5 L28.6 9.7 L28.6 14.5 L27.6 18.7 L25.7 22.1 L23.0 24.6 L19.6 26.1 L15.6 26.5" fill="none" stroke="#F6E2B0" stroke-width="7" stroke-linecap="butt" stroke-linejoin="round"/><path d="M-5.7 -37.6 L1.2 -35.1 L8.2 -31.5 L14.9 -26.8 L21.2 -21.2 L26.6 -14.9 L31.1 -8.3 L34.5 -1.4 L36.6 5.3 L37.4 11.7 L36.9 17.5 L34.9 22.4 L31.7 26.4 L27.4 29.2 L22.0 30.7 L15.9 30.9 L9.2 29.8 L2.3 27.4 L-4.7 23.7 L-11.4 19.1 L-17.7 13.5 L-23.2 7.3 L-27.7 0.6 L-31.1 -6.2 L-33.3 -13.0 L-34.2 -19.3 L-33.6 -25.2 L-31.7 -30.2 L-28.6 -34.1" fill="none" stroke="#C99A52" stroke-width="10" stroke-linecap="butt" stroke-linejoin="round"/><path d="M-5.7 -37.6 L1.2 -35.1 L8.2 -31.5 L14.9 -26.8 L21.2 -21.2 L26.6 -14.9 L31.1 -8.3 L34.5 -1.4 L36.6 5.3 L37.4 11.7 L36.9 17.5 L34.9 22.4 L31.7 26.4 L27.4 29.2 L22.0 30.7 L15.9 30.9 L9.2 29.8 L2.3 27.4 L-4.7 23.7 L-11.4 19.1 L-17.7 13.5 L-23.2 7.3 L-27.7 0.6 L-31.1 -6.2 L-33.3 -13.0 L-34.2 -19.3 L-33.6 -25.2 L-31.7 -30.2 L-28.6 -34.1" fill="none" stroke="#F3DCA2" stroke-width="7" stroke-linecap="butt" stroke-linejoin="round"/><path d="M16.6 -41.9 L21.1 -40.1 L24.9 -36.7 L28.1 -32.0 L30.4 -26.1 L31.7 -19.2 L32.1 -11.6 L31.5 -3.7 L29.8 4.4 L27.3 12.3 L24.0 19.6 L19.9 26.1 L15.4 31.5 L10.5 35.7 L5.4 38.4 L0.4 39.5 L-4.4 39.1 L-8.8 37.1 L-12.6 33.6 L-15.6 28.7 L-17.8 22.6 L-19.0 15.7 L-19.3 8.0 L-18.5 0.0 L-16.8 -8.0 L-14.2 -15.8 L-10.8 -23.1 L-6.7 -29.5 L-2.0 -34.8" fill="none" stroke="#C99A52" stroke-width="10" stroke-linecap="butt" stroke-linejoin="round"/><path d="M16.6 -41.9 L21.1 -40.1 L24.9 -36.7 L28.1 -32.0 L30.4 -26.1 L31.7 -19.2 L32.1 -11.6 L31.5 -3.7 L29.8 4.4 L27.3 12.3 L24.0 19.6 L19.9 26.1 L15.4 31.5 L10.5 35.7 L5.4 38.4 L0.4 39.5 L-4.4 39.1 L-8.8 37.1 L-12.6 33.6 L-15.6 28.7 L-17.8 22.6 L-19.0 15.7 L-19.3 8.0 L-18.5 0.0 L-16.8 -8.0 L-14.2 -15.8 L-10.8 -23.1 L-6.7 -29.5 L-2.0 -34.8" fill="none" stroke="#F3DCA2" stroke-width="7" stroke-linecap="butt" stroke-linejoin="round"/><path d="M-31.8 12.0 L-34.8 6.5 L-36.9 0.7 L-38.1 -5.2 L-38.4 -11.1 L-37.8 -16.8 L-36.3 -22.2 L-33.8 -27.2 L-30.6 -31.5 L-26.6 -35.2 L-22.0 -38.0 L-16.9 -39.9 L-11.5 -41.0 L-5.8 -41.0 L-0.0 -40.1 L5.7 -38.3 L11.2 -35.6 L16.3 -32.1 L20.9 -27.8 L24.9 -23.0 L28.1 -17.6 L30.6 -11.9 L32.2 -6.0 L32.8 -0.1 L32.5 5.7 L31.3 11.2 L29.2 16.3 L26.3 20.9 L22.5 24.8" fill="none" stroke="#C99A52" stroke-width="10" stroke-linecap="butt" stroke-linejoin="round"/><path d="M-31.8 12.0 L-34.8 6.5 L-36.9 0.7 L-38.1 -5.2 L-38.4 -11.1 L-37.8 -16.8 L-36.3 -22.2 L-33.8 -27.2 L-30.6 -31.5 L-26.6 -35.2 L-22.0 -38.0 L-16.9 -39.9 L-11.5 -41.0 L-5.8 -41.0 L-0.0 -40.1 L5.7 -38.3 L11.2 -35.6 L16.3 -32.1 L20.9 -27.8 L24.9 -23.0 L28.1 -17.6 L30.6 -11.9 L32.2 -6.0 L32.8 -0.1 L32.5 5.7 L31.3 11.2 L29.2 16.3 L26.3 20.9 L22.5 24.8" fill="none" stroke="#EFD394" stroke-width="7" stroke-linecap="butt" stroke-linejoin="round"/><path d="M21.4 -10.3 L21.7 -5.2 L21.2 0.0 L19.9 5.3 L17.9 10.4 L15.2 15.2 L11.8 19.6 L8.0 23.4 L3.7 26.6 L-0.8 29.0 L-5.5 30.6 L-10.3 31.4 L-14.9 31.2 L-19.3 30.2 L-23.3 28.4 L-26.9 25.7 L-29.9 22.4 L-32.2 18.4 L-33.8 13.8 L-34.6 8.9 L-34.6 3.8 L-33.8 -1.5 L-32.3 -6.7 L-30.0 -11.7 L-27.1 -16.4 L-23.5 -20.6 L-19.5 -24.2 L-15.2 -27.2 L-10.5 -29.3" fill="none" stroke="#C99A52" stroke-width="10" stroke-linecap="butt" stroke-linejoin="round"/><path d="M21.4 -10.3 L21.7 -5.2 L21.2 0.0 L19.9 5.3 L17.9 10.4 L15.2 15.2 L11.8 19.6 L8.0 23.4 L3.7 26.6 L-0.8 29.0 L-5.5 30.6 L-10.3 31.4 L-14.9 31.2 L-19.3 30.2 L-23.3 28.4 L-26.9 25.7 L-29.9 22.4 L-32.2 18.4 L-33.8 13.8 L-34.6 8.9 L-34.6 3.8 L-33.8 -1.5 L-32.3 -6.7 L-30.0 -11.7 L-27.1 -16.4 L-23.5 -20.6 L-19.5 -24.2 L-15.2 -27.2 L-10.5 -29.3" fill="none" stroke="#F3DCA2" stroke-width="7" stroke-linecap="butt" stroke-linejoin="round"/><path d="M32.5 -5.5 L32.2 0.0 L30.9 5.4 L28.7 10.6 L25.7 15.4 L21.9 19.6 L17.6 23.1 L12.8 25.8 L7.7 27.5 L2.5 28.3 L-2.7 28.1 L-7.6 27.0 L-12.2 24.8 L-16.2 21.8 L-19.6 18.0 L-22.2 13.6 L-24.0 8.6 L-24.8 3.3 L-24.7 -2.2 L-23.6 -7.6 L-21.6 -12.9 L-18.8 -17.8 L-15.2 -22.1 L-11.0 -25.8 L-6.3 -28.7 L-1.3 -30.7 L3.9 -31.7 L9.1 -31.7 L14.1 -30.8" fill="none" stroke="#C99A52" stroke-width="10" stroke-linecap="butt" stroke-linejoin="round"/><path d="M32.5 -5.5 L32.2 0.0 L30.9 5.4 L28.7 10.6 L25.7 15.4 L21.9 19.6 L17.6 23.1 L12.8 25.8 L7.7 27.5 L2.5 28.3 L-2.7 28.1 L-7.6 27.0 L-12.2 24.8 L-16.2 21.8 L-19.6 18.0 L-22.2 13.6 L-24.0 8.6 L-24.8 3.3 L-24.7 -2.2 L-23.6 -7.6 L-21.6 -12.9 L-18.8 -17.8 L-15.2 -22.1 L-11.0 -25.8 L-6.3 -28.7 L-1.3 -30.7 L3.9 -31.7 L9.1 -31.7 L14.1 -30.8" fill="none" stroke="#F6E2B0" stroke-width="7" stroke-linecap="butt" stroke-linejoin="round"/><path d="M22.0 17.1 L18.3 19.0 L14.3 20.4 L10.1 21.3 L5.8 21.5 L1.4 21.2 L-2.8 20.3 L-6.8 18.8 L-10.6 16.8 L-13.9 14.3 L-16.9 11.4 L-19.2 8.1 L-21.1 4.6 L-22.3 0.9 L-22.8 -3.0 L-22.7 -6.8 L-21.9 -10.6 L-20.5 -14.2 L-18.5 -17.6 L-15.9 -20.7 L-12.8 -23.3 L-9.3 -25.6 L-5.5 -27.3 L-1.4 -28.4 L2.9 -29.0 L7.2 -29.0 L11.5 -28.4 L15.7 -27.3 L19.6 -25.5" fill="none" stroke="#C99A52" stroke-width="10" stroke-linecap="butt" stroke-linejoin="round"/><path d="M22.0 17.1 L18.3 19.0 L14.3 20.4 L10.1 21.3 L5.8 21.5 L1.4 21.2 L-2.8 20.3 L-6.8 18.8 L-10.6 16.8 L-13.9 14.3 L-16.9 11.4 L-19.2 8.1 L-21.1 4.6 L-22.3 0.9 L-22.8 -3.0 L-22.7 -6.8 L-21.9 -10.6 L-20.5 -14.2 L-18.5 -17.6 L-15.9 -20.7 L-12.8 -23.3 L-9.3 -25.6 L-5.5 -27.3 L-1.4 -28.4 L2.9 -29.0 L7.2 -29.0 L11.5 -28.4 L15.7 -27.3 L19.6 -25.5" fill="none" stroke="#F6E2B0" stroke-width="7" stroke-linecap="butt" stroke-linejoin="round"/><path d="M-10.1 26.1 L-12.5 23.3 L-14.5 20.1 L-16.1 16.3 L-17.3 12.3 L-17.9 7.9 L-18.0 3.4 L-17.6 -1.1 L-16.7 -5.5 L-15.3 -9.7 L-13.5 -13.6 L-11.3 -17.1 L-8.7 -20.0 L-5.8 -22.4 L-2.8 -24.2 L0.4 -25.2 L3.6 -25.5 L6.7 -25.1 L9.7 -24.0 L12.6 -22.2 L15.1 -19.8 L17.3 -16.8 L19.1 -13.2 L20.5 -9.3 L21.3 -5.1 L21.7 -0.7 L21.5 3.9 L20.9 8.3 L19.7 12.6" fill="none" stroke="#C99A52" stroke-width="10" stroke-linecap="butt" stroke-linejoin="round"/><path d="M-10.1 26.1 L-12.5 23.3 L-14.5 20.1 L-16.1 16.3 L-17.3 12.3 L-17.9 7.9 L-18.0 3.4 L-17.6 -1.1 L-16.7 -5.5 L-15.3 -9.7 L-13.5 -13.6 L-11.3 -17.1 L-8.7 -20.0 L-5.8 -22.4 L-2.8 -24.2 L0.4 -25.2 L3.6 -25.5 L6.7 -25.1 L9.7 -24.0 L12.6 -22.2 L15.1 -19.8 L17.3 -16.8 L19.1 -13.2 L20.5 -9.3 L21.3 -5.1 L21.7 -0.7 L21.5 3.9 L20.9 8.3 L19.7 12.6" fill="none" stroke="#EFD394" stroke-width="7" stroke-linecap="butt" stroke-linejoin="round"/><circle cx="-1" cy="29" r="1.3" fill="#FFF8E6"/><circle cx="1" cy="-21" r="1.3" fill="#FFF8E6"/><circle cx="9" cy="2" r="1.3" fill="#FFF8E6"/><circle cx="4" cy="-21" r="1.3" fill="#FFF8E6"/><circle cx="19" cy="-7" r="1.3" fill="#FFF8E6"/><circle cx="6" cy="-0" r="1.3" fill="#FFF8E6"/><circle cx="16" cy="-23" r="1.3" fill="#FFF8E6"/><circle cx="3" cy="16" r="1.3" fill="#FFF8E6"/><circle cx="12" cy="-10" r="1.3" fill="#FFF8E6"/><circle cx="-7" cy="2" r="1.3" fill="#FFF8E6"/><circle cx="0" cy="-0" r="1.3" fill="#FFF8E6"/><circle cx="-25" cy="-8" r="1.3" fill="#FFF8E6"/><circle cx="-33" cy="-0" r="1.3" fill="#FFF8E6"/><circle cx="-7" cy="11" r="1.3" fill="#FFF8E6"/></g></g>
+     <g stroke-linecap="butt">
+      <path d="M500 548 L 600 540" stroke="#C99A52" stroke-width="10"/><path d="M500 548 L 600 540" stroke="#F3DCA2" stroke-width="7"/>
+      <path d="M506 566 L 604 562" stroke="#C99A52" stroke-width="10"/><path d="M506 566 L 604 562" stroke="#EFD394" stroke-width="7"/>
+      <path d="M498 584 L 592 584" stroke="#C99A52" stroke-width="10"/><path d="M498 584 L 592 584" stroke="#F6E2B0" stroke-width="7"/>
+     </g>
+     <!-- basil -->
+     <g transform="translate(54 380) rotate(-60)" filter="url(#sh2)">
+      <path d="M0 0 C 18 -26, 52 -24, 64 0 C 52 22, 18 24, 0 0 Z" fill="#5E6E3A"/>
+      <path d="M2 0 L 60 0" stroke="#43502A" stroke-width="1.4"/>
+      <path d="M8 6 C 22 -20, 54 -30, 72 -6 C 60 14, 30 20, 8 6 Z" fill="#6E8044" transform="translate(-16 34) rotate(18)"/>
+     </g>
+    </g>
+   </svg>
+   <figcaption>아침 7시 30분의 작업대 · 노른자 반죽 1회분</figcaption>
+  </figure>
+ </div>
+</section>
+
+<section class="sec log" id="log">
+ <div class="wrap">
+  <div class="sec-hd">
+   <div><small>하루 반죽</small><h2>반죽 한 판이 접시에 오르기까지</h2></div>
+   <p>건조 면을 쓰지 않습니다. 아침에 만든 반죽을 점심과 저녁에 나눠 쓰고, 오후 3시에 남은 양을 보고 저녁 예약 수를 정합니다.</p>
+  </div>
+  <div class="log-grid">
+   <div class="card recipe">
+    <h3>노른자 반죽 1회분</h3>
+    <p class="s">탈리아텔레 기준 약 10접시</p>
+    <dl class="num">
+     <dt>00 밀가루</dt><dd>700g</dd>
+     <dt>세몰리나</dt><dd>300g</dd>
+     <dt>달걀 노른자</dt><dd class="k">18개</dd>
+     <dt>통달걀</dt><dd>2개</dd>
+     <dt>올리브유</dt><dd>15ml</dd>
+     <dt>소금</dt><dd>8g</dd>
+    </dl>
+    <p class="note">라비올리 반죽은 노른자를 12개로 줄이고 물을 더해 얇게 밉니다.</p>
+   </div>
+   <ol class="tl">
+    <li class="on"><time>07:30</time><span class="dot"></span><div><h4>반죽</h4><p>밀가루 우물에 노른자를 풀고 포크로 안쪽부터 무너뜨립니다. 손으로 10분 치댑니다.</p></div></li>
+    <li><time>08:10</time><span class="dot"></span><div><h4>휴지 40분</h4><p>랩에 싸서 실온에 둡니다. 글루텐이 풀려야 밀대가 잘 나갑니다.</p></div></li>
+    <li><time>09:00</time><span class="dot"></span><div><h4>밀기와 접기</h4><p>1m 밀대로 세 번 접어 밀어, 뒤가 비칠 만큼 얇게 폅니다.</p></div></li>
+    <li><time>10:30</time><span class="dot"></span><div><h4>자르기</h4><p>면 모양마다 폭을 재어 칼로 자르고 세몰리나를 뿌려 둥지로 감습니다.</p></div></li>
+    <li><time>11:30</time><span class="dot"></span><div><h4>점심 영업</h4><p>주문이 들어오면 끓는 물에 2분 30초. 소스 팬에서 면수로 마무리합니다.</p></div></li>
+    <li><time>17:30</time><span class="dot"></span><div><h4>저녁 영업</h4><p>남은 반죽으로 저녁 두 사람 상을 냅니다. 반죽이 떨어지면 주문을 받지 않습니다.</p></div></li>
+   </ol>
+  </div>
+ </div>
+</section>
+
+<section class="sec" id="menu">
+ <div class="wrap">
+  <div class="sec-hd">
+   <div><small>메뉴</small><h2>면 모양에 맞춰 소스를 고릅니다</h2></div>
+   <p>넓은 면에는 진한 소스, 귀 모양 면에는 건더기가 걸리는 소스. 모든 파스타는 점심과 저녁 같은 가격입니다.</p>
+  </div>
+  <div class="menu-grid">
+   <article class="feature">
+    <svg class="shape" viewBox="0 0 360 140" aria-hidden="true" fill="none" stroke="#F2B866" stroke-width="2" stroke-linecap="round">
+     <path d="M10 30 C 80 20, 140 44, 210 32 S 320 18, 350 30"/><path d="M10 52 C 80 42, 140 66, 210 54 S 320 40, 350 52"/>
+     <path d="M10 74 C 80 64, 140 88, 210 76 S 320 62, 350 74"/><path d="M10 96 C 80 86, 140 110, 210 98 S 320 84, 350 96"/>
+     <path d="M10 118 C 80 108, 140 132, 210 120 S 320 106, 350 118" opacity=".5"/>
+    </svg>
+    <p class="tag">처음 오시면 · 폭 8mm 탈리아텔레</p>
+    <h3>탈리아텔레 소고기 라구</h3>
+    <p>양지와 돼지 목살을 레드와인 없이 우유로 네 시간 졸인 라구. 파르미지아노를 갈아 올립니다.</p>
+    <div class="price"><span>점심·저녁 같은 가격</span><b>19,000원</b></div>
+   </article>
+
+   <div class="item">
+    <svg viewBox="0 0 72 72" aria-hidden="true"><path d="M8 20 C 24 14, 40 26, 64 18"/><path d="M8 36 C 24 30, 40 42, 64 34"/><path d="M8 52 C 24 46, 40 58, 64 50"/><path d="M8 20 L 8 52 M64 18 L64 50" opacity=".5"/></svg>
+    <div><h3><span>폭 20mm 파파르델레</span>파파르델레 표고·양송이 크림</h3><p>표고 우린 물로 크림을 묽게 풀어 버섯 향을 앞세웠습니다.</p></div>
+    <b>21,000원</b>
+   </div>
+   <div class="item">
+    <svg viewBox="0 0 72 72" aria-hidden="true"><rect x="12" y="12" width="48" height="48" rx="4"/><path d="M12 20 L60 20 M12 52 L60 52 M20 12 L20 60 M52 12 L52 60" stroke-dasharray="3 4"/><circle cx="36" cy="36" r="9"/></svg>
+    <div><h3><span>손으로 빚는 라비올리 8알</span>리코타·시금치 라비올리</h3><p>갈색 버터에 세이지 잎을 튀기듯 굽고 호두를 부숴 뿌립니다.</p></div>
+    <b>22,000원</b>
+   </div>
+   <div class="item">
+    <svg viewBox="0 0 72 72" aria-hidden="true"><path d="M14 30 C 14 18, 34 14, 36 28 C 38 40, 22 44, 16 36"/><path d="M40 42 C 40 30, 60 26, 62 40 C 64 52, 48 56, 42 48"/><path d="M22 56 C 22 48, 34 46, 34 54"/></svg>
+    <div><h3><span>엄지로 눌러 만든 오레키에테</span>오레키에테 브로콜리·안초비</h3><p>브로콜리를 푹 익혀 소스로 삼고 마늘 빵가루를 올립니다.</p></div>
+    <b>18,000원</b>
+   </div>
+   <div class="item">
+    <svg viewBox="0 0 72 72" aria-hidden="true"><path d="M10 18 L62 18 M10 28 L62 28 M10 38 L62 38 M10 48 L62 48 M10 58 L62 58"/><path d="M10 14 L10 62" opacity=".5"/></svg>
+    <div><h3><span>정사각 단면 톤나렐리</span>톤나렐리 카치오 에 페페</h3><p>페코리노와 굵게 간 후추, 면수만으로 유화시킵니다.</p></div>
+    <b>17,000원</b>
+   </div>
+   <div class="item">
+    <svg viewBox="0 0 72 72" aria-hidden="true"><path d="M12 44 C 12 28, 30 22, 36 36 C 42 22, 60 28, 60 44 Z"/><path d="M12 44 L60 44"/><path d="M20 44 L20 50 M28 44 L28 50 M36 44 L36 50 M44 44 L44 50 M52 44 L52 50"/></svg>
+    <div><h3><span>12월~2월 · 아뇰로티 10알</span>단호박 아뇰로티</h3><p>구운 단호박과 아마레티 과자를 소로 넣어 단맛과 쌉쌀함을 맞췄습니다.</p></div>
+    <b>23,000원</b>
+   </div>
+  </div>
+  <div class="menu-foot"><span>면 추가 80g 4,000원 · 글루텐을 빼는 면은 만들지 않습니다</span><span>가격은 부가세 포함</span></div>
+ </div>
+</section>
+
+<section class="sec dinner" id="dinner">
+ <div class="wrap dinner-grid">
+  <div>
+   <small class="kick">저녁 상</small>
+   <h2>저녁 두 사람 상</h2>
+   <p class="lead">17:30부터 두 분이 오시면 전채부터 디저트까지 한 번에 차립니다. 면 두 가지는 그날 남은 반죽에서 고르실 수 있습니다.</p>
+   <div class="total"><b class="num">58,000원</b><span>2인 · 저녁 한정</span></div>
+  </div>
+  <ol class="course">
+   <li><span class="n">하나</span><div><h4>구운 겨울 채소와 리코타</h4><p>비트, 콜라비, 방울양배추를 오븐에 굽고 직접 거른 리코타를 곁들입니다.</p></div></li>
+   <li><span class="n">둘</span><div><h4>파스타 두 가지</h4><p>메뉴의 생면 파스타 중 두 가지. 라비올리와 아뇰로티는 4,000원 추가.</p></div></li>
+   <li><span class="n">셋</span><div><h4>면수 포카치아</h4><p>파스타 삶은 물로 반죽한 포카치아 한 판. 남은 소스를 닦아 드세요.</p></div></li>
+   <li><span class="n">넷</span><div><h4>마스카르포네 크림과 에스프레소</h4><p>노른자 반죽에서 남은 흰자로 머랭을 구워 올립니다.</p></div></li>
+  </ol>
+ </div>
+</section>
+
+<section class="sec" id="take">
+ <div class="wrap">
+  <div class="sec-hd">
+   <div><small>생면 포장</small><h2>집에서 2분 30초면 끝나는 생면</h2></div>
+   <p>점심 영업이 끝난 오후 2시부터 남은 반죽으로 포장 면을 저울에 달아 드립니다. 냉장 2일, 냉동 3주 보관할 수 있습니다.</p>
+  </div>
+  <div class="take-grid">
+   <div class="take"><h3>탈리아텔레</h3><p class="w">100g · 1인분</p><p class="p">3,500원</p><p class="d">세몰리나를 뿌려 둥지째 종이에 쌉니다.</p></div>
+   <div class="take"><h3>리코타 라비올리</h3><p class="w">8알 · 1인분</p><p class="p">8,000원</p><p class="d">냉동으로 가져가시면 언 채로 바로 삶으세요.</p></div>
+   <div class="take"><h3>소고기 라구</h3><p class="w">300g · 2인분</p><p class="p">9,000원</p><p class="d">매장에서 쓰는 라구 그대로 유리병에 담습니다.</p></div>
+  </div>
+  <div class="boil">
+   <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 20 H40 V36 a6 6 0 0 1 -6 6 H14 a6 6 0 0 1 -6 -6 Z"/><path d="M4 20 H44"/><path d="M18 14 C 16 10, 20 8, 18 4 M26 14 C 24 10, 28 8, 26 4 M34 14 C 32 10, 36 8, 34 4"/></svg>
+   <p>물 2L에 소금 20g. 끓으면 면을 털어 넣고 <b>2분 30초</b>, 라비올리는 떠오른 뒤 1분. 면수 한 국자를 남겨 소스와 섞으세요.</p>
+  </div>
+ </div>
+</section>
+
+<section class="sec reserve" id="reserve">
+ <div class="wrap">
+  <div class="sec-hd">
+   <div><small>예약</small><h2>저녁 자리 예약</h2></div>
+   <p>18석이라 저녁은 예약 손님 위주로 받습니다. 점심은 예약 없이 오신 순서대로 안내합니다.</p>
+  </div>
+  <div class="rv">
+   <form class="form" id="rvForm" novalidate>
+    <div class="field"><span class="lb" id="dLb">날짜</span><div class="days" id="days" role="group" aria-labelledby="dLb"></div></div>
+    <div class="field"><span class="lb" id="tLb">시간</span>
+     <div class="times" role="group" aria-labelledby="tLb">
+      <button type="button" class="chip" data-t="17:30" aria-pressed="false">17:30</button>
+      <button type="button" class="chip" data-t="18:00" aria-pressed="true">18:00</button>
+      <button type="button" class="chip" data-t="19:30" aria-pressed="false">19:30</button>
+      <button type="button" class="chip" data-t="20:00" aria-pressed="false" disabled>20:00</button>
+     </div>
+    </div>
+    <div class="field"><span class="lb" id="pLb">인원</span>
+     <div class="step" role="group" aria-labelledby="pLb"><button type="button" id="minus" aria-label="한 명 줄이기">−</button><output id="ppl" aria-live="polite">2명</output><button type="button" id="plus" aria-label="한 명 늘리기">+</button></div>
+    </div>
+    <div class="two">
+     <div class="field"><label for="nm">예약자 이름</label><input id="nm" autocomplete="name" placeholder="이름"></div>
+     <div class="field"><label for="ph">연락처</label><input id="ph" inputmode="tel" placeholder="000-0000-0000"></div>
+    </div>
+    <button class="btn btn-main" type="submit">예약 요청 보내기</button>
+    <div class="done" id="done" role="status"></div>
+   </form>
+   <div class="rv-side">
+    <div class="box">
+     <h3>예약 전에</h3>
+     <ul>
+      <li>5명 이상은 전화로 문의해 주세요</li>
+      <li>저녁 두 사람 상은 예약 시 함께 말씀해 주시면 반죽을 따로 남겨 둡니다</li>
+      <li>15분 넘게 늦으시면 자리를 다음 손님께 안내합니다</li>
+     </ul>
+    </div>
+    <div class="box">
+     <h3>영업시간</h3>
+     <dl class="hours">
+      <dt>화–토</dt><dd>11:30–14:30 · 17:30–21:00</dd>
+      <dt>일</dt><dd>11:30–15:00 (점심만)</dd>
+      <dt>월</dt><dd>쉽니다</dd>
+     </dl>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="sec visit" id="visit">
+ <div class="wrap visit-grid">
+  <div class="map">
+   <svg viewBox="0 0 420 420" role="img" aria-label="약도: 지하철역 2번 출구에서 큰길을 따라 걷다가 꽃집 옆 골목으로 들어가 오른쪽 건물 2층">
+    <rect width="420" height="420" fill="#EAE4D8"/>
+    <rect x="0" y="196" width="420" height="56" fill="#F5F1E9"/>
+    <rect x="276" y="0" width="36" height="420" fill="#F5F1E9"/>
+    <g fill="#E0D8C9"><rect x="16" y="16" width="128" height="164" rx="8"/><rect x="160" y="16" width="100" height="164" rx="8"/><rect x="328" y="16" width="76" height="164" rx="8"/><rect x="16" y="268" width="128" height="136" rx="8"/><rect x="160" y="268" width="100" height="136" rx="8"/></g>
+    <g font-family="Noto Sans KR" font-size="16" fill="#5C5547" text-anchor="middle">
+     <text x="80" y="92">지하철역</text><text x="80" y="116">2번 출구</text>
+     <text x="210" y="342">꽃집</text>
+     <text x="366" y="92">공영</text><text x="366" y="116">주차장</text>
+     <text x="80" y="342">세탁소</text>
+    </g>
+    <circle cx="80" cy="212" r="14" fill="#2E2A22"/>
+    <text x="80" y="218" text-anchor="middle" font-family="Noto Sans KR" font-size="16" font-weight="700" fill="#F5F1E9">2</text>
+    <path d="M96 212 H 294 V 300 H 322" fill="none" stroke="#AD5A0C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 10"/>
+    <text x="186" y="242" text-anchor="middle" font-family="Noto Sans KR" font-size="16" fill="#5C5547">도보 4분</text>
+    <rect x="328" y="268" width="76" height="136" rx="8" fill="#2E2A22"/>
+    <text x="366" y="330" text-anchor="middle" font-family="Noto Serif KR" font-size="22" font-weight="700" fill="#F5F1E9">밀대</text>
+    <text x="366" y="358" text-anchor="middle" font-family="Noto Sans KR" font-size="16" fill="#E0D2B8">2층</text>
+   </svg>
+  </div>
+  <div>
+   <h2>역 2번 출구에서 걸어서 4분</h2>
+   <div class="info">
+    <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><p><b>OO시 OO구 OO로 00, 2층</b><span>꽃집 골목 두 번째 건물, 계단으로 올라오세요</span></p></div>
+    <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><p><b>000-0000-0000</b><span>영업 중에는 반죽 중이라 늦게 받을 수 있습니다</span></p></div>
+    <div><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 18v2M17 18v2M3 12h18"/></svg><p><b>주차</b><span>건물 주차 없음 · 맞은편 공영주차장 이용</span></p></div>
+   </div>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="wrap">
+  <b>밀대</b>
+  <span>생면식당 · OO시 OO구 OO로 00, 2층 · 000-0000-0000</span>
+ </div>
+</footer>
+
+<script>
+(function(){
+ var days=document.getElementById('days');
+ var wd=['일','월','화','수','목','금','토'];
+ var d=new Date(2026,11,8),made=0,sel=null;
+ while(made<6){
+  if(d.getDay()!==1&&d.getDay()!==0){
+   var b=document.createElement('button');b.type='button';b.className='chip';
+   b.innerHTML=(d.getMonth()+1)+'/'+d.getDate()+'<small>'+wd[d.getDay()]+'요일</small>';
+   b.dataset.d=(d.getMonth()+1)+'월 '+d.getDate()+'일 ('+wd[d.getDay()]+')';
+   b.setAttribute('aria-pressed',made===1?'true':'false');
+   if(made===3){b.disabled=true;b.setAttribute('aria-label',b.dataset.d+' 예약 마감');}
+   days.appendChild(b);made++;
+  }
+  d.setDate(d.getDate()+1);
+ }
+ function group(el){el.addEventListener('click',function(e){var c=e.target.closest('.chip');if(!c||c.disabled)return;el.querySelectorAll('.chip').forEach(function(x){x.setAttribute('aria-pressed','false')});c.setAttribute('aria-pressed','true');});}
+ group(days);group(document.querySelector('.times'));
+ var n=2,out=document.getElementById('ppl');
+ function upd(){out.textContent=n+'명';}
+ document.getElementById('minus').onclick=function(){if(n>1){n--;upd();}};
+ document.getElementById('plus').onclick=function(){if(n<4){n++;upd();}};
+ document.getElementById('rvForm').addEventListener('submit',function(e){
+  e.preventDefault();
+  var dd=days.querySelector('[aria-pressed="true"]'),tt=document.querySelector('.times [aria-pressed="true"]');
+  var nm=document.getElementById('nm').value.trim()||'손님';
+  var box=document.getElementById('done');
+  box.innerHTML='<b>'+nm.replace(/[<>&]/g,'')+'님, 예약 요청을 받았습니다</b>'+(dd?dd.dataset.d:'')+' '+(tt?tt.dataset.t:'')+' · '+n+'명. 반죽 양을 확인하고 30분 안에 연락드리겠습니다.';
+  box.classList.remove('show');void box.offsetWidth;box.classList.add('show');
+ });
+})();
+</script>
+</body>
+</html>

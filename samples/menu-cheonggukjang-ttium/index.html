@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>띄움 청국장·보리밥 · 메뉴판 디자인</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#E4D9BF;--paper:#EEE4CC;--ink:#2F2419;--sub:#5B4C3B;--red:#A8361A;--line:rgba(47,36,25,.18)}
+html{background:var(--bg)}
+body{font-family:'Noto Sans KR',sans-serif;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased;min-height:100vh;overflow-x:clip;line-height:1.65;word-break:keep-all}
+.wrap{max-width:1180px;margin:0 auto;padding:48px 24px 136px}
+.hd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:24px 48px;align-items:end;padding-bottom:32px;margin-bottom:40px;border-bottom:2px solid var(--ink)}
+.hd small{display:block;font-size:14px;color:var(--sub);font-weight:500}
+.hd h1{font-family:'Do Hyeon',sans-serif;font-weight:400;font-size:clamp(56px,7vw,88px);line-height:1;margin-top:8px}
+.hd h1 span{display:block;font-family:'Noto Sans KR',sans-serif;font-weight:500;font-size:18px;color:var(--sub);margin-bottom:8px}
+.hd p.lead{font-size:clamp(16px,1.6vw,18px);color:#4A3D2F}
+.hd p.lead b{font-weight:700;color:var(--red)}
+.facts{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px 24px;font-size:15px;color:var(--sub)}
+.facts span{display:flex;align-items:center;gap:8px}
+.facts svg{width:14px;height:14px;flex:none}
+.view{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:32px;align-items:start}
+figure{background:var(--paper);padding:12px;border-radius:12px;border:1px solid var(--line)}
+figure a{display:block;overflow:hidden;border-radius:4px}
+figure img{display:block;width:100%;height:auto;aspect-ratio:2480/3508}
+figcaption{font-size:14px;color:var(--sub);padding:12px 4px 0;display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px}
+figcaption b{color:var(--ink);font-weight:700}
+.side{display:flex;flex-direction:column;gap:20px}
+.zoom{background:var(--paper);padding:8px;border-radius:12px;border:1px solid var(--line)}
+.zoom img{display:block;width:100%;height:auto;border-radius:6px}
+.zoom p{font-size:15px;color:#4A3D2F;padding:12px 8px 4px}
+.zoom p b{display:block;font-size:20px;font-weight:700;color:var(--ink);margin-bottom:4px;line-height:1.35}
+.palette{display:flex;gap:12px;flex-wrap:wrap;padding:16px;background:var(--paper);border-radius:12px;border:1px solid var(--line)}
+.palette div{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--sub)}
+.palette i{width:24px;height:24px;border-radius:6px;border:1px solid rgba(47,36,25,.2)}
+.cta{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 24px;background:var(--red);color:#fff;font-size:16px;font-weight:700;text-decoration:none;border-radius:8px;transition:background-color .2s;white-space:nowrap}
+.cta:hover{background:#8C2C14}
+.cta:focus-visible{outline:3px solid #EEE4CC;outline-offset:2px}
+.cta svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--ink);padding:12px 20px;display:flex;justify-content:center;align-items:center;gap:20px;flex-wrap:wrap;z-index:10}
+.bar p{font-size:15px;color:#D9CCAF}
+.fade{animation:rise .5s ease-out both}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media(max-width:900px){.view{grid-template-columns:1fr}.hd{grid-template-columns:1fr}}
+@media(max-width:620px){.wrap{padding:28px 16px 112px}.bar p{display:none}.bar .cta{width:100%}figure{padding:6px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <div class="hd fade">
+  <div>
+   <small>메뉴판 디자인 · SD-MN104</small>
+   <h1><span>청국장·보리밥 백반집</span>띄움</h1>
+  </div>
+  <p class="lead">시장 옆에서 직접 띄운 청국장과 보리밥을 내는 백반집의 A4 한 장 메뉴판입니다. 위에는 나무 상 위에 뚝배기 청국장과 놋 양푼 보리밥, 반찬 접시와 볏짚 다발을 내려다본 그림을, 아래에는 밥상 · 곁들임 · 포장으로 나눴습니다. 처음 오는 손님에게 권하는 <b>청국장 보리밥 정식</b> 가격만 고추장 빛으로 짚었습니다.</p>
+  <div class="facts">
+   <span><svg viewBox="0 0 14 14"><rect x="1" y="1" width="12" height="12" rx="3" fill="#2F2419"/></svg>A4 세로 · 1쪽 · 한국어 · 원화</span>
+   <span><svg viewBox="0 0 14 14"><rect x="1" y="1" width="12" height="12" rx="3" fill="#A8361A"/></svg>볏짚 미색, 뚝배기 흑갈, 고추장 다홍</span>
+   <span><svg viewBox="0 0 14 14"><rect x="1" y="1" width="12" height="12" rx="3" fill="#EEE4CC" stroke="#5B4C3B"/></svg>인쇄용 2480×3508</span>
+  </div>
+ </div>
+ <div class="view">
+  <figure class="fade"><a href="page1.png" target="_blank" rel="noopener"><img src="page1.png" alt="띄움 청국장·보리밥 A4 메뉴판. 맨 위에 큰 글씨 띄움 상호와 영업시간, 가운데에 나무 상 위 뚝배기 청국장(두부, 묵은지, 메주콩, 대파), 열무·콩나물·시금치와 고추장을 올린 놋 양푼 보리밥, 반찬 접시, 볏짚 다발 그림. 아래에 청국장 보리밥 정식 11,000원을 비롯한 밥상 네 가지, 오늘 반찬 다섯 가지, 곁들임 네 가지와 포장 청국장 가격" width="2480" height="3508"></a><figcaption><b>1쪽 · 전체</b><span>누르면 원본 크기로 열립니다</span></figcaption></figure>
+  <div class="side">
+   <div class="zoom"><img src="detail-table.jpg" alt="그림 확대: 위에서 본 나무 상. 흑갈색 뚝배기에 두부 네 조각, 묵은지, 메주콩, 대파가 뜬 청국장, 놋 양푼에 보리밥과 열무김치, 콩나물, 시금치, 무생채, 고추장, 오른쪽에 반찬 접시" width="900" height="482" loading="lazy"><p><b>뚝배기와 양푼</b>정식에 실제로 나가는 청국장, 보리밥, 반찬을 차림표 설명과 같은 재료로 그렸습니다.</p></div>
+   <div class="zoom"><img src="detail-menu.jpg" alt="차림표 확대: 처음 오시면 이 상을 권해요 표시가 붙은 청국장 보리밥 정식 11,000원, 청국장 백반 9,000원, 비지찌개 정식 10,000원" width="900" height="504" loading="lazy"><p><b>밥상 차림 설명</b>메뉴마다 무엇이 함께 나오는지 한 줄로 적어, 처음 온 손님도 주문 전에 상차림을 알 수 있게 했습니다.</p></div>
+   <div class="palette" aria-label="사용한 색">
+    <div><i style="background:#EEE4CC"></i>볏짚 미색</div>
+    <div><i style="background:#2F2419"></i>뚝배기 흑갈</div>
+    <div><i style="background:#A8361A"></i>고추장 다홍</div>
+   </div>
+  </div>
+ </div>
+</div>
+<div class="bar"><p>우리 가게 메뉴판도 이렇게 만들고 싶다면</p><a class="cta" href="https://design.shoponph.online/#inquiry">이 디자인으로 상담하기 <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+</body>
+</html>
