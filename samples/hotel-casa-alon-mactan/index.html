@@ -1,0 +1,684 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Casa Alon — Private Pool Villas, Mactan, Cebu</title>
+<meta name="description" content="Five walled villas in Mactan, each with its own pool. Ask for open dates for your family or barkada weekend.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --lime:#F4EEE2;
+  --paper:#FBF8F1;
+  --sand:#EAE0CE;
+  --ink:#2A251F;
+  --muted:#6B6155;
+  --line:#DDD2BF;
+  --terra:#B04E29;
+  --terra-d:#923F20;
+  --cobalt:#1F4C88;
+  --serif:'Fraunces',Georgia,serif;
+  --sans:'Outfit',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--lime);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+svg{display:block}
+button,input,select,textarea{font:inherit;color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 40px}
+.num{font-variant-numeric:tabular-nums lining-nums}
+
+.hd .wrap{display:flex;align-items:center;justify-content:space-between;height:84px}
+.logo{display:flex;align-items:center;gap:12px;font-family:var(--serif);font-size:24px;font-weight:600}
+.logo svg{width:32px;height:32px}
+.nav{display:flex;gap:32px;font-size:15px;font-weight:500}
+.nav a{padding:12px 0;color:var(--ink)}
+.nav a:hover{color:var(--terra)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 20px;border-radius:8px;font-weight:500;font-size:15px;border:0;cursor:pointer;white-space:nowrap}
+.btn-t{background:var(--terra);color:#fff}
+.btn-t:hover{background:var(--terra-d)}
+.btn-o{border:1px solid var(--ink);background:transparent}
+.btn-o:hover{background:var(--ink);color:var(--lime)}
+
+/* hero */
+.hero{padding:40px 0 0}
+.hero-top{display:grid;grid-template-columns:8fr 4fr;gap:48px;align-items:end}
+.hero h1{font-family:var(--serif);font-weight:600;font-size:84px;line-height:1.02;letter-spacing:-.02em;font-variation-settings:"opsz" 144}
+.hero h1 i{font-style:italic;font-weight:400;color:var(--terra);padding-right:.1em}
+.hero-side p{font-size:17px;color:var(--muted);line-height:1.65}
+.hero-side .place{display:flex;gap:8px;align-items:center;font-size:14px;font-weight:500;color:var(--ink);margin-bottom:16px}
+.hero-side .place svg{width:16px;height:16px;stroke:var(--terra);fill:none;stroke-width:1.6}
+.hero-art{position:relative;margin-top:48px;border-radius:24px;overflow:hidden;aspect-ratio:1160/520;background:var(--sand)}
+.hero-art svg{width:100%;height:100%}
+
+.bk{position:relative;z-index:2;overflow:hidden;margin:-56px auto 0;width:calc(100% - 96px);background:var(--paper);border:1px solid var(--line);border-radius:16px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) auto;align-items:center;box-shadow:0 12px 32px rgba(42,37,31,.08)}
+.bk label{display:block;padding:16px 20px;border-right:1px solid var(--line)}
+.bk label span{display:block;font-size:13px;font-weight:500;color:var(--muted)}
+.bk input,.bk select{min-width:0;border:0;background:transparent;width:100%;font-size:16px;padding:4px 0;outline:none}
+.bk .btn{margin:0 16px;height:48px;padding:0 24px;font-size:16px}
+.bk-note{text-align:center;font-size:13px;color:var(--muted);margin-top:16px}
+
+/* sections */
+.sec{padding:112px 0}
+.kick{font-size:14px;font-weight:600;color:var(--terra);margin-bottom:12px}
+.h2{font-family:var(--serif);font-weight:600;font-size:48px;line-height:1.1;letter-spacing:-.01em}
+.lead{font-size:17px;color:var(--muted);max-width:560px;margin-top:16px}
+.head-row{display:flex;justify-content:space-between;align-items:end;gap:40px}
+
+/* why */
+.why{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:56px;border-top:1px solid var(--ink)}
+.why div{padding:24px 24px 0 0}
+.why div+div{padding-left:24px;border-left:1px solid var(--line)}
+.why b{display:block;font-family:var(--serif);font-size:40px;font-weight:600;line-height:1.1}
+.why span{display:block;font-size:15px;color:var(--muted);margin-top:8px}
+
+/* villas */
+.villas{background:var(--paper)}
+.vgrid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:56px}
+.vcard{background:var(--lime);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
+.vcard.big{grid-column:1/-1;flex-direction:row}
+.vart{aspect-ratio:16/10;background:var(--sand)}
+.vcard.big .vart{flex:0 0 56%;aspect-ratio:4/3}
+.vcard.big .vbody{justify-content:center;padding:40px}
+.vcard.big .vfoot{margin-top:16px}
+.vart svg{width:100%;height:100%}
+.vbody{padding:28px 32px 32px;display:flex;flex-direction:column;gap:16px;flex:1}
+.vbody h3{font-family:var(--serif);font-size:30px;font-weight:600;line-height:1.15}
+.vbody p{color:var(--muted);font-size:15px}
+.facts{display:flex;flex-wrap:wrap;gap:8px 24px;font-size:14px;font-weight:500}
+.facts span{display:flex;align-items:center;gap:8px}
+.facts svg{width:18px;height:18px;stroke:var(--ink);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.vfoot{display:flex;justify-content:space-between;align-items:end;margin-top:auto;padding-top:20px;border-top:1px solid var(--line)}
+.vfoot small{display:block;font-size:13px;color:var(--muted)}
+.vfoot b{font-family:var(--serif);font-size:28px;font-weight:600}
+.vfoot b em{font-style:normal;font-family:var(--sans);font-size:14px;font-weight:400;color:var(--muted)}
+.vfoot a{font-weight:500;font-size:15px;color:var(--terra);display:inline-flex;align-items:center;min-height:44px;border-bottom:1px solid transparent}
+.vfoot a:hover{border-color:var(--terra)}
+
+/* rates table */
+.rates{margin-top:40px;width:100%;border-collapse:collapse;font-size:15px}
+.rates th,.rates td{text-align:left;padding:16px 12px;border-bottom:1px solid var(--line)}
+.rates th{font-size:13px;font-weight:600;color:var(--muted)}
+.rates td:not(:first-child),.rates th:not(:first-child){text-align:right}
+.rates td:first-child{font-weight:500}
+.rates-note{font-size:13px;color:var(--muted);margin-top:12px}
+
+/* day plans */
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:56px}
+.plan{border:1px solid var(--line);border-radius:16px;padding:32px;background:var(--lime)}
+.plan.dark{background:var(--cobalt);border-color:var(--cobalt);color:#F4EEE2}
+.plan.dark p,.plan.dark li{color:#D7DEEA}
+.plan h3{font-family:var(--serif);font-size:24px;font-weight:600}
+.plan .t{font-size:14px;color:var(--muted);margin-top:4px}
+.plan.dark .t{color:#C3CEE0}
+.plan .p{font-family:var(--serif);font-size:36px;font-weight:600;margin-top:24px}
+.plan ul{margin-top:20px;padding-top:20px;border-top:1px solid var(--line);list-style:none;display:grid;gap:8px;font-size:15px;color:var(--muted)}
+.plan.dark ul{border-color:rgba(244,238,226,.25)}
+.plan li{padding-left:20px;position:relative}
+.plan li:before{content:"";position:absolute;left:0;top:10px;width:8px;height:2px;background:var(--terra)}
+.plan.dark li:before{background:#F4EEE2}
+
+/* amenities */
+.amen{display:grid;grid-template-columns:5fr 7fr;gap:80px;align-items:start}
+.alist{display:grid;grid-template-columns:1fr 1fr;gap:0 40px}
+.alist div{display:grid;grid-template-columns:32px 1fr;gap:16px;padding:20px 0;border-bottom:1px solid var(--line)}
+.alist svg{width:28px;height:28px;stroke:var(--terra);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.alist b{display:block;font-weight:600;font-size:16px}
+.alist span{font-size:14px;color:var(--muted)}
+.tile-art{border-radius:20px;overflow:hidden;aspect-ratio:2/1;margin-top:40px}
+.tile-art svg{width:100%;height:100%}
+
+/* rules */
+.rules{background:var(--sand)}
+.rgrid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:24px;margin-top:48px}
+.rcard{background:var(--paper);border-radius:16px;padding:32px}
+.rcard h3{font-family:var(--serif);font-size:22px;font-weight:600;margin-bottom:16px}
+.rcard dl{display:grid;grid-template-columns:auto 1fr;gap:12px 16px;font-size:15px}
+.rcard dt{color:var(--muted)}
+.rcard dd{text-align:right;font-weight:500}
+.steps{list-style:none;display:grid;gap:0}
+.steps li{display:grid;grid-template-columns:96px 1fr;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}
+.steps li:last-child{border:0}
+.steps b{font-weight:600}
+.steps span{color:var(--muted)}
+
+/* location */
+.loc{display:grid;grid-template-columns:6fr 6fr;gap:64px;align-items:center}
+.map{border-radius:20px;overflow:hidden;aspect-ratio:6/5;background:#DCE5EA}
+.map svg{width:100%;height:100%}
+.legs{margin-top:32px;border-top:1px solid var(--ink)}
+.legs div{display:flex;justify-content:space-between;gap:16px;padding:16px 0;border-bottom:1px solid var(--line);font-size:15px}
+.legs b{font-weight:600}
+.legs span{color:var(--muted);text-align:right}
+
+/* form */
+.ask{background:var(--ink);color:var(--lime)}
+.ask .kick{color:#E8956F}
+.ask .lead{color:#C9BFB2}
+.agrid{display:grid;grid-template-columns:5fr 7fr;gap:80px}
+.contact{margin-top:40px;font-size:15px}
+.contact div{display:flex;justify-content:space-between;padding:16px 0;border-bottom:1px solid rgba(244,238,226,.18)}
+.contact span{color:#B9AFA2}
+form.f{display:grid;grid-template-columns:1fr 1fr;gap:20px;background:var(--paper);color:var(--ink);border-radius:20px;padding:40px}
+.f label{display:block}
+.f .full{grid-column:1/-1}
+.f span{display:block;font-size:14px;font-weight:500;color:var(--muted);margin-bottom:8px}
+.f input,.f select,.f textarea{width:100%;height:48px;padding:0 16px;border:1px solid var(--line);border-radius:8px;background:#fff;font-size:16px;outline:none}
+.f textarea{height:104px;padding:12px 16px;resize:vertical}
+.f input:focus,.f select:focus,.f textarea:focus{border-color:var(--terra)}
+.f .send{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:24px}
+.f .send p{font-size:13px;color:var(--muted)}
+.f .btn{height:48px;padding:0 28px;font-size:16px}
+.done{display:none;grid-column:1/-1;padding:16px 20px;border-radius:12px;background:#F3E3D8;color:var(--terra-d);font-size:15px}
+.done.show{display:block}
+
+.ft{background:var(--ink);color:#B9AFA2;font-size:14px;padding:40px 0 56px;border-top:1px solid rgba(244,238,226,.14)}
+.ft .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.ft b{font-family:var(--serif);font-size:20px;color:var(--lime);font-weight:600}
+
+.reveal{opacity:0;transform:translateY(12px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+
+@media (max-width:1080px){
+  .nav{display:none}
+  .hero h1{font-size:64px}
+  .bk{grid-template-columns:minmax(0,1fr) minmax(0,1fr);width:calc(100% - 48px)}
+  .bk label{border-bottom:1px solid var(--line)}
+  .bk label:nth-child(2n){border-right:0}
+  .bk .btn{grid-column:1/-1;margin:16px}
+}
+@media (max-width:760px){
+  .wrap{padding:0 20px}
+  .hd .wrap{height:72px}
+  .hero{padding-top:16px}
+  .hero-top{grid-template-columns:1fr;gap:24px}
+  .hero h1{font-size:46px}
+  .hero-art{margin-top:32px;aspect-ratio:4/3;border-radius:16px}
+  .hero-art svg{width:auto;height:100%;margin-left:-30%}
+  .bk{width:100%;margin-top:-24px}
+  .sec{padding:72px 0}
+  .h2{font-size:34px}
+  .head-row{flex-direction:column;align-items:flex-start;gap:16px}
+  .why{grid-template-columns:1fr 1fr}
+  .why div,.why div+div{padding:20px 12px 20px 0;border-left:0}
+  .why div:nth-child(2n){padding-left:16px;border-left:1px solid var(--line)}
+  .why div:nth-child(n+3){border-top:1px solid var(--line)}
+  .why b{font-size:32px}
+  .vgrid{grid-template-columns:1fr}
+  .vcard.big{grid-column:auto;flex-direction:column}
+  .vcard.big .vart{flex:none;aspect-ratio:4/3}
+  .vcard.big .vbody{padding:24px}
+  .map svg text{font-size:24px}
+  .tile-art{display:none}
+  .vbody{padding:24px}
+  .rates{font-size:14px}
+  .rates th,.rates td{padding:12px 6px}
+  .plans,.rgrid{grid-template-columns:1fr}
+  .amen,.loc,.agrid{grid-template-columns:1fr;gap:40px}
+  .alist{grid-template-columns:1fr}
+  form.f{grid-template-columns:1fr;padding:24px}
+  .f .send{flex-direction:column;align-items:stretch}
+}
+</style>
+</head>
+<body>
+
+<header class="hd">
+  <div class="wrap">
+    <a class="logo" href="#top">
+      <svg viewBox="0 0 32 32" fill="none"><path d="M6 28V14a10 10 0 0 1 20 0v14" stroke="#2A251F" stroke-width="1.8"/><path d="M10 22c2-1.5 4-1.5 6 0s4 1.5 6 0" stroke="#B04E29" stroke-width="1.8" stroke-linecap="round"/></svg>
+      Casa Alon
+    </a>
+    <nav class="nav"><a href="#villas">Villas</a><a href="#rates">Rates</a><a href="#amenities">Amenities</a><a href="#rules">House rules</a><a href="#getting-here">Getting here</a></nav>
+    <a class="btn btn-o" href="#ask">Ask for dates</a>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="wrap">
+    <div class="hero-top">
+      <h1>Your own pool, <i>behind</i> a white wall in Mactan</h1>
+      <div class="hero-side">
+        <div class="place"><svg viewBox="0 0 16 16"><path d="M8 15s5-4.5 5-8.5A5 5 0 0 0 3 6.5C3 10.5 8 15 8 15z"/><circle cx="8" cy="6.5" r="1.8"/></svg>Punta Engaño, Lapu-Lapu City</div>
+        <p>Five villas, five gates, five pools. Bring the whole family or the barkada, lock the gate, and nobody else swims in your water all weekend.</p>
+      </div>
+    </div>
+    <div class="hero-art">
+      <svg viewBox="0 0 1160 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs>
+          <linearGradient id="sky2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#BFD7E4"/><stop offset="1" stop-color="#EDE6D6"/></linearGradient>
+          <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FBF7EE"/><stop offset="1" stop-color="#E9DFCC"/></linearGradient>
+          <linearGradient id="wallsh" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#D9CDB6"/><stop offset="1" stop-color="#EDE4D2"/></linearGradient>
+          <linearGradient id="pool2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3C76B4"/><stop offset="1" stop-color="#183F75"/></linearGradient>
+          <linearGradient id="capiz" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF8E8"/><stop offset="1" stop-color="#EBDDBE"/></linearGradient>
+          <pattern id="tiles" width="40" height="20" patternUnits="userSpaceOnUse"><rect width="40" height="20" fill="#C46A42"/><path d="M0 0H40M0 0V20M20 0V20" stroke="#A9552F" stroke-width="1.4"/></pattern>
+          <pattern id="cap" width="14" height="14" patternUnits="userSpaceOnUse"><rect width="14" height="14" fill="url(#capiz)"/><path d="M0 0H14V14" stroke="#7A5A3A" stroke-width="1" fill="none"/></pattern>
+          <pattern id="pooltile" width="16" height="16" patternUnits="userSpaceOnUse"><path d="M0 0H16V16" stroke="#5A8CC2" stroke-width=".8" fill="none" opacity=".35"/></pattern>
+        </defs>
+        <rect width="1160" height="520" fill="url(#sky2)"/>
+        <!-- palms far -->
+        <g stroke="#3F5B47" stroke-width="5" fill="none" stroke-linecap="round"><path d="M120 300 C128 220 140 160 150 110"/><path d="M1040 300 C1032 210 1026 160 1018 120"/></g>
+        <g fill="#4E6E55"><path d="M150 110 c-40 -10 -70 10 -90 30 c30-10 60-14 90-30z"/><path d="M150 110 c30 -30 70 -30 96 -14 c-36 0 -66 4 -96 14z"/><path d="M150 110 c10 -36 40 -56 70 -60 c-30 16 -50 36 -70 60z"/><path d="M150 110 c-20 -30 -56 -40 -84 -34 c30 6 60 16 84 34z"/>
+          <path d="M1018 120 c-40 -14 -76 0 -96 20 c34 -6 64 -6 96 -20z"/><path d="M1018 120 c30 -30 74 -30 100 -10 c-38 -4 -68 0 -100 10z"/><path d="M1018 120 c4 -36 30 -60 60 -66 c-26 18 -44 40 -60 66z"/></g>
+        <!-- villa body -->
+        <rect x="300" y="120" width="560" height="220" fill="url(#wall)"/>
+        <path d="M280 120 L580 52 L880 120Z" fill="#B65A34"/>
+        <path d="M280 120 L580 52 L880 120 L880 130 L280 130Z" fill="#9B4A29" opacity=".5"/>
+        <!-- capiz windows -->
+        <g>
+          <rect x="340" y="160" width="120" height="140" fill="url(#cap)"/>
+          <rect x="520" y="160" width="120" height="180" fill="url(#cap)"/>
+          <rect x="700" y="160" width="120" height="140" fill="url(#cap)"/>
+          <g stroke="#6B4B2E" stroke-width="5" fill="none"><rect x="340" y="160" width="120" height="140"/><rect x="520" y="160" width="120" height="180"/><rect x="700" y="160" width="120" height="140"/><line x1="400" y1="160" x2="400" y2="300"/><line x1="580" y1="160" x2="580" y2="340"/><line x1="760" y1="160" x2="760" y2="300"/></g>
+        </g>
+        <!-- side wall shadow -->
+        <rect x="300" y="120" width="18" height="220" fill="#000" opacity=".05"/>
+        <!-- garden walls -->
+        <rect x="0" y="250" width="300" height="120" fill="url(#wallsh)"/>
+        <rect x="860" y="250" width="300" height="120" fill="url(#wallsh)"/>
+        <rect x="0" y="244" width="300" height="10" fill="#F7F2E6"/><rect x="860" y="244" width="300" height="10" fill="#F7F2E6"/>
+        <!-- bougainvillea over wall -->
+        <g>
+          <path d="M860 250 C900 220 960 230 1000 210 C1050 190 1110 210 1160 200 L1160 300 C1120 290 1090 310 1050 300 C1010 290 980 310 940 296 C910 286 880 290 860 280Z" fill="#3E6B4A"/>
+          <g fill="#C8447A"><circle cx="880" cy="262" r="10"/><circle cx="910" cy="246" r="12"/><circle cx="944" cy="236" r="11"/><circle cx="980" cy="224" r="13"/><circle cx="1012" cy="214" r="10"/><circle cx="1050" cy="206" r="12"/><circle cx="1090" cy="210" r="11"/><circle cx="1130" cy="204" r="13"/><circle cx="930" cy="270" r="9"/><circle cx="990" cy="258" r="11"/><circle cx="1040" cy="246" r="10"/><circle cx="1100" cy="240" r="12"/><circle cx="1150" cy="236" r="9"/><circle cx="960" cy="290" r="9"/><circle cx="1070" cy="280" r="10"/><circle cx="1130" cy="276" r="9"/></g>
+          <g fill="#E07AA2" opacity=".85"><circle cx="906" cy="242" r="5"/><circle cx="976" cy="220" r="6"/><circle cx="1046" cy="202" r="5"/><circle cx="1126" cy="200" r="6"/><circle cx="1036" cy="242" r="5"/><circle cx="1096" cy="236" r="5"/></g>
+          <path d="M0 260 C40 240 90 250 120 234 C150 220 200 236 240 226 L240 300 C200 300 160 310 120 300 C80 292 40 306 0 296Z" fill="#46744F"/>
+          <g fill="#C8447A"><circle cx="20" cy="258" r="11"/><circle cx="56" cy="248" r="10"/><circle cx="96" cy="244" r="12"/><circle cx="134" cy="232" r="10"/><circle cx="172" cy="236" r="12"/><circle cx="214" cy="230" r="10"/><circle cx="40" cy="280" r="9"/><circle cx="116" cy="270" r="10"/><circle cx="196" cy="268" r="9"/></g>
+        </g>
+        <!-- deck tiles -->
+        <rect x="0" y="340" width="1160" height="180" fill="url(#tiles)"/>
+        <rect x="0" y="340" width="1160" height="8" fill="#9B4A29" opacity=".4"/>
+        <!-- pool -->
+        <path d="M150 380 L1010 380 L1060 500 L100 500Z" fill="#EDE4D2"/>
+        <path d="M168 390 L992 390 L1036 492 L124 492Z" fill="url(#pool2)"/>
+        <path d="M168 390 L992 390 L1036 492 L124 492Z" fill="url(#pooltile)"/>
+        <path d="M168 390 L992 390 L996 400 L164 400Z" fill="#89B4DD" opacity=".7"/>
+        <g stroke="#CFE2F4" stroke-width="2.5" fill="none" stroke-linecap="round" opacity=".75"><path d="M220 430 c40-8 80 8 120 0 s80-8 120 0"/><path d="M560 420 c40-8 80 8 120 0 s80-8 120 0"/><path d="M380 466 c40-8 80 8 120 0"/><path d="M760 470 c30-6 60 6 90 0"/></g>
+        <!-- light caustics -->
+        <g fill="#F4FAFF" opacity=".18"><ellipse cx="300" cy="450" rx="40" ry="6"/><ellipse cx="700" cy="440" rx="50" ry="6"/><ellipse cx="900" cy="470" rx="30" ry="5"/></g>
+        <!-- loungers -->
+        <g><path d="M60 372 h90 l20 -30 l8 4 l-16 30 v8 h-102z" fill="#FBF7EE"/><rect x="66" y="384" width="6" height="12" fill="#6B4B2E"/><rect x="140" y="384" width="6" height="12" fill="#6B4B2E"/>
+          <path d="M1010 372 h90 l20 -30 l8 4 l-16 30 v8 h-102z" fill="#FBF7EE"/><rect x="1016" y="384" width="6" height="12" fill="#6B4B2E"/><rect x="1090" y="384" width="6" height="12" fill="#6B4B2E"/></g>
+        <!-- umbrella -->
+        <line x1="1060" y1="210" x2="1060" y2="372" stroke="#6B4B2E" stroke-width="4"/>
+        <path d="M980 230 Q1060 170 1140 230 Z" fill="#F6EEDD"/><path d="M980 230 Q1020 222 1060 230 Q1100 222 1140 230" stroke="#B04E29" stroke-width="3" fill="none"/>
+        <!-- float -->
+        <ellipse cx="640" cy="452" rx="36" ry="12" fill="none" stroke="#F6EEDD" stroke-width="10"/>
+        <ellipse cx="640" cy="452" rx="36" ry="12" fill="none" stroke="#B04E29" stroke-width="10" stroke-dasharray="20 20"/>
+        <!-- plant pots -->
+        <g><path d="M268 330 h32 l-4 20 h-24z" fill="#B65A34"/><path d="M284 330 c-20-20-10-50 0-60 c10 10 20 40 0 60z" fill="#3E6B4A"/><path d="M284 330 c-30-6-36-30-30-40 c14 4 26 20 30 40z" fill="#4E7E59"/>
+          <path d="M860 330 h32 l-4 20 h-24z" fill="#B65A34"/><path d="M876 330 c-20-20-10-50 0-60 c10 10 20 40 0 60z" fill="#3E6B4A"/></g>
+      </svg>
+    </div>
+    <form class="bk" onsubmit="return toAsk(event)">
+      <label><span>Check-in</span><input type="date" id="bkIn" value="2027-01-15"></label>
+      <label><span>Check-out</span><input type="date" id="bkOut" value="2027-01-17"></label>
+      <label><span>Guests</span><select id="bkG"><option>2 guests</option><option>4 guests</option><option selected>6 guests</option><option>8 guests</option><option>10 guests</option><option>12 guests</option></select></label>
+      <label><span>Villa</span><select id="bkV"><option>Any villa</option><option>Casa Bahay</option><option>Casa Pares</option><option>Casa Sala</option></select></label>
+      <button class="btn btn-t" type="submit">Check open dates</button>
+    </form>
+    <p class="bk-note">We reply with open dates and the total. Nothing is charged on this page.</p>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap reveal">
+    <div class="head-row">
+      <div>
+        <div class="kick">How it works here</div>
+        <h2 class="h2">One gate, one group,<br>one pool</h2>
+      </div>
+      <p class="lead">Each villa sits inside its own walled garden. The pool is yours from check-in until check-out, and the caretaker only comes in when you call.</p>
+    </div>
+    <div class="why num">
+      <div><b>5</b><span>villas, each behind its own gate</span></div>
+      <div><b>20 min</b><span>from Mactan-Cebu airport by car</span></div>
+      <div><b>12</b><span>guests max in our biggest villa</span></div>
+      <div><b>24 hrs</b><span>caretaker on call next door</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec villas" id="villas">
+  <div class="wrap">
+    <div class="head-row reveal">
+      <div>
+        <div class="kick">The villas</div>
+        <h2 class="h2">Pick by the size of your group</h2>
+      </div>
+      <p class="lead">Three villa types behind our five gates: one Casa Bahay, two Casa Pares and two Casa Sala. Prices are sample weekday rates per night for the whole villa.</p>
+    </div>
+    <div class="vgrid">
+      <article class="vcard big reveal">
+        <div class="vart">
+          <svg viewBox="0 0 640 480" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <defs>
+              <linearGradient id="bh1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6EFE1"/><stop offset="1" stop-color="#E4D7BF"/></linearGradient>
+              <linearGradient id="bh2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3770AE"/><stop offset="1" stop-color="#1A4278"/></linearGradient>
+            </defs>
+            <rect width="640" height="480" fill="url(#bh1)"/>
+            <!-- long table under pergola -->
+            <g stroke="#7A5A3A" stroke-width="8"><line x1="60" y1="60" x2="60" y2="330"/><line x1="580" y1="60" x2="580" y2="330"/></g>
+            <rect x="40" y="52" width="560" height="14" fill="#7A5A3A"/>
+            <g stroke="#8E6C48" stroke-width="5"><line x1="100" y1="52" x2="100" y2="66"/><line x1="160" y1="52" x2="160" y2="66"/><line x1="220" y1="52" x2="220" y2="66"/><line x1="280" y1="52" x2="280" y2="66"/><line x1="340" y1="52" x2="340" y2="66"/><line x1="400" y1="52" x2="400" y2="66"/><line x1="460" y1="52" x2="460" y2="66"/><line x1="520" y1="52" x2="520" y2="66"/></g>
+            <!-- vines -->
+            <path d="M40 66 C120 90 200 70 280 88 C360 104 440 80 600 92" stroke="#4E7E59" stroke-width="10" fill="none" stroke-linecap="round"/>
+            <g fill="#C8447A"><circle cx="90" cy="84" r="7"/><circle cx="170" cy="78" r="6"/><circle cx="260" cy="88" r="7"/><circle cx="350" cy="98" r="6"/><circle cx="440" cy="86" r="7"/><circle cx="540" cy="92" r="6"/></g>
+            <!-- string lights -->
+            <path d="M60 110 Q320 170 580 110" stroke="#6B4B2E" stroke-width="1.2" fill="none"/>
+            <g fill="#F8D99A"><circle cx="110" cy="124" r="4"/><circle cx="170" cy="136" r="4"/><circle cx="240" cy="146" r="4"/><circle cx="320" cy="150" r="4"/><circle cx="400" cy="146" r="4"/><circle cx="470" cy="136" r="4"/><circle cx="530" cy="124" r="4"/></g>
+            <!-- table -->
+            <rect x="120" y="240" width="400" height="18" rx="3" fill="#8E6C48"/>
+            <g fill="#6B4B2E"><rect x="140" y="258" width="8" height="70"/><rect x="492" y="258" width="8" height="70"/></g>
+            <!-- plates & bowls -->
+            <g fill="#FBF8F1"><ellipse cx="170" cy="238" rx="22" ry="5"/><ellipse cx="240" cy="238" rx="22" ry="5"/><ellipse cx="400" cy="238" rx="22" ry="5"/><ellipse cx="470" cy="238" rx="22" ry="5"/></g>
+            <path d="M290 238 h60 c0 -18 -14 -26 -30 -26 s-30 8 -30 26z" fill="#C46A42"/>
+            <path d="M298 222 c10-6 34-6 44 0" stroke="#F6E3C5" stroke-width="4" fill="none"/>
+            <!-- chairs (monobloc-ish wood) -->
+            <g fill="#A3805A"><rect x="150" y="268" width="40" height="8" rx="2"/><rect x="230" y="268" width="40" height="8" rx="2"/><rect x="380" y="268" width="40" height="8" rx="2"/><rect x="450" y="268" width="40" height="8" rx="2"/></g>
+            <!-- pool strip bottom -->
+            <rect x="0" y="360" width="640" height="120" fill="#C46A42"/>
+            <rect x="0" y="388" width="640" height="92" fill="url(#bh2)"/>
+            <g stroke="#CFE2F4" stroke-width="2.5" fill="none" opacity=".7" stroke-linecap="round"><path d="M40 420 c30-6 60 6 90 0 s60-6 90 0"/><path d="M340 446 c30-6 60 6 90 0 s60-6 90 0"/></g>
+          </svg>
+        </div>
+        <div class="vbody">
+          <h3>Casa Bahay</h3>
+          <p>Our family-reunion house. Four bedrooms around a garden, a 12-seat dining table under the pergola, and a 4 × 10 m pool with a shallow end for kids.</p>
+          <div class="facts num">
+            <span><svg viewBox="0 0 18 18"><circle cx="6" cy="6" r="2.5"/><circle cx="12.5" cy="6.5" r="2"/><path d="M1.5 15c0-3 2-4.5 4.5-4.5s4.5 1.5 4.5 4.5M11 11c2.5 0 5 1 5 4"/></svg>Up to 12 guests</span>
+            <span><svg viewBox="0 0 18 18"><path d="M2 14V6h14v8M2 11h14M5 9V7"/></svg>4 bedrooms</span>
+            <span><svg viewBox="0 0 18 18"><rect x="2.5" y="2.5" width="13" height="13" rx="1"/><path d="M2.5 9h13"/></svg>210 m²</span>
+            <span><svg viewBox="0 0 18 18"><path d="M1.5 12c2-1.5 3.5-1.5 5 0s3 1.5 5 0 3-1.5 5 0"/><path d="M5 10V3.5a1.5 1.5 0 0 1 3 0M10 10V3.5a1.5 1.5 0 0 1 3 0"/></svg>4 × 10 m pool</span>
+          </div>
+          <div class="vfoot num"><div><small>Weekday, whole villa</small><b>₱24,000 <em>/ night</em></b></div><a href="#ask" data-v="Casa Bahay">Ask for this villa</a></div>
+        </div>
+      </article>
+
+      <article class="vcard reveal">
+        <div class="vart">
+          <svg viewBox="0 0 640 400" aria-hidden="true">
+            <defs><linearGradient id="pr1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F0E6D3"/><stop offset="1" stop-color="#E2D3B8"/></linearGradient></defs>
+            <rect width="640" height="400" fill="url(#pr1)"/>
+            <!-- bedroom: capiz sliding window + bed -->
+            <rect x="60" y="40" width="300" height="200" fill="#FFF7E6"/>
+            <g stroke="#7A5A3A" stroke-width="1"><path d="M60 60H360M60 80H360M60 100H360M60 120H360M60 140H360M60 160H360M60 180H360M60 200H360M60 220H360M80 40V240M100 40V240M120 40V240M140 40V240M160 40V240M180 40V240M200 40V240M220 40V240M240 40V240M260 40V240M280 40V240M300 40V240M320 40V240M340 40V240"/></g>
+            <rect x="60" y="40" width="300" height="200" fill="none" stroke="#6B4B2E" stroke-width="8"/>
+            <line x1="210" y1="40" x2="210" y2="240" stroke="#6B4B2E" stroke-width="6"/>
+            <!-- bed -->
+            <rect x="320" y="210" width="280" height="90" rx="6" fill="#FBF8F1"/>
+            <rect x="320" y="250" width="280" height="50" fill="#DCC9A8"/>
+            <rect x="340" y="196" width="70" height="28" rx="8" fill="#fff"/><rect x="420" y="196" width="70" height="28" rx="8" fill="#fff"/>
+            <rect x="590" y="150" width="14" height="160" fill="#7A5A3A"/>
+            <!-- floor tiles -->
+            <rect x="0" y="300" width="640" height="100" fill="#C9744B"/>
+            <g stroke="#A9552F" stroke-width="1.2"><path d="M0 330H640M0 360H640M80 300V400M160 300V400M240 300V400M320 300V400M400 300V400M480 300V400M560 300V400"/></g>
+            <!-- plant -->
+            <path d="M80 300 h40 l-6 -36 h-28z" fill="#B65A34"/>
+            <path d="M100 264 c-30-30-20-70 0-90 c20 20 30 60 0 90z" fill="#3E6B4A"/><path d="M100 264 c-40-10-50-40-40-56 c20 6 34 30 40 56z" fill="#4E7E59"/>
+          </svg>
+        </div>
+        <div class="vbody">
+          <h3>Casa Pares</h3>
+          <p>Two bedrooms with capiz windows that slide fully open to a 3 × 7 m pool. Good for two couples or a small family.</p>
+          <div class="facts num">
+            <span><svg viewBox="0 0 18 18"><circle cx="6" cy="6" r="2.5"/><circle cx="12.5" cy="6.5" r="2"/><path d="M1.5 15c0-3 2-4.5 4.5-4.5s4.5 1.5 4.5 4.5M11 11c2.5 0 5 1 5 4"/></svg>Up to 5 guests</span>
+            <span><svg viewBox="0 0 18 18"><path d="M2 14V6h14v8M2 11h14M5 9V7"/></svg>2 bedrooms</span>
+            <span><svg viewBox="0 0 18 18"><rect x="2.5" y="2.5" width="13" height="13" rx="1"/><path d="M2.5 9h13"/></svg>95 m²</span>
+          </div>
+          <div class="vfoot num"><div><small>Weekday, whole villa</small><b>₱11,500 <em>/ night</em></b></div><a href="#ask" data-v="Casa Pares">Ask for this villa</a></div>
+        </div>
+      </article>
+
+      <article class="vcard reveal">
+        <div class="vart">
+          <svg viewBox="0 0 640 400" aria-hidden="true">
+            <defs><linearGradient id="sl1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2F6AA8"/><stop offset="1" stop-color="#173C70"/></linearGradient>
+            <linearGradient id="sl2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F7D9A8"/><stop offset="1" stop-color="#EDC48A"/></linearGradient></defs>
+            <rect width="640" height="400" fill="url(#sl2)"/>
+            <circle cx="500" cy="110" r="44" fill="#F9EBCB"/>
+            <!-- sea horizon -->
+            <rect x="0" y="180" width="640" height="40" fill="#7FA6C6"/>
+            <rect x="0" y="180" width="640" height="4" fill="#A9C4DA"/>
+            <!-- infinity pool -->
+            <rect x="0" y="220" width="640" height="100" fill="url(#sl1)"/>
+            <g stroke="#CFE2F4" stroke-width="2" fill="none" opacity=".6" stroke-linecap="round"><path d="M60 260 c30-6 60 6 90 0 s60-6 90 0"/><path d="M380 290 c30-6 60 6 90 0"/></g>
+            <rect x="0" y="216" width="640" height="6" fill="#F4EEE2"/>
+            <!-- deck -->
+            <rect x="0" y="320" width="640" height="80" fill="#C46A42"/>
+            <!-- daybed -->
+            <rect x="90" y="300" width="200" height="26" rx="6" fill="#FBF8F1"/>
+            <rect x="96" y="326" width="8" height="20" fill="#6B4B2E"/><rect x="276" y="326" width="8" height="20" fill="#6B4B2E"/>
+            <path d="M90 300 v-60 h200 v60" stroke="#6B4B2E" stroke-width="5" fill="none"/>
+            <path d="M90 240 h200 l-20 22 h-160z" fill="#FBF8F1" opacity=".9"/>
+            <!-- palm -->
+            <path d="M560 400 C556 320 548 260 540 220" stroke="#5A4630" stroke-width="7" fill="none"/>
+            <g fill="#3E6B4A"><path d="M540 220 c-40-6-70 12-86 34 c30-14 56-18 86-34z"/><path d="M540 220 c34-24 76-20 98-2 c-36-6-66-4-98 2z"/><path d="M540 220 c8-34 36-52 66-56 c-28 16-48 34-66 56z"/></g>
+          </svg>
+        </div>
+        <div class="vbody">
+          <h3>Casa Sala</h3>
+          <p>One open-plan room for two with a daybed and a pool edge that lines up with the strait at sunset.</p>
+          <div class="facts num">
+            <span><svg viewBox="0 0 18 18"><circle cx="6" cy="6" r="2.5"/><circle cx="12.5" cy="6.5" r="2"/><path d="M1.5 15c0-3 2-4.5 4.5-4.5s4.5 1.5 4.5 4.5M11 11c2.5 0 5 1 5 4"/></svg>2 guests</span>
+            <span><svg viewBox="0 0 18 18"><rect x="2.5" y="2.5" width="13" height="13" rx="1"/><path d="M2.5 9h13"/></svg>58 m²</span>
+            <span><svg viewBox="0 0 18 18"><path d="M1.5 12c2-1.5 3.5-1.5 5 0s3 1.5 5 0 3-1.5 5 0"/><path d="M5 10V3.5a1.5 1.5 0 0 1 3 0M10 10V3.5a1.5 1.5 0 0 1 3 0"/></svg>Edge pool</span>
+          </div>
+          <div class="vfoot num"><div><small>Weekday, whole villa</small><b>₱8,800 <em>/ night</em></b></div><a href="#ask" data-v="Casa Sala">Ask for this villa</a></div>
+        </div>
+      </article>
+    </div>
+
+    <div id="rates" class="reveal" style="margin-top:80px">
+      <div class="kick">Sample rates</div>
+      <h2 class="h2" style="font-size:36px">Weekday, weekend and holiday</h2>
+      <table class="rates num">
+        <thead><tr><th>Villa</th><th>Sun – Thu</th><th>Fri – Sat</th><th>Holidays</th><th>Extra guest</th></tr></thead>
+        <tbody>
+          <tr><td>Casa Sala · 2</td><td>₱8,800</td><td>₱10,500</td><td>₱12,500</td><td>—</td></tr>
+          <tr><td>Casa Pares · up to 5</td><td>₱11,500</td><td>₱14,000</td><td>₱16,500</td><td>₱800</td></tr>
+          <tr><td>Casa Bahay · up to 12</td><td>₱24,000</td><td>₱29,000</td><td>₱34,000</td><td>₱800</td></tr>
+        </tbody>
+      </table>
+      <p class="rates-note">Per night, whole villa, includes caretaker and pool cleaning. Holy Week, Christmas and New Year follow holiday rates.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="head-row reveal">
+      <div>
+        <div class="kick">Not staying overnight?</div>
+        <h2 class="h2">Day swims and add-ons</h2>
+      </div>
+      <p class="lead">For birthdays, despedidas and team outings that only need the afternoon.</p>
+    </div>
+    <div class="plans">
+      <div class="plan reveal">
+        <h3>Day swim</h3>
+        <div class="t">8 AM – 5 PM · Casa Pares</div>
+        <div class="p num">₱6,500</div>
+        <ul><li>Pool and garden for up to 10</li><li>Grill and charcoal</li><li>Shower and changing room</li></ul>
+      </div>
+      <div class="plan dark reveal">
+        <h3>Night swim</h3>
+        <div class="t">6 PM – 12 MN · Casa Bahay</div>
+        <div class="p num">₱12,000</div>
+        <ul><li>Pool lights and pergola lights on</li><li>Videoke until 10 PM</li><li>Up to 20 guests</li></ul>
+      </div>
+      <div class="plan reveal">
+        <h3>Add-ons</h3>
+        <div class="t">Any villa, ask with your booking</div>
+        <div class="p num">from ₱450</div>
+        <ul><li>Filipino breakfast tray ₱450 / head</li><li>Lechon belly, 3 kg ₱3,800</li><li>Airport van, one way ₱1,200</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec villas" id="amenities">
+  <div class="wrap amen">
+    <div class="reveal">
+      <div class="kick">In every villa</div>
+      <h2 class="h2">What's already there when you arrive</h2>
+      <div class="tile-art">
+        <svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <rect width="400" height="400" fill="#F4EEE2"/>
+          <g id="tl">
+            <rect x="0" y="0" width="100" height="100" fill="#FBF8F1"/>
+            <path d="M50 8 C70 30 70 70 50 92 C30 70 30 30 50 8Z" fill="#1F4C88"/>
+            <path d="M8 50 C30 30 70 30 92 50 C70 70 30 70 8 50Z" fill="#1F4C88" opacity=".85"/>
+            <circle cx="50" cy="50" r="10" fill="#B04E29"/>
+            <path d="M0 0 h18 a18 18 0 0 1 -18 18z M100 0 v18 a18 18 0 0 1 -18 -18z M0 100 v-18 a18 18 0 0 1 18 18z M100 100 h-18 a18 18 0 0 1 18 -18z" fill="#B04E29" opacity=".9"/>
+          </g>
+          <use href="#tl" x="100"/><use href="#tl" x="200"/><use href="#tl" x="300"/>
+          <use href="#tl" y="100"/><use href="#tl" x="100" y="100"/><use href="#tl" x="200" y="100"/><use href="#tl" x="300" y="100"/>
+          <use href="#tl" y="200"/><use href="#tl" x="100" y="200"/><use href="#tl" x="200" y="200"/><use href="#tl" x="300" y="200"/>
+          <use href="#tl" y="300"/><use href="#tl" x="100" y="300"/><use href="#tl" x="200" y="300"/><use href="#tl" x="300" y="300"/>
+          <g stroke="#E3D8C4" stroke-width="2"><path d="M100 0V400M200 0V400M300 0V400M0 100H400M0 200H400M0 300H400"/></g>
+        </svg>
+      </div>
+    </div>
+    <div class="alist reveal">
+      <div><svg viewBox="0 0 28 28"><path d="M3 18c3-2 5-2 8 0s5 2 8 0 4-2 6 0"/><path d="M3 23c3-2 5-2 8 0s5 2 8 0 4-2 6 0"/><path d="M8 15V5a2 2 0 0 1 4 0M16 15V5a2 2 0 0 1 4 0M8 10h8"/></svg><p><b>Private pool</b><span>Cleaned every morning before 8 AM</span></p></div>
+      <div><svg viewBox="0 0 28 28"><path d="M5 12h18l-2 6H7z"/><path d="M9 18l-2 6M19 18l2 6"/><path d="M11 8c0-2 2-2 2-4M16 8c0-2 2-2 2-4"/></svg><p><b>Grill and dirty kitchen</b><span>Charcoal on request, ₱250 per sack</span></p></div>
+      <div><svg viewBox="0 0 28 28"><rect x="4" y="6" width="20" height="13" rx="2"/><path d="M10 23h8M14 19v4"/></svg><p><b>Smart TV and videoke</b><span>Videoke off at 10 PM for the neighbours</span></p></div>
+      <div><svg viewBox="0 0 28 28"><path d="M4 11a14 14 0 0 1 20 0"/><path d="M8 15a8 8 0 0 1 12 0"/><circle cx="14" cy="20" r="1.5"/></svg><p><b>Fibre Wi-Fi</b><span>Backup line if one goes down</span></p></div>
+      <div><svg viewBox="0 0 28 28"><path d="M14 4v4M14 20v4M4 14h4M20 14h4"/><circle cx="14" cy="14" r="5"/></svg><p><b>Generator</b><span>Switches on during brownouts</span></p></div>
+      <div><svg viewBox="0 0 28 28"><rect x="5" y="9" width="18" height="10" rx="2"/><circle cx="9" cy="21" r="2"/><circle cx="19" cy="21" r="2"/><path d="M5 13h18"/></svg><p><b>Parking inside the gate</b><span>Two cars, or one van, per villa</span></p></div>
+      <div><svg viewBox="0 0 28 28"><path d="M6 24V10l8-6 8 6v14z"/><path d="M11 24v-7h6v7"/></svg><p><b>Full kitchen</b><span>Rice cooker, ref, cookware, plates for 12</span></p></div>
+      <div><svg viewBox="0 0 28 28"><circle cx="14" cy="9" r="4"/><path d="M6 24c0-5 4-8 8-8s8 3 8 8"/></svg><p><b>Caretaker next door</b><span>Call or text any time, day or night</span></p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec rules" id="rules">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="kick">House rules</div>
+      <h2 class="h2">Good to know before you book</h2>
+    </div>
+    <div class="rgrid reveal">
+      <div class="rcard">
+        <h3>Times</h3>
+        <dl class="num"><dt>Check-in</dt><dd>2:00 PM</dd><dt>Check-out</dt><dd>12:00 NN</dd><dt>Early check-in</dt><dd>₱1,500, if open</dd><dt>Quiet hours</dt><dd>10 PM – 7 AM</dd></dl>
+      </div>
+      <div class="rcard">
+        <h3>The villa</h3>
+        <dl><dt>Pets</dt><dd>Small dogs OK, ask first</dd><dt>Smoking</dt><dd>Garden only</dd><dt>Visitors</dt><dd>Within guest count</dd><dt>Security deposit</dt><dd class="num">₱3,000, returned</dd></dl>
+      </div>
+      <div class="rcard">
+        <h3>Cancelling <span style="font-family:var(--sans);font-size:13px;font-weight:400;color:var(--muted)">sample policy</span></h3>
+        <ol class="steps num">
+          <li><b>14+ days</b><span>Full refund of deposit</span></li>
+          <li><b>7 – 13 days</b><span>50% refund, or move dates once</span></li>
+          <li><b>Under 7 days</b><span>No refund, dates can move once</span></li>
+          <li><b>Typhoon signal</b><span>Free date change</span></li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="getting-here">
+  <div class="wrap loc">
+    <div class="map reveal">
+      <svg viewBox="0 0 600 500" aria-hidden="true">
+        <rect width="600" height="500" fill="#D6E3EC"/>
+        <!-- mactan island -->
+        <path d="M150 150 C176 118 214 128 236 110 C262 90 300 104 330 96 C372 86 400 118 440 122 C478 126 500 108 524 132 C548 156 520 186 536 214 C552 244 528 272 506 292 C480 316 470 350 436 360 C400 372 372 352 340 370 C304 392 262 384 238 360 C214 336 186 346 168 316 C150 288 172 262 156 236 C140 210 128 178 150 150Z" fill="#F4EEE2"/>
+        <path d="M150 150 C176 118 214 128 236 110 C262 90 300 104 330 96 C372 86 400 118 440 122 C478 126 500 108 524 132 C548 156 520 186 536 214 C552 244 528 272 506 292 C480 316 470 350 436 360 C400 372 372 352 340 370 C304 392 262 384 238 360 C214 336 186 346 168 316 C150 288 172 262 156 236 C140 210 128 178 150 150Z" fill="none" stroke="#C9BBA2" stroke-width="2"/>
+        <!-- mainland -->
+        <path d="M0 0 L120 0 C90 60 70 140 60 220 C50 300 30 400 0 460Z" fill="#EAE0CE"/>
+        <!-- bridges -->
+        <g stroke="#8A7B66" stroke-width="7" stroke-linecap="round"><line x1="62" y1="190" x2="152" y2="190"/><line x1="56" y1="262" x2="170" y2="262"/></g>
+        <!-- runway -->
+        <rect x="220" y="230" width="190" height="14" rx="7" fill="#CFC3AD" transform="rotate(-18 315 237)"/>
+        <!-- road -->
+        <path d="M152 190 C220 210 280 260 330 270 C400 284 440 220 470 170" stroke="#B04E29" stroke-width="4" fill="none" stroke-dasharray="10 6"/>
+        <g transform="translate(470 170)"><circle r="16" fill="#B04E29" opacity=".2"/><circle r="7" fill="#B04E29"/></g>
+        <g transform="translate(300 250)"><circle r="6" fill="#2A251F"/></g>
+        <text x="440" y="110" font-family="Fraunces" font-size="20" font-weight="600" fill="#2A251F">Casa Alon</text>
+        <text x="250" y="300" font-family="Outfit" font-size="15" fill="#6B6155">Airport</text>
+        <text x="16" y="120" font-family="Outfit" font-size="15" fill="#6B6155">Cebu City</text>
+        <text x="150" y="480" font-family="Outfit" font-size="15" fill="#5A7894">Hilutungan Channel</text>
+      </svg>
+    </div>
+    <div class="reveal">
+      <div class="kick">Getting here</div>
+      <h2 class="h2">Twenty minutes from the airport, no ferry</h2>
+      <div class="legs num">
+        <div><b>From MCIA</b><span>15 – 25 min by car or Grab</span></div>
+        <div><b>From Cebu City</b><span>45 – 70 min via either bridge</span></div>
+        <div><b>Nearest beach access</b><span>5 min walk</span></div>
+        <div><b>Groceries</b><span>8 min drive</span></div>
+      </div>
+      <p style="margin-top:24px;font-size:15px;color:var(--muted)">000 Example Street, Punta Engaño, Lapu-Lapu City, Cebu (sample address)</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec ask" id="ask">
+  <div class="wrap agrid">
+    <div class="reveal">
+      <div class="kick">Ask for dates</div>
+      <h2 class="h2">Tell us your dates and how many are coming</h2>
+      <p class="lead">We'll reply with which villas are open and the total for your stay. Your booking is confirmed only after you send the deposit.</p>
+      <div class="contact num">
+        <div><span>Mobile</span><b>0000 000 0000</b></div>
+        <div><span>Email</span><b>hello@example.com</b></div>
+        <div><span>Replies</span><b>8 AM – 10 PM daily</b></div>
+      </div>
+    </div>
+    <form class="f reveal" onsubmit="return sendAsk(event)">
+      <label><span>Check-in</span><input type="date" id="fIn" value="2027-01-15" required></label>
+      <label><span>Check-out</span><input type="date" id="fOut" value="2027-01-17" required></label>
+      <label><span>Adults</span><select id="fA"><option>1</option><option selected>2</option><option>4</option><option>6</option><option>8</option><option>10</option><option>12</option></select></label>
+      <label><span>Kids under 12</span><select id="fK"><option selected>0</option><option>1</option><option>2</option><option>3</option><option>4</option></select></label>
+      <label class="full"><span>Villa</span><select id="fV"><option>Any villa</option><option>Casa Bahay</option><option>Casa Pares</option><option>Casa Sala</option><option>Day swim</option><option>Night swim</option></select></label>
+      <label><span>Your name</span><input type="text" placeholder="Juan dela Cruz" required></label>
+      <label><span>Mobile number</span><input type="tel" placeholder="09XX XXX XXXX" required></label>
+      <label class="full"><span>Occasion or requests (optional)</span><textarea placeholder="Birthday, airport pickup, lechon, early check-in…"></textarea></label>
+      <div class="send"><p>No payment here. We only check dates.</p><button class="btn btn-t" type="submit">Send inquiry</button></div>
+      <div class="done" id="done" role="status"></div>
+    </form>
+  </div>
+</section>
+
+<footer class="ft">
+  <div class="wrap">
+    <div><b>Casa Alon</b><br>Private pool villas · Mactan, Cebu</div>
+    <div class="num">0000 000 0000 · hello@example.com<br>000 Example Street, Lapu-Lapu City (sample address)</div>
+  </div>
+</footer>
+
+<script>
+function toAsk(e){
+  e.preventDefault();
+  document.getElementById('fIn').value=document.getElementById('bkIn').value;
+  document.getElementById('fOut').value=document.getElementById('bkOut').value;
+  var g=parseInt(document.getElementById('bkG').value,10);
+  var a=document.getElementById('fA'); [].forEach.call(a.options,function(o){if(parseInt(o.value,10)===g)a.value=o.value;});
+  document.getElementById('fV').value=document.getElementById('bkV').value;
+  document.getElementById('ask').scrollIntoView({behavior:'smooth'});
+  return false;
+}
+document.querySelectorAll('[data-v]').forEach(function(l){l.addEventListener('click',function(){document.getElementById('fV').value=l.getAttribute('data-v');});});
+function sendAsk(e){
+  e.preventDefault();
+  var i=document.getElementById('fIn').value,o=document.getElementById('fOut').value,d=document.getElementById('done');
+  if(o<=i){d.textContent='Please pick a check-out date after your check-in.';d.classList.add('show');return false;}
+  var n=Math.round((new Date(o)-new Date(i))/86400000);
+  d.textContent='Thanks. We got your inquiry for '+n+' night'+(n>1?'s':'')+' from '+i+' ('+document.getElementById('fV').value+'). We will text you the open villas and total.';
+  d.classList.add('show');return false;
+}
+var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}});},{threshold:.1});
+document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
+</script>
+</body>
+</html>

@@ -1,0 +1,603 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>호텔 역전 서울 — 서울역 3번 출구 앞 비즈니스 호텔</title>
+<meta name="description" content="서울역 3번 출구에서 걸어서 2분. 이른 체크인·늦은 체크아웃·회의실을 갖춘 112실 비즈니스 호텔.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#ECEEED;
+  --surface:#F7F8F7;
+  --ink:#15213A;
+  --ink2:#24314D;
+  --muted:#535E6E;
+  --line:#C9CFD4;
+  --line2:#DDE1E4;
+  --yellow:#F2C230;
+  --board:#15213A;
+  --board-t:#E8EBEF;
+  --board-m:#9DA8BA;
+  --sans:'IBM Plex Sans KR',sans-serif;
+  --mono:'IBM Plex Sans KR',sans-serif;
+  --code:'IBM Plex Mono',monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.6;word-break:keep-all;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+svg{display:block}
+button,input,select,textarea{font:inherit;color:inherit}
+.wrap{max-width:1280px;margin:0 auto;padding:0 40px}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.num{font-variant-numeric:tabular-nums}
+
+/* header */
+.hd{border-bottom:1px solid var(--line)}
+.hd .wrap{display:flex;align-items:center;height:72px;gap:40px}
+.logo{display:flex;align-items:center;gap:12px;font-weight:600;font-size:19px}
+.logo-mk{width:40px;height:28px;background:var(--ink);color:var(--yellow);border-radius:4px;display:grid;place-items:center;font-size:15px;font-weight:600}
+.logo small{display:block;font-weight:400;font-size:12px;color:var(--muted);line-height:1.2}
+.nav{display:flex;gap:28px;font-size:15px;margin-left:auto}
+.nav a{padding:12px 0;border-bottom:2px solid transparent}
+.nav a:hover{border-color:var(--yellow)}
+.hd-tel{font-size:14px;color:var(--muted);padding-left:28px;border-left:1px solid var(--line)}
+.hd-tel b{color:var(--ink);font-weight:500}
+
+/* hero */
+.hero{padding:56px 0 0}
+.hero-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px;align-items:stretch}
+.hero-copy{display:flex;flex-direction:column;padding-bottom:8px}
+.hero-tag{display:flex;align-items:center;gap:12px;font-size:14px;color:var(--muted)}
+.exit{display:inline-grid;place-items:center;width:28px;height:28px;background:var(--yellow);color:var(--ink);font-family:var(--mono);font-weight:500;font-size:15px;border-radius:4px}
+.hero h1{font-size:56px;line-height:1.22;font-weight:600;letter-spacing:-.02em;margin-top:24px}
+.hero h1 .u{background:linear-gradient(transparent 72%,var(--yellow) 72%,var(--yellow) 92%,transparent 92%)}
+.hero-lead{font-size:17px;color:var(--muted);margin-top:24px;margin-bottom:32px;max-width:440px}
+.facts{margin-top:auto;padding-top:40px;display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--ink)}
+.facts div{padding:16px 16px 0 0}
+.facts div+div{padding-left:16px;border-left:1px solid var(--line)}
+.facts b{display:block;font-family:var(--mono);font-size:28px;font-weight:500;line-height:1.2}
+.facts span{font-size:13px;color:var(--muted)}
+.hero-art{border-radius:4px;overflow:hidden;background:#2A3550;width:100%;min-height:440px}
+.hero-art svg{display:block}
+.hero-art svg{width:100%;height:100%}
+
+/* departure board booking */
+.board{margin-top:40px;background:var(--board);color:var(--board-t);border-radius:8px;display:grid;grid-template-columns:auto repeat(4,minmax(0,1fr)) auto;align-items:stretch;overflow:hidden}
+.board-h{padding:20px 24px;border-right:1px solid rgba(232,235,239,.14);display:flex;flex-direction:column;justify-content:center}
+.board-h b{font-size:16px;font-weight:600}
+.board-h span{font-family:var(--mono);font-size:12px;color:var(--board-m)}
+.board label{display:block;padding:16px 20px;border-right:1px solid rgba(232,235,239,.14)}
+.board label span{display:block;font-family:var(--mono);font-size:12px;color:var(--board-m)}
+.board input,.board select{width:100%;min-width:0;border:0;background:transparent;font-family:var(--mono);font-size:17px;padding:4px 0;outline:none;color-scheme:dark;color:var(--yellow)}
+.board select option{background:var(--board);color:var(--board-t)}
+.board button{border:0;background:var(--yellow);color:var(--ink);font-weight:600;font-size:16px;padding:0 32px;cursor:pointer;white-space:nowrap;min-height:72px}
+.board button:hover{background:#F6D261}
+.board-note{font-size:13px;color:var(--muted);margin-top:12px}
+
+/* sections */
+.sec{padding:104px 0}
+.sec-head{display:grid;grid-template-columns:5fr 7fr;gap:48px;align-items:end;padding-bottom:32px;border-bottom:1px solid var(--ink)}
+.sec-no{font-family:var(--mono);font-size:13px;color:var(--muted);margin-bottom:12px}
+.h2{font-size:38px;line-height:1.3;font-weight:600;letter-spacing:-.015em}
+.sec-head p{color:var(--muted);font-size:16px;max-width:560px}
+
+/* time ruler */
+.ruler{margin-top:48px;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:32px 32px 24px}
+.ruler-scale{position:relative;height:24px;margin-left:160px}
+.ruler-scale span{position:absolute;top:0;transform:translateX(-50%);font-family:var(--mono);font-size:12px;color:var(--muted)}
+.ruler-row{display:grid;grid-template-columns:160px 1fr;align-items:center;min-height:56px;border-top:1px solid var(--line2)}
+.ruler-row>b{font-size:15px;font-weight:500}
+.ruler-row>b small{display:block;font-size:12px;font-weight:400;color:var(--muted)}
+.track{position:relative;height:56px;background:repeating-linear-gradient(90deg,transparent 0,transparent calc(100%/18 - 1px),var(--line2) calc(100%/18 - 1px),var(--line2) calc(100%/18))}
+.seg{position:absolute;top:16px;height:24px;border-radius:4px;background:var(--ink);color:#fff;font-family:var(--mono);font-size:12px;display:flex;align-items:center;padding:0 8px;white-space:nowrap;overflow:hidden}
+.seg.opt{background:transparent;border:1.5px dashed var(--ink);color:var(--ink)}
+.seg.y{background:var(--yellow);color:var(--ink)}
+.swipe{display:none}
+.ruler-key{display:flex;flex-wrap:wrap;gap:24px;margin-top:16px;font-size:13px;color:var(--muted);margin-left:160px}
+.ruler-key i{display:inline-block;width:16px;height:10px;border-radius:2px;margin-right:8px;vertical-align:middle;background:var(--ink)}
+.ruler-key i.o{background:transparent;border:1.5px dashed var(--ink)}
+.ruler-key i.y{background:var(--yellow)}
+
+/* rooms table */
+.rooms{margin-top:48px;display:grid;grid-template-columns:200px repeat(4,1fr);background:var(--surface);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.rooms>div{padding:16px 20px;border-bottom:1px solid var(--line2);font-size:15px}
+.rooms .rh{color:var(--muted);font-size:14px;background:var(--paper);border-right:1px solid var(--line)}
+.rooms .top{padding:24px 20px;border-bottom:1px solid var(--line)}
+.rooms .top svg{width:100%;height:auto;aspect-ratio:4/3;margin-bottom:16px}
+.rooms .top b{display:block;font-size:19px;font-weight:600}
+.rooms .top span{font-family:var(--mono);font-size:12px;color:var(--muted)}
+.rooms .feat{background:#FBF4DC}
+.rooms .price b{font-family:var(--mono);font-size:22px;font-weight:500}
+.rooms .price small{font-size:13px;color:var(--muted)}
+.rooms .act a{display:inline-flex;align-items:center;height:44px;font-weight:500;border-bottom:2px solid var(--yellow)}
+.rooms .act a:hover{border-color:var(--ink)}
+.rooms .last{border-bottom:0}
+.room-note{font-size:13px;color:var(--muted);margin-top:12px}
+
+/* facilities */
+.fac{display:grid;grid-template-columns:repeat(3,1fr);margin-top:48px;gap:0;border-left:1px solid var(--line)}
+.fac>div{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:28px}
+.fac>div:nth-child(-n+3){border-top:1px solid var(--line)}
+.fac-top{display:flex;justify-content:space-between;align-items:flex-start}
+.fac svg{width:28px;height:28px;stroke:var(--ink);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.fac .fl{font-family:var(--mono);font-size:12px;color:var(--muted)}
+.fac h3{font-size:19px;font-weight:600;margin-top:24px}
+.fac p{font-size:15px;color:var(--muted);margin-top:8px}
+.fac .fee{font-family:var(--mono);font-size:14px;margin-top:16px;color:var(--ink)}
+.fac .big{grid-column:span 2;background:var(--ink);color:var(--board-t);display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:center}
+.fac .big p{color:var(--board-m)}
+.fac .big svg.ic{stroke:var(--yellow)}
+.fac .big .fl{color:var(--board-m)}
+.fac .big .fee{color:var(--yellow)}
+.fac svg.mtg{width:100%;height:auto;stroke:none;fill:none}
+.facts b,.board input,.rooms .price b,.tk .rate,.exit,.ruler-scale span,.board-h span,.rooms .top span,.hd-tel b,.fac .fl{font-family:var(--code)}
+.tk .rate.k2{font-family:var(--sans);font-weight:600;font-size:28px}
+
+/* long stay */
+.long{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin-top:48px}
+.tk{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:28px;display:flex;flex-direction:column;gap:8px}
+.tk:after{content:"";position:absolute;left:0;right:0;top:96px;border-top:1.5px dashed var(--line)}
+.tk .mono.k{font-size:12px;color:var(--muted)}
+.tk b{font-size:22px;font-weight:600}
+.tk .rate{margin-top:40px;font-family:var(--mono);font-size:32px;font-weight:500}
+.tk .rate small{font-family:var(--sans);font-size:14px;color:var(--muted)}
+.tk p{font-size:14px;color:var(--muted)}
+.tk.on{border-color:var(--ink);box-shadow:inset 0 4px 0 var(--yellow)}
+
+/* info */
+.info{display:grid;grid-template-columns:1fr 1fr;gap:48px;margin-top:48px}
+.info h3{font-size:20px;font-weight:600;margin-bottom:8px}
+.tbl{width:100%;border-collapse:collapse;font-size:15px}
+.tbl th,.tbl td{padding:14px 0;border-bottom:1px solid var(--line);text-align:left;font-weight:400}
+.tbl th{color:var(--muted);width:44%}
+.tbl td{font-family:var(--mono);font-size:15px}
+.tbl td.k{font-family:var(--sans)}
+.fine{font-size:13px;color:var(--muted);margin-top:12px}
+
+/* location */
+.loc{display:grid;grid-template-columns:7fr 5fr;gap:48px;margin-top:48px;align-items:start}
+.map{background:var(--surface);border:1px solid var(--line);border-radius:8px;overflow:hidden;aspect-ratio:7/5}
+.map svg{width:100%;height:100%}
+.legs{border-top:1px solid var(--ink)}
+.legs div{display:grid;grid-template-columns:1fr auto;gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
+.legs b{font-weight:500}
+.legs span{font-size:14px;color:var(--muted);display:block}
+.legs .mono{font-size:20px;font-weight:500;align-self:center}
+.addr{font-size:14px;color:var(--muted);margin-top:20px}
+
+/* form */
+.ask{background:var(--ink);color:var(--board-t)}
+.ask .sec-head{border-color:rgba(232,235,239,.4)}
+.ask .sec-no,.ask .sec-head p{color:var(--board-m)}
+.ask-grid{display:grid;grid-template-columns:5fr 7fr;gap:48px;margin-top:48px}
+.contact div{display:flex;justify-content:space-between;padding:16px 0;border-bottom:1px solid rgba(232,235,239,.16);font-size:15px}
+.contact span{color:var(--board-m)}
+.contact b{font-family:var(--mono);font-weight:500}
+.contact-note{font-size:14px;color:var(--board-m);margin-top:24px}
+form.f{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px 16px}
+.f label{display:block}
+.f .w2{grid-column:span 2}
+.f .w3{grid-column:1/-1}
+.f span{display:block;font-family:var(--mono);font-size:12px;color:var(--board-m);margin-bottom:8px}
+.f input,.f select,.f textarea{width:100%;height:48px;padding:0 14px;background:var(--ink2);border:1px solid rgba(232,235,239,.18);border-radius:4px;font-size:16px;outline:none;color-scheme:dark}
+.f textarea{height:96px;padding:12px 14px;resize:vertical}
+.f input:focus,.f select:focus,.f textarea:focus{border-color:var(--yellow)}
+.f .chk{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--board-t);min-height:44px}
+.f .chk input{width:20px;height:20px;accent-color:#F2C230}
+.f .send{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:24px;margin-top:8px}
+.f .send p{font-size:13px;color:var(--board-m)}
+.f button{height:48px;padding:0 32px;border:0;border-radius:4px;background:var(--yellow);color:var(--ink);font-weight:600;font-size:16px;cursor:pointer;white-space:nowrap}
+.f button:hover{background:#F6D261}
+.done{display:none;grid-column:1/-1;padding:16px 20px;border-left:4px solid var(--yellow);background:var(--ink2);font-size:15px}
+.done.show{display:block}
+
+.ft{background:var(--ink);color:var(--board-m);font-size:13px;padding:32px 0 48px;border-top:1px solid rgba(232,235,239,.14)}
+.ft .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.ft b{color:var(--board-t);font-weight:600;font-size:15px}
+
+.reveal{opacity:0;transform:translateY(12px);transition:opacity .5s ease,transform .5s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+
+@media (max-width:1100px){
+  .nav,.hd-tel{display:none}
+  .hd .wrap{justify-content:space-between}
+  .board{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .board label{padding:12px 16px}
+  .board-h{grid-column:1/-1;border-right:0;border-bottom:1px solid rgba(232,235,239,.14)}
+  .board label{border-bottom:1px solid rgba(232,235,239,.14)}
+  .board label:nth-of-type(2n){border-right:0}
+  .board button{grid-column:1/-1;min-height:56px}
+}
+@media (max-width:860px){
+  .wrap{padding:0 20px}
+  .hero{padding-top:32px}
+  .hero-grid,.sec-head,.info,.loc,.ask-grid{grid-template-columns:1fr;gap:32px}
+  .hero h1{font-size:38px}
+  .hero-art{min-height:0;aspect-ratio:7/5.2}
+  .facts b{font-size:22px}
+  .sec{padding:72px 0}
+  .h2{font-size:30px}
+  .ruler{padding:20px 16px}
+  .ruler-scroll{overflow-x:auto;margin:0 -16px;padding:0 16px}
+  .ruler-in{min-width:960px}
+  .swipe{display:block;font-size:13px;color:var(--muted);margin-top:12px}
+  .ruler-key{margin-left:0;gap:12px 20px}
+  .map svg text{font-size:26px}
+  .rooms .top svg{margin:0 auto 16px}
+  .rooms{grid-template-columns:1fr;border:0;background:transparent;gap:0}
+  .rooms .rh{display:none}
+  .rooms>div{order:var(--o)}
+  .rooms>div{background:var(--surface);border-left:1px solid var(--line);border-right:1px solid var(--line)}
+  .rooms>div[data-l]{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:12px 20px;text-align:right}
+  .rooms>div[data-l]:before{content:attr(data-l);font-size:13px;color:var(--muted);text-align:left;flex:none}
+  .rooms .top svg{max-width:180px}
+  .rooms .top{border-top:1px solid var(--line);border-radius:8px 8px 0 0;margin-top:16px}
+  .rooms .act{border-radius:0 0 8px 8px;border-bottom:1px solid var(--line)}
+  .rooms .top svg{max-width:240px}
+  .fac{grid-template-columns:1fr}
+  .fac .big{grid-column:auto;grid-template-columns:1fr}
+  .fac>div:nth-child(-n+3){border-top:0}
+  .fac>div:first-child{border-top:1px solid var(--line)}
+  .long{grid-template-columns:1fr}
+  form.f{grid-template-columns:1fr}
+  .f .w2{grid-column:auto}
+  .f .send{flex-direction:column;align-items:stretch}
+}
+</style>
+</head>
+<body>
+
+<header class="hd">
+  <div class="wrap">
+    <a class="logo" href="#top"><span class="logo-mk">역전</span><span>호텔 역전 서울<small>서울역 3번 출구 앞 · 112실</small></span></a>
+    <nav class="nav"><a href="#time">시간</a><a href="#rooms">객실</a><a href="#facilities">부대시설</a><a href="#long">장기 투숙</a><a href="#info">이용 안내</a><a href="#map">찾아오기</a></nav>
+    <div class="hd-tel">예약실 <b class="mono">000-0000-0000</b></div>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <div class="hero-tag"><span class="exit">3</span>서울역 3번 출구 · 걸어서 2분</div>
+        <h1>KTX에서 내려<br><span class="u">112걸음</span>이면<br>방 열쇠를 받습니다</h1>
+        <p class="hero-lead">출장 일정에 맞춰 오전 10시 체크인, 오후 1시 체크아웃을 고를 수 있는 비즈니스 호텔. 객실마다 1.4m 이상 책상과 모니터 연결 단자를 두었습니다.</p>
+        <div class="facts">
+          <div><b>112</b><span>객실</span></div>
+          <div><b>06:30</b><span>조식 시작</span></div>
+          <div><b>3개</b><span>회의실</span></div>
+        </div>
+      </div>
+      <div class="hero-art">
+        <svg viewBox="0 0 700 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs>
+            <linearGradient id="dusk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2B3756"/><stop offset=".6" stop-color="#55607A"/><stop offset="1" stop-color="#B9A58C"/></linearGradient>
+            <linearGradient id="bld" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#C9CED3"/><stop offset="1" stop-color="#A9B0B8"/></linearGradient>
+            <linearGradient id="bld2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8C95A1"/><stop offset="1" stop-color="#737D8A"/></linearGradient>
+            <linearGradient id="win" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F7DFA2"/><stop offset="1" stop-color="#E8B964"/></linearGradient>
+            <linearGradient id="train" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E9ECEF"/><stop offset="1" stop-color="#B9C0C8"/></linearGradient>
+            <pattern id="winp" width="28" height="30" patternUnits="userSpaceOnUse"><rect width="28" height="30" fill="none"/><rect x="5" y="6" width="18" height="18" fill="#3A4560"/></pattern>
+          </defs>
+          <rect width="700" height="520" fill="url(#dusk)"/>
+          <!-- city skyline far -->
+          <g fill="#3A4562" opacity=".8"><rect x="0" y="210" width="60" height="200"/><rect x="60" y="240" width="40" height="170"/><rect x="560" y="200" width="50" height="210"/><rect x="610" y="170" width="90" height="240"/><rect x="520" y="250" width="40" height="160"/></g>
+          <g fill="#F2D9A0" opacity=".5"><rect x="12" y="230" width="6" height="6"/><rect x="30" y="260" width="6" height="6"/><rect x="624" y="190" width="6" height="6"/><rect x="650" y="230" width="6" height="6"/><rect x="676" y="270" width="6" height="6"/><rect x="572" y="230" width="6" height="6"/></g>
+          <!-- hotel building -->
+          <rect x="150" y="60" width="300" height="350" fill="url(#bld)"/>
+          <rect x="450" y="90" width="80" height="320" fill="url(#bld2)"/>
+          <rect x="150" y="60" width="300" height="350" fill="url(#winp)" transform="translate(10 20)" opacity=".001"/>
+          <!-- window grid -->
+          <g id="wr">
+            <rect x="170" y="90" width="26" height="22" fill="#3A4560"/><rect x="206" y="90" width="26" height="22" fill="url(#win)"/><rect x="242" y="90" width="26" height="22" fill="#3A4560"/><rect x="278" y="90" width="26" height="22" fill="#3A4560"/><rect x="314" y="90" width="26" height="22" fill="url(#win)"/><rect x="350" y="90" width="26" height="22" fill="#3A4560"/><rect x="386" y="90" width="26" height="22" fill="url(#win)"/><rect x="422" y="90" width="18" height="22" fill="#3A4560"/>
+          </g>
+          <use href="#wr" y="34" transform="translate(0 0)"/>
+          <g>
+            <rect x="170" y="124" width="26" height="22" fill="url(#win)"/><rect x="278" y="124" width="26" height="22" fill="url(#win)"/>
+            <rect x="242" y="158" width="26" height="22" fill="url(#win)"/><rect x="170" y="158" width="26" height="22" fill="#3A4560"/><rect x="206" y="158" width="26" height="22" fill="#3A4560"/><rect x="278" y="158" width="26" height="22" fill="#3A4560"/><rect x="314" y="158" width="26" height="22" fill="#3A4560"/><rect x="350" y="158" width="26" height="22" fill="url(#win)"/><rect x="386" y="158" width="26" height="22" fill="#3A4560"/><rect x="422" y="158" width="18" height="22" fill="#3A4560"/>
+          </g>
+          <use href="#wr" y="102"/>
+          <g><rect x="170" y="226" width="26" height="22" fill="#3A4560"/><rect x="206" y="226" width="26" height="22" fill="#3A4560"/><rect x="242" y="226" width="26" height="22" fill="url(#win)"/><rect x="278" y="226" width="26" height="22" fill="url(#win)"/><rect x="314" y="226" width="26" height="22" fill="#3A4560"/><rect x="350" y="226" width="26" height="22" fill="#3A4560"/><rect x="386" y="226" width="26" height="22" fill="#3A4560"/><rect x="422" y="226" width="18" height="22" fill="url(#win)"/></g>
+          <use href="#wr" y="170"/>
+          <g><rect x="170" y="294" width="26" height="22" fill="url(#win)"/><rect x="206" y="294" width="26" height="22" fill="#3A4560"/><rect x="242" y="294" width="26" height="22" fill="#3A4560"/><rect x="278" y="294" width="26" height="22" fill="#3A4560"/><rect x="314" y="294" width="26" height="22" fill="url(#win)"/><rect x="350" y="294" width="26" height="22" fill="#3A4560"/><rect x="386" y="294" width="26" height="22" fill="url(#win)"/><rect x="422" y="294" width="18" height="22" fill="#3A4560"/></g>
+          <!-- side tower windows -->
+          <g fill="#F2D9A0" opacity=".7"><rect x="466" y="110" width="48" height="6"/><rect x="466" y="150" width="48" height="6"/><rect x="466" y="230" width="48" height="6"/><rect x="466" y="270" width="48" height="6"/></g>
+          <!-- lobby -->
+          <rect x="150" y="336" width="300" height="74" fill="#1C2742"/>
+          <rect x="170" y="350" width="260" height="60" fill="url(#win)" opacity=".9"/>
+          <g stroke="#1C2742" stroke-width="4"><line x1="235" y1="350" x2="235" y2="410"/><line x1="300" y1="350" x2="300" y2="410"/><line x1="365" y1="350" x2="365" y2="410"/></g>
+          <!-- sign -->
+          <rect x="420" y="96" width="24" height="120" fill="#15213A"/>
+          <text x="432" y="122" fill="#F2C230" font-family="IBM Plex Sans KR" font-size="17" font-weight="600" text-anchor="middle">호</text>
+          <text x="432" y="148" fill="#F2C230" font-family="IBM Plex Sans KR" font-size="17" font-weight="600" text-anchor="middle">텔</text>
+          <text x="432" y="174" fill="#F2C230" font-family="IBM Plex Sans KR" font-size="17" font-weight="600" text-anchor="middle">역</text>
+          <text x="432" y="200" fill="#F2C230" font-family="IBM Plex Sans KR" font-size="17" font-weight="600" text-anchor="middle">전</text>
+          <!-- platform -->
+          <rect x="0" y="410" width="700" height="30" fill="#7D8592"/>
+          <rect x="0" y="434" width="700" height="6" fill="#F2C230"/>
+          <!-- train -->
+          <path d="M-20 446 H600 Q660 446 690 480 V500 H-20Z" fill="url(#train)"/>
+          <rect x="-20" y="482" width="710" height="6" fill="#15213A"/>
+          <g fill="#2A3550"><rect x="20" y="456" width="60" height="20" rx="3"/><rect x="100" y="456" width="60" height="20" rx="3"/><rect x="180" y="456" width="60" height="20" rx="3"/><rect x="260" y="456" width="60" height="20" rx="3"/><rect x="340" y="456" width="60" height="20" rx="3"/><rect x="420" y="456" width="60" height="20" rx="3"/><rect x="500" y="456" width="60" height="20" rx="3"/></g>
+          <path d="M600 456 Q640 458 662 476 H600Z" fill="#2A3550"/>
+          <rect x="-20" y="500" width="720" height="20" fill="#3A4258"/>
+          <!-- overhead lines -->
+          <g stroke="#1C2742" stroke-width="2"><line x1="0" y1="390" x2="700" y2="390"/><line x1="90" y1="380" x2="90" y2="410"/><line x1="600" y1="380" x2="600" y2="410"/></g>
+          <!-- platform canopy columns -->
+          <g fill="#5C6576"><rect x="40" y="380" width="8" height="30"/><rect x="640" y="380" width="8" height="30"/></g>
+        </svg>
+      </div>
+    </div>
+
+    <form class="board" onsubmit="return toAsk(event)">
+      <div class="board-h"><b>빈 방 문의</b><span class="mono">ROOM INQUIRY</span></div>
+      <label><span>체크인</span><input type="date" id="bIn" value="2026-12-14"></label>
+      <label><span>체크아웃</span><input type="date" id="bOut" value="2026-12-16"></label>
+      <label><span>객실</span><select id="bRoom"><option>스탠다드 더블</option><option selected>비즈니스 트윈</option><option>코너 킹</option><option>롱스테이 스튜디오</option></select></label>
+      <label><span>인원 · 객실 수</span><select id="bPpl"><option>1명 · 1실</option><option selected>2명 · 1실</option><option>2명 · 2실</option><option>4명 · 2실</option><option>단체 (10실 이상)</option></select></label>
+      <button type="submit">문의하기</button>
+    </form>
+    <p class="board-note">남겨 주신 일정으로 빈 방과 요금을 확인해 회신합니다. 이 화면에서는 결제되지 않습니다.</p>
+  </div>
+</section>
+
+<section class="sec" id="time">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><div class="sec-no mono">01 / 시간</div><h2 class="h2">출장 일정에 맞춘 하루</h2></div>
+      <p>새벽 첫차로 와도, 밤 막차로 와도 시간을 맞출 수 있게 운영 시간을 정했습니다. 점선은 신청할 때만 쓰는 시간입니다.</p>
+    </div>
+    <div class="ruler reveal">
+      <div class="ruler-scroll"><div class="ruler-in">
+        <div class="ruler-scale mono" id="scale"></div>
+        <div class="ruler-row"><b>체크인<small>기본 15:00</small></b><div class="track"><div class="seg opt" style="left:22.22%;width:27.78%">10:00 이른 입실</div><div class="seg" style="left:50%;width:50%">15:00 –</div></div></div>
+        <div class="ruler-row"><b>체크아웃<small>기본 11:00</small></b><div class="track"><div class="seg" style="left:0;width:27.78%">– 11:00</div><div class="seg opt" style="left:27.78%;width:11.11%">13:00</div></div></div>
+        <div class="ruler-row"><b>조식 라운지<small>2층</small></b><div class="track"><div class="seg y" style="left:2.78%;width:16.67%">06:30 – 09:30</div></div></div>
+        <div class="ruler-row"><b>회의실<small>3층</small></b><div class="track"><div class="seg" style="left:11.11%;width:77.78%">08:00 – 22:00 시간 단위 예약</div></div></div>
+        <div class="ruler-row"><b>짐 보관<small>프런트</small></b><div class="track"><div class="seg opt" style="left:0;width:88.89%">체크아웃 후 22:00까지 무료</div></div></div>
+      </div></div>
+        <p class="swipe">옆으로 밀어서 전체 시간 보기</p>
+        <div class="ruler-key"><span><i></i>기본 운영</span><span><i class="o"></i>신청 시</span><span><i class="y"></i>투숙객 포함</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="rooms" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><div class="sec-no mono">02 / 객실</div><h2 class="h2">객실 네 가지, 한 표로 비교</h2></div>
+      <p>요금은 1박 · 객실 기준 예시이며 조식은 1인 15,000원으로 따로 붙습니다. 박람회·학회 기간에는 달라질 수 있습니다.</p>
+    </div>
+    <div class="rooms num reveal">
+      <div class="rh top"></div>
+      <div class="top">
+        <svg viewBox="0 0 160 120" fill="none" stroke="#15213A" stroke-width="1.5"><rect x="10" y="10" width="140" height="100"/><rect x="20" y="20" width="54" height="66" fill="#E3E7EA"/><rect x="24" y="22" width="20" height="10"/><rect x="50" y="22" width="20" height="10"/><path d="M110 10v34h40"/><rect x="88" y="94" width="52" height="10" fill="#F2C230" stroke="none"/><path d="M10 64h-0M150 70v20" stroke-width="3"/></svg>
+        <b>스탠다드 더블</b><span>STANDARD</span>
+      </div>
+      <div class="top feat">
+        <svg viewBox="0 0 160 120" fill="none" stroke="#15213A" stroke-width="1.5"><rect x="10" y="10" width="140" height="100"/><rect x="18" y="20" width="34" height="62" fill="#E3E7EA"/><rect x="58" y="20" width="34" height="62" fill="#E3E7EA"/><path d="M116 10v34h34"/><rect x="80" y="94" width="62" height="10" fill="#F2C230" stroke="none"/><path d="M150 70v20" stroke-width="3"/></svg>
+        <b>비즈니스 트윈</b><span>BUSINESS TWIN</span>
+      </div>
+      <div class="top">
+        <svg viewBox="0 0 160 120" fill="none" stroke="#15213A" stroke-width="1.5"><rect x="10" y="10" width="140" height="100"/><rect x="20" y="20" width="66" height="70" fill="#E3E7EA"/><path d="M118 10v30h32"/><rect x="96" y="94" width="48" height="10" fill="#F2C230" stroke="none"/><rect x="118" y="56" width="24" height="30"/><path d="M10 104V60M10 10h60" stroke-width="3"/></svg>
+        <b>코너 킹</b><span>CORNER KING</span>
+      </div>
+      <div class="top">
+        <svg viewBox="0 0 160 120" fill="none" stroke="#15213A" stroke-width="1.5"><rect x="10" y="10" width="140" height="100"/><rect x="18" y="20" width="50" height="62" fill="#E3E7EA"/><path d="M120 10v30h30"/><rect x="80" y="20" width="30" height="12"/><circle cx="88" cy="26" r="3"/><circle cx="102" cy="26" r="3"/><rect x="80" y="94" width="62" height="10" fill="#F2C230" stroke="none"/><path d="M150 60v30" stroke-width="3"/></svg>
+        <b>롱스테이 스튜디오</b><span>LONG STAY</span>
+      </div>
+
+      <div class="rh">크기</div><div data-l="크기">18㎡</div><div class="feat" data-l="크기">24㎡</div><div data-l="크기">30㎡</div><div data-l="크기">32㎡</div>
+      <div class="rh">침대</div><div data-l="침대">더블 1 (140cm)</div><div class="feat" data-l="침대">싱글 2 (110cm)</div><div data-l="침대">킹 1 (180cm)</div><div data-l="침대">퀸 1 (160cm)</div>
+      <div class="rh">최대 인원</div><div data-l="최대 인원">2명</div><div class="feat" data-l="최대 인원">2명</div><div data-l="최대 인원">2명</div><div data-l="최대 인원">2명</div>
+      <div class="rh">책상</div><div data-l="책상">1.4m · HDMI</div><div class="feat" data-l="책상">1.6m · HDMI · 27인치 모니터</div><div data-l="책상">1.6m · 27인치 모니터</div><div data-l="책상">1.4m · 식탁 겸용</div>
+      <div class="rh">창 방향</div><div data-l="창 방향">도심</div><div class="feat" data-l="창 방향">선로</div><div data-l="창 방향">선로 · 도심 두 면</div><div data-l="창 방향">도심</div>
+      <div class="rh">그 밖에</div><div data-l="그 밖에">샤워 부스</div><div class="feat" data-l="그 밖에">욕조 · 바지 프레스</div><div data-l="그 밖에">욕조 · 소파</div><div data-l="그 밖에">인덕션 · 세탁기</div>
+      <div class="rh">1박 요금</div><div class="price" data-l="1박 요금"><span><b>98,000</b><small> 원부터</small></span></div><div class="price feat" data-l="1박 요금"><span><b>128,000</b><small> 원부터</small></span></div><div class="price" data-l="1박 요금"><span><b>156,000</b><small> 원부터</small></span></div><div class="price" data-l="1박 요금"><span><b>142,000</b><small> 원부터</small></span></div>
+      <div class="rh last"></div><div class="act last"><a href="#ask" data-r="스탠다드 더블">이 객실로 문의</a></div><div class="act last feat"><a href="#ask" data-r="비즈니스 트윈">이 객실로 문의</a></div><div class="act last"><a href="#ask" data-r="코너 킹">이 객실로 문의</a></div><div class="act last"><a href="#ask" data-r="롱스테이 스튜디오">이 객실로 문의</a></div>
+    </div>
+    <p class="room-note">전 객실 금연 · 무료 Wi-Fi(유선 랜 포트 함께 제공) · 암막 커튼 · 객실 금고</p>
+  </div>
+</section>
+
+<section class="sec" id="facilities" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><div class="sec-no mono">03 / 부대시설</div><h2 class="h2">일하고, 먹고, 빨래하는 곳</h2></div>
+      <p>회의실은 투숙하지 않아도 빌릴 수 있습니다. 나머지는 투숙객 전용입니다.</p>
+    </div>
+    <div class="fac reveal">
+      <div class="big">
+        <div>
+          <div class="fac-top"><svg class="ic" viewBox="0 0 28 28"><rect x="4" y="6" width="20" height="13" rx="1"/><path d="M10 23h8M14 19v4"/></svg><span class="fl">3F</span></div>
+          <h3>회의실 세 곳</h3>
+          <p>4인실 2곳, 12인실 1곳. 75인치 화면, 화상회의 카메라, 화이트보드를 갖췄고 생수와 커피는 기본으로 넣어 드립니다.</p>
+          <div class="fee">4인실 25,000원 / 시간 · 12인실 60,000원 / 시간</div>
+        </div>
+        <svg class="mtg" viewBox="0 0 320 200" aria-hidden="true">
+          <rect width="320" height="200" fill="#1F2C48" rx="4"/>
+          <rect x="40" y="24" width="240" height="84" fill="#2E3D5E" rx="2"/>
+          <rect x="52" y="36" width="96" height="8" fill="#F2C230"/><rect x="52" y="52" width="160" height="6" fill="#55648A"/><rect x="52" y="64" width="130" height="6" fill="#55648A"/>
+          <path d="M180 96 l20-24 l20 12 l28-30" stroke="#F2C230" stroke-width="2.5" fill="none"/>
+          <rect x="70" y="132" width="180" height="36" rx="4" fill="#3A4A6E"/>
+          <g fill="#55648A"><rect x="80" y="120" width="28" height="10" rx="3"/><rect x="128" y="120" width="28" height="10" rx="3"/><rect x="176" y="120" width="28" height="10" rx="3"/><rect x="212" y="120" width="28" height="10" rx="3"/><rect x="80" y="170" width="28" height="10" rx="3"/><rect x="128" y="170" width="28" height="10" rx="3"/><rect x="176" y="170" width="28" height="10" rx="3"/><rect x="212" y="170" width="28" height="10" rx="3"/></g>
+          <rect x="140" y="142" width="40" height="16" rx="2" fill="#E8EBEF" opacity=".8"/>
+        </svg>
+      </div>
+      <div><div class="fac-top"><svg viewBox="0 0 28 28"><path d="M6 12h16v4a8 8 0 0 1-16 0z"/><path d="M22 13h2a2 2 0 0 1 0 4h-2"/><path d="M10 8c0-2 2-2 2-4M15 8c0-2 2-2 2-4"/></svg><span class="fl">2F</span></div><h3>조식 라운지</h3><p>밥·국·반찬 한 줄과 빵·샐러드 한 줄. 7시 KTX를 타는 분을 위해 6시 30분에 엽니다.</p><div class="fee">1인 15,000원</div></div>
+      <div><div class="fac-top"><svg viewBox="0 0 28 28"><rect x="6" y="4" width="16" height="20" rx="2"/><circle cx="14" cy="15" r="5"/><path d="M9 8h2"/></svg><span class="fl">B1</span></div><h3>코인 세탁실</h3><p>세탁기·건조기 각 4대. 세제는 프런트에서 무료로 드립니다.</p><div class="fee">세탁 3,000원 · 건조 3,000원</div></div>
+      <div><div class="fac-top"><svg viewBox="0 0 28 28"><path d="M4 14h3M21 14h3M7 10v8M21 10v8M10 12v4M18 12v4M10 14h8"/></svg><span class="fl">B1</span></div><h3>피트니스</h3><p>러닝머신 3대와 덤벨. 객실 카드로 24시간 출입합니다.</p><div class="fee">투숙객 무료</div></div>
+      <div><div class="fac-top"><svg viewBox="0 0 28 28"><rect x="6" y="11" width="16" height="9" rx="1"/><path d="M9 11V5h10v6M9 20v3h10v-3"/></svg><span class="fl">1F</span></div><h3>비즈니스 코너</h3><p>프린터·복사기와 PC 두 대. 출력은 프런트에서 받아 가셔도 됩니다.</p><div class="fee">흑백 100원 · 컬러 300원 / 장</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="long" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><div class="sec-no mono">04 / 장기 투숙 · 법인</div><h2 class="h2">오래 머물수록 낮아지는 요금</h2></div>
+      <p>파견 근무, 교육, 이사 사이 공백처럼 길게 머무는 일정은 아래 기준으로 견적을 드립니다. 금액은 비즈니스 트윈 기준 예시입니다.</p>
+    </div>
+    <div class="long num reveal">
+      <div class="tk"><span class="mono k">7박 이상</span><b>일주일 출장</b><div class="rate">115,000<small> 원 / 박</small></div><p>주 1회 청소, 수건은 매일 교체</p></div>
+      <div class="tk on"><span class="mono k">14박 이상</span><b>두 주 교육 · 파견</b><div class="rate">102,000<small> 원 / 박</small></div><p>주 2회 청소, 세탁 코인 10회 제공</p></div>
+      <div class="tk"><span class="mono k">법인 계약</span><b>연간 객실 계약</b><div class="rate k2">별도 견적</div><p>월말 일괄 정산, 세금계산서 발행</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="info" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><div class="sec-no mono">05 / 이용 안내</div><h2 class="h2">체크인 전에 보는 규정</h2></div>
+      <p>아래 취소 규정은 예시이며, 단체·장기 투숙은 계약서 조건을 따릅니다.</p>
+    </div>
+    <div class="info reveal">
+      <div>
+        <h3>입실 · 퇴실</h3>
+        <table class="tbl">
+          <tr><th>체크인</th><td>15:00 –</td></tr>
+          <tr><th>체크아웃</th><td>– 11:00</td></tr>
+          <tr><th>이른 체크인 (10:00)</th><td>30,000원</td></tr>
+          <tr><th>늦은 체크아웃 (13:00)</th><td>20,000원</td></tr>
+          <tr><th>주차</th><td class="k">1박 1대 15,000원 · 기계식</td></tr>
+          <tr><th>영수증</th><td class="k">법인카드 · 세금계산서 발행</td></tr>
+        </table>
+      </div>
+      <div>
+        <h3>취소 · 환불</h3>
+        <table class="tbl">
+          <tr><th>3일 전 18:00까지</th><td>전액 환불</td></tr>
+          <tr><th>1 – 2일 전</th><td>1박 요금의 50%</td></tr>
+          <tr><th>당일 · 노쇼</th><td>1박 요금의 100%</td></tr>
+          <tr><th>열차 운행 중단</th><td class="k">증빙 시 무료 취소</td></tr>
+        </table>
+        <p class="fine">일정 변경은 체크인 하루 전 18:00까지 1회 무료로 도와드립니다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="map" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><div class="sec-no mono">06 / 찾아오기</div><h2 class="h2">3번 출구로 나와 오른쪽 첫 건물</h2></div>
+      <p>역 안에서는 '3번 출구' 표지만 따라오시면 됩니다. 계단 없이 엘리베이터로 올라올 수 있습니다.</p>
+    </div>
+    <div class="loc reveal">
+      <div class="map">
+        <svg viewBox="0 0 700 500" aria-hidden="true">
+          <rect width="700" height="500" fill="#F7F8F7"/>
+          <g stroke="#E3E7EA" stroke-width="1"><path d="M0 50H700M0 100H700M0 150H700M0 200H700M0 250H700M0 300H700M0 350H700M0 400H700M0 450H700M50 0V500M100 0V500M150 0V500M200 0V500M250 0V500M300 0V500M350 0V500M400 0V500M450 0V500M500 0V500M550 0V500M600 0V500M650 0V500"/></g>
+          <!-- rails -->
+          <g stroke="#15213A" stroke-width="2"><line x1="0" y1="330" x2="700" y2="330"/><line x1="0" y1="346" x2="700" y2="346"/><line x1="0" y1="380" x2="700" y2="380"/><line x1="0" y1="396" x2="700" y2="396"/></g>
+          <g stroke="#15213A" stroke-width="1"><path d="M20 326v24M60 326v24M100 326v24M140 326v24M180 326v24M220 326v24M260 326v24M300 326v24M340 326v24M380 326v24M420 326v24M460 326v24M500 326v24M540 326v24M580 326v24M620 326v24M660 326v24"/></g>
+          <!-- station -->
+          <rect x="120" y="190" width="260" height="110" rx="4" fill="#DDE1E4" stroke="#15213A" stroke-width="1.5"/>
+          <text x="250" y="252" font-family="IBM Plex Sans KR" font-size="20" font-weight="600" fill="#15213A" text-anchor="middle">서울역</text>
+          <!-- road -->
+          <rect x="0" y="130" width="700" height="40" fill="#E3E7EA"/>
+          <g stroke="#fff" stroke-width="2" stroke-dasharray="14 10"><line x1="0" y1="150" x2="700" y2="150"/></g>
+          <rect x="420" y="0" width="36" height="300" fill="#E3E7EA"/>
+          <!-- exit 3 -->
+          <rect x="356" y="174" width="32" height="32" rx="4" fill="#F2C230"/>
+          <text x="372" y="197" font-family="IBM Plex Mono" font-size="18" font-weight="500" fill="#15213A" text-anchor="middle">3</text>
+          <!-- walking route -->
+          <path d="M388 190 H480 V100" stroke="#15213A" stroke-width="3" stroke-dasharray="6 6" fill="none"/>
+          <!-- hotel -->
+          <rect x="470" y="30" width="120" height="76" rx="4" fill="#15213A"/>
+          <text x="530" y="74" font-family="IBM Plex Sans KR" font-size="17" font-weight="600" fill="#F2C230" text-anchor="middle">호텔 역전</text>
+          <text x="500" y="236" font-family="IBM Plex Sans KR" font-size="15" fill="#535E6E">도보 2분</text>
+          <text x="20" y="430" font-family="IBM Plex Sans KR" font-size="15" fill="#535E6E">경부선 · KTX · 공항철도</text>
+          <text x="20" y="120" font-family="IBM Plex Sans KR" font-size="15" fill="#535E6E">○○대로</text>
+        </svg>
+      </div>
+      <div>
+        <div class="legs">
+          <div><p><b>인천공항</b><span>공항철도 직통열차</span></p><span class="mono">43분</span></div>
+          <div><p><b>김포공항</b><span>공항철도 일반열차</span></p><span class="mono">22분</span></div>
+          <div><p><b>부산역</b><span>KTX</span></p><span class="mono">2시간 40분</span></div>
+          <div><p><b>여의도 · 광화문</b><span>택시</span></p><span class="mono">15분</span></div>
+        </div>
+        <p class="addr">서울특별시 ○○구 ○○대로 000 (예시 주소)</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec ask" id="ask">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><div class="sec-no mono">07 / 예약 문의</div><h2 class="h2">일정과 객실 수를 알려 주세요</h2></div>
+      <p>평일 2시간 안에 빈 방과 요금을 문자 또는 메일로 보내 드립니다. 회신을 확인하고 확정하실 때 예약이 잡힙니다.</p>
+    </div>
+    <div class="ask-grid">
+      <div class="reveal">
+        <div class="contact">
+          <div><span>예약실</span><b>000-0000-0000</b></div>
+          <div><span>단체 · 법인</span><b>000-0000-0001</b></div>
+          <div><span>메일</span><b>stay@example.com</b></div>
+          <div><span>응대</span><b>24시간 프런트</b></div>
+        </div>
+        <p class="contact-note">10실 이상 단체, 학회·박람회 기간 블록 예약은 단체 번호로 연락 주시면 담당자가 따로 안내합니다.</p>
+      </div>
+      <form class="f reveal" onsubmit="return sendAsk(event)">
+        <label><span>체크인</span><input type="date" id="fIn" value="2026-12-14" required></label>
+        <label><span>체크아웃</span><input type="date" id="fOut" value="2026-12-16" required></label>
+        <label><span>객실 수</span><select id="fN"><option>1실</option><option>2실</option><option>3실</option><option>4실 이상</option></select></label>
+        <label class="w2"><span>객실 타입</span><select id="fRoom"><option>스탠다드 더블</option><option selected>비즈니스 트윈</option><option>코너 킹</option><option>롱스테이 스튜디오</option></select></label>
+        <label><span>인원</span><select id="fP"><option>1명</option><option selected>2명</option><option>3명</option><option>4명</option></select></label>
+        <label><span>이름</span><input type="text" placeholder="홍길동" required></label>
+        <label><span>연락처</span><input type="tel" placeholder="010-0000-0000" required></label>
+        <label><span>회사명 (선택)</span><input type="text" placeholder="세금계산서 발행 시"></label>
+        <div class="w3" style="display:flex;gap:24px;flex-wrap:wrap">
+          <label class="chk"><input type="checkbox"> 이른 체크인 10:00</label>
+          <label class="chk"><input type="checkbox"> 늦은 체크아웃 13:00</label>
+          <label class="chk"><input type="checkbox"> 조식 포함</label>
+          <label class="chk"><input type="checkbox"> 주차</label>
+        </div>
+        <label class="w3"><span>요청 사항 (선택)</span><textarea placeholder="회의실 함께 예약, 고층 객실, 영수증 분리 등"></textarea></label>
+        <div class="send"><p>결제 정보는 받지 않습니다.</p><button type="submit">문의 보내기</button></div>
+        <div class="done" id="done" role="status"></div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer class="ft">
+  <div class="wrap">
+    <div><b>호텔 역전 서울</b><br>서울특별시 ○○구 ○○대로 000 (예시 주소)</div>
+    <div class="mono">TEL 000-0000-0000 · stay@example.com<br>사업자등록번호 000-00-00000</div>
+  </div>
+</footer>
+
+<script>
+document.querySelectorAll('.rooms>div').forEach(function(el,i){el.style.setProperty('--o',(i%5)*10+Math.floor(i/5));});
+(function(){var sc=document.getElementById('scale');for(var h=6;h<=24;h+=3){var s=document.createElement('span');s.style.left=((h-6)/18*100)+'%';s.textContent=(h<10?'0':'')+h+':00';sc.appendChild(s);}})();
+function toAsk(e){
+  e.preventDefault();
+  document.getElementById('fIn').value=document.getElementById('bIn').value;
+  document.getElementById('fOut').value=document.getElementById('bOut').value;
+  document.getElementById('fRoom').value=document.getElementById('bRoom').value;
+  var p=document.getElementById('bPpl').value;
+  if(p.indexOf('2실')>-1)document.getElementById('fN').value='2실';
+  document.getElementById('ask').scrollIntoView({behavior:'smooth'});return false;
+}
+document.querySelectorAll('[data-r]').forEach(function(a){a.addEventListener('click',function(){document.getElementById('fRoom').value=a.getAttribute('data-r');});});
+function sendAsk(e){
+  e.preventDefault();
+  var i=document.getElementById('fIn').value,o=document.getElementById('fOut').value,d=document.getElementById('done');
+  if(o<=i){d.textContent='체크아웃 날짜를 체크인 다음 날 이후로 골라 주세요.';d.classList.add('show');return false;}
+  var n=Math.round((new Date(o)-new Date(i))/86400000);
+  d.textContent=i.replace(/-/g,'.')+' 입실 '+n+'박 · '+document.getElementById('fRoom').value+' '+document.getElementById('fN').value+' 문의를 받았습니다. 빈 방을 확인해 회신하겠습니다.';
+  d.classList.add('show');return false;
+}
+var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}});},{threshold:.08});
+document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
+</script>
+</body>
+</html>
