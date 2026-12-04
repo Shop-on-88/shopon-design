@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>새벽차 해맞이여행 · 무박 해돋이 버스여행</title>
+<meta name="description" content="밤 11시 서울에서 출발해 정동진·호미곶·간절곶·향일암 해돋이를 보고 오후에 돌아오는 무박 버스여행.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+ --paper:#F1ECE3;--card:#F9F6F0;--night:#15223A;--night2:#1E2E4A;--ink:#18222F;--sub:#4C5562;--mute:#69707B;
+ --sun:#E0552A;--sun-d:#C4461F;--line:rgba(24,34,47,.14);--line2:rgba(24,34,47,.26);--nl:rgba(231,226,214,.16)
+}
+html{scroll-behavior:smooth;background:var(--paper)}
+body{font-family:'IBM Plex Sans KR',sans-serif;font-size:17px;line-height:1.65;color:var(--ink);background:var(--paper);word-break:keep-all;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit}
+.in{max-width:1200px;margin:0 auto;padding:0 32px}
+h1,h2,h3{font-weight:600;line-height:1.3;letter-spacing:-.02em}
+.mono{font-family:'IBM Plex Mono',monospace;font-weight:500;font-variant-numeric:tabular-nums;letter-spacing:0}
+.ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 24px;border-radius:8px;font:inherit;font-size:16px;font-weight:600;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:background-color .2s,border-color .2s;white-space:nowrap}
+.btn.s{background:var(--sun);color:#fff}
+.btn.s:hover{background:var(--sun-d)}
+.btn.g{border-color:rgba(241,236,227,.4);color:#F1ECE3}
+.btn.g:hover{border-color:#F1ECE3}
+.btn.o{border-color:var(--line2);color:var(--ink)}
+.btn.o:hover{border-color:var(--ink)}
+.btn.sm{height:40px;padding:0 16px;font-size:15px}
+
+/* header */
+header{position:absolute;top:0;left:0;right:0;z-index:5}
+header .in{height:80px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;color:#F1ECE3}
+.logo svg{width:36px;height:24px}
+.logo b{font-size:22px;font-weight:600;letter-spacing:-.02em}
+.logo span{font-size:13px;color:#A9B1C0;display:block;line-height:1.2}
+nav{display:flex;gap:32px;font-size:16px}
+nav a{color:#C9CFDA;text-decoration:none;padding:12px 0;transition:color .2s}
+nav a:hover{color:#fff}
+
+/* hero */
+.hero{position:relative;min-height:860px;background:var(--night);color:#F1ECE3;overflow:hidden}
+.hero svg.sky{position:absolute;left:0;bottom:0;width:100%;height:100%}
+.hero .in{position:relative;padding-top:112px;padding-bottom:64px}
+.hero .copy{max-width:600px}
+.when{font-size:15px;color:#A9B1C0;margin-bottom:20px}
+.hero h1{font-size:clamp(34px,4vw,54px);margin-bottom:24px;color:#F7F3EC}
+.hero h1 .t{color:#F2A57E}
+.hero p.lead{font-size:18px;color:#C9CFDA;max-width:32em}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:36px}
+.ruler{background:#121C2E;padding:8px 0 32px;color:#F1ECE3}
+.ruler ol{list-style:none;display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid rgba(241,236,227,.35)}
+.ruler li{padding-top:16px;position:relative;font-size:14px;color:#C9CFDA}
+.ruler li:before{content:"";position:absolute;top:-5px;left:0;width:9px;height:9px;border-radius:50%;background:#C9CFDA}
+.ruler li b{display:block;font-size:20px;color:#F7F3EC;font-weight:500;font-family:'IBM Plex Mono',monospace;font-variant-numeric:tabular-nums}
+.ruler li.sun:before{background:var(--sun);width:13px;height:13px;top:-7px}
+.ruler li.sun b{color:#F6B08E}
+
+section{padding:96px 0}
+.sh{display:flex;justify-content:space-between;align-items:flex-end;gap:24px 64px;flex-wrap:wrap;margin-bottom:40px}
+.sh h2{font-size:clamp(30px,3.4vw,44px)}
+.sh p{color:var(--sub);max-width:30em}
+.k{display:block;font-size:15px;color:var(--sun-d);font-weight:500;margin-bottom:12px}
+
+/* departures */
+.tabs{display:flex;gap:8px;margin-bottom:24px;flex-wrap:wrap}
+.tab{height:44px;padding:0 20px;border-radius:8px;border:1px solid var(--line2);background:transparent;font:inherit;font-size:15px;font-weight:500;color:var(--sub);cursor:pointer;transition:background-color .2s,color .2s,border-color .2s}
+.tab[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#F7F3EC}
+.tbl{border-top:2px solid var(--ink)}
+.dep{display:grid;grid-template-columns:132px minmax(0,1.3fr) 150px 130px 132px;gap:24px;align-items:center;padding:20px 0;border-bottom:1px solid var(--line)}
+.dep .d b,.dep .rise b{font-family:'IBM Plex Mono',monospace;font-weight:500;font-variant-numeric:tabular-nums}
+.dep .d b{display:block;font-size:22px}
+.dep .d span{font-size:14px;color:var(--mute)}
+.dep h3{font-size:20px}
+.dep h3+p{font-size:15px;color:var(--sub)}
+.dep .rise{font-size:14px;color:var(--mute)}
+.dep .rise b{display:block;font-size:20px;color:var(--ink)}
+.dep .pr{font-size:20px;font-weight:600;text-align:right}
+.dep .pr small{display:block;font-size:13px;color:var(--mute);font-weight:400}
+.dep.sp{background:var(--card);margin:0 -24px;padding:24px;border-radius:12px;border:1px solid var(--line2)}
+.dep.sp .rise b{color:var(--sun-d)}
+.dep.sp h3 em{font-style:normal;font-size:13px;font-weight:500;color:var(--sun-d);margin-left:8px}
+.dep[hidden]{display:none}
+.tnote{margin-top:16px;font-size:14px;color:var(--mute)}
+
+/* night timeline */
+.night{background:var(--night);color:#E7E2D6}
+.night .sh p{color:#A9B1C0}
+.night .k{color:#F2A57E}
+.tl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 64px}
+.st{display:grid;grid-template-columns:96px 12px minmax(0,1fr);gap:20px;position:relative}
+.st .t{font-size:22px;color:#F7F3EC;padding-top:2px}
+.st .bar{width:4px;justify-self:center;background:var(--c)}
+.st .tx{padding-bottom:36px}
+.st b{display:block;font-size:18px;font-weight:600;color:#F7F3EC;margin-bottom:4px}
+.st p{font-size:15px;color:#B6BDC9}
+.st.sun .t{color:#F6B08E}
+
+/* bus */
+.bus{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:64px;align-items:center}
+.seat{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:32px}
+.seat svg{display:block;width:100%;height:auto}
+.seat p{display:flex;gap:24px;flex-wrap:wrap;font-size:14px;color:var(--mute);margin-top:16px}
+.seat p span{display:flex;align-items:center;gap:8px}
+.seat p i{width:14px;height:14px;border-radius:3px;display:inline-block}
+.kit{list-style:none;border-top:1px solid var(--line2)}
+.kit li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:16px;padding:20px 0;border-bottom:1px solid var(--line)}
+.kit li svg{color:var(--sun-d);margin-top:2px}
+.kit b{display:block;font-weight:600}
+.kit p{font-size:15px;color:var(--sub)}
+
+/* new year */
+.ny{padding:0 0 96px}
+.nyb{background:var(--night2);color:#E7E2D6;border-radius:24px;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.nyb .tx{padding:56px}
+.nyb h2{font-size:clamp(28px,3vw,40px);color:#F7F3EC;margin-bottom:16px}
+.nyb p{color:#B6BDC9}
+.nyb dl{display:grid;grid-template-columns:auto 1fr;gap:12px 24px;margin:32px 0;font-size:16px}
+.nyb dt{color:#A9B1C0}
+.nyb dd{color:#F7F3EC}
+.nyb .big{font-size:40px;font-weight:600;color:#F7F3EC;line-height:1}
+.nyb .big small{font-size:15px;font-weight:400;color:#A9B1C0;margin-left:8px}
+.nyb .pic{position:relative;min-height:360px}
+.nyb .pic svg{position:absolute;inset:0;width:100%;height:100%}
+
+/* pack */
+.pack{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:64px}
+.pack ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:0 32px}
+.pack li{display:flex;gap:12px;padding:16px 0;border-bottom:1px solid var(--line);font-size:16px}
+.pack li svg{color:var(--sun-d);margin-top:3px}
+
+/* booking */
+.bk{background:var(--card);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.bk .in{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:64px;align-items:start}
+.bk h2{font-size:clamp(30px,3.4vw,44px);margin-bottom:16px}
+.bk .in>div>p{color:var(--sub)}
+.ct{margin-top:32px;display:grid;gap:12px;font-size:16px;color:var(--sub)}
+.ct span{display:flex;gap:12px;align-items:center}
+form{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:40px;display:grid;grid-template-columns:1fr 1fr;gap:20px 24px}
+.f{display:grid;gap:8px}
+.f.w{grid-column:1/-1}
+.f label{font-size:15px;font-weight:500}
+.f input,.f select{height:48px;border:1px solid var(--line2);border-radius:8px;background:var(--card);font:inherit;font-size:16px;padding:0 16px;color:var(--ink);width:100%}
+.f input:focus,.f select:focus{outline:none;border-color:var(--sun);box-shadow:0 0 0 3px rgba(224,85,42,.15)}
+.step{display:flex;align-items:center;border:1px solid var(--line2);border-radius:8px;background:var(--card);height:48px}
+.step button{width:48px;height:46px;border:0;background:transparent;font-size:20px;cursor:pointer;color:var(--ink)}
+.step output{flex:1;text-align:center;font-size:17px}
+.sum{grid-column:1/-1;display:flex;justify-content:space-between;align-items:baseline;padding-top:20px;border-top:1px solid var(--line2)}
+.sum span{font-size:15px;color:var(--sub)}
+.sum b{font-size:28px;font-weight:600}
+form .btn{grid-column:1/-1}
+.done{grid-column:1/-1;display:none;border-left:3px solid var(--sun);background:var(--card);padding:16px 20px;border-radius:8px;font-size:16px}
+.done.on{display:block}
+
+/* faq */
+.fq{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:64px}
+.fq h2{font-size:clamp(30px,3.4vw,44px)}
+details{border-bottom:1px solid var(--line2)}
+details:first-child{border-top:1px solid var(--line2)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 0;font-weight:600;font-size:18px;min-height:44px}
+summary::-webkit-details-marker{display:none}
+summary svg{transition:transform .2s}
+details[open] summary svg{transform:rotate(180deg)}
+details p{padding:0 0 24px;color:var(--sub);font-size:16px;max-width:38em}
+
+footer{background:var(--night);color:#A9B1C0;padding:64px 0 40px;font-size:15px}
+footer .in{display:grid;grid-template-columns:minmax(0,1.3fr) repeat(2,minmax(0,1fr));gap:48px}
+footer h4{font-size:14px;color:#F7F3EC;font-weight:600;margin-bottom:12px}
+footer p{line-height:1.8}
+.cp{max-width:1200px;margin:48px auto 0;padding:24px 32px 0;border-top:1px solid var(--nl);font-size:14px}
+
+.fade{animation:rise .6s ease-out both}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+@media(max-width:1020px){
+ nav{display:none}
+ .dep{grid-template-columns:110px minmax(0,1fr) 120px;row-gap:8px}
+ .dep .rise{grid-column:2}
+ .dep .pr{grid-column:3;grid-row:1;text-align:right}
+ .dep .act{grid-column:3;grid-row:2}
+ .tl,.bus,.pack,.bk .in,.fq,.nyb{grid-template-columns:1fr}
+ .nyb .pic{min-height:260px;order:-1}
+ footer .in{grid-template-columns:1fr 1fr}
+}
+@media(max-width:640px){
+ body{font-size:16px}
+ .in{padding:0 16px}
+ header .in{height:68px}
+ header .btn{display:none}
+ .hero{min-height:0}
+ .hero .in{padding-top:104px;padding-bottom:310px}
+ #sungrp,#refgrp{transform:translateX(250px)}
+ .hero p.lead{font-size:16px}
+ .btns .btn{flex:1 1 100%}
+ .ruler{padding-bottom:24px}
+ .ruler ol{grid-template-columns:repeat(5,1fr)}
+ .ruler li{font-size:12px}
+ .ruler li b{font-size:15px}
+ section{padding:64px 0}
+ .dep{grid-template-columns:76px minmax(0,1fr);gap:4px 16px}
+ .dep .d b{font-size:18px}
+ .dep .rise,.dep .pr,.dep .act{grid-column:2;grid-row:auto;text-align:left}
+ .dep .rise b{display:inline;font-size:16px;margin-left:8px}
+ .dep .pr small{display:inline;margin-left:8px}
+ .dep .act .btn{width:100%;margin-top:8px}
+ .dep.sp{margin:0 -8px;padding:20px 8px}
+ .st{grid-template-columns:64px 8px minmax(0,1fr);gap:12px}
+ .st .t{font-size:17px}
+ .seat{padding:16px}
+ .nyb .tx{padding:28px 20px}
+ .pack ul{grid-template-columns:1fr}
+ form{grid-template-columns:1fr;padding:24px}
+ footer .in{grid-template-columns:1fr}
+ .cp{padding:24px 16px 0}
+}
+</style>
+</head>
+<body>
+<header>
+ <div class="in">
+  <a class="logo" href="#top" aria-label="새벽차 해맞이여행 처음으로">
+   <svg viewBox="0 0 36 24" aria-hidden="true"><path d="M7 18a11 11 0 0122 0z" fill="#E0552A"/><path d="M2 18h32M8 22h20" stroke="#F1ECE3" stroke-width="2" stroke-linecap="round"/></svg>
+   <div><b>새벽차</b><span>무박 해맞이 버스여행</span></div>
+  </a>
+  <nav aria-label="주요 메뉴"><a href="#dep">출발표</a><a href="#night">하룻밤 일정</a><a href="#bus">버스 안</a><a href="#ny">1월 1일 특별편</a><a href="#faq">자주 묻는 질문</a></nav>
+  <a class="btn s sm" href="#book">좌석 예약</a>
+ </div>
+</header>
+
+<main id="top">
+<div class="hero">
+ <svg class="sky" viewBox="0 0 1440 860" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
+  <defs>
+   <radialGradient id="glow" cx=".72" cy=".79" r=".42"><stop offset="0" stop-color="#F08A5D" stop-opacity=".55"/><stop offset="1" stop-color="#F08A5D" stop-opacity="0"/></radialGradient>
+   <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2A3550"/><stop offset="1" stop-color="#121C2E"/></linearGradient>
+  </defs>
+  <rect width="1440" height="860" fill="#15223A"/>
+  <rect y="548" width="1440" height="40" fill="#1A2943"/>
+  <rect y="588" width="1440" height="28" fill="#22324F"/>
+  <rect y="616" width="1440" height="20" fill="#2E405E"/>
+  <rect y="636" width="1440" height="14" fill="#45546F"/>
+  <rect y="650" width="1440" height="10" fill="#7A6E78"/>
+  <rect y="660" width="1440" height="8" fill="#B9806C"/>
+  <rect y="668" width="1440" height="8" fill="#DB8D63"/>
+  <rect width="1440" height="860" fill="url(#glow)"/>
+  <!-- far stars -->
+  <g fill="#C9CFDA" opacity=".5"><circle cx="820" cy="96" r="1.6"/><circle cx="960" cy="150" r="1.2"/><circle cx="1110" cy="84" r="1.6"/><circle cx="1290" cy="170" r="1.2"/><circle cx="1360" cy="64" r="1.4"/><circle cx="1210" cy="250" r="1"/><circle cx="1010" cy="280" r="1"/><circle cx="890" cy="230" r="1.2"/></g>
+  <!-- sun half -->
+  <g id="sungrp">
+  <path d="M916 676 a124 124 0 0 1 248 0z" fill="#E0552A"/>
+  <path d="M944 676 a96 96 0 0 1 192 0z" fill="#EC6B3B"/>
+  </g>
+  <!-- sea -->
+  <rect y="676" width="1440" height="184" fill="url(#sea)"/>
+  <g id="refgrp"><g fill="#E0552A"><rect x="944" y="688" width="192" height="5" opacity=".9"/><rect x="968" y="704" width="144" height="4" opacity=".75"/><rect x="930" y="720" width="220" height="4" opacity=".55"/><rect x="990" y="738" width="100" height="3" opacity=".5"/><rect x="960" y="756" width="160" height="3" opacity=".35"/><rect x="1004" y="776" width="72" height="3" opacity=".3"/><rect x="980" y="800" width="120" height="2" opacity=".2"/></g>
+  </g>
+  <g stroke="#3A4766" stroke-width="2" opacity=".7"><path d="M80 700h160M320 716h120M560 704h200M180 740h100M1200 708h160M1250 736h120M680 748h140"/></g>
+  <!-- rocky shore & people silhouettes on left foreground -->
+  <path d="M0 760 C120 744 220 748 300 760 C360 768 420 776 470 790 L520 860 H0Z" fill="#0E1726"/>
+  <g fill="#0B1220">
+   <circle cx="246" cy="702" r="9"/><path d="M234 712 h24 l4 46 h-32z"/>
+   <circle cx="276" cy="708" r="7"/><path d="M266 716 h20 l3 40 h-26z"/>
+   <path d="M232 722 l-10 14 4 3 10-12z"/>
+  </g>
+ </svg>
+ <div class="in">
+  <div class="copy fade">
+   <p class="when">서울 양재·사당 출발 · 동해와 남해 해돋이 명소</p>
+   <h1>밤 11시 양재에서 타면<br><span class="t">7시 39분</span>에 정동진<br>수평선 앞에 섭니다</h1>
+   <p class="lead">28인승 우등버스로 밤새 달려 해 뜨기 두 시간 전에 바닷가에 닿습니다. 해를 보고 따뜻한 아침을 먹은 뒤 오후 2시쯤 서울로 돌아옵니다.</p>
+   <div class="btns"><a class="btn s" href="#dep">출발편 고르기</a><a class="btn g" href="#night">하룻밤 일정 보기</a></div>
+  </div>
+ </div>
+</div>
+ <div class="ruler">
+  <div class="in">
+   <ol>
+    <li><b>23:00</b>양재 출발</li>
+    <li><b>01:40</b>휴게소</li>
+    <li><b>04:50</b>정동진 도착</li>
+    <li class="sun"><b>07:39</b>해 뜨는 시각</li>
+    <li><b>14:00</b>서울 도착</li>
+   </ol>
+  </div>
+ </div>
+
+<section id="dep">
+ <div class="in">
+  <div class="sh">
+   <div><span class="k">12월 · 1월 출발표</span><h2>어느 바다에서 해를 볼까요</h2></div>
+   <p>해 뜨는 시각은 그날 그곳의 예보 기준이고, 도착 시각은 그보다 두 시간 반쯤 앞서도록 출발 시간을 맞춥니다.</p>
+  </div>
+  <div class="tabs" role="group" aria-label="바다 고르기">
+   <button class="tab" type="button" data-f="all" aria-pressed="true">전체</button>
+   <button class="tab" type="button" data-f="east" aria-pressed="false">동해</button>
+   <button class="tab" type="button" data-f="south" aria-pressed="false">남해</button>
+  </div>
+  <div class="tbl">
+   <div class="dep" data-sea="east"><div class="d"><b>12.12</b><span>토요일 밤</span></div><div><h3>강릉 정동진</h3><p>모래사장과 기차역 사이에서, 아침은 초당 순두부</p></div><div class="rise">해 뜨는 시각<b>07:31</b></div><div class="pr">59,000원<small>1인</small></div><div class="act"><a class="btn o sm" href="#book" data-pick="12.12 정동진">예약</a></div></div>
+   <div class="dep" data-sea="east"><div class="d"><b>12.19</b><span>토요일 밤</span></div><div><h3>포항 호미곶</h3><p>상생의 손 앞 광장, 아침은 포항식 물회 정식</p></div><div class="rise">해 뜨는 시각<b>07:28</b></div><div class="pr">69,000원<small>1인</small></div><div class="act"><a class="btn o sm" href="#book" data-pick="12.19 호미곶">예약</a></div></div>
+   <div class="dep" data-sea="south"><div class="d"><b>12.26</b><span>토요일 밤</span></div><div><h3>울산 간절곶</h3><p>등대와 소망우체통 앞 잔디, 아침은 언양 불고기 백반</p></div><div class="rise">해 뜨는 시각<b>07:30</b></div><div class="pr">69,000원<small>1인</small></div><div class="act"><a class="btn o sm" href="#book" data-pick="12.26 간절곶">예약</a></div></div>
+   <div class="dep sp" data-sea="east"><div class="d"><b>12.31</b><span>목요일 밤</span></div><div><h3>강릉 정동진<em>1월 1일 특별편</em></h3><p>22시 30분 출발, 떡국 아침과 핫팩 포함</p></div><div class="rise">해 뜨는 시각<b>07:39</b></div><div class="pr">89,000원<small>1인</small></div><div class="act"><a class="btn s sm" href="#book" data-pick="12.31 정동진 특별편">예약</a></div></div>
+   <div class="dep" data-sea="south"><div class="d"><b>01.09</b><span>토요일 밤</span></div><div><h3>여수 향일암</h3><p>바위 사이 계단을 20분 오르는 암자, 아침은 갓김치 백반</p></div><div class="rise">해 뜨는 시각<b>07:33</b></div><div class="pr">79,000원<small>1인</small></div><div class="act"><a class="btn o sm" href="#book" data-pick="01.09 향일암">예약</a></div></div>
+   <div class="dep" data-sea="east"><div class="d"><b>01.16</b><span>토요일 밤</span></div><div><h3>양양 하조대</h3><p>소나무 정자 아래 바위 해변, 아침은 섭국</p></div><div class="rise">해 뜨는 시각<b>07:36</b></div><div class="pr">62,000원<small>1인</small></div><div class="act"><a class="btn o sm" href="#book" data-pick="01.16 하조대">예약</a></div></div>
+  </div>
+  <p class="tnote">요금에는 왕복 버스, 아침 한 끼, 인솔자 동행, 여행자보험이 들어 있습니다. 남해편은 출발이 30분 빠른 22시 30분입니다.</p>
+ </div>
+</section>
+
+<section id="night" class="night">
+ <div class="in">
+  <div class="sh">
+   <div><span class="k">12월 12일 정동진편 기준</span><h2>버스에서 자고, 바다에서 깨는 하룻밤</h2></div>
+   <p>불을 끄는 시간과 깨우는 시간을 미리 정해 두고, 휴게소는 한 번만 들러 잠을 길게 잘 수 있게 했습니다.</p>
+  </div>
+  <div class="tl mono-times">
+   <div>
+    <div class="st" style="--c:#2A3B5A"><span class="t mono">22:40</span><i class="bar"></i><div class="tx"><b>양재역 12번 출구 앞 탑승</b><p>인솔자가 이름표와 담요를 나눠 드립니다. 사당 탑승은 22시 20분.</p></div></div>
+    <div class="st" style="--c:#33466A"><span class="t mono">23:00</span><i class="bar"></i><div class="tx"><b>출발, 23시 30분 소등</b><p>실내등을 끄고 커튼을 칩니다. 휴대폰은 무음으로 부탁드려요.</p></div></div>
+    <div class="st" style="--c:#45546F"><span class="t mono">01:40</span><i class="bar"></i><div class="tx"><b>평창 휴게소 20분</b><p>화장실과 따뜻한 음료. 원하지 않으면 버스에서 계속 주무셔도 됩니다.</p></div></div>
+    <div class="st" style="--c:#6A6474"><span class="t mono">04:50</span><i class="bar"></i><div class="tx"><b>정동진 도착, 버스에서 대기</b><p>시동과 난방은 켠 채로 둡니다. 6시 반까지 더 자도 괜찮습니다.</p></div></div>
+   </div>
+   <div>
+    <div class="st" style="--c:#9C7470"><span class="t mono">06:50</span><i class="bar"></i><div class="tx"><b>해변으로 걸어 나가기</b><p>버스에서 모래사장까지 걸어서 4분. 인솔자가 앞에서 손전등을 듭니다.</p></div></div>
+    <div class="st sun" style="--c:#E0552A"><span class="t mono">07:31</span><i class="bar"></i><div class="tx"><b>해 뜨는 시각</b><p>수평선 구름이 낮으면 10분쯤 늦게 보입니다. 8시까지 바닷가에 머뭅니다.</p></div></div>
+    <div class="st" style="--c:#D9875E"><span class="t mono">08:20</span><i class="bar"></i><div class="tx"><b>초당 순두부 아침</b><p>강릉 초당마을로 이동해 따뜻한 순두부 백반을 먹습니다.</p></div></div>
+    <div class="st" style="--c:#C9B9A3"><span class="t mono">14:00</span><i class="bar"></i><div class="tx"><b>사당·양재 도착</b><p>오는 길에는 소등하지 않습니다. 길이 막히면 30분쯤 늦어질 수 있습니다.</p></div></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="bus">
+ <div class="in bus">
+  <div class="seat">
+   <svg viewBox="0 0 560 250" role="img" aria-label="28인승 우등버스 좌석 배치도. 앞쪽 운전석과 인솔자석, 한쪽 두 줄과 다른 쪽 한 줄 좌석이 열 줄, 맨 뒤 넷째 줄 좌석">
+    <rect x="4" y="20" width="552" height="210" rx="36" fill="#EDE6DA" stroke="#C9BFAF" stroke-width="2"/>
+    <rect x="20" y="40" width="44" height="40" rx="8" fill="#18222F"/>
+    <rect x="20" y="170" width="44" height="40" rx="8" fill="#E0552A"/>
+    <path d="M76 36 V214" stroke="#C9BFAF" stroke-width="2" stroke-dasharray="4 6"/>
+    <g id="cols" fill="#18222F" opacity=".85"></g>
+    <rect x="480" y="96" width="0" height="0"/>
+   </svg>
+   <p><span><i style="background:#18222F"></i>승객 좌석 28</span><span><i style="background:#E0552A"></i>인솔자석</span><span>왼쪽이 앞쪽(운전석)</span><span>좌석 간격 넓은 2+1 배열, 뒤로 젖힘 140도</span></p>
+  </div>
+  <div>
+   <span class="k">버스 안</span>
+   <h2 style="font-size:clamp(30px,3.4vw,44px);margin-bottom:24px">자리에 앉으면 바로 잘 수 있게</h2>
+   <ul class="kit">
+    <li><svg class="ic" viewBox="0 0 24 24"><path d="M4 7h16v10H4z"/><path d="M4 11h16"/></svg><div><b>좌석마다 무릎 담요</b><p>세탁한 담요를 비닐에 담아 좌석에 미리 올려 둡니다.</p></div></li>
+    <li><svg class="ic" viewBox="0 0 24 24"><path d="M9 3h6v3H9zM8 6h8l1 15H7z"/><path d="M9 11h6"/></svg><div><b>보온병 보리차</b><p>도착 후 대기 시간과 바닷가에서 마실 수 있도록 한 병씩.</p></div></li>
+    <li><svg class="ic" viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/></svg><div><b>좌석 USB 충전</b><p>추위에 배터리가 빨리 닳아 버스에서 충전해 두시길 권합니다.</p></div></li>
+    <li><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="7" r="3"/><path d="M5 21c0-4 3-7 7-7s7 3 7 7"/></svg><div><b>인솔자 한 명 동승</b><p>탑승 확인, 휴게소 시간, 해변까지 길 안내를 맡습니다.</p></div></li>
+   </ul>
+  </div>
+ </div>
+</section>
+
+<div class="ny" id="ny">
+ <div class="in">
+  <div class="nyb">
+   <div class="tx">
+    <span class="k" style="color:#F2A57E">12월 31일 밤 출발</span>
+    <h2>2027년 첫 해는 정동진 모래사장에서</h2>
+    <p>1월 1일은 해변으로 들어가는 길이 막히기 쉬워 30분 일찍 출발하고, 해가 뜬 뒤 마을 식당에서 떡국을 함께 먹습니다.</p>
+    <dl class="mono-dl">
+     <dt>출발</dt><dd>12월 31일 22:30 양재 · 22:10 사당</dd>
+     <dt>해 뜨는 시각</dt><dd>1월 1일 07:39 예보</dd>
+     <dt>포함</dt><dd>왕복 버스, 떡국 아침, 핫팩 2개, 보험</dd>
+     <dt>신청 마감</dt><dd>12월 24일 또는 28석이 차면</dd>
+    </dl>
+    <p class="big">89,000원<small>1인</small></p>
+   </div>
+   <div class="pic">
+    <svg viewBox="0 0 600 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+     <rect width="600" height="400" fill="#15223A"/>
+     <g fill="#C9CFDA" opacity=".5"><circle cx="80" cy="40" r="1.4"/><circle cx="210" cy="80" r="1.2"/><circle cx="360" cy="30" r="1.4"/><circle cx="470" cy="96" r="1.2"/><circle cx="540" cy="50" r="1.4"/><circle cx="140" cy="120" r="1"/></g>
+     <rect y="110" width="600" height="40" fill="#1E2E4A"/>
+     <rect y="150" width="600" height="50" fill="#2E405E"/>
+     <rect y="200" width="600" height="34" fill="#55617A"/>
+     <rect y="234" width="600" height="22" fill="#A07A72"/>
+     <rect y="256" width="600" height="14" fill="#D98A60"/>
+     <path d="M250 270 a50 50 0 0 1 100 0z" fill="#E0552A"/>
+     <rect y="270" width="600" height="130" fill="#15223A"/>
+     <g fill="#E0552A"><rect x="262" y="278" width="76" height="3"/><rect x="274" y="290" width="52" height="3" opacity=".7"/><rect x="282" y="302" width="36" height="2" opacity=".5"/></g>
+     <!-- crowd silhouettes on beach -->
+     <path d="M0 350 C150 336 450 336 600 350 V400 H0Z" fill="#0E1726"/>
+     <g fill="#0B1220">
+      <circle cx="70" cy="322" r="8"/><path d="M60 330h20l3 22H57z"/>
+      <circle cx="104" cy="326" r="7"/><path d="M95 333h18l2 19H93z"/>
+      <circle cx="170" cy="320" r="8"/><path d="M160 328h20l3 24h-26z"/>
+      <circle cx="420" cy="322" r="8"/><path d="M410 330h20l3 22h-26z"/>
+      <circle cx="452" cy="318" r="9"/><path d="M441 327h22l3 25h-28z"/>
+      <circle cx="520" cy="324" r="7"/><path d="M511 331h18l2 21h-22z"/>
+      <path d="M444 334l-14-20 4-2 14 20z"/>
+     </g>
+    </svg>
+   </div>
+  </div>
+ </div>
+</div>
+
+<section style="padding-top:0">
+ <div class="in pack">
+  <div><span class="k">챙길 것</span><h2 style="font-size:clamp(30px,3.4vw,44px)">새벽 바닷가는 영하 5도 안팎입니다</h2><p style="color:var(--sub);margin-top:16px">바람이 불면 체감 온도가 더 내려갑니다. 버스에 짐을 두고 다닐 수 있으니 넉넉히 챙기세요.</p></div>
+  <ul>
+   <li><svg class="ic" viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/></svg>긴 패딩과 모자</li>
+   <li><svg class="ic" viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/></svg>두꺼운 양말 한 켤레 더</li>
+   <li><svg class="ic" viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/></svg>장갑과 넥워머</li>
+   <li><svg class="ic" viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/></svg>보조배터리</li>
+   <li><svg class="ic" viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/></svg>신분증 (보험 확인용)</li>
+   <li><svg class="ic" viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/></svg>목베개, 안대</li>
+  </ul>
+ </div>
+</section>
+
+<section id="book" class="bk">
+ <div class="in">
+  <div>
+   <span class="k">좌석 예약</span>
+   <h2>출발편과 인원을 고르세요</h2>
+   <p>신청을 남기면 영업일 기준 하루 안에 입금 계좌와 탑승 안내를 문자로 보내 드립니다. 입금 순서대로 좌석 번호를 드립니다.</p>
+   <div class="ct">
+    <span><svg class="ic" viewBox="0 0 24 24"><path d="M6 3h4l2 5-3 2a11 11 0 005 5l2-3 5 2v4a2 2 0 01-2 2A17 17 0 014 5a2 2 0 012-2z"/></svg>000-0000-0000</span>
+    <span><svg class="ic" viewBox="0 0 24 24"><path d="M4 5h16v11H8l-4 4z"/></svg>카카오톡 ID: example</span>
+    <span><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>상담 평일 10:00–19:00</span>
+   </div>
+  </div>
+  <form id="f" novalidate>
+   <div class="f w"><label for="trip">출발편</label>
+    <select id="trip">
+     <option value="59000">12.12 토 · 강릉 정동진 · 59,000원</option>
+     <option value="69000">12.19 토 · 포항 호미곶 · 69,000원</option>
+     <option value="69000">12.26 토 · 울산 간절곶 · 69,000원</option>
+     <option value="89000">12.31 목 · 정동진 1월 1일 특별편 · 89,000원</option>
+     <option value="79000">01.09 토 · 여수 향일암 · 79,000원</option>
+     <option value="62000">01.16 토 · 양양 하조대 · 62,000원</option>
+    </select></div>
+   <div class="f"><label id="pl">인원</label><div class="step" role="group" aria-labelledby="pl"><button type="button" id="mn" aria-label="한 명 빼기">−</button><output id="cnt">2명</output><button type="button" id="pls" aria-label="한 명 더하기">+</button></div></div>
+   <div class="f"><label for="stop">탑승 장소</label><select id="stop"><option>양재역 12번 출구</option><option>사당역 4번 출구</option></select></div>
+   <div class="f"><label for="nm">대표자 이름</label><input id="nm" autocomplete="name" placeholder="홍길동"></div>
+   <div class="f"><label for="ph">휴대폰 번호</label><input id="ph" inputmode="tel" placeholder="010-0000-0000"></div>
+   <div class="sum"><span>예상 요금</span><b id="tot" class="mono">118,000원</b></div>
+   <button class="btn s" type="submit">예약 신청 남기기</button>
+   <p class="done" id="done" role="status"></p>
+  </form>
+ </div>
+</section>
+
+<section id="faq">
+ <div class="in fq">
+  <div><span class="k">자주 묻는 질문</span><h2>떠나기 전에 궁금한 것</h2></div>
+  <div>
+   <details open><summary>구름 때문에 해가 안 보이면 어떻게 되나요?<svg class="ic" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary><p>날씨로 해가 보이지 않아도 일정은 그대로 진행하고 요금도 같습니다. 대신 다음 출발편을 1인 10,000원 낮춘 요금으로 예약할 수 있는 쿠폰을 드립니다.</p></details>
+   <details><summary>버스에서 잠이 안 오면요?<svg class="ic" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary><p>소등 뒤에는 좌석 독서등만 켤 수 있습니다. 앞쪽 좌석은 엔진 소리가 작아 예민한 분께 먼저 드리니 예약할 때 말씀해 주세요.</p></details>
+   <details><summary>혼자 신청해도 되나요?<svg class="ic" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary><p>네. 1인 신청은 한 줄 좌석(1열)부터 배정해 옆자리 없이 갈 수 있게 합니다.</p></details>
+   <details><summary>취소하면 얼마나 돌려받나요?<svg class="ic" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary><p>출발 7일 전까지 전액, 3일 전까지 50%를 돌려드립니다. 그 뒤에는 환불이 어렵고, 같은 달 다른 출발편으로 한 번 옮길 수 있습니다.</p></details>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="in">
+  <div>
+   <a class="logo" href="#top" aria-label="새벽차 해맞이여행 처음으로"><svg viewBox="0 0 36 24" aria-hidden="true"><path d="M7 18a11 11 0 0122 0z" fill="#E0552A"/><path d="M2 18h32M8 22h20" stroke="#F1ECE3" stroke-width="2" stroke-linecap="round"/></svg><div><b>새벽차</b><span>무박 해맞이 버스여행</span></div></a>
+   <p style="margin-top:16px">서울 출발 무박 해돋이 버스여행을 운영하는 소규모 여행사입니다.</p>
+  </div>
+  <div><h4>사무실</h4><p>서울특별시 서초구 (예시 주소)<br>관광사업자 등록번호 0000-000000</p></div>
+  <div><h4>연락처</h4><p>000-0000-0000<br>카카오톡 ID: example<br>hello@example.com</p></div>
+ </div>
+ <p class="cp">© 2026 새벽차 해맞이여행</p>
+</footer>
+
+<script>
+(function(){
+ // seat map: 10 rows of 2+1 minus front, plus back row of 4 = 28
+ var g=document.getElementById('cols'),ns='http://www.w3.org/2000/svg',x0=96,dx=48;
+ function seat(x,y){var r=document.createElementNS(ns,'rect');r.setAttribute('x',x);r.setAttribute('y',y);r.setAttribute('width',30);r.setAttribute('height',30);r.setAttribute('rx',6);g.appendChild(r)}
+ for(var i=0;i<8;i++){var x=x0+i*dx;seat(x,40);seat(x,74);seat(x,180)}
+ var bx=x0+8*dx;seat(bx,40);seat(bx,74);seat(bx,124);seat(bx,180);
+ // tabs
+ var tabs=document.querySelectorAll('.tab'),rows=document.querySelectorAll('.dep');
+ tabs.forEach(function(t){t.addEventListener('click',function(){tabs.forEach(function(o){o.setAttribute('aria-pressed',o===t?'true':'false')});var f=t.dataset.f;rows.forEach(function(r){r.hidden=!(f==='all'||r.dataset.sea===f)})})});
+ // booking
+ var trip=document.getElementById('trip'),cnt=2,out=document.getElementById('cnt'),tot=document.getElementById('tot');
+ function upd(){out.textContent=cnt+'명';tot.textContent=(parseInt(trip.value,10)*cnt).toLocaleString('ko-KR')+'원'}
+ document.getElementById('mn').onclick=function(){if(cnt>1){cnt--;upd()}};
+ document.getElementById('pls').onclick=function(){if(cnt<10){cnt++;upd()}};
+ trip.onchange=upd;
+ document.querySelectorAll('[data-pick]').forEach(function(a){a.addEventListener('click',function(){var k=a.dataset.pick.slice(0,5);for(var i=0;i<trip.options.length;i++){if(trip.options[i].text.indexOf(k)===0){trip.selectedIndex=i;break}}upd()})});
+ var f=document.getElementById('f'),done=document.getElementById('done');
+ f.addEventListener('submit',function(e){e.preventDefault();var n=document.getElementById('nm').value.trim(),p=document.getElementById('ph').value.trim();
+  if(!n||!p){done.textContent='이름과 휴대폰 번호를 적어 주세요.';done.classList.add('on');return}
+  var t=trip.options[trip.selectedIndex].text.split(' · ');
+  done.textContent=n+'님, '+t[0]+' '+t[1]+' '+cnt+'명 신청을 받았습니다. 입금 안내를 문자로 보내 드릴게요.';done.classList.add('on')});
+ upd();
+})();
+</script>
+</body>
+</html>
