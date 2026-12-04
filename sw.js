@@ -1,4 +1,4 @@
-var V='sd-v1';
+var V='sd-v2';
 var CORE=['/','/manifest.json','/app/icon-192.png','/app/icon-512.png','/offline.html'];
 self.addEventListener('install',function(e){e.waitUntil(caches.open(V).then(function(c){return c.addAll(CORE)}).then(function(){return self.skipWaiting()}))});
 self.addEventListener('activate',function(e){e.waitUntil(caches.keys().then(function(k){return Promise.all(k.filter(function(x){return x!==V}).map(function(x){return caches.delete(x)}))}).then(function(){return self.clients.claim()}))});
