@@ -1,0 +1,696 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>바위솔 풀빌라 엘니도 — 석회암 절벽 아래 빌라 네 채</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Stylish&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --stone:#E7E8E2;      /* 마른 석회암 */
+  --stone-2:#D9DBD3;
+  --stone-3:#C5C8BF;
+  --ink:#1D2523;        /* 젖은 바위 먹색 */
+  --ink-2:#47504D;
+  --jade:#0F3D37;       /* 깊은 라군 */
+  --jade-2:#1B5A50;
+  --jade-3:#3E8173;
+  --acc:#1F5A4E;        /* 절벽 그늘 옥색 */
+  --acc-2:#164339;
+  --line:rgba(29,37,35,.16);
+  --serif:'Stylish',serif;
+  --sans:'Noto Sans KR',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--stone);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.65;word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img,svg{display:block}
+.num{font-variant-numeric:tabular-nums}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.25;letter-spacing:-.01em}
+.wrap{max-width:1200px;margin:0 auto;padding:0 32px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 24px;border-radius:8px;font:500 16px/1 var(--sans);text-decoration:none;cursor:pointer;border:1px solid transparent;transition:background .2s,color .2s,border-color .2s}
+.btn-acc{background:var(--acc);color:#fff}
+.btn-acc:hover{background:var(--acc-2)}
+.btn-stone{background:var(--stone);color:var(--ink)}
+.btn-stone:hover{background:#fff}
+.btn-line{border-color:var(--ink);color:var(--ink);background:transparent}
+.btn-line:hover{background:var(--ink);color:var(--stone)}
+.eyebrow{font-size:14px;color:var(--ink-2)}
+
+/* 상단 */
+.top{position:absolute;top:16px;left:0;right:0;z-index:5}
+.top .wrap{max-width:none;display:flex;align-items:center;justify-content:space-between;height:72px;padding:0 32px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink);background:rgba(231,232,226,.88);padding:8px 16px 8px 12px;border-radius:8px}
+.logo b{font:400 24px/1 var(--serif);letter-spacing:.02em}
+.logo small{font-size:12px;color:var(--ink-2);letter-spacing:.04em}
+.nav{display:flex;gap:28px;font-size:15px}
+.nav a{text-decoration:none;color:var(--ink)}
+.nav a:hover{color:var(--acc)}
+
+/* 히어로: 왼쪽 세로 절벽 패널 */
+.hero{display:grid;grid-template-columns:minmax(420px,44%) 1fr;min-height:100vh}
+.cliff{position:relative;background:var(--jade);overflow:hidden}
+.cliff svg{position:absolute;inset:0;width:100%;height:100%}
+.cliff .tag{position:absolute;left:32px;bottom:32px;color:#E6EFEA;font-size:13px;line-height:1.6;max-width:260px;opacity:.9}
+.hero-text{display:flex;flex-direction:column;justify-content:center;padding:120px 64px 64px}
+.hero-text h1{font-size:68px;margin:20px 0 24px}
+.hero-text h1 em{font-style:normal;color:var(--acc)}
+.hero-text .lead{font-size:18px;color:var(--ink-2);max-width:520px}
+.facts{display:grid;grid-template-columns:repeat(3,auto);gap:32px;margin:40px 0 0;padding-top:24px;border-top:1px solid var(--line);max-width:540px}
+.facts dt{font-size:13px;color:var(--ink-2)}
+.facts dd{font:400 28px/1.2 var(--serif)}
+
+/* 예약 문의 바 */
+.book{background:var(--stone-2);color:var(--ink);border-bottom:1px solid var(--line)}
+.book .wrap{padding-top:32px;padding-bottom:32px}
+.book form{display:grid;grid-template-columns:1.1fr 1.1fr .8fr .8fr 1.2fr auto;gap:12px;align-items:end}
+.f label{display:block;font-size:13px;color:var(--ink-2);margin-bottom:8px}
+.f input,.f select{width:100%;height:48px;border-radius:8px;border:1px solid var(--stone-3);background:#F6F6F2;color:var(--ink);font:400 15px var(--sans);padding:0 12px}
+.f input:focus,.f select:focus{outline:2px solid var(--acc);outline-offset:1px}
+.book .note{margin-top:16px;font-size:13px;color:var(--ink-2)}
+.book .ok{display:none;margin-top:16px;padding:16px 20px;border-left:3px solid var(--acc);background:#F6F6F2;font-size:15px}
+.book .ok.show{display:block}
+
+/* 섹션 공통 */
+.sec{padding:96px 0}
+.sec-head{display:grid;grid-template-columns:1fr 1.2fr;gap:48px;align-items:end;margin-bottom:48px}
+.sec-head h2{font-size:48px;margin-top:12px}
+.sec-head p{color:var(--ink-2);max-width:560px}
+
+/* 빌라: 라군 지도 + 목록 */
+.villas{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+.map{position:sticky;top:24px;background:var(--stone-2);border-radius:20px;padding:24px;border:1px solid var(--line)}
+.map svg{width:100%;height:auto}
+.map .cap{display:flex;justify-content:space-between;font-size:13px;color:var(--ink-2);margin-top:12px}
+.vlist{list-style:none;display:flex;flex-direction:column}
+.v{display:grid;grid-template-columns:48px 1fr;gap:20px;padding:32px 0;border-top:1px solid var(--line);cursor:pointer}
+.v:last-child{border-bottom:1px solid var(--line)}
+.v .no{width:40px;height:40px;border-radius:50%;border:1px solid var(--ink);display:flex;align-items:center;justify-content:center;font:400 20px/1 var(--serif);transition:background .2s,color .2s,border-color .2s}
+.v.on .no,.v:hover .no{background:var(--acc);border-color:var(--acc);color:#fff}
+.v h3{font-size:30px}
+.v .spec{display:flex;flex-wrap:wrap;gap:4px 20px;font-size:14px;color:var(--ink-2);margin:8px 0 12px}
+.v .spec span{display:inline-flex;align-items:center;gap:6px}
+.v p{color:var(--ink-2);font-size:15px}
+.v .price{margin-top:16px;display:flex;align-items:baseline;gap:8px}
+.v .price b{font:400 30px/1 var(--serif);color:var(--acc)}
+.v .price small{font-size:13px;color:var(--ink-2)}
+.v.big h3{font-size:34px}
+.ico{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* 섬 투어 */
+.tours{background:var(--jade);color:#E3ECE7}
+.tours .eyebrow{color:#B7CBC3}
+.tours .sec-head p{color:#BFD0C9}
+.route{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:24px}
+.t{border:1px solid rgba(227,236,231,.2);border-radius:16px;padding:32px;display:flex;flex-direction:column;gap:12px;background:rgba(255,255,255,.03)}
+.t.main{background:#0B312C}
+.t .time{font-size:14px;color:#B7CBC3}
+.t h3{font-size:30px;color:#fff}
+.t p{font-size:15px;color:#C9D8D2}
+.t ol{list-style:none;display:flex;flex-direction:column;gap:8px;margin-top:4px;font-size:15px}
+.t ol li{display:flex;gap:12px;align-items:baseline}
+.t ol li i{font-style:normal;font-size:13px;color:#9FCFC0;min-width:44px}
+.t .tp{margin-top:auto;padding-top:16px;border-top:1px solid rgba(227,236,231,.16);font-size:14px;color:#BFD0C9}
+.t .tp b{font:400 24px var(--serif);color:#fff;margin-right:6px}
+.t svg.boat{width:100%;height:auto;margin:4px 0 8px}
+
+/* 부대시설 */
+.fac{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--line)}
+.fac div{padding:28px 24px 28px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:32px 1fr;gap:16px}
+.fac div:not(:nth-child(3n)){border-right:1px solid var(--line)}
+.fac div:not(:nth-child(3n+1)){padding-left:24px}
+.fac .ico{width:24px;height:24px;color:var(--jade-2);margin-top:4px}
+.fac h3{font:500 17px/1.4 var(--sans);margin-bottom:4px}
+.fac p{font-size:14px;color:var(--ink-2)}
+
+/* 위치 */
+.loc{display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:start}
+.loc-map{background:var(--stone-2);border-radius:20px;border:1px solid var(--line);overflow:hidden}
+.loc-map svg{width:100%;height:auto}
+.steps{list-style:none;display:flex;flex-direction:column;gap:0}
+.steps li{padding:24px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:96px 1fr;gap:16px}
+.steps li:first-child{border-top:1px solid var(--line)}
+.steps .dur{font:400 26px/1.1 var(--serif);color:var(--acc)}
+.steps .dur small{display:block;font:400 13px var(--sans);color:var(--ink-2);margin-top:4px}
+.steps h3{font:500 17px/1.4 var(--sans);margin-bottom:4px}
+.steps p{font-size:15px;color:var(--ink-2)}
+.loc-cap{font-size:13px;color:var(--ink-2);padding:12px 20px;border-top:1px solid var(--line)}
+.addr{margin-top:24px;font-size:14px;color:var(--ink-2)}
+
+/* 이용 안내 */
+.info{background:var(--stone-2)}
+.info-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:24px}
+.box{background:var(--stone);border-radius:16px;padding:32px;border:1px solid var(--line)}
+.box h3{font-size:26px;margin-bottom:16px}
+.box dl{display:grid;grid-template-columns:auto 1fr;gap:10px 20px;font-size:15px}
+.box dt{color:var(--ink-2)}
+.box dd{text-align:right}
+.box ul{list-style:none;display:flex;flex-direction:column;gap:10px;font-size:15px}
+.box ul li{display:flex;justify-content:space-between;gap:16px;padding-bottom:10px;border-bottom:1px dashed var(--line)}
+.box ul li:last-child{border:0;padding:0}
+.box ul li span:last-child{text-align:right;white-space:nowrap}
+.box .small{font-size:13px;color:var(--ink-2);margin-top:16px}
+.box.text ul li{display:block;padding-left:16px;position:relative}
+.box.text ul li::before{content:"";position:absolute;left:0;top:11px;width:6px;height:1px;background:var(--acc)}
+
+/* CTA */
+.cta{background:var(--ink);color:#EEF0EA;position:relative;overflow:hidden}
+.cta .wrap{display:grid;grid-template-columns:1.2fr 1fr;gap:48px;align-items:center;padding-top:80px;padding-bottom:80px}
+.cta h2{font-size:52px}
+.cta p{color:#B9C0BB;margin-top:16px;max-width:480px}
+.contact{display:flex;flex-direction:column;gap:16px}
+.contact div{display:flex;justify-content:space-between;gap:16px;padding-bottom:16px;border-bottom:1px solid rgba(238,240,234,.16);font-size:15px}
+.contact div span:first-child{color:#B9C0BB}
+.contact .btn{margin-top:8px;align-self:flex-start}
+footer{background:#151B19;color:#9AA49F;font-size:13px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;padding-top:24px;padding-bottom:24px;flex-wrap:wrap}
+
+.reveal{opacity:0;transform:translateY(12px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+
+/* 반응형 */
+@media (max-width:1100px){
+  .book form{grid-template-columns:1fr 1fr 1fr;}
+  .book form .btn{grid-column:span 3}
+  .route{grid-template-columns:1fr 1fr}
+  .route .main{grid-column:span 2}
+}
+@media (max-width:900px){
+  .nav{display:none}
+  .hero{grid-template-columns:1fr;min-height:0}
+  .cliff{height:560px}
+  .hero-text{padding:48px 32px 56px}
+  .hero-text h1{font-size:52px}
+  .sec-head,.villas,.loc,.cta .wrap{grid-template-columns:1fr}
+  .sec-head{gap:16px}
+  .map{position:relative;top:0}
+  .info-grid{grid-template-columns:1fr}
+  .fac{grid-template-columns:1fr 1fr}
+  .fac div{border-right:0!important;padding-left:0!important}
+  .fac div:nth-child(odd){border-right:1px solid var(--line)!important}
+  .fac div:nth-child(even){padding-left:24px!important}
+}
+@media (max-width:600px){
+  #vmap text.lt,#vmap text.ll{font-size:24px}
+  .map{padding:12px}
+  #vmap .mk circle{r:20px}
+  #vmap .mk text{font-size:23px}
+  #vmap rect.lbg{x:316px;width:196px;y:402px;height:34px}
+  #rmap text{font-size:24px}
+  #rmap text.rt{font-size:30px}
+  .boat .rlab{font-size:21px}
+  .cliff .tag{display:none}
+  .wrap{padding:0 20px}
+  .top .wrap{padding:0 20px;height:64px}
+  .cliff{height:500px}
+  .cliff .tag{left:20px;bottom:20px;right:20px}
+  .hero-text{padding:40px 20px 48px}
+  .hero-text h1{font-size:42px}
+  .hero-text .lead{font-size:16px}
+  .facts{gap:16px;grid-template-columns:repeat(3,1fr)}
+  .facts dd{font-size:22px}
+  .book form{grid-template-columns:1fr 1fr}
+  .book form .wide{grid-column:span 2}
+  .book form .btn{grid-column:span 2}
+  .sec{padding:64px 0}
+  .sec-head h2{font-size:36px}
+  .v{grid-template-columns:40px 1fr;gap:16px}
+  .v h3,.v.big h3{font-size:26px}
+  .route{grid-template-columns:1fr}
+  .route .main{grid-column:auto}
+  .t{padding:24px}
+  .fac{grid-template-columns:1fr}
+  .fac div:nth-child(n){padding:20px 0!important;border-right:0!important}
+  .steps li{grid-template-columns:80px 1fr}
+  .box{padding:24px}
+  .cta h2{font-size:38px}
+  .cta .wrap{padding-top:64px;padding-bottom:64px}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#">
+      <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><path d="M3 25 L9 6 L13 14 L17 3 L25 25 Z" fill="none" stroke="#1D2523" stroke-width="1.6" stroke-linejoin="round"/><circle cx="17" cy="19" r="2.2" fill="#1F5A4E"/></svg>
+      <span><b>바위솔</b><br><small>POOL VILLA · EL NIDO</small></span>
+    </a>
+    <nav class="nav">
+      <a href="#villas">빌라</a><a href="#tours">섬 투어</a><a href="#facility">시설</a><a href="#location">오시는 길</a><a href="#info">이용 안내</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="cliff" aria-label="석회암 절벽 아래 라군과 방카 배 그림">
+    <svg viewBox="0 0 600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#9FB3AE"/><stop offset=".55" stop-color="#C9D3CC"/><stop offset="1" stop-color="#E4E2D6"/>
+        </linearGradient>
+        <linearGradient id="rockA" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#8E9592"/><stop offset=".5" stop-color="#6E7773"/><stop offset="1" stop-color="#4C5552"/>
+        </linearGradient>
+        <linearGradient id="rockB" x1="1" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#A7ACA6"/><stop offset=".6" stop-color="#7D8580"/><stop offset="1" stop-color="#596360"/>
+        </linearGradient>
+        <linearGradient id="rockFar" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#8FA39D"/><stop offset="1" stop-color="#A9B8B1"/>
+        </linearGradient>
+        <linearGradient id="water" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#2E7A6B"/><stop offset=".35" stop-color="#1A5A4F"/><stop offset="1" stop-color="#0B2F2A"/>
+        </linearGradient>
+        <linearGradient id="shallow" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="#5DA696" stop-opacity="0"/><stop offset=".5" stop-color="#6FB5A3" stop-opacity=".55"/><stop offset="1" stop-color="#5DA696" stop-opacity="0"/>
+        </linearGradient>
+        <linearGradient id="pool" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#8FD0C2"/><stop offset="1" stop-color="#3F9A88"/>
+        </linearGradient>
+        <linearGradient id="green" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#4F7A55"/><stop offset="1" stop-color="#2D4F37"/>
+        </linearGradient>
+        <symbol id="ros" overflow="visible"><g transform="translate(0 0)">
+          <g fill="#5F7563" stroke="#46584A" stroke-width=".6"><ellipse cx="0" cy="-7" rx="3.2" ry="7" transform="rotate(0)"/><ellipse cx="0" cy="-7" rx="3.2" ry="7" transform="rotate(45)"/><ellipse cx="0" cy="-7" rx="3.2" ry="7" transform="rotate(90)"/><ellipse cx="0" cy="-7" rx="3.2" ry="7" transform="rotate(135)"/><ellipse cx="0" cy="-7" rx="3.2" ry="7" transform="rotate(180)"/><ellipse cx="0" cy="-7" rx="3.2" ry="7" transform="rotate(225)"/><ellipse cx="0" cy="-7" rx="3.2" ry="7" transform="rotate(270)"/><ellipse cx="0" cy="-7" rx="3.2" ry="7" transform="rotate(315)"/></g>
+          <g fill="#7E9480" stroke="#56695A" stroke-width=".5"><ellipse cx="0" cy="-4.2" rx="2.2" ry="4.4" transform="rotate(22)"/><ellipse cx="0" cy="-4.2" rx="2.2" ry="4.4" transform="rotate(82)"/><ellipse cx="0" cy="-4.2" rx="2.2" ry="4.4" transform="rotate(142)"/><ellipse cx="0" cy="-4.2" rx="2.2" ry="4.4" transform="rotate(202)"/><ellipse cx="0" cy="-4.2" rx="2.2" ry="4.4" transform="rotate(262)"/><ellipse cx="0" cy="-4.2" rx="2.2" ry="4.4" transform="rotate(322)"/></g>
+          <circle r="1.8" fill="#A3B39F"/></g></symbol>
+        <filter id="soft"><feGaussianBlur stdDeviation="1.2"/></filter>
+      </defs>
+      <rect width="600" height="1000" fill="url(#sky)"/>
+      <!-- 먼 섬 -->
+      <path d="M0 560 L40 470 L70 500 L110 420 L150 480 L200 452 L240 520 L300 540 L360 500 L410 530 L470 470 L520 515 L600 490 L600 640 L0 640Z" fill="url(#rockFar)"/>
+      <path d="M0 560 L40 470 L70 500 L110 420 L150 480 L200 452 L240 520 L300 540" fill="none" stroke="#7F948D" stroke-width="1"/>
+      <!-- 왼쪽 큰 절벽 -->
+      <path d="M0 80 L30 60 L58 110 L84 96 L120 170 L150 230 L168 300 L196 340 L214 420 L236 470 L250 560 L272 620 L268 700 L0 700Z" fill="url(#rockA)"/>
+      <g stroke="#3F4845" stroke-width="1.2" fill="none" opacity=".55">
+        <path d="M40 90 C46 200 34 320 48 460 C52 540 44 620 50 690"/>
+        <path d="M86 110 C96 240 82 380 96 520 C100 600 92 650 98 695"/>
+        <path d="M130 190 C138 300 128 420 140 560"/>
+        <path d="M176 320 C184 420 176 520 188 640"/>
+        <path d="M216 440 C224 520 218 600 228 690"/>
+        <path d="M14 200 C22 300 10 420 20 560"/>
+      </g>
+      <g stroke="#C9CEC6" stroke-width="1" fill="none" opacity=".4">
+        <path d="M60 130 C66 230 58 330 70 440"/>
+        <path d="M110 160 C116 260 108 360 118 470"/>
+        <path d="M156 260 C162 340 154 420 164 520"/>
+      </g>
+      <!-- 바위솔 로제트 -->
+      <g><use href="#ros" transform="translate(72 252) scale(1)"/><use href="#ros" transform="translate(160 390) scale(0.8)"/><use href="#ros" transform="translate(36 430) scale(0.9)"/><use href="#ros" transform="translate(204 522) scale(0.75)"/><use href="#ros" transform="translate(118 570) scale(0.85)"/><use href="#ros" transform="translate(96 300) scale(0.6)"/><use href="#ros" transform="translate(150 250) scale(0.7)"/></g>
+      <!-- 절벽 위 초록 -->
+      <path d="M0 80 L30 60 L58 110 L84 96 L120 170 C100 160 86 140 72 150 C60 140 44 120 30 100 C20 96 10 100 0 106Z" fill="url(#green)"/>
+      <path d="M150 230 C160 240 166 260 168 300 C156 290 150 270 142 262Z" fill="#3B6244"/>
+      <path d="M214 420 C226 430 232 452 236 470 C224 466 216 450 208 440Z" fill="#3B6244"/>
+      <!-- 오른쪽 절벽 -->
+      <path d="M600 210 L570 250 L548 236 L520 300 L500 380 L480 420 L470 510 L452 580 L446 700 L600 700Z" fill="url(#rockB)"/>
+      <g stroke="#434C49" stroke-width="1.2" fill="none" opacity=".5">
+        <path d="M580 250 C574 360 586 480 576 640"/>
+        <path d="M540 260 C534 380 544 500 536 660"/>
+        <path d="M500 400 C494 480 502 560 494 690"/>
+      </g>
+      <g><use href="#ros" transform="translate(530 428) scale(.85)"/><use href="#ros" transform="translate(568 566) scale(.7)"/><use href="#ros" transform="translate(508 520) scale(.6)"/></g>
+      <path d="M600 210 L570 250 L548 236 L520 300 C540 290 556 270 572 274 C584 262 592 250 600 248Z" fill="#3B6244"/>
+      <!-- 빌라 (절벽 발치) -->
+      <g>
+        <path d="M262 640 C280 610 300 640 318 618 C336 640 356 612 378 630 L382 700 L258 700Z" fill="#2E4F38"/>
+        <rect x="290" y="648" width="76" height="34" fill="#E7E1D2"/>
+        <path d="M282 650 L328 624 L374 650Z" fill="#6E5B45"/>
+        <path d="M282 650 L328 624 L374 650" fill="none" stroke="#4E3F30" stroke-width="1.5"/>
+        <rect x="300" y="658" width="16" height="24" fill="#3A332B"/>
+        <rect x="328" y="658" width="28" height="14" fill="#F3D9A8" opacity=".9"/>
+        <rect x="282" y="682" width="96" height="10" fill="url(#pool)"/>
+        <!-- 야자 -->
+        <path d="M404 700 C402 670 398 650 392 628" stroke="#4E4232" stroke-width="3" fill="none"/>
+        <g fill="#355E3E"><path d="M392 628 C376 618 362 622 352 632 C366 626 380 628 392 630Z"/><path d="M392 628 C404 612 420 612 430 620 C416 618 404 622 392 630Z"/><path d="M392 628 C388 610 376 600 364 600 C376 608 384 618 392 630Z"/><path d="M392 628 C400 610 412 604 424 606 C412 612 402 620 392 630Z"/></g>
+      </g>
+      <!-- 라군 -->
+      <rect x="0" y="690" width="600" height="310" fill="url(#water)"/>
+      <rect x="0" y="700" width="600" height="60" fill="url(#shallow)"/>
+      <!-- 절벽 반사 -->
+      <path d="M0 700 L268 700 L272 740 L250 790 L214 850 L170 900 L120 940 L60 960 L0 970Z" fill="#0A2723" opacity=".35"/>
+      <path d="M446 700 L600 700 L600 900 L520 860 L470 800Z" fill="#0A2723" opacity=".3"/>
+      <g stroke="#9ACCBE" stroke-width="1.4" stroke-linecap="round" opacity=".55">
+        <path d="M300 740 h60"/><path d="M380 760 h40"/><path d="M120 780 h50"/><path d="M420 820 h70"/><path d="M60 860 h40"/><path d="M260 900 h90"/><path d="M460 940 h50"/>
+      </g>
+      <!-- 방카 배 -->
+      <g transform="translate(250 740)">
+        <ellipse cx="120" cy="44" rx="150" ry="10" fill="#082420" opacity=".45" filter="url(#soft)"/>
+        <!-- 아웃리거 -->
+        <path d="M-10 46 C40 50 200 50 250 46" stroke="#E8E2D2" stroke-width="5" fill="none" stroke-linecap="round"/>
+        <path d="M40 20 L20 46 M200 20 L220 46 M90 22 L80 46 M150 22 L160 46" stroke="#D8D0BC" stroke-width="3" stroke-linecap="round"/>
+        <!-- 선체 -->
+        <path d="M0 20 C30 40 210 40 250 16 L232 30 C190 44 50 44 14 30Z" fill="#F4F1E8"/>
+        <path d="M0 20 C30 40 210 40 250 16 C200 26 50 28 0 20Z" fill="#B4562A"/>
+        <path d="M14 30 C50 44 190 44 232 30" stroke="#1E3B36" stroke-width="2" fill="none"/>
+        <!-- 차양 -->
+        <path d="M70 0 H190 V6 H70Z" fill="#E8E2D2"/>
+        <path d="M80 6 V22 M180 6 V22 M130 6 V22" stroke="#6E5B45" stroke-width="2.4"/>
+      </g>
+      <!-- 앞쪽 잔물결 -->
+      <g stroke="#6FB5A3" stroke-width="1.2" opacity=".35" stroke-linecap="round"><path d="M100 900 q20 -6 40 0 t40 0"/><path d="M380 960 q20 -6 40 0 t40 0"/></g>
+    </svg>
+    <p class="tag">엘니도 시내에서 방카로 25분, 석회암 절벽이 감싼 작은 만 안쪽에 빌라 네 채가 있습니다.</p>
+  </div>
+
+  <div class="hero-text">
+    <p class="eyebrow reveal">팔라완 엘니도 · 프라이빗 풀빌라 4채</p>
+    <h1 class="reveal">절벽 그늘 아래<br>라군으로 바로 내려가는<br><em>빌라 네 채</em></h1>
+    <p class="lead reveal">모든 빌라에 전용 수영장과 라군 쪽 계단이 있습니다. 아침에는 방카를 타고 섬을 돌고, 오후에는 절벽이 해를 가려 주는 데크에서 쉽니다. 한국어로 예약 문의를 받습니다.</p>
+    <div class="reveal" style="display:flex;gap:12px;flex-wrap:wrap;margin-top:32px">
+      <a class="btn btn-acc" href="#book">날짜 문의하기</a>
+      <a class="btn btn-line" href="#villas">빌라 보기</a>
+    </div>
+    <dl class="facts reveal num">
+      <div><dt>빌라</dt><dd>4채</dd></div>
+      <div><dt>시내에서</dt><dd>방카 25분</dd></div>
+      <div><dt>1박 요금</dt><dd>₱12,800~</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="book" id="book">
+  <div class="wrap">
+    <form id="bookForm" novalidate>
+      <div class="f"><label for="ci">체크인</label><input type="date" id="ci" required></div>
+      <div class="f"><label for="co">체크아웃</label><input type="date" id="co" required></div>
+      <div class="f"><label for="ad">성인</label><select id="ad"><option>1명</option><option selected>2명</option><option>3명</option><option>4명</option><option>5명</option><option>6명</option></select></div>
+      <div class="f"><label for="kd">어린이</label><select id="kd"><option selected>0명</option><option>1명</option><option>2명</option><option>3명</option></select></div>
+      <div class="f wide"><label for="vl">빌라</label><select id="vl"><option>아직 정하지 않음</option><option>01 이끼채</option><option>02 물빛채</option><option>03 방카채</option><option>04 벼랑채</option></select></div>
+      <button class="btn btn-acc" type="submit">빈 날짜 문의</button>
+    </form>
+    <p class="note">문의만 접수됩니다. 결제는 진행되지 않으며, 담당자가 빈 날짜와 요금을 카카오톡 또는 전화로 안내합니다.</p>
+    <div class="ok" id="ok" role="status"></div>
+  </div>
+</section>
+
+<section class="sec" id="villas">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><p class="eyebrow">빌라 4채</p><h2>만 안쪽부터 절벽 끝까지,<br>물가를 따라 한 채씩</h2></div>
+      <p>빌라끼리 바위와 숲으로 떨어져 있어 옆 빌라가 보이지 않습니다. 지도의 번호를 누르면 빌라 설명이 표시됩니다. 요금은 비수기 1박 기준 예시이며, 조식과 공항 픽업 포함 여부는 문의 시 안내합니다.</p>
+    </div>
+
+    <div class="villas">
+      <div class="map reveal">
+        <svg id="vmap" viewBox="0 0 520 440" aria-label="빌라 배치 지도">
+          <defs>
+            <symbol id="vil" overflow="visible"><rect x="-15" y="12" width="30" height="7" fill="#7FC2B3" stroke="#1D2523" stroke-width="1"/><rect x="-12" y="0" width="24" height="12" fill="#F4F1E8" stroke="#1D2523" stroke-width="1"/><path d="M-16 1 L0 -10 L16 1Z" fill="#6E5B45" stroke="#1D2523" stroke-width="1" stroke-linejoin="round"/></symbol>
+            <pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><line x1="0" y1="0" x2="0" y2="8" stroke="#8E9592" stroke-width="1.4"/></pattern>
+          </defs>
+          <rect width="520" height="440" fill="#D2DCD4"/>
+          <!-- 바다 등심선 -->
+          <path d="M0 300 C120 270 220 330 320 300 C420 270 470 320 520 300 V440 H0Z" fill="#9EC3B8"/>
+          <path d="M0 360 C120 330 220 390 320 360 C420 330 470 380 520 360 V440 H0Z" fill="#6FA698"/>
+          <path d="M0 410 C140 390 260 430 380 405 C440 395 490 410 520 405 V440 H0Z" fill="#3E8173"/>
+          <!-- 라군 (만) -->
+          <path d="M120 300 C110 230 150 170 220 150 C300 128 370 160 390 220 C404 260 390 290 380 300Z" fill="#7FB5A6"/>
+          <path d="M160 290 C156 240 190 200 240 190 C300 178 340 210 348 250 C352 270 346 286 340 296Z" fill="#5E9E8E" opacity=".6"/>
+          <!-- 절벽 -->
+          <path d="M0 0 H520 V300 C500 296 480 260 430 250 C410 200 400 150 340 120 C280 96 200 100 150 140 C100 180 90 250 100 300 C70 280 40 300 0 300Z" fill="#B7BBB4"/>
+          <path d="M0 0 H520 V300 C500 296 480 260 430 250 C410 200 400 150 340 120 C280 96 200 100 150 140 C100 180 90 250 100 300 C70 280 40 300 0 300Z" fill="url(#hatch)" opacity=".5"/>
+          <path d="M100 300 C90 250 100 180 150 140 C200 100 280 96 340 120 C400 150 410 200 430 250 C480 260 500 296 520 300" fill="none" stroke="#5D6562" stroke-width="2"/>
+          <!-- 숲 -->
+          <g fill="#7E9C83"><circle cx="40" cy="60" r="18"/><circle cx="70" cy="40" r="14"/><circle cx="460" cy="60" r="20"/><circle cx="490" cy="90" r="14"/><circle cx="250" cy="40" r="16"/><circle cx="280" cy="56" r="12"/></g>
+          <!-- 선착장과 방카 길 -->
+          <path d="M250 300 V340" stroke="#6E5B45" stroke-width="6"/>
+          <path d="M250 345 C250 370 268 388 300 394" stroke="#1D2523" stroke-width="1.6" stroke-dasharray="5 6" fill="none"/>
+          <text class="ll" x="262" y="334" font-family="Noto Sans KR" font-size="22" fill="#1D2523">선착장</text>
+          <rect class="lbg" x="350" y="404" width="162" height="30" rx="4" fill="#0F3D37"/><text class="lt" x="504" y="426" text-anchor="end" font-family="Noto Sans KR" font-size="20" fill="#fff">엘니도 시내 방향</text>
+          <text class="ll" x="220" y="250" font-family="Noto Sans KR" font-size="22" fill="#0F3D37">라군</text>
+          <!-- 빌라 마커 -->
+          <g class="mk" data-v="1" style="cursor:pointer"><use href="#vil" transform="translate(133 196) scale(1.0)"/><circle cx="133" cy="166" r="18" fill="#1D2523"/><text x="133" y="166" dominant-baseline="central" text-anchor="middle" font-family="Stylish" font-size="22" fill="#fff">1</text></g>
+          <g class="mk" data-v="2" style="cursor:pointer"><use href="#vil" transform="translate(207 138) scale(1.13)"/><circle cx="207" cy="108" r="18" fill="#1D2523"/><text x="207" y="108" dominant-baseline="central" text-anchor="middle" font-family="Stylish" font-size="22" fill="#fff">2</text></g>
+          <g class="mk" data-v="3" style="cursor:pointer"><use href="#vil" transform="translate(320 134) scale(1.33)"/><circle cx="320" cy="104" r="18" fill="#1D2523"/><text x="320" y="104" dominant-baseline="central" text-anchor="middle" font-family="Stylish" font-size="22" fill="#fff">3</text></g>
+          <g class="mk" data-v="4" style="cursor:pointer"><use href="#vil" transform="translate(427 220) scale(1.53)"/><circle cx="427" cy="190" r="18" fill="#1D2523"/><text x="427" y="190" dominant-baseline="central" text-anchor="middle" font-family="Stylish" font-size="22" fill="#fff">4</text></g>
+          <!-- 방위 -->
+          <g transform="translate(476 360)" stroke="#1D2523" fill="none" stroke-width="1.4"><circle r="16"/><path d="M0 -12 L4 0 L0 12 L-4 0Z" fill="#1D2523"/></g>
+          <text class="ll" x="476" y="334" text-anchor="middle" font-family="Noto Sans KR" font-size="20" fill="#1D2523">북</text>
+        </svg>
+        <div class="cap"><span>배치는 이해를 돕기 위한 그림입니다</span><span>축척 없음</span></div>
+      </div>
+
+      <ol class="vlist">
+        <li class="v on reveal" data-v="1">
+          <span class="no">1</span>
+          <div>
+            <h3>이끼채</h3>
+            <div class="spec num">
+              <span><svg class="ico" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.4"/><path d="M15.5 14.3c3 .2 5.5 2.6 5.5 5.7"/></svg>2인</span>
+              <span><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>62㎡</span>
+              <span><svg class="ico" viewBox="0 0 24 24"><path d="M2 16c2 1.5 4 1.5 6 0s4-1.5 6 0 4 1.5 6 0"/><path d="M2 20c2 1.5 4 1.5 6 0s4-1.5 6 0 4 1.5 6 0"/><path d="M7 13V5a2 2 0 0 1 4 0M13 13V5a2 2 0 0 1 4 0M7 8h6"/></svg>플런지 풀 3×2m</span>
+            </div>
+            <p>만 가장 안쪽, 물이 가장 잔잔한 자리입니다. 킹 침대 하나와 바위벽을 그대로 살린 야외 샤워, 절벽 쪽으로 열리는 욕실이 있습니다. 둘이 조용히 지내기 좋은 크기입니다.</p>
+            <div class="price num"><b>₱12,800</b><small>1박부터 · 예시</small></div>
+          </div>
+        </li>
+        <li class="v reveal" data-v="2">
+          <span class="no">2</span>
+          <div>
+            <h3>물빛채</h3>
+            <div class="spec num">
+              <span><svg class="ico" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.4"/><path d="M15.5 14.3c3 .2 5.5 2.6 5.5 5.7"/></svg>2~3인</span>
+              <span><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>78㎡</span>
+              <span><svg class="ico" viewBox="0 0 24 24"><path d="M2 16c2 1.5 4 1.5 6 0s4-1.5 6 0 4 1.5 6 0"/><path d="M2 20c2 1.5 4 1.5 6 0s4-1.5 6 0 4 1.5 6 0"/><path d="M7 13V5a2 2 0 0 1 4 0M13 13V5a2 2 0 0 1 4 0M7 8h6"/></svg>라군 쪽 수영장 6m</span>
+            </div>
+            <p>수영장 끝이 라군과 같은 높이로 이어집니다. 데이베드와 그늘막이 있는 넓은 데크, 소파베드를 둔 거실이 있어 아이 한 명과 함께 묵을 수 있습니다.</p>
+            <div class="price num"><b>₱16,500</b><small>1박부터 · 예시</small></div>
+          </div>
+        </li>
+        <li class="v reveal" data-v="3">
+          <span class="no">3</span>
+          <div>
+            <h3>방카채</h3>
+            <div class="spec num">
+              <span><svg class="ico" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.4"/><path d="M15.5 14.3c3 .2 5.5 2.6 5.5 5.7"/></svg>4인</span>
+              <span><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>110㎡ · 침실 2</span>
+              <span><svg class="ico" viewBox="0 0 24 24"><path d="M2 16c2 1.5 4 1.5 6 0s4-1.5 6 0 4 1.5 6 0"/><path d="M2 20c2 1.5 4 1.5 6 0s4-1.5 6 0 4 1.5 6 0"/><path d="M7 13V5a2 2 0 0 1 4 0M13 13V5a2 2 0 0 1 4 0M7 8h6"/></svg>수영장 8m · 주방</span>
+            </div>
+            <p>가족이나 두 커플이 함께 쓰는 빌라입니다. 침실 두 개가 거실을 사이에 두고 떨어져 있고, 간단히 요리할 수 있는 주방과 8인 식탁이 있습니다. 선착장과 가장 가깝습니다.</p>
+            <div class="price num"><b>₱22,000</b><small>1박부터 · 예시</small></div>
+          </div>
+        </li>
+        <li class="v big reveal" data-v="4">
+          <span class="no">4</span>
+          <div>
+            <h3>벼랑채</h3>
+            <div class="spec num">
+              <span><svg class="ico" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.4"/><path d="M15.5 14.3c3 .2 5.5 2.6 5.5 5.7"/></svg>6인</span>
+              <span><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>160㎡ · 침실 3</span>
+              <span><svg class="ico" viewBox="0 0 24 24"><path d="M2 16c2 1.5 4 1.5 6 0s4-1.5 6 0 4 1.5 6 0"/><path d="M2 20c2 1.5 4 1.5 6 0s4-1.5 6 0 4 1.5 6 0"/><path d="M7 13V5a2 2 0 0 1 4 0M13 13V5a2 2 0 0 1 4 0M7 8h6"/></svg>수영장 10m · 전용 데크</span>
+            </div>
+            <p>만 바깥 절벽 끝에 홀로 선 빌라입니다. 침실 세 개 모두 바다를 향하고, 아래 바위 사이에 이 빌라만 쓰는 작은 계류 데크가 있어 투어 방카가 빌라 앞에서 바로 출발합니다. 해 지는 쪽이 정면입니다.</p>
+            <div class="price num"><b>₱34,000</b><small>1박부터 · 예시</small></div>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="sec tours" id="tours">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><p class="eyebrow">방카 섬 투어</p><h2>빌라 선착장에서 바로 타는<br>투숙객 전용 방카</h2></div>
+      <p>시내 선착장까지 나가지 않고 빌라 앞에서 출발합니다. 한 배에 한 빌라 손님만 태우며, 점심과 스노클 장비가 포함됩니다. 바다 상태에 따라 코스가 바뀔 수 있습니다.</p>
+    </div>
+    <div class="route">
+      <article class="t main reveal">
+        <svg class="boat" viewBox="0 0 400 104" aria-hidden="true">
+          <path d="M10 70 C60 40 120 80 180 52 C240 24 300 70 390 36" fill="none" stroke="#9FCFC0" stroke-width="1.6" stroke-dasharray="4 6"/>
+          <g fill="#E3ECE7"><circle cx="10" cy="70" r="5"/><circle cx="180" cy="52" r="5"/><circle cx="300" cy="49" r="5"/><circle cx="390" cy="36" r="5"/></g>
+          <g class="rlab" font-family="Noto Sans KR" font-size="17" fill="#BFD0C9"><text x="0" y="98">빌라</text><text x="160" y="36">라군</text><text x="282" y="76">해변</text><text x="356" y="22">동굴</text></g>
+        </svg>
+        <p class="time num">07:00 출발 · 약 5시간</p>
+        <h3>아침 라군 코스</h3>
+        <p>관광 배가 몰리기 전에 절벽 사이 라군으로 들어갑니다. 물이 가장 맑은 시간입니다.</p>
+        <ol class="num">
+          <li><i>07:00</i>빌라 데크 출발</li>
+          <li><i>07:40</i>작은 라군 카약</li>
+          <li><i>09:30</i>모래톱 해변 스노클</li>
+          <li><i>11:00</i>바위 동굴 입구, 배 위 점심</li>
+        </ol>
+        <p class="tp num"><b>₱9,500</b>배 한 척 · 최대 6인 · 예시</p>
+      </article>
+      <article class="t reveal">
+        <p class="time num">10:00 출발 · 약 4시간</p>
+        <h3>섬 해변 코스</h3>
+        <p>작은 섬 세 곳의 해변을 돌며 수영하고 쉽니다. 아이와 함께라면 이 코스가 편합니다.</p>
+        <ol class="num">
+          <li><i>10:00</i>빌라 데크 출발</li>
+          <li><i>10:40</i>흰 모래 해변</li>
+          <li><i>12:00</i>섬 그늘 점심</li>
+        </ol>
+        <p class="tp num"><b>₱8,000</b>배 한 척 · 예시</p>
+      </article>
+      <article class="t reveal">
+        <p class="time num">16:30 출발 · 약 2시간</p>
+        <h3>해 질 녘 방카</h3>
+        <p>절벽 바깥으로 나가 해 지는 것을 보고 돌아옵니다. 음료와 간단한 안주가 실립니다.</p>
+        <ol class="num">
+          <li><i>16:30</i>빌라 데크 출발</li>
+          <li><i>17:40</i>바다 위 일몰</li>
+          <li><i>18:30</i>빌라 도착</li>
+        </ol>
+        <p class="tp num"><b>₱5,500</b>배 한 척 · 예시</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="facility">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><p class="eyebrow">시설과 서비스</p><h2>빌라 밖에서 쓰는 것들</h2></div>
+      <p>레스토랑이나 로비는 따로 없습니다. 대신 필요한 것을 빌라로 가져다 드립니다.</p>
+    </div>
+    <div class="fac reveal">
+      <div><svg class="ico" viewBox="0 0 24 24"><path d="M4 10h16l-1.5 9a2 2 0 0 1-2 1.7h-9A2 2 0 0 1 5.5 19z"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><section><h3>조식 바구니</h3><p>매일 아침 7시~9시 사이 원하는 시간에 빌라 데크로 가져다 드립니다. 망고, 빵, 달걀 요리, 커피.</p></section></div>
+      <div><svg class="ico" viewBox="0 0 24 24"><path d="M3 15c4 0 6-4 9-4s5 4 9 4"/><path d="M12 11V4l5 3-5 3"/><path d="M3 19c2 1 4 1 6 0s4-1 6 0 4 1 6 0"/></svg><section><h3>카약·패들보드</h3><p>선착장에 2인 카약 두 대와 패들보드가 있습니다. 라군 안에서는 무료로 쓰실 수 있습니다.</p></section></div>
+      <div><svg class="ico" viewBox="0 0 24 24"><circle cx="8" cy="12" r="4"/><circle cx="16" cy="12" r="4"/><path d="M12 12h0M4 12H2M22 12h-2"/></svg><section><h3>스노클 장비</h3><p>빌라마다 마스크와 오리발이 성인·어린이 크기로 준비되어 있습니다.</p></section></div>
+      <div><svg class="ico" viewBox="0 0 24 24"><rect x="2" y="8" width="16" height="9" rx="2"/><path d="M18 11h2.5l1.5 3v3h-4"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg><section><h3>공항·시내 픽업</h3><p>엘니도 공항이나 시내 터미널에서 시내 선착장까지 차량, 이후 빌라까지 방카로 모십니다.</p></section></div>
+      <div><svg class="ico" viewBox="0 0 24 24"><path d="M4 5h16v11H8l-4 4z"/><path d="M8 10h8M8 13h5"/></svg><section><h3>한국어 문의</h3><p>예약부터 투어, 식사 주문까지 카카오톡으로 한국어 상담을 받습니다.</p></section></div>
+      <div><svg class="ico" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><section><h3>전기와 와이파이</h3><p>섬 전기가 끊겨도 자가 발전기가 돌아갑니다. 와이파이는 빌라 안에서 쓰실 수 있습니다.</p></section></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="location" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><p class="eyebrow">오시는 길</p><h2>마지막 25분은 배로 들어옵니다</h2></div>
+      <p>빌라까지 이어진 도로가 없습니다. 엘니도 시내 선착장에서 빌라 방카를 타고 들어오시며, 도착 시간을 알려 주시면 배를 맞춰 보내 드립니다.</p>
+    </div>
+    <div class="loc">
+      <div class="loc-map reveal">
+        <svg id="rmap" viewBox="0 0 560 420" aria-label="팔라완 북부 이동 경로 그림">
+          <rect width="560" height="420" fill="#B9D3CA"/>
+          <!-- 팔라완 섬 길게 -->
+          <path d="M120 400 C150 360 180 330 210 300 C250 260 270 230 300 190 C330 150 350 120 380 90 C400 70 420 50 440 30 L470 40 C450 70 430 100 410 130 C380 170 360 200 330 240 C300 280 270 310 240 340 C210 370 190 390 170 420 L110 420Z" fill="#DAD9CC" stroke="#8E9592" stroke-width="1.2"/>
+          <!-- 작은 섬들 -->
+          <g fill="#C9C9BB" stroke="#8E9592" stroke-width="1"><ellipse cx="480" cy="80" rx="14" ry="8"/><ellipse cx="500" cy="110" rx="10" ry="6"/><ellipse cx="470" cy="130" rx="8" ry="5"/><ellipse cx="510" cy="60" rx="8" ry="5"/></g>
+          <!-- 경로 -->
+          <path d="M180 384 C230 320 300 230 360 150 C390 110 420 80 446 58" fill="none" stroke="#1D2523" stroke-width="2" stroke-dasharray="6 6"/>
+          <path d="M446 58 C462 60 474 70 482 82" fill="none" stroke="#1F5A4E" stroke-width="2.4"/>
+          <!-- 지점 -->
+          <g font-family="Noto Sans KR" font-size="20" fill="#1D2523">
+            <circle cx="180" cy="384" r="6" fill="#1D2523"/><text x="196" y="392">푸에르토 프린세사</text>
+            <circle cx="420" cy="78" r="5" fill="#fff" stroke="#1D2523" stroke-width="1.6"/><path d="M414 82 L376 112" stroke="#1D2523" stroke-width="1"/><text x="372" y="122" text-anchor="end">엘니도 공항</text>
+            <circle cx="446" cy="58" r="6" fill="#1D2523"/><path d="M440 54 L426 36" stroke="#1D2523" stroke-width="1"/><text x="420" y="36" text-anchor="end">엘니도 시내 선착장</text>
+            <circle cx="482" cy="82" r="7" fill="#1F5A4E"/><text x="548" y="120" text-anchor="end" font-weight="700">바위솔</text>
+          </g>
+          <text class="rt" x="24" y="64" font-family="Stylish" font-size="28" fill="#0F3D37">팔라완 북부</text>
+        </svg>
+        <p class="loc-cap">경로는 이해를 돕기 위한 그림입니다</p>
+      </div>
+      <ol class="steps reveal">
+        <li><div class="dur num">5~6시간<small>밴</small></div><div><h3>푸에르토 프린세사 공항에서</h3><p>공항 앞 밴 터미널에서 엘니도행 밴을 타고 북쪽으로 올라옵니다. 전용 차량 예약도 도와 드립니다.</p></div></li>
+        <li><div class="dur num">20분<small>차량</small></div><div><h3>엘니도 공항에서</h3><p>마닐라에서 엘니도 공항으로 바로 오는 소형기를 타셨다면 차량으로 시내 선착장까지 20분 정도 걸립니다.</p></div></li>
+        <li><div class="dur num">25분<small>방카</small></div><div><h3>시내 선착장에서 빌라까지</h3><p>약속한 시간에 바위솔 방카가 기다립니다. 짐은 직원이 옮겨 드립니다. 해가 진 뒤에는 배가 운항하지 않으니 17시 전 도착을 권합니다.</p></div></li>
+      </ol>
+    </div>
+    <p class="addr">주소: 팔라완 엘니도 ○○ 바랑가이 (예시) · 정확한 선착장 위치는 예약 확정 후 안내합니다.</p>
+  </div>
+</section>
+
+<section class="sec info" id="info">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><p class="eyebrow">이용 안내</p><h2>묵기 전에 확인해 주세요</h2></div>
+      <p>아래 시간과 규정은 예시입니다. 성수기와 연휴에는 달라질 수 있으며, 문의 시 날짜에 맞는 조건을 알려 드립니다.</p>
+    </div>
+    <div class="info-grid">
+      <div class="box reveal">
+        <h3>시간</h3>
+        <dl class="num">
+          <dt>체크인</dt><dd>14:00부터</dd>
+          <dt>체크아웃</dt><dd>11:00까지</dd>
+          <dt>마지막 입도 방카</dt><dd>17:00</dd>
+          <dt>조식 배달</dt><dd>07:00~09:00</dd>
+          <dt>상담 시간</dt><dd>09:00~21:00</dd>
+        </dl>
+        <p class="small">늦은 체크아웃은 다음 손님이 없을 때 16:00까지 가능합니다(₱3,000 예시).</p>
+      </div>
+      <div class="box reveal">
+        <h3>취소·환불 예시</h3>
+        <ul class="num">
+          <li><span>체크인 14일 전까지</span><span>전액 환불</span></li>
+          <li><span>13~7일 전</span><span>50% 환불</span></li>
+          <li><span>6일 전~당일</span><span>환불 없음</span></li>
+          <li><span>태풍·결항</span><span>날짜 변경</span></li>
+        </ul>
+        <p class="small">기상 악화로 방카가 뜨지 못하면 위약금 없이 날짜를 옮겨 드립니다.</p>
+      </div>
+      <div class="box text reveal">
+        <h3>알아 두실 것</h3>
+        <ul>
+          <li>빌라 안과 데크는 금연입니다. 선착장 옆 지정 자리에서만 흡연할 수 있습니다.</li>
+          <li>수영장에는 안전요원이 없습니다. 어린이는 보호자와 함께 이용해 주세요.</li>
+          <li>바위 계단은 젖으면 미끄럽습니다. 아쿠아슈즈를 챙기시면 편합니다.</li>
+          <li>반려동물은 동반할 수 없습니다.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta" id="contact">
+  <div class="wrap">
+    <div class="reveal">
+      <h2>원하시는 날짜를<br>먼저 물어봐 주세요</h2>
+      <p>빌라가 네 채뿐이라 건기(12월~5월)에는 일찍 찹니다. 날짜와 인원을 남겨 주시면 빈 빌라와 요금, 투어 일정을 함께 안내해 드립니다.</p>
+    </div>
+    <div class="contact reveal num">
+      <div><span>전화</span><span>000-0000-0000</span></div>
+      <div><span>카카오톡</span><span>ID: example</span></div>
+      <div><span>이메일</span><span>hello@example.com</span></div>
+      <a class="btn btn-stone" href="#book">날짜 문의하기</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>바위솔 풀빌라 엘니도</span>
+    <span>팔라완 엘니도 (예시 주소) · 사업자 정보 예시</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  // 날짜 기본값
+  var ci=document.getElementById('ci'),co=document.getElementById('co');
+  function fmt(d){return d.toISOString().slice(0,10)}
+  var t=new Date();t.setDate(t.getDate()+21);var t2=new Date(t);t2.setDate(t2.getDate()+3);
+  ci.value=fmt(t);co.value=fmt(t2);ci.min=fmt(new Date());
+  ci.addEventListener('change',function(){var d=new Date(ci.value);d.setDate(d.getDate()+1);co.min=fmt(d);if(co.value<=ci.value)co.value=fmt(d);});
+
+  document.getElementById('bookForm').addEventListener('submit',function(e){
+    e.preventDefault();
+    var ok=document.getElementById('ok');
+    if(!ci.value||!co.value||co.value<=ci.value){ok.textContent='체크아웃 날짜를 체크인 다음 날 이후로 골라 주세요.';ok.classList.add('show');return;}
+    var n=Math.round((new Date(co.value)-new Date(ci.value))/864e5);
+    var v=document.getElementById('vl').value;
+    ok.textContent=ci.value+'부터 '+n+'박, 성인 '+document.getElementById('ad').value+' · 어린이 '+document.getElementById('kd').value+(v.indexOf('아직')===0?'':' · '+v)+' 문의가 접수되었습니다(예시 화면). 실제 예약이나 결제는 진행되지 않습니다.';
+    ok.classList.add('show');
+  });
+
+  // 지도와 목록 연결
+  var items=document.querySelectorAll('.v');
+  function on(n){items.forEach(function(i){i.classList.toggle('on',i.dataset.v===n)})}
+  document.querySelectorAll('.mk').forEach(function(m){m.addEventListener('click',function(){on(m.dataset.v);var el=document.querySelector('.v[data-v="'+m.dataset.v+'"]');el.scrollIntoView({behavior:'smooth',block:'center'})})});
+  items.forEach(function(i){i.addEventListener('mouseenter',function(){on(i.dataset.v)});i.addEventListener('click',function(){on(i.dataset.v)})});
+
+  // 등장
+  var els=document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+    els.forEach(function(el){io.observe(el)});
+  }else{els.forEach(function(el){el.classList.add('in')})}
+})();
+</script>
+</body>
+</html>

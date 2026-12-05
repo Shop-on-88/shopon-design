@@ -1,0 +1,653 @@
+<!doctype html>
+<html lang="ko" data-season="winter">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>호텔 눈마루 대관령 · 해발 832m 고원 호텔</title>
+<meta name="description" content="대관령 낙엽송 숲 끝자락의 고원 호텔. 객실 안내, 예약 문의, 부대시설, 오시는 길.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600&family=Chivo+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --snow:#F6F5F1; --paper:#FFFFFF; --ink:#1D2932; --ink2:#4A5864; --line:#DCD8CE; --line2:#E9E6DE;
+  --spruce:#2C463C; --wool:#EFE9DC; --gold:#C99A2E; --gold-d:#A87D1C;
+  --mono:'Noto Sans KR',sans-serif; --num:'Chivo Mono',ui-monospace,monospace; --birch:#EFEBE2;
+  /* winter scene */
+  --sky:#EAE8E1; --sky2:#F8F7F3; --r1:#CBD2D6; --r1s:#FAFAF8; --r2:#A2AEB5; --r2s:#EEF1F2;
+  --larch:#7A6E5C; --spr:#2C463C; --ground:#FBFAF7; --ground2:#EAE8E1; --roof:#3A4752; --win:#E7B65A; --sheep:none;
+}
+html[data-season="summer"]{
+  --sky:#E2EAE3; --sky2:#F4F6EF; --r1:#A5BDB0; --r1s:#A5BDB0; --r2:#7A9884; --r2s:#7A9884;
+  --larch:#4F7A55; --spr:#244136; --ground:#C7D8A0; --ground2:#B2C78A; --roof:#3A4752; --win:#F1D79A; --sheep:inline;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-variant-numeric:tabular-nums;font-family:'Noto Sans KR',sans-serif;font-size:16px;line-height:1.6;color:var(--ink);background:var(--snow);word-break:keep-all;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+.wrap{max-width:1200px;margin:0 auto;padding:0 40px}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums;letter-spacing:0}
+
+/* header */
+header{position:sticky;top:0;z-index:20;background:rgba(246,245,241,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.hd{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{display:flex;align-items:center;gap:12px}
+.logo b{font-weight:500;font-size:20px;letter-spacing:-.01em}
+.logo small{font-size:12px;color:var(--ink2);display:block;line-height:1.2}
+nav ul{display:flex;gap:28px;list-style:none;font-size:15px;color:var(--ink2)}
+nav a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:44px;padding:0 20px;border-radius:8px;font-weight:500;font-size:15px;cursor:pointer;border:1px solid transparent;transition:background .2s,border-color .2s}
+.btn-gold{background:var(--gold);color:var(--ink)}
+.btn-gold:hover{background:#D6A93F}
+.btn-line{border-color:var(--ink);background:transparent}
+.btn-line:hover{background:var(--paper)}
+.menu-btn{display:none;width:44px;height:44px;border:1px solid var(--line);border-radius:8px;background:none;align-items:center;justify-content:center}
+
+/* hero */
+.hero{position:relative;background:var(--sky2)}
+.hero-stage{position:relative}
+.hero-copy{position:absolute;left:0;right:0;top:22%;pointer-events:none}
+.hero h1{font-weight:300;font-size:64px;line-height:1.16;letter-spacing:-.025em;max-width:760px;color:var(--ink)}
+.hero h1 em{font-style:normal;font-weight:500}
+.m-br{display:none}
+.route svg.route-m{display:none}
+.scene{display:block;width:100%;height:auto;aspect-ratio:1440/660}
+.scene *{transition:fill .6s ease}
+.hero-foot{background:var(--birch);border-top:1px solid var(--line)}
+.hero-foot .wrap{display:grid;grid-template-columns:1.1fr 1.4fr;gap:48px;align-items:center;padding-top:28px;padding-bottom:28px}
+.hero p.lead{color:var(--ink2);font-size:16px;max-width:440px}
+.season{display:inline-flex;border:1px solid var(--ink);border-radius:8px;overflow:hidden;margin-top:16px}
+.season button{height:40px;padding:0 20px;background:none;border:0;cursor:pointer;font-size:15px}
+.season button[aria-pressed="true"]{background:var(--ink);color:var(--snow)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr)}
+.stats>div{padding-left:20px;border-left:1px solid #CFC9BC}
+.stats .k{font-size:13px;color:var(--ink2)}
+.stats .v{font-size:26px;font-weight:300;line-height:1.3;white-space:nowrap}
+
+/* booking bar */
+.book{background:var(--paper);border-bottom:1px solid var(--line)}
+.book form{display:grid;grid-template-columns:1fr 1fr 1fr 1fr auto;gap:0;align-items:stretch}
+.book label{display:block;padding:16px 20px;border-right:1px solid var(--line2)}
+.book label:first-child{padding-left:0}
+.book label span{display:block;font-size:13px;color:var(--ink2);margin-bottom:4px}
+.book input,.book select{width:100%;border:0;background:none;font-size:16px;height:28px;outline:none}
+.book .go{display:flex;align-items:center;padding-left:20px}
+
+/* sections */
+section.sec{padding:96px 0}
+.sec-head{display:grid;grid-template-columns:220px 1fr;gap:40px;margin-bottom:48px;align-items:baseline}
+.sec-head .no .num{font-family:var(--num);margin-right:12px;color:var(--ink)}
+.sec-head .no{font-size:14px;color:var(--ink2);border-top:2px solid var(--ink);padding-top:12px}
+.sec-head h2{font-weight:400;font-size:40px;line-height:1.25;letter-spacing:-.02em}
+.sec-head p{color:var(--ink2);margin-top:12px;max-width:560px}
+
+/* rooms */
+.rooms{border-top:1px solid var(--ink)}
+.room{display:grid;grid-template-columns:220px 1fr 260px;gap:40px;padding:32px 0;border-bottom:1px solid var(--line)}
+.room .plan{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px;aspect-ratio:4/3}
+.room>*{min-width:0}
+.room .plan svg{display:block;width:100%;height:100%}
+.room h3{font-weight:500;font-size:24px;letter-spacing:-.01em}
+.room .spec{display:flex;flex-wrap:wrap;gap:8px 24px;margin:8px 0 12px;font-size:15px;color:var(--ink2);font-variant-numeric:tabular-nums}
+.room ul{list-style:none;color:var(--ink2);font-size:15px}
+.room ul li{padding-left:16px;position:relative}
+.room ul li::before{content:"";position:absolute;left:0;top:11px;width:6px;height:1px;background:var(--ink2)}
+.room .snote{margin-top:12px;font-size:14px;color:var(--spruce);background:var(--wool);border-radius:6px;padding:8px 12px;display:inline-block}
+.room .price{text-align:right;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-end}
+.room .price .from{font-size:13px;color:var(--ink2)}
+.room .price .n{font-size:28px;font-weight:400;line-height:1.2;white-space:nowrap}
+.room .price .n small{font-family:'Noto Sans KR';font-size:15px;color:var(--ink2);margin-left:4px}
+.room .price a{font-size:15px;border-bottom:1px solid var(--ink);padding:8px 0}
+.room.feature .plan{background:var(--wool);border-color:#E2D8C4}
+.rooms-note{margin-top:20px;font-size:14px;color:var(--ink2)}
+
+/* facilities */
+.fac{background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.fac-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:64px;align-items:start}
+.fac-list{list-style:none;counter-reset:f}
+.fac-list li{display:grid;grid-template-columns:56px 1fr auto;gap:16px;padding:20px 0;border-bottom:1px solid var(--line2);align-items:baseline}
+.fac-list li:first-child{border-top:1px solid var(--ink)}
+.fac-list .i{font-family:var(--mono);font-size:14px;color:var(--ink2)}
+.fac-list b{font-weight:500;font-size:18px;display:block}
+.fac-list p{font-size:15px;color:var(--ink2)}
+.fac-list .t{font-family:var(--mono);font-size:14px;color:var(--ink);white-space:nowrap}
+.fac-pic{background:var(--snow);border:1px solid var(--line);border-radius:16px;overflow:hidden;position:sticky;top:96px}
+.fac-pic svg{display:block;width:100%;height:auto}
+.fac-pic figcaption{padding:16px 20px;font-size:14px;color:var(--ink2);border-top:1px solid var(--line)}
+
+/* seasons */
+.seasons{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.sz{border-radius:16px;padding:40px;border:1px solid var(--line)}
+.sz.w{background:#E9EFF4}
+.sz.s{background:#E8EEDC;border-color:#D6DFC4}
+.sz h3{font-weight:500;font-size:24px}
+.sz .months{font-size:14px;color:var(--ink2)}
+.sz .temps{display:flex;gap:32px;margin:24px 0;padding:16px 0;border-top:1px solid rgba(29,41,50,.15);border-bottom:1px solid rgba(29,41,50,.15)}
+.sz .temps div span{display:block;font-size:13px;color:var(--ink2)}
+.sz .temps div b{font-family:var(--mono);font-weight:400;font-size:28px;white-space:nowrap}
+.sz ul{list-style:none}
+.sz li{padding:8px 0;font-size:15px;display:grid;grid-template-columns:96px 1fr;gap:16px}
+.sz li span{color:var(--ink2);font-size:14px}
+
+/* location */
+.route{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:40px}
+.route svg{width:100%;height:auto;display:block}
+.ways{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:32px}
+.way{border-top:2px solid var(--ink);padding-top:16px}
+.way .d{font-size:14px;color:var(--ink2)}
+.way h4{font-weight:500;font-size:18px;margin:4px 0 8px}
+.way p{font-size:15px;color:var(--ink2)}
+
+/* info */
+.info-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:0 64px}
+.info-grid dl{border-top:1px solid var(--ink)}
+.info-grid .row{display:grid;grid-template-columns:140px 1fr;gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
+.info-grid dt{font-size:15px;color:var(--ink2)}
+.info-grid dd{font-size:15px}
+.info-grid dd .mono{font-size:15px}
+.refund{display:grid;grid-template-columns:repeat(3,1fr);margin-top:8px;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.refund div{padding:12px;background:var(--paper);border-left:1px solid var(--line)}
+.refund div:first-child{border-left:0}
+.refund span{display:block;font-size:13px;color:var(--ink2)}
+.refund b{font-family:var(--mono);font-weight:500;font-size:18px}
+
+/* inquiry */
+.inq{background:var(--spruce);color:#EAF0EC}
+.inq .sec-head .no{border-color:#EAF0EC;color:#B9C9BF}
+.inq .sec-head .no .num{color:#EAF0EC}
+.inq .sec-head p{color:#B9C9BF}
+.inq-grid{display:grid;grid-template-columns:1fr 1.4fr;gap:64px}
+.inq-side p{color:#C6D3CA;font-size:15px;margin-bottom:24px}
+.inq-side .contact{border-top:1px solid #48635A}
+.inq-side .contact div{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid #48635A;font-size:15px}
+.inq-side .contact span{color:#B9C9BF}
+.inq form{background:var(--paper);color:var(--ink);border-radius:16px;padding:32px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.inq form .full{grid-column:1/-1}
+.inq form label span{display:block;font-size:14px;color:var(--ink2);margin-bottom:4px}
+.inq form input,.inq form select,.inq form textarea{width:100%;height:44px;border:1px solid var(--line);border-radius:8px;padding:0 12px;background:var(--snow)}
+.inq form textarea{height:96px;padding:12px;resize:vertical}
+.inq form input:focus,.inq form select:focus,.inq form textarea:focus{outline:2px solid var(--gold);outline-offset:0;border-color:var(--gold)}
+.chks{display:flex;gap:8px 24px;flex-wrap:wrap}
+.chk{display:flex;gap:8px;align-items:center;font-size:15px;min-height:44px}
+.chk input{width:20px!important;height:20px!important;accent-color:var(--spruce)}
+.inq form .foot{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.inq form .foot small{font-size:13px;color:var(--ink2)}
+.done{display:none;grid-column:1/-1;background:var(--wool);border-radius:8px;padding:16px;font-size:15px}
+.done.on{display:block}
+
+footer{background:var(--ink);color:#9FB0BC;padding:40px 0;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+footer b{color:#fff;font-weight:500}
+
+.reveal{opacity:0;transform:translateY(12px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.scene *{transition:none}html{scroll-behavior:auto}}
+
+@media (max-width:1080px){
+  nav ul{gap:20px}
+  .room{grid-template-columns:180px 1fr 200px;gap:24px}
+  .sec-head{grid-template-columns:160px 1fr}
+}
+@media (max-width:860px){
+  .wrap{padding:0 20px}
+  nav ul,.hd .btn{display:none}
+  .menu-btn{display:inline-flex}
+  nav.open ul{display:flex;flex-direction:column;position:absolute;top:64px;left:0;right:0;background:var(--snow);border-bottom:1px solid var(--line);padding:8px 20px;gap:0}
+  nav.open ul a{display:block;padding:12px 0}
+  .hero-copy{top:28px}
+  .hero h1{font-size:36px}
+  .m-br{display:inline}
+  .route svg.route-d{display:none}
+  .route svg.route-m{display:block}
+  .sz .temps{gap:24px}
+  .sz .temps div b{font-size:24px}
+  .scene{aspect-ratio:auto;height:440px}
+  .hero-foot .wrap{grid-template-columns:1fr;gap:24px;padding-top:24px;padding-bottom:24px}
+  .stats{grid-template-columns:1fr 1fr;gap:16px 0}
+  .stats>div:nth-child(3){border-left:0;padding-left:0}
+  .stats>div:first-child{padding-left:0;border-left:0}
+  .stats .v{font-size:22px}
+  .book form{grid-template-columns:1fr 1fr}
+  .book label{padding:12px 12px 12px 0;border-right:0;border-bottom:1px solid var(--line2)}
+  .book label:nth-child(2n){padding-left:12px;border-left:1px solid var(--line2)}
+  .book .go{grid-column:1/-1;padding:16px 0}
+  .book .go .btn{width:100%}
+  section.sec{padding:64px 0}
+  .sec-head{grid-template-columns:1fr;gap:12px;margin-bottom:32px}
+  .sec-head .no{max-width:120px}
+  .sec-head h2{font-size:28px}
+  .room{grid-template-columns:1fr;gap:16px}
+  .room .plan{max-width:none;width:100%;aspect-ratio:16/9}
+  .room .price{flex-direction:row;align-items:center;text-align:left}
+  .fac-grid,.inq-grid,.seasons,.info-grid{grid-template-columns:1fr;gap:32px}
+  .info-grid{gap:0}
+  .info-grid dl+dl{border-top:0}
+  .fac-pic{position:static}
+  .sz{padding:24px}
+  .route{padding:16px}
+  .ways{grid-template-columns:1fr}
+  .inq form{grid-template-columns:1fr;padding:20px}
+  .chks{flex-direction:column;gap:12px}
+  .info-grid .row{grid-template-columns:100px 1fr}
+  .fac-list li{grid-template-columns:40px 1fr;gap:4px 16px}
+  .fac-list .t{grid-column:2}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap hd">
+    <a href="#" class="logo" aria-label="호텔 눈마루 대관령">
+      <svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="8" fill="#1D2932"/><path d="M5 25 L13 15 L18 20 L24 11 L31 25 Z" fill="#F4F7F9"/><circle cx="26" cy="8" r="2.4" fill="#C99A2E"/></svg>
+      <span><b>호텔 눈마루</b><small>대관령 · 해발 832m</small></span>
+    </a>
+    <nav id="nav">
+      <ul>
+        <li><a href="#rooms">객실</a></li>
+        <li><a href="#facility">시설</a></li>
+        <li><a href="#season">계절</a></li>
+        <li><a href="#location">오시는 길</a></li>
+        <li><a href="#info">이용 안내</a></li>
+      </ul>
+    </nav>
+    <a href="#inquiry" class="btn btn-gold">예약 문의</a>
+    <button class="menu-btn" aria-label="메뉴 열기" onclick="document.getElementById('nav').classList.toggle('open')"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#1D2932" stroke-width="1.6"><path d="M3 6h14M3 10h14M3 14h14"/></svg></button>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-stage">
+  <svg class="scene" viewBox="0 0 1440 660" preserveAspectRatio="xMidYMax slice" role="img" aria-label="풍력발전기가 선 능선 아래 낙엽송 숲과 길게 놓인 호텔 건물">
+    <defs>
+      <linearGradient id="skyG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--sky);transition:stop-color .6s"/><stop offset="1" style="stop-color:var(--sky2);transition:stop-color .6s"/></linearGradient>
+      <linearGradient id="gG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--ground)"/><stop offset="1" style="stop-color:var(--ground2)"/></linearGradient>
+      <linearGradient id="bldG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5C6A74"/><stop offset="1" stop-color="#46535D"/></linearGradient>
+      <g id="tb"><rect x="-1.6" y="0" width="3.2" height="74" fill="#F2F5F8" stroke="#A7B6C2" stroke-width=".6"/><circle cx="0" cy="0" r="2.6" fill="#F2F5F8" stroke="#A7B6C2" stroke-width=".6"/><path d="M0 0 L-1.6 -38 L1.4 -36 Z M0 0 L34 17 L32 20 Z M0 0 L-31 22 L-33 18 Z" fill="#F2F5F8" stroke="#A7B6C2" stroke-width=".6"/></g>
+      <g id="lr"><path d="M0 0 L-9 30 L9 30 Z" style="fill:var(--larch)"/><path d="M0 12 L-12 44 L12 44 Z" style="fill:var(--larch)"/><rect x="-1.2" y="40" width="2.4" height="10" fill="#4A3F33"/></g>
+      <g id="sp"><path d="M0 0 L-8 22 L8 22 Z M0 10 L-11 36 L11 36 Z M0 22 L-14 52 L14 52 Z" style="fill:var(--spr)"/></g>
+      <g id="sh"><ellipse cx="0" cy="0" rx="9" ry="6" fill="#F7F3EA"/><circle cx="9" cy="-2" r="3.2" fill="#3B3632"/><rect x="-6" y="4" width="1.6" height="5" fill="#3B3632"/><rect x="4" y="4" width="1.6" height="5" fill="#3B3632"/></g>
+    </defs>
+    <rect width="1440" height="660" fill="url(#skyG)"/>
+    <g transform="translate(0 140)">
+
+    <path d="M0 250 C120 230 200 190 300 196 C380 200 430 168 520 160 C620 152 680 186 760 178 C860 168 930 128 1040 132 C1140 136 1220 170 1300 168 C1360 166 1410 150 1440 146 L1440 520 L0 520 Z" style="fill:var(--r1)"/>
+    <path d="M300 196 C380 200 430 168 520 160 C560 157 590 162 620 168 C580 176 540 172 500 184 C460 194 420 190 380 204 Z M930 140 C980 128 1010 130 1040 132 C1090 134 1130 142 1170 152 C1120 152 1080 148 1040 156 C1000 162 970 154 930 162 Z" style="fill:var(--r1s)" opacity=".9"/>
+
+    <use href="#tb" x="960" y="68"/>
+    <use href="#tb" x="1060" y="60"/>
+    <use href="#tb" x="1160" y="78"/>
+    <use href="#tb" x="1260" y="96"/>
+
+    <path d="M0 320 C140 300 220 268 340 272 C460 276 520 300 640 290 C760 280 820 246 940 250 C1060 254 1120 288 1240 284 C1340 280 1400 262 1440 258 L1440 520 L0 520 Z" style="fill:var(--r2)"/>
+    <path d="M820 252 C860 246 900 246 940 250 C990 252 1030 260 1070 270 C1020 270 980 264 940 272 C890 280 860 270 820 276 Z M180 290 C240 272 290 268 340 272 C380 274 410 280 440 286 C400 290 360 286 320 296 C270 306 230 296 180 304 Z" style="fill:var(--r2s)" opacity=".85"/>
+
+    <g>
+      <use href="#sp" x="40" y="292"/><use href="#lr" x="70" y="300"/><use href="#sp" x="96" y="296"/><use href="#lr" x="124" y="306"/><use href="#lr" x="150" y="298"/><use href="#sp" x="176" y="304"/><use href="#lr" x="204" y="310"/><use href="#sp" x="232" y="300"/><use href="#lr" x="258" y="308"/><use href="#lr" x="284" y="302"/><use href="#sp" x="312" y="310"/><use href="#lr" x="340" y="314"/><use href="#sp" x="366" y="306"/><use href="#lr" x="392" y="316"/>
+      <use href="#sp" x="1036" y="300"/><use href="#lr" x="1062" y="312"/><use href="#lr" x="1088" y="304"/><use href="#sp" x="1114" y="310"/><use href="#lr" x="1140" y="300"/><use href="#sp" x="1168" y="306"/><use href="#lr" x="1196" y="296"/><use href="#lr" x="1222" y="304"/><use href="#sp" x="1250" y="294"/><use href="#lr" x="1278" y="300"/><use href="#sp" x="1306" y="290"/><use href="#lr" x="1334" y="296"/><use href="#lr" x="1360" y="288"/><use href="#sp" x="1388" y="292"/><use href="#lr" x="1416" y="286"/>
+    </g>
+
+    <path d="M0 370 C200 352 400 344 620 350 C840 356 1040 340 1240 336 C1340 334 1400 338 1440 340 L1440 520 L0 520 Z" fill="url(#gG)"/>
+
+    <g transform="translate(560 286)">
+      <path d="M-16 64 L0 34 L300 34 L316 64 Z" style="fill:var(--roof)"/>
+      <path d="M-16 64 L0 34 L60 34 L46 64 Z" fill="#F4F7F9" opacity=".0"/>
+      <rect x="0" y="64" width="300" height="52" fill="url(#bldG)"/>
+      <rect x="0" y="64" width="300" height="3" fill="#2F3A42"/>
+      <g style="fill:var(--win)">
+        <rect x="16" y="76" width="18" height="12" rx="1"/><rect x="44" y="76" width="18" height="12" rx="1"/><rect x="72" y="76" width="18" height="12" rx="1"/><rect x="128" y="76" width="18" height="12" rx="1"/><rect x="184" y="76" width="18" height="12" rx="1"/><rect x="212" y="76" width="18" height="12" rx="1"/><rect x="268" y="76" width="18" height="12" rx="1"/>
+        <rect x="16" y="96" width="18" height="12" rx="1"/><rect x="100" y="96" width="18" height="12" rx="1"/><rect x="156" y="96" width="18" height="12" rx="1"/><rect x="240" y="96" width="18" height="12" rx="1"/><rect x="268" y="96" width="18" height="12" rx="1"/>
+      </g>
+      <g fill="#3C4952"><rect x="100" y="76" width="18" height="12" rx="1"/><rect x="156" y="76" width="18" height="12" rx="1"/><rect x="240" y="76" width="18" height="12" rx="1"/><rect x="44" y="96" width="18" height="12" rx="1"/><rect x="72" y="96" width="18" height="12" rx="1"/><rect x="128" y="96" width="18" height="12" rx="1"/><rect x="184" y="96" width="18" height="12" rx="1"/><rect x="212" y="96" width="18" height="12" rx="1"/></g>
+      <rect x="-60" y="78" width="60" height="38" fill="#55636D"/>
+      <path d="M-66 80 L-60 66 L0 66 L0 80 Z" style="fill:var(--roof)"/>
+      <rect x="-44" y="90" width="28" height="26" style="fill:var(--win)"/>
+      <rect x="290" y="20" width="8" height="18" fill="#3A4752"/>
+    </g>
+
+    <g stroke="#6B5A47" stroke-width="2">
+      <path d="M120 420 L500 404" fill="none"/><path d="M120 432 L500 416" fill="none"/>
+      <path d="M140 412v28M200 410v28M260 407v28M320 405v28M380 403v28M440 401v28M500 399v28"/>
+    </g>
+
+    <path d="M700 520 C700 470 680 430 690 404" fill="none" stroke="#C3CED7" stroke-width="10" opacity=".6"/>
+
+    <use href="#sp" x="1240" y="356" transform="translate(1240 356) scale(1.7) translate(-1240 -356)"/>
+    <use href="#lr" x="1300" y="360" transform="translate(1300 360) scale(1.9) translate(-1300 -360)"/>
+    <use href="#sp" x="1370" y="350" transform="translate(1370 350) scale(2.1) translate(-1370 -350)"/>
+    <use href="#lr" x="40" y="380" transform="translate(40 380) scale(1.6) translate(-40 -380)"/>
+
+    <g style="display:var(--sheep)">
+      <use href="#sh" x="900" y="430"/><use href="#sh" x="940" y="444"/><use href="#sh" x="985" y="426"/><use href="#sh" x="1030" y="452"/><use href="#sh" x="860" y="456"/><use href="#sh" x="1080" y="436"/>
+    </g>
+    </g>
+  </svg>
+    <div class="hero-copy"><div class="wrap"><h1>해발 832m,<br>눈이 먼저 오는<br class="m-br"> <em>능선 호텔</em></h1></div></div>
+  </div>
+  <div class="hero-foot">
+    <div class="wrap">
+      <div>
+        <p class="lead" id="leadText">대관령 낙엽송 숲 끝자락의 고원 호텔입니다. 겨울에는 스키장까지 셔틀이 다니고, 부츠는 밤새 건조실에서 마릅니다.</p>
+        <div class="season" role="group" aria-label="계절 보기">
+          <button type="button" data-s="winter" aria-pressed="true">겨울</button>
+          <button type="button" data-s="summer" aria-pressed="false">여름</button>
+        </div>
+      </div>
+      <div class="stats">
+        <div><div class="k">호텔 고도</div><div class="v">832m</div></div>
+        <div><div class="k">1월 평균 기온</div><div class="v">−7.4°C</div></div>
+        <div><div class="k">8월 평균 기온</div><div class="v">19.6°C</div></div>
+        <div><div class="k">스키장 셔틀</div><div class="v">15분</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="book" aria-label="날짜와 인원 선택">
+  <div class="wrap">
+    <form id="quick">
+      <label><span>체크인</span><input type="date" id="qIn" required></label>
+      <label><span>체크아웃</span><input type="date" id="qOut" required></label>
+      <label><span>객실</span><select id="qRoom"><option>능선 트윈</option><option>낙엽송 더블</option><option>양떼 패밀리</option><option>마루 스위트</option></select></label>
+      <label><span>인원</span><select id="qPpl"><option>성인 1</option><option selected>성인 2</option><option>성인 2 · 어린이 1</option><option>성인 2 · 어린이 2</option><option>성인 3</option><option>성인 4</option></select></label>
+      <div class="go"><button class="btn btn-gold" type="submit">빈 방 문의하기</button></div>
+    </form>
+  </div>
+</section>
+
+<section class="sec" id="rooms">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="no"><span class="num">01</span>객실</div>
+      <div><h2>창마다 보이는 것이 다른 네 가지 방</h2><p>능선 쪽 방은 아침 해가 먼저 들고, 숲 쪽 방은 바람이 덜 붑니다. 모든 객실에 바닥 난방과 부츠 걸이가 있습니다.</p></div>
+    </div>
+    <div class="rooms">
+      <article class="room reveal">
+        <div class="plan"><svg viewBox="0 0 160 120" fill="none" stroke="#1D2932" stroke-width="1.4"><rect x="10" y="10" width="140" height="100"/><rect x="10" y="10" width="40" height="34"/><rect x="72" y="22" width="26" height="40" fill="#E6ECF0"/><rect x="108" y="22" width="26" height="40" fill="#E6ECF0"/><path d="M60 110 L140 110" stroke="#C99A2E" stroke-width="4"/><path d="M10 80 h18 v30"/><text x="80" y="100" font-family="Noto Sans KR" font-size="12" fill="#4A5864" stroke="none">능선 창</text></svg></div>
+        <div>
+          <h3>능선 트윈</h3>
+          <div class="spec"><span>기준 2인</span><span>26㎡</span><span>싱글 2</span><span>능선 쪽</span></div>
+          <ul><li>새벽 능선이 보이는 가로창</li><li>부츠·장갑 건조 걸이, 개별 난방 조절</li><li>샤워 부스, 전기 주전자, 미니 냉장고</li></ul>
+          <span class="snote" data-w="겨울: 스키 셔틀 좌석 우선 배정" data-su="여름: 창문 두 쪽 열면 맞바람이 통합니다">겨울: 스키 셔틀 좌석 우선 배정</span>
+        </div>
+        <div class="price"><div><div class="from">1박 기준</div><div class="n">129,000<small>원부터</small></div></div><a href="#inquiry" data-room="능선 트윈">이 방으로 문의</a></div>
+      </article>
+      <article class="room reveal">
+        <div class="plan"><svg viewBox="0 0 160 124" fill="none" stroke="#1D2932" stroke-width="1.4"><rect x="10" y="10" width="140" height="84"/><rect x="10" y="94" width="140" height="24" stroke-dasharray="3 3"/><rect x="10" y="10" width="36" height="34"/><rect x="74" y="24" width="48" height="44" fill="#E6ECF0"/><path d="M30 94 L130 94" stroke="#C99A2E" stroke-width="4"/><text x="80" y="112" text-anchor="middle" font-family="Noto Sans KR" font-size="12" fill="#4A5864" stroke="none">발코니</text></svg></div>
+        <div>
+          <h3>낙엽송 더블</h3>
+          <div class="spec"><span>기준 2인</span><span>30㎡</span><span>퀸 1</span><span>숲 쪽 발코니</span></div>
+          <ul><li>낙엽송 숲으로 난 작은 발코니</li><li>2인 소파와 낮은 차 탁자</li><li>욕조 없는 넓은 샤워실, 난방 수건걸이</li></ul>
+          <span class="snote" data-w="겨울: 발코니 문은 안쪽 이중창으로 닫혀 있습니다" data-su="여름: 발코니 의자 두 개, 저녁엔 반딧불이 철">겨울: 발코니 문은 안쪽 이중창으로 닫혀 있습니다</span>
+        </div>
+        <div class="price"><div><div class="from">1박 기준</div><div class="n">149,000<small>원부터</small></div></div><a href="#inquiry" data-room="낙엽송 더블">이 방으로 문의</a></div>
+      </article>
+      <article class="room reveal">
+        <div class="plan"><svg viewBox="0 0 160 120" fill="none" stroke="#1D2932" stroke-width="1.4"><rect x="10" y="10" width="140" height="100"/><rect x="10" y="10" width="44" height="40"/><rect x="66" y="20" width="40" height="40" fill="#E6ECF0"/><rect x="112" y="20" width="28" height="80" stroke-dasharray="3 3"/><rect x="116" y="26" width="20" height="30" fill="#E6ECF0"/><rect x="116" y="64" width="20" height="30" fill="#E6ECF0"/><path d="M40 110 L100 110" stroke="#C99A2E" stroke-width="4"/><text x="24" y="90" font-family="Noto Sans KR" font-size="12" fill="#4A5864" stroke="none">다락 계단</text></svg></div>
+        <div>
+          <h3>양떼 패밀리</h3>
+          <div class="spec"><span>최대 4인</span><span>42㎡</span><span>퀸 1 + 싱글 2(다락)</span><span>목장 쪽</span></div>
+          <ul><li>아이들이 좋아하는 낮은 다락 침대</li><li>욕조, 아기 침대·욕조 대여(사전 요청)</li><li>전자레인지와 작은 개수대</li></ul>
+          <span class="snote" data-w="겨울: 눈썰매 두 대 무료 대여" data-su="여름: 목장 산책로 입구까지 걸어서 8분">겨울: 눈썰매 두 대 무료 대여</span>
+        </div>
+        <div class="price"><div><div class="from">1박 기준</div><div class="n">219,000<small>원부터</small></div></div><a href="#inquiry" data-room="양떼 패밀리">이 방으로 문의</a></div>
+      </article>
+      <article class="room feature reveal">
+        <div class="plan"><svg viewBox="0 0 160 120" fill="none" stroke="#1D2932" stroke-width="1.4"><rect x="10" y="10" width="140" height="100"/><path d="M84 10 V70"/><rect x="96" y="20" width="44" height="40" fill="#F7F3EA"/><rect x="20" y="64" width="44" height="18" rx="3"/><rect x="18" y="20" width="16" height="12" fill="#C99A2E" stroke="none"/><path d="M10 110 L150 110" stroke="#C99A2E" stroke-width="4"/><text x="70" y="100" font-family="Noto Sans KR" font-size="12" fill="#4A5864" stroke="none">파노라마 창</text></svg></div>
+        <div>
+          <h3>마루 스위트</h3>
+          <div class="spec"><span>최대 4인</span><span>58㎡</span><span>킹 1 + 소파베드</span><span>꼭대기 층 모서리</span></div>
+          <ul><li>거실과 침실을 나눈 꼭대기 층 모서리 방</li><li>능선과 숲이 함께 보이는 ㄱ자 파노라마 창</li><li>장작 모양 전기 난로, 원목 욕조</li></ul>
+          <span class="snote" data-w="겨울: 늦은 체크아웃 13:00까지(빈 방 있을 때)" data-su="여름: 창가 망원경, 맑은 밤 별 보기 좋은 방향">겨울: 늦은 체크아웃 13:00까지(빈 방 있을 때)</span>
+        </div>
+        <div class="price"><div><div class="from">1박 기준</div><div class="n">319,000<small>원부터</small></div></div><a href="#inquiry" data-room="마루 스위트">이 방으로 문의</a></div>
+      </article>
+    </div>
+    <p class="rooms-note">요금은 비수기 평일 예시이며 성수기(12–2월, 7–8월)와 주말은 달라집니다. 조식은 1인 15,000원.</p>
+  </div>
+</section>
+
+<section class="sec fac" id="facility">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="no"><span class="num">02</span>시설</div>
+      <div><h2>젖은 장비는 들어오는 길에 맡기고</h2><p>현관에서 객실까지 가는 동선에 보관실과 건조실을 두었습니다. 눈 묻은 부츠를 들고 엘리베이터를 탈 일이 없습니다.</p></div>
+    </div>
+    <div class="fac-grid">
+      <ol class="fac-list">
+        <li class="reveal"><span class="i">B1</span><div><b>스키·보드 보관실</b><p>장비 120세트, 객실 번호 열쇠 사물함</p></div><span class="t">24시간</span></li>
+        <li class="reveal"><span class="i">B1</span><div><b>부츠 건조실</b><p>온풍 건조대, 장갑·고글 걸이</p></div><span class="t">24시간</span></li>
+        <li class="reveal"><span class="i">1F</span><div><b>조식 식당</b><p>황태국, 감자전, 토스트와 커피</p></div><span class="t">06:30–09:30</span></li>
+        <li class="reveal"><span class="i">1F</span><div><b>난로 라운지</b><p>보드게임, 지도와 등산로 안내</p></div><span class="t">07:00–23:00</span></li>
+        <li class="reveal"><span class="i">2F</span><div><b>건식 사우나</b><p>남녀 구분, 투숙객 무료</p></div><span class="t">16:00–23:00</span></li>
+        <li class="reveal"><span class="i">야외</span><div><b>주차장</b><p>42대, 겨울엔 아침마다 제설</p></div><span class="t">무료</span></li>
+      </ol>
+      <figure class="fac-pic reveal">
+        <svg viewBox="0 0 480 340" role="img" aria-label="건조실 벽에 걸린 스키 부츠와 장갑">
+          <defs><linearGradient id="wl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EFE9DC"/><stop offset="1" stop-color="#E3DACA"/></linearGradient>
+          <linearGradient id="bt" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2C463C"/><stop offset="1" stop-color="#3E5C50"/></linearGradient></defs>
+          <rect width="480" height="340" fill="url(#wl)"/>
+          <g stroke="#C9BCA4" stroke-width="1">
+            <path d="M0 60H480M0 120H480M0 180H480M0 240H480"/></g>
+          <rect x="0" y="280" width="480" height="60" fill="#CFC3AC"/>
+          <rect x="40" y="70" width="400" height="8" rx="2" fill="#7A6E5C"/>
+          <g fill="#5E5446"><rect x="80" y="78" width="4" height="24"/><rect x="180" y="78" width="4" height="24"/><rect x="290" y="78" width="4" height="24"/><rect x="390" y="78" width="4" height="24"/></g>
+
+          <g transform="translate(58 100)"><path d="M10 0 h32 v70 l20 14 v14 h-62 v-28 z" fill="url(#bt)"/><rect x="10" y="18" width="32" height="6" fill="#C99A2E"/><rect x="10" y="40" width="32" height="6" fill="#C99A2E"/><rect x="0" y="94" width="62" height="6" fill="#1D2932"/></g>
+          <g transform="translate(158 100)"><path d="M10 0 h32 v70 l20 14 v14 h-62 v-28 z" fill="url(#bt)"/><rect x="10" y="18" width="32" height="6" fill="#C99A2E"/><rect x="10" y="40" width="32" height="6" fill="#C99A2E"/><rect x="0" y="94" width="62" height="6" fill="#1D2932"/></g>
+
+          <g transform="translate(270 100)"><path d="M6 0 h22 v30 c0 14 -6 26 -14 26 s-14 -10 -14 -24 z" fill="#B0412E"/><path d="M28 10 c6 0 10 6 8 12 l-6 4" fill="#B0412E"/><rect x="4" y="0" width="26" height="8" fill="#8A3324"/></g>
+          <g transform="translate(330 100)"><path d="M6 0 h22 v30 c0 14 -6 26 -14 26 s-14 -10 -14 -24 z" fill="#B0412E"/><path d="M6 10 c-6 0 -10 6 -8 12 l6 4" fill="#B0412E"/><rect x="4" y="0" width="26" height="8" fill="#8A3324"/></g>
+
+          <g transform="translate(380 102)"><rect x="0" y="0" width="44" height="22" rx="10" fill="#1D2932"/><rect x="4" y="4" width="36" height="14" rx="7" fill="#C99A2E" opacity=".85"/><path d="M22 -2 V-18" stroke="#1D2932" stroke-width="2"/></g>
+
+          <rect x="60" y="232" width="360" height="40" rx="6" fill="#F7F3EA" stroke="#BDAF95"/>
+          <g stroke="#BDAF95"><path d="M80 240v24M100 240v24M120 240v24M140 240v24M160 240v24M180 240v24M200 240v24M220 240v24M240 240v24M260 240v24M280 240v24M300 240v24M320 240v24M340 240v24M360 240v24M380 240v24M400 240v24"/></g>
+
+          <g transform="rotate(-8 450 200)"><rect x="440" y="80" width="10" height="200" rx="5" fill="#C99A2E"/><rect x="454" y="84" width="10" height="196" rx="5" fill="#1D2932"/></g>
+        </svg>
+        <figcaption>지하 1층 건조실 · 밤 11시에 걸어 두면 아침 7시엔 말라 있습니다</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="season">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="no"><span class="num">03</span>계절</div>
+      <div><h2>겨울엔 눈길, 여름엔 열대야 없는 밤</h2><p>대관령은 같은 달에도 아래 도시보다 6~8도 낮습니다. 계절마다 챙길 것이 다릅니다.</p></div>
+    </div>
+    <div class="seasons">
+      <div class="sz w reveal">
+        <div class="months">12월 – 3월</div>
+        <h3>겨울 시즌</h3>
+        <div class="temps"><div><span>낮 평균</span><b>−2°C</b></div><div><span>밤 평균</span><b>−12°C</b></div><div><span>쌓인 눈</span><b>40cm</b></div></div>
+        <ul>
+          <li><span>셔틀</span>스키장 왕복 하루 6회 (08:00부터 1시간 30분 간격)</li>
+          <li><span>도로</span>스노체인 또는 겨울용 타이어를 준비해 주세요</li>
+          <li><span>객실</span>실내 22도 유지, 가습기 객실마다 비치</li>
+        </ul>
+      </div>
+      <div class="sz s reveal">
+        <div class="months">6월 – 9월</div>
+        <h3>여름 시즌</h3>
+        <div class="temps"><div><span>낮 평균</span><b>24°C</b></div><div><span>밤 평균</span><b>16°C</b></div><div><span>열대야</span><b>0일</b></div></div>
+        <ul>
+          <li><span>산책</span>양떼 목장 길, 낙엽송 숲 둘레길 4.2km</li>
+          <li><span>밤</span>옥상 별 보기 데크, 담요 대여</li>
+          <li><span>객실</span>선풍기와 맞바람 창, 필요하면 에어컨</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="location" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="no"><span class="num">04</span>오시는 길</div>
+      <div><h2>진부역에서 차로 20분, 능선 바로 아래</h2><p>정확한 위치와 주차 안내는 예약 문의 후 문자로 보내 드립니다.</p></div>
+    </div>
+    <div class="route reveal">
+      <svg class="route-d" viewBox="0 0 1000 220" role="img" aria-label="KTX 진부역, 대관령IC, 스키장에서 호텔까지의 경로 그림">
+        <path d="M0 196 C120 180 200 150 300 156 C420 164 480 120 600 110 C720 100 780 136 880 124 C930 118 970 104 1000 98" fill="none" stroke="#E6ECF0" stroke-width="40" stroke-linecap="round"/>
+        <path d="M70 170 C200 150 300 150 420 136 C520 124 560 92 640 80" fill="none" stroke="#1D2932" stroke-width="3"/>
+        <path d="M260 196 C340 176 420 160 520 120 C570 100 600 88 640 80" fill="none" stroke="#1D2932" stroke-width="3" stroke-dasharray="8 6"/>
+        <path d="M640 80 C720 70 800 60 900 44" fill="none" stroke="#93A7B6" stroke-width="3" stroke-dasharray="2 6" stroke-linecap="round"/>
+        <circle cx="70" cy="170" r="8" fill="#fff" stroke="#1D2932" stroke-width="3"/>
+        <circle cx="260" cy="196" r="8" fill="#fff" stroke="#1D2932" stroke-width="3"/>
+        <circle cx="900" cy="44" r="8" fill="#fff" stroke="#93A7B6" stroke-width="3"/>
+        <rect x="626" y="66" width="28" height="28" rx="6" fill="#C99A2E"/>
+        <path d="M632 86 L640 76 L648 86 Z" fill="#1D2932"/>
+        <g font-family="Noto Sans KR" font-size="17" fill="#1D2932">
+          <text x="40" y="146">KTX 진부역</text>
+          <text x="284" y="214">영동고속도로 대관령IC</text>
+          <text x="660" y="112" font-weight="500">호텔 눈마루</text>
+          <text x="850" y="24">스키장</text>
+        </g>
+        <g font-family="Noto Sans KR" font-size="15" fill="#4A5864">
+          <text x="236" y="128">차량 20분 · 16km</text>
+          <text x="470" y="178">10분 · 7km</text>
+          <text x="700" y="48">셔틀 15분</text>
+        </g>
+      </svg>
+      <svg class="route-m" viewBox="0 0 320 300" role="img" aria-label="진부역, 대관령IC, 스키장에서 호텔까지 걸리는 시간">
+        <path d="M40 30 V270" stroke="#E6ECF0" stroke-width="24" stroke-linecap="round"/>
+        <path d="M40 30 V150" stroke="#1D2932" stroke-width="3"/>
+        <path d="M40 90 V150" stroke="#1D2932" stroke-width="3" stroke-dasharray="6 5" transform="translate(0 0)"/>
+        <path d="M40 150 V270" stroke="#93A7B6" stroke-width="3" stroke-dasharray="2 6" stroke-linecap="round"/>
+        <circle cx="40" cy="30" r="8" fill="#fff" stroke="#1D2932" stroke-width="3"/>
+        <circle cx="40" cy="90" r="8" fill="#fff" stroke="#1D2932" stroke-width="3"/>
+        <rect x="26" y="136" width="28" height="28" rx="6" fill="#C99A2E"/><path d="M32 156 L40 146 L48 156 Z" fill="#1D2932"/>
+        <circle cx="40" cy="270" r="8" fill="#fff" stroke="#93A7B6" stroke-width="3"/>
+        <g font-family="Noto Sans KR" font-size="16" fill="#1D2932">
+          <text x="68" y="36">KTX 진부역</text><text x="68" y="96">대관령IC</text><text x="68" y="156" font-weight="500">호텔 눈마루</text><text x="68" y="276">스키장</text>
+        </g>
+        <g font-family="Noto Sans KR" font-size="14" fill="#4A5864">
+          <text x="200" y="36">20분 · 16km</text><text x="200" y="96">10분 · 7km</text><text x="200" y="276">셔틀 15분</text>
+        </g>
+      </svg>
+    </div>
+    <div class="ways">
+      <div class="way reveal"><div class="d">KTX · 서울역에서 약 1시간 40분</div><h4>기차로 오실 때</h4><p>진부역 앞 택시 승강장에서 약 20분. 겨울 시즌엔 정해진 시간에 역 픽업 차량이 다닙니다(사전 요청).</p></div>
+      <div class="way reveal"><div class="d">자가용 · 대관령IC에서 10분</div><h4>차로 오실 때</h4><p>IC를 나와 목장 방향 지방도로 약 7km. 마지막 1km는 오르막이니 겨울엔 체인을 준비해 주세요.</p></div>
+      <div class="way reveal"><div class="d">시외버스 · 횡계 터미널</div><h4>버스로 오실 때</h4><p>터미널에서 택시로 약 8분. 짐이 많으면 프런트로 전화 주시면 픽업 가능 여부를 알려 드립니다.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="info" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="no"><span class="num">05</span>이용 안내</div>
+      <div><h2>체크인 전에 알아 두실 것</h2></div>
+    </div>
+    <div class="info-grid">
+      <dl class="reveal">
+        <div class="row"><dt>체크인</dt><dd><span class="mono">15:00</span> 부터 · 늦은 도착은 미리 연락</dd></div>
+        <div class="row"><dt>체크아웃</dt><dd><span class="mono">11:00</span> 까지 · 장비는 오후까지 보관</dd></div>
+        <div class="row"><dt>조식</dt><dd><span class="mono">06:30–09:30</span> · 1인 15,000원</dd></div>
+        <div class="row"><dt>객실</dt><dd>전 객실 금연 · 반려동물 동반 불가</dd></div>
+        <div class="row"><dt>어린이</dt><dd>만 5세 이하 기존 침대 이용 시 추가 요금 없음</dd></div>
+      </dl>
+      <dl class="reveal">
+        <div class="row"><dt>환불 규정<br>(예시)</dt><dd>
+          <div class="refund">
+            <div><span>7일 전</span><b>100%</b></div>
+            <div><span>3–6일 전</span><b>50%</b></div>
+            <div><span>2일 이내</span><b>0%</b></div>
+          </div></dd></div>
+        <div class="row"><dt>폭설·통제</dt><dd>도로 통제로 오지 못하시면 날짜를 한 번 무료로 바꿔 드립니다</dd></div>
+        <div class="row"><dt>겨울 도로</dt><dd>12–3월은 스노체인 또는 겨울용 타이어 필수</dd></div>
+        <div class="row"><dt>결제</dt><dd>예약 확정 후 안내드리는 방법으로 진행</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section class="sec inq" id="inquiry">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="no"><span class="num">06</span>예약 문의</div>
+      <div><h2>날짜와 인원을 남겨 주세요</h2><p>빈 방과 요금을 확인해 연락드립니다. 문의만으로 예약이 확정되지는 않습니다.</p></div>
+    </div>
+    <div class="inq-grid">
+      <div class="inq-side">
+        <p>스키 시즌 주말과 연휴는 빨리 찹니다. 셔틀이나 역 픽업이 필요하면 함께 적어 주세요.</p>
+        <div class="contact">
+          <div><span>전화</span><b class="mono">000-0000-0000</b></div>
+          <div><span>카카오톡</span><b>ID: example</b></div>
+          <div><span>프런트 응대</span><b class="mono">07:00–23:00</b></div>
+        </div>
+      </div>
+      <form id="inqForm">
+        <label><span>체크인</span><input type="date" id="fIn" required></label>
+        <label><span>체크아웃</span><input type="date" id="fOut" required></label>
+        <label><span>객실</span><select id="fRoom"><option>능선 트윈</option><option>낙엽송 더블</option><option>양떼 패밀리</option><option>마루 스위트</option></select></label>
+        <label><span>인원</span><select id="fPpl"><option>성인 1</option><option selected>성인 2</option><option>성인 2 · 어린이 1</option><option>성인 2 · 어린이 2</option><option>성인 3</option><option>성인 4</option></select></label>
+        <label><span>이름</span><input type="text" placeholder="홍길동" required></label>
+        <label><span>연락처</span><input type="tel" placeholder="010-0000-0000" required></label>
+        <div class="full chks">
+          <label class="chk"><input type="checkbox"> 스키장 셔틀 이용</label>
+          <label class="chk"><input type="checkbox"> 진부역 픽업 요청</label>
+          <label class="chk"><input type="checkbox"> 조식 추가</label>
+        </div>
+        <label class="full"><span>요청 사항</span><textarea placeholder="도착 예정 시간, 아기 침대 등"></textarea></label>
+        <div class="full foot"><small>입력하신 연락처로만 회신합니다</small><button class="btn btn-gold" type="submit">예약 문의 보내기</button></div>
+        <div class="done" id="done" role="status"></div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div><b>호텔 눈마루 대관령</b><br>강원 평창군 대관령면 (상세 위치는 문의 시 안내)</div>
+    <div>전화 000-0000-0000 · 카카오톡 ID: example<br>사업자 정보 000-00-00000</div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var root=document.documentElement;
+  var lead=document.getElementById('leadText');
+  var leads={winter:'대관령 낙엽송 숲 끝자락의 고원 호텔입니다. 겨울에는 스키장까지 셔틀이 다니고, 부츠는 밤새 건조실에서 마릅니다.',
+             summer:'대관령 낙엽송 숲 끝자락의 고원 호텔입니다. 여름 밤에도 16도 안팎이라 창문을 열고 이불을 덮고 잡니다.'};
+  document.querySelectorAll('.season button').forEach(function(b){
+    b.addEventListener('click',function(){
+      var s=b.dataset.s; root.setAttribute('data-season',s);
+      document.querySelectorAll('.season button').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
+      lead.textContent=leads[s];
+      document.querySelectorAll('.snote').forEach(function(n){n.textContent=s==='winter'?n.dataset.w:n.dataset.su});
+    });
+  });
+  // dates
+  function fmt(d){return d.toISOString().slice(0,10)}
+  var t=new Date(); t.setDate(t.getDate()+14); var t2=new Date(t); t2.setDate(t.getDate()+2);
+  ['qIn','fIn'].forEach(function(id){document.getElementById(id).value=fmt(t)});
+  ['qOut','fOut'].forEach(function(id){document.getElementById(id).value=fmt(t2)});
+  document.getElementById('quick').addEventListener('submit',function(e){
+    e.preventDefault();
+    document.getElementById('fIn').value=document.getElementById('qIn').value;
+    document.getElementById('fOut').value=document.getElementById('qOut').value;
+    document.getElementById('fRoom').value=document.getElementById('qRoom').value;
+    document.getElementById('fPpl').value=document.getElementById('qPpl').value;
+    document.getElementById('inquiry').scrollIntoView({behavior:'smooth'});
+  });
+  document.querySelectorAll('[data-room]').forEach(function(a){a.addEventListener('click',function(){document.getElementById('fRoom').value=a.dataset.room;document.getElementById('qRoom').value=a.dataset.room;})});
+  document.getElementById('inqForm').addEventListener('submit',function(e){
+    e.preventDefault();
+    var d=document.getElementById('done');
+    var n=Math.max(1,Math.round((new Date(document.getElementById('fOut').value)-new Date(document.getElementById('fIn').value))/864e5));
+    d.textContent=document.getElementById('fRoom').value+' · '+document.getElementById('fIn').value+'부터 '+n+'박 · '+document.getElementById('fPpl').value+' 문의를 받았습니다. 빈 방을 확인한 뒤 연락드리겠습니다.';
+    d.classList.add('on');
+  });
+  // reveal
+  var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}})},{threshold:.12}):null;
+  document.querySelectorAll(".reveal").forEach(function(el){io?io.observe(el):el.classList.add('in')});
+})();
+</script>
+</body>
+</html>
