@@ -1,0 +1,784 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>숨비 풀빌라 아닐라오 — 하우스리프 위 다이버용 프라이빗 풀빌라</title>
+<meta name="description" content="바탕가스 아닐라오 절벽 위 프라이빗 풀빌라 다섯 채. 계단 62개 아래 하우스리프, 한국인 매니저 상주, 마닐라 픽업.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --deep:#10181A;
+  --deep2:#162225;
+  --card:#1C2A2D;
+  --card2:#223336;
+  --text:#E4ECE9;
+  --muted:#9DB0AD;
+  --line:#2D3E41;
+  --line2:#3A4D50;
+  --lime:#CEDA4C;
+  --lime-d:#B9C53C;
+  --sand:#EDE8DE;
+  --sand-ink:#1A2224;
+  --sand-muted:#5A6564;
+  --sans:'Noto Sans KR',sans-serif;
+  --mono:'Space Mono',monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--deep);color:var(--text);font-family:var(--sans);font-size:16px;line-height:1.65;word-break:keep-all;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+svg{display:block}
+button,input,select{font:inherit;color:inherit}
+.wrap{max-width:1280px;margin:0 auto;padding:0 40px}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+
+/* header */
+.hd{position:absolute;top:0;left:0;right:0;z-index:5}
+.hd .wrap{display:flex;align-items:center;height:80px;gap:40px}
+.logo{display:flex;align-items:center;gap:12px;color:var(--sand-ink)}
+.logo b{display:block;font-weight:700;font-size:19px;line-height:1.2}
+.logo small{display:block;font-size:12px;color:#3E4B4B;line-height:1.3}
+.nav{display:flex;gap:32px;margin-left:auto;font-size:15px;color:var(--sand-ink);font-weight:500}
+.nav a{padding:12px 0;border-bottom:2px solid transparent;transition:border-color .2s}
+.nav a:hover{border-color:var(--sand-ink)}
+.hd-btn{height:40px;padding:0 20px;border-radius:8px;background:var(--sand-ink);color:var(--sand);display:inline-flex;align-items:center;font-size:15px;font-weight:600;transition:background .2s}
+.hd-btn:hover{background:#2E3A3C}
+
+/* hero */
+.hero{position:relative;overflow:hidden;background:#123236}
+.hero-art{aspect-ratio:1440/860}
+.hero-art svg{width:100%;height:100%}
+.hero-copy{position:absolute;left:0;right:0;top:56%}
+.hero-copy .in{max-width:540px;padding-left:72px}
+.hero-loc{font-size:14px;color:var(--muted)}
+.hero h1{font-size:46px;font-weight:700;line-height:1.3;letter-spacing:-.02em;margin-top:12px}
+.hero h1 em{font-style:normal;color:var(--lime)}
+.hero-lead{margin-top:20px;font-size:17px;color:#C5D3D0;max-width:470px}
+.depth{position:absolute;left:40px;top:38.4%;bottom:0;width:20px;border-left:1px solid rgba(228,236,233,.35)}
+.depth span{position:absolute;left:8px;font-family:var(--mono);font-size:13px;color:rgba(228,236,233,.88);white-space:nowrap;transform:translateY(-50%)}
+.depth span::before{content:"";position:absolute;left:-8px;top:50%;width:6px;height:1px;background:rgba(228,236,233,.5)}
+
+/* facts */
+.facts{border-bottom:1px solid var(--line)}
+.facts .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
+.facts .wrap>div{padding:28px 24px 28px 0}
+.facts .wrap>div+div{padding-left:24px;border-left:1px solid var(--line)}
+.facts b{display:block;font-family:var(--mono);font-size:26px;font-weight:700;letter-spacing:-.02em}
+.facts span{font-size:14px;color:var(--muted)}
+
+/* booking */
+.book-sec{padding:80px 0;background:var(--deep2);border-bottom:1px solid var(--line)}
+.book{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:64px}
+.book h2{font-size:30px;font-weight:700;line-height:1.4}
+.book .intro p{font-size:15px;color:var(--muted);margin-top:16px}
+.book .intro ul{margin-top:24px;list-style:none;display:flex;flex-direction:column;gap:12px;font-size:15px}
+.book .intro li{display:flex;gap:12px;align-items:flex-start}
+.book .intro li svg{flex:none;margin-top:3px}
+form.bf{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:32px}
+.fgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.f{display:flex;flex-direction:column;gap:6px}
+.f.w2{grid-column:span 2}
+.f.full{grid-column:1/-1}
+.f label{font-size:13px;color:var(--muted);font-weight:500}
+.f input,.f select{height:48px;border:1px solid var(--line2);border-radius:8px;background:var(--deep);padding:0 14px;font-size:15px;color:var(--text);width:100%;min-width:0;color-scheme:dark}
+.f input::placeholder{color:#6F8382}
+.f input:focus,.f select:focus{outline:2px solid var(--lime);outline-offset:-1px}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.seg label{position:relative;cursor:pointer}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg span{display:flex;align-items:center;justify-content:center;height:48px;border:1px solid var(--line2);border-radius:8px;font-size:14px;color:var(--text);transition:border-color .2s,background .2s;text-align:center;padding:0 8px;line-height:1.3}
+.seg input:checked+span{border-color:var(--lime);background:rgba(206,218,76,.1)}
+.seg input:focus-visible+span{outline:2px solid var(--lime)}
+.bf-foot{display:flex;align-items:center;justify-content:space-between;gap:24px;margin-top:24px}
+.bf-foot p{font-size:13px;color:var(--muted)}
+.btn{height:48px;padding:0 28px;border:0;border-radius:8px;background:var(--lime);color:#10181A;font-weight:700;font-size:16px;cursor:pointer;white-space:nowrap;transition:background .2s}
+.btn:hover{background:var(--lime-d)}
+.done{display:none;margin-top:16px;padding:12px 16px;border-radius:8px;border:1px solid var(--lime);font-size:14px}
+form.sent .done{display:block}
+
+/* section base */
+.sec{padding:112px 0}
+.sec-hd{max-width:720px;margin-bottom:56px}
+.sec-hd .k{font-size:14px;font-weight:600;color:var(--lime)}
+.sec-hd h2{font-size:38px;font-weight:700;line-height:1.35;letter-spacing:-.02em;margin-top:12px}
+.sec-hd p{font-size:16px;color:var(--muted);margin-top:16px}
+
+/* villas */
+.vl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+.v-hero{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.v-hero .pic{min-height:420px;background:#24484B}
+.v-hero .pic svg{width:100%;height:100%}
+.v-hero .body{padding:40px;display:flex;flex-direction:column}
+.v-tag{font-size:13px;color:var(--lime);font-weight:600}
+.v-name{font-size:28px;font-weight:700;margin-top:8px;line-height:1.3}
+.v-desc{font-size:15px;color:var(--muted);margin-top:12px}
+.spec{margin-top:24px;border-top:1px solid var(--line)}
+.spec div{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}
+.spec dt{color:var(--muted);white-space:nowrap}
+.spec dd{text-align:right}
+.v-price{margin-top:auto;padding-top:24px;display:flex;align-items:baseline;gap:8px}
+.v-price b{font-family:var(--mono);font-size:30px;font-weight:700}
+.v-price span{font-size:14px;color:var(--muted)}
+.v-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:32px;display:grid;grid-template-columns:120px minmax(0,1fr);gap:24px}
+.v-card .ico{width:120px;height:120px;border-radius:12px;overflow:hidden;background:#24484B}
+.v-card .v-name{font-size:22px;margin-top:4px}
+.v-card .spec{margin-top:16px}
+.v-card .v-price{padding-top:16px}
+.v-card .v-price b{font-size:22px}
+.note{font-size:14px;color:var(--muted);margin-top:24px}
+
+/* weekend */
+.wk-sec{background:var(--sand);color:var(--sand-ink)}
+.wk-sec .sec-hd .k{color:#5D6A1C}
+.wk-sec .sec-hd p{color:var(--sand-muted)}
+.days{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:2px solid var(--sand-ink)}
+.day{padding:28px 32px 8px 0}
+.day+.day{padding-left:32px;border-left:1px solid #CFC8BA}
+.day h3{font-size:20px;font-weight:700}
+.day h3 span{font-size:13px;color:var(--sand-muted);font-weight:400;margin-left:8px}
+.day ol{list-style:none;margin-top:20px}
+.day li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid #DCD5C8;font-size:15px}
+.day li time{font-family:var(--mono);font-size:14px;color:var(--sand-ink);padding-top:2px}
+.day li p{color:#36403F}
+.day li.dv p b{font-weight:600}
+.dv-mark{display:inline-block;font-size:12px;background:var(--sand-ink);color:var(--sand);border-radius:4px;padding:0 6px;margin-right:6px;vertical-align:2px}
+
+/* facilities */
+.fac{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.fac div{border-top:1px solid var(--line2);padding-top:24px}
+.fac svg{width:32px;height:32px;stroke:var(--lime);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.fac h3{font-size:17px;font-weight:600;margin-top:16px}
+.fac p{font-size:15px;color:var(--muted);margin-top:8px}
+
+/* location */
+.loc{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:56px;align-items:start}
+.route{list-style:none;position:relative;margin-top:8px}
+.route li{position:relative;padding:0 0 28px 36px}
+.route li::before{content:"";position:absolute;left:7px;top:8px;bottom:-8px;width:2px;background:var(--line2)}
+.route li:last-child::before{display:none}
+.route li::after{content:"";position:absolute;left:0;top:4px;width:16px;height:16px;border-radius:50%;border:2px solid var(--muted);background:var(--deep)}
+.route li.end::after{border-color:var(--lime);background:var(--lime)}
+.route b{display:block;font-size:16px;font-weight:600}
+.route p{font-size:15px;color:var(--muted)}
+.route .mono{color:var(--text);font-family:var(--sans);font-weight:500}
+.pick{margin-top:8px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 24px}
+.pick h3{font-size:16px;font-weight:600}
+.pick table{width:100%;border-collapse:collapse;margin-top:8px;font-size:15px}
+.pick td{padding:8px 0;border-bottom:1px solid var(--line)}
+.pick tr:last-child td{border-bottom:0}
+.pick td:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.map{border-radius:20px;overflow:hidden;border:1px solid var(--line);aspect-ratio:7/6;background:#16292C}
+.map svg{width:100%;height:100%}
+
+/* info */
+.info{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.ibox{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:32px}
+.ibox h3{font-size:19px;font-weight:700;margin-bottom:16px}
+.ibox dl div{display:grid;grid-template-columns:112px minmax(0,1fr);gap:16px;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}
+.ibox dl div:last-child{border-bottom:0}
+.ibox dt{color:var(--muted)}
+.rf{width:100%;border-collapse:collapse;font-size:15px}
+.rf td{padding:12px 0;border-bottom:1px solid var(--line)}
+.rf td:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.rf tr:last-child td{border-bottom:0}
+.ibox .sub{font-size:13px;color:var(--muted);margin-top:12px}
+
+/* cta */
+.cta{border-top:1px solid var(--line);padding:72px 0}
+.cta .wrap{display:flex;align-items:center;justify-content:space-between;gap:32px}
+.cta h2{font-size:30px;font-weight:700;line-height:1.4}
+.cta p{color:var(--muted);font-size:15px;margin-top:8px}
+.cta .acts{display:flex;gap:12px;flex:none}
+.cta .s{height:48px;padding:0 24px;border:1px solid var(--line2);border-radius:8px;display:inline-flex;align-items:center;font-weight:600;transition:border-color .2s}
+.cta .s:hover{border-color:var(--text)}
+.cta .btn{display:inline-flex;align-items:center}
+footer{border-top:1px solid var(--line);padding:32px 0 48px;font-size:13px;color:var(--muted)}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+.rv{opacity:0;transform:translateY(12px);transition:opacity .6s ease,transform .6s ease}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+
+@media (max-width:1100px){
+  .nav{display:none}
+  .hd-btn{margin-left:auto}
+  .hero h1{font-size:38px}
+  .book{grid-template-columns:minmax(0,1fr);gap:40px}
+  .v-hero{grid-template-columns:1fr}
+  .vl{grid-template-columns:1fr}
+  .fac{grid-template-columns:repeat(2,1fr)}
+  .loc{grid-template-columns:1fr}
+}
+@media (max-width:720px){
+  .wrap{padding:0 20px}
+  .hd .wrap{height:64px}
+  .logo small{display:none}
+  .hero-art{aspect-ratio:auto;height:500px}
+  .hero-art svg{width:auto;height:100%;margin-left:-401px}
+  .hero-copy{position:relative;top:auto;padding:32px 0 48px;background:linear-gradient(#0F1D20,var(--deep))}
+  .hero-copy .in{padding-left:0}
+  .depth{display:none}
+  .depth span{display:none}
+  .hero h1{font-size:30px}
+  .hero-lead{font-size:15px}
+  .facts .wrap{grid-template-columns:repeat(2,1fr)}
+  .facts .wrap>div,.facts .wrap>div+div{padding:20px 12px 20px 0;border-left:0}
+  .facts .wrap>div:nth-child(even){padding-left:16px;border-left:1px solid var(--line)}
+  .facts .wrap>div:nth-child(-n+2){border-bottom:1px solid var(--line)}
+  .facts b{font-size:22px}
+  .book-sec{padding:56px 0}
+  .book h2{font-size:26px}
+  form.bf{padding:20px}
+  .fgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .seg{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .f.w2{grid-column:1/-1}
+  .bf-foot{flex-direction:column;align-items:stretch}
+  .btn{width:100%}
+  .sec{padding:72px 0}
+  .sec-hd{margin-bottom:40px}
+  .sec-hd h2{font-size:28px}
+  .v-hero .pic{min-height:260px}
+  .map{aspect-ratio:auto;height:394px}
+  .map svg{width:460px;height:394px;margin-left:-20px}
+  .v-hero .body{padding:24px}
+  .v-card{grid-template-columns:1fr;padding:24px}
+  .v-card{gap:16px}
+  .v-card .ico{width:96px;height:96px}
+  .days{grid-template-columns:1fr}
+  .day,.day+.day{padding:24px 0 8px;border-left:0}
+  .day+.day{border-top:1px solid #CFC8BA}
+  .fac{grid-template-columns:1fr}
+  .info{grid-template-columns:1fr}
+  .ibox{padding:24px}
+  .ibox dl div{grid-template-columns:96px minmax(0,1fr)}
+  .cta .wrap{flex-direction:column;align-items:stretch}
+  .cta .acts{flex-direction:column}
+  .cta .s,.cta .btn{justify-content:center}
+}
+</style>
+</head>
+<body>
+
+<header class="hd">
+  <div class="wrap">
+    <a href="#" class="logo" aria-label="숨비 풀빌라 아닐라오">
+      <svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="17" fill="#1A2224"/><path d="M7 16h22" stroke="#EDE8DE" stroke-width="1.6"/><circle cx="18" cy="23" r="2" fill="#CEDA4C"/><circle cx="22" cy="27" r="1.3" fill="#CEDA4C"/><circle cx="15" cy="28" r="1" fill="#CEDA4C"/></svg>
+      <span><b>숨비 풀빌라</b><small>아닐라오 · 바탕가스</small></span>
+    </a>
+    <nav class="nav">
+      <a href="#villas">빌라</a>
+      <a href="#weekend">주말 일정</a>
+      <a href="#facility">다이빙·시설</a>
+      <a href="#location">오시는 길</a>
+      <a href="#info">이용 안내</a>
+    </nav>
+    <a href="#book" class="hd-btn">주말 문의</a>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="hero-art" role="img" aria-label="절벽 위 풀빌라와 그 아래 물속 산호초, 산호 사이를 지나는 다이버">
+    <svg viewBox="0 0 1440 860" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B9D0CF"/><stop offset=".7" stop-color="#E2E3D6"/><stop offset="1" stop-color="#EEE5D2"/></linearGradient>
+        <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2E7A7C"/><stop offset=".3" stop-color="#1D4F53"/><stop offset=".7" stop-color="#132E32"/><stop offset="1" stop-color="#0E1C1F"/></linearGradient>
+        <linearGradient id="surf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5FA3A2"/><stop offset="1" stop-color="#2E7A7C"/></linearGradient>
+        <linearGradient id="ray" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#BFE3DC" stop-opacity=".22"/><stop offset="1" stop-color="#BFE3DC" stop-opacity="0"/></linearGradient>
+        <linearGradient id="rock" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3B3A36"/><stop offset="1" stop-color="#22221F"/></linearGradient>
+        <linearGradient id="rockU" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1F3B3D"/><stop offset="1" stop-color="#0F1F21"/></linearGradient>
+        <linearGradient id="green" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5E7F4A"/><stop offset="1" stop-color="#3C5733"/></linearGradient>
+        <linearGradient id="pool" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7CC3C0"/><stop offset="1" stop-color="#4E9E9C"/></linearGradient>
+        <linearGradient id="wall" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#F1EBDF"/><stop offset="1" stop-color="#D6CDBD"/></linearGradient>
+        <linearGradient id="coral" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E58A57"/><stop offset="1" stop-color="#A8492E"/></linearGradient>
+        <linearGradient id="fan" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D86C55"/><stop offset="1" stop-color="#7E3426"/></linearGradient>
+        <radialGradient id="brain" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#C9B27A"/><stop offset="1" stop-color="#7A6538"/></radialGradient>
+      </defs>
+      <!-- sky -->
+      <rect width="1440" height="340" fill="url(#sky)"/>
+      <g fill="#F4EFE3" opacity=".8"><ellipse cx="300" cy="120" rx="140" ry="14"/><ellipse cx="380" cy="104" rx="80" ry="12"/><ellipse cx="820" cy="80" rx="120" ry="10"/></g>
+      <!-- far island (Maricaban-like silhouette) -->
+      <path d="M120 330 C200 300 280 280 360 286 C430 292 480 312 560 330 Z" fill="#8FA7A2"/>
+      <path d="M560 330 C600 320 640 314 680 318 C710 321 730 326 750 330 Z" fill="#A2B6B1"/>
+      <!-- bangka boat -->
+      <g transform="translate(640 322)">
+        <path d="M-60 0 Q0 10 60 0 L52 8 Q0 14 -52 8 Z" fill="#F2EDE2"/>
+        <path d="M-80 4 L80 4" stroke="#3A3A36" stroke-width="2"/>
+        <path d="M-70 4 Q-70 12 -60 12 M70 4 Q70 12 60 12" stroke="#3A3A36" stroke-width="1.5" fill="none"/>
+        <rect x="-14" y="-12" width="28" height="12" fill="#2F4A4C"/>
+        <rect x="-18" y="-14" width="36" height="3" fill="#CEDA4C"/>
+      </g>
+      <!-- sea -->
+      <rect y="336" width="1440" height="524" fill="url(#sea)"/>
+      <rect y="330" width="1440" height="14" fill="url(#surf)"/>
+      <path d="M0 340 C60 336 120 344 180 340 S300 336 360 340 S480 344 540 340 S660 336 720 340 S840 344 900 340 S1020 336 1080 340 S1200 344 1260 340 S1380 336 1440 340" stroke="#B4DCD6" stroke-width="2" fill="none" opacity=".7"/>
+      <!-- light rays -->
+      <g fill="url(#ray)">
+        <path d="M300 344 L360 344 L250 860 L150 860 Z"/>
+        <path d="M520 344 L560 344 L520 860 L440 860 Z"/>
+        <path d="M760 344 L820 344 L860 860 L740 860 Z"/>
+      </g>
+      <!-- cliff above water -->
+      <path d="M980 340 L1000 250 C1010 220 1040 200 1080 196 L1440 180 L1440 340 Z" fill="url(#rock)"/>
+      <path d="M1000 250 C1010 220 1040 200 1080 196 L1440 180 L1440 210 L1090 222 C1050 226 1020 240 1010 260 Z" fill="url(#green)"/>
+      <g fill="#4C6A3E">
+        <circle cx="1052" cy="206" r="16"/><circle cx="1076" cy="198" r="12"/><circle cx="1420" cy="176" r="18"/>
+      </g>
+      <!-- palm -->
+      <g>
+        <path d="M1040 210 C1044 170 1052 140 1066 116" stroke="#5B4632" stroke-width="5" fill="none"/>
+        <g fill="#577D45"><path d="M1066 116 C1040 104 1020 110 1006 124 C1030 116 1048 118 1066 116Z"/><path d="M1066 116 C1086 96 1110 96 1124 106 C1100 104 1084 108 1066 116Z"/><path d="M1066 116 C1060 92 1070 76 1084 70 C1076 86 1072 100 1066 116Z"/><path d="M1066 116 C1048 92 1030 88 1014 92 C1036 98 1050 104 1066 116Z"/><path d="M1066 116 C1090 118 1106 130 1112 146 C1098 134 1084 124 1066 116Z"/></g>
+      </g>
+      <!-- villas -->
+      <g>
+        <rect x="1110" y="150" width="190" height="56" fill="url(#wall)"/>
+        <path d="M1100 150 L1205 112 L1310 150 Z" fill="#6A5640"/>
+        <path d="M1100 150 L1205 112 L1310 150 L1304 152 L1205 117 L1106 152 Z" fill="#4E3E2E"/>
+        <rect x="1126" y="162" width="58" height="38" fill="#2F4A4C"/>
+        <rect x="1194" y="162" width="58" height="38" fill="#2F4A4C"/>
+        <rect x="1262" y="162" width="28" height="38" fill="#D8B072"/>
+        <g stroke="#F1EBDF" stroke-width="2"><line x1="1155" y1="162" x2="1155" y2="200"/><line x1="1223" y1="162" x2="1223" y2="200"/></g>
+        <rect x="1096" y="206" width="230" height="8" fill="#CFC5B3"/>
+        <rect x="1096" y="214" width="230" height="12" fill="url(#pool)"/>
+        <rect x="1110" y="217" width="80" height="2" fill="#E6F4F1" opacity=".8"/>
+        <rect x="1096" y="226" width="230" height="4" fill="#B9AE9B"/>
+        <!-- second villa further right -->
+        <rect x="1340" y="140" width="110" height="48" fill="#E3DBCC"/>
+        <path d="M1332 140 L1395 108 L1458 140 Z" fill="#5E4C38"/>
+        <rect x="1352" y="152" width="40" height="30" fill="#2F4A4C"/>
+        <rect x="1334" y="188" width="120" height="10" fill="url(#pool)"/>
+      </g>
+      <!-- stairs down cliff -->
+      <path d="M1100 232 L1080 252 L1100 262 L1066 290 L1086 300 L1050 328" stroke="#D9CFBC" stroke-width="3" fill="none" stroke-linejoin="round"/>
+      <rect x="1030" y="324" width="40" height="6" fill="#D9CFBC"/>
+      <!-- cliff under water -->
+      <path d="M980 340 C960 400 990 450 970 520 C950 590 990 640 960 720 C940 780 960 830 950 860 L1440 860 L1440 340 Z" fill="url(#rockU)"/>
+      <!-- reef garden at base -->
+      <path d="M560 860 C640 790 760 760 880 770 C960 776 1000 800 1040 860 Z" fill="#1A3336"/>
+      <!-- brain coral -->
+      <ellipse cx="760" cy="800" rx="64" ry="40" fill="url(#brain)"/>
+      <g stroke="#8F7944" stroke-width="2" fill="none" opacity=".8"><path d="M712 796 c10 -12 20 12 30 0 s20 12 30 0 s20 12 30 0"/><path d="M720 812 c10 -10 20 10 30 0 s20 10 30 0 s20 10 26 0"/><path d="M728 782 c10 -10 18 10 28 0 s18 10 28 0"/></g>
+      <!-- branching coral -->
+      <g stroke="url(#coral)" stroke-width="9" stroke-linecap="round" fill="none">
+        <path d="M900 860 L900 760"/><path d="M900 800 L870 760"/><path d="M900 790 L932 744"/><path d="M870 760 L860 730"/><path d="M932 744 L948 716"/><path d="M900 760 L904 722"/>
+      </g>
+      <g stroke="#C36846" stroke-width="7" stroke-linecap="round" fill="none">
+        <path d="M640 860 L644 800"/><path d="M644 820 L620 790"/><path d="M644 810 L668 782"/>
+      </g>
+      <!-- sea fans on cliff -->
+      <g>
+        <path d="M1000 560 C960 520 940 470 960 430 C990 440 1020 480 1030 540 Z" fill="url(#fan)" opacity=".95"/>
+        <g stroke="#E89A80" stroke-width="1" opacity=".55" fill="none"><path d="M1010 552 L966 440"/><path d="M1012 548 L984 446"/><path d="M1016 546 L1004 456"/><path d="M1006 556 L956 470"/></g>
+        <path d="M990 700 C950 670 936 620 952 590 C980 600 1006 640 1012 690 Z" fill="url(#fan)" opacity=".8"/>
+      </g>
+      <!-- soft corals / anemone near cliff base -->
+      <g fill="#6E9C7C">
+        <path d="M1060 860 C1060 820 1070 790 1080 770 C1086 800 1088 830 1090 860 Z"/>
+        <path d="M1092 860 C1096 830 1106 806 1118 792 C1118 820 1114 840 1112 860 Z"/>
+      </g>
+      <!-- nudibranch (accent) -->
+      <g transform="translate(812 768)">
+        <ellipse cx="0" cy="0" rx="14" ry="5" fill="#CEDA4C"/>
+        <path d="M-8 -3 l-3 -6 M-4 -4 l-1 -6 M10 -2 l3 -7 M12 0 l5 -5" stroke="#CEDA4C" stroke-width="2" stroke-linecap="round"/>
+      </g>
+      <!-- fish school -->
+      <g fill="#C9DAD5" opacity=".85">
+        <path d="M600 520 l14 -4 l-2 4 l2 4 z"/><path d="M624 510 l14 -4 l-2 4 l2 4 z"/><path d="M640 530 l14 -4 l-2 4 l2 4 z"/>
+        <path d="M660 516 l14 -4 l-2 4 l2 4 z"/><path d="M676 534 l14 -4 l-2 4 l2 4 z"/><path d="M690 506 l14 -4 l-2 4 l2 4 z"/>
+        <path d="M708 524 l14 -4 l-2 4 l2 4 z"/><path d="M716 540 l14 -4 l-2 4 l2 4 z"/><path d="M734 512 l14 -4 l-2 4 l2 4 z"/>
+        <path d="M650 548 l12 -3 l-2 3 l2 3 z"/><path d="M698 552 l12 -3 l-2 3 l2 3 z"/>
+      </g>
+      <!-- small orange fish near coral -->
+      <g fill="#E58A57"><path d="M940 700 c8 -6 18 -6 24 0 c-6 6 -16 6 -24 0z M964 700 l8 -5 v10z"/></g>
+      <!-- diver -->
+      <g transform="translate(860 470) rotate(-12)">
+        <path d="M-60 6 L-90 -4 L-92 8 L-62 14 Z" fill="#20302F"/>
+        <path d="M-60 14 L-88 20 L-86 30 L-58 22 Z" fill="#20302F"/>
+        <path d="M-62 4 C-40 0 -10 -2 20 0 C30 2 34 12 26 18 C0 22 -36 22 -62 20 Z" fill="#26393B"/>
+        <rect x="-30" y="-12" width="40" height="12" rx="6" fill="#CEDA4C"/>
+        <circle cx="34" cy="6" r="10" fill="#26393B"/>
+        <rect x="34" y="0" width="12" height="8" rx="2" fill="#9EC6C1"/>
+        <path d="M18 14 L44 24" stroke="#26393B" stroke-width="6" stroke-linecap="round"/>
+      </g>
+      <!-- bubbles -->
+      <g fill="none" stroke="#CDE6E0" stroke-width="1.5" opacity=".8">
+        <circle cx="900" cy="440" r="4"/><circle cx="906" cy="420" r="3"/><circle cx="898" cy="398" r="5"/><circle cx="908" cy="372" r="3"/><circle cx="902" cy="354" r="2.5"/>
+      </g>
+    </svg>
+  </div>
+  <div class="depth" aria-hidden="true">
+    <span style="top:20px">0m</span><span style="top:20%">5m</span><span style="top:40%">10m</span><span style="top:60%">15m</span><span style="top:80%">20m</span>
+  </div>
+  <div class="hero-copy">
+    <div class="wrap">
+      <div class="in">
+        <p class="hero-loc">바탕가스 마비니 · 아닐라오 해안 절벽</p>
+        <h1>계단 62개 아래가<br>바로 <em>산호초</em>인 풀빌라</h1>
+        <p class="hero-lead">절벽 위 빌라 다섯 채. 아침엔 하우스리프에서 다이빙하고, 오후엔 빌라 풀에서 쉽니다. 한국인 매니저가 상주합니다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="facts">
+  <div class="wrap">
+    <div><b>3시간</b><span>BGC·마카티에서 차로</span></div>
+    <div><b>62계단</b><span>빌라에서 하우스리프 입수 지점까지</span></div>
+    <div><b>5채</b><span>모두 개별 풀이 있는 독채</span></div>
+    <div><b>08–22시</b><span>한국어 상담·현장 매니저</span></div>
+  </div>
+</section>
+
+<section class="book-sec" id="book">
+  <div class="wrap book">
+    <div class="intro rv">
+      <h2>주말 날짜와 인원을<br>남겨 주세요</h2>
+      <p>빈 빌라와 요금, 픽업 가능 시간을 카카오톡으로 답해 드립니다. 다이빙을 하실 분은 자격 수준을 함께 알려 주세요.</p>
+      <ul>
+        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#CEDA4C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>문의만 받으며 결제는 되지 않습니다</li>
+        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#CEDA4C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>보통 2시간 안에 답장드립니다</li>
+        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#CEDA4C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>단체(10인 이상)는 빌라 두세 채를 묶어 안내</li>
+      </ul>
+    </div>
+    <form class="bf rv" id="bf" novalidate>
+      <div class="fgrid">
+        <div class="f"><label for="ci">체크인</label><input type="date" id="ci"></div>
+        <div class="f"><label for="co">체크아웃</label><input type="date" id="co"></div>
+        <div class="f"><label for="pp">인원</label>
+          <select id="pp"><option>성인 2</option><option selected>성인 2 · 아이 1</option><option>성인 2 · 아이 2</option><option>성인 4</option><option>성인 6</option><option>7인 이상</option></select></div>
+        <div class="f full"><label>다이빙</label>
+          <div class="seg" role="radiogroup">
+            <label><input type="radio" name="dv" checked><span>안 함</span></label>
+            <label><input type="radio" name="dv"><span>체험 다이빙</span></label>
+            <label><input type="radio" name="dv"><span>자격증 있음</span></label>
+          </div>
+        </div>
+        <div class="f"><label for="vt">빌라</label>
+          <select id="vt"><option>상관없음</option><option>리프 1베드</option><option>클리프 2베드</option><option>패밀리 3베드</option></select></div>
+        <div class="f w2"><label for="kk">카카오톡 ID 또는 휴대폰</label><input id="kk" placeholder="example 또는 0917-000-0000"></div>
+      </div>
+      <div class="bf-foot">
+        <p>마닐라 픽업이 필요하면 출발 장소를 메모로 남겨 드려요</p>
+        <button class="btn" type="submit">빈 빌라 문의</button>
+      </div>
+      <p class="done" role="status">문의가 접수되었습니다. 카카오톡으로 연락드리겠습니다.</p>
+    </form>
+  </div>
+</section>
+
+<section class="sec" id="villas">
+  <div class="wrap">
+    <div class="sec-hd rv">
+      <p class="k">01 · 빌라</p>
+      <h2>세 가지 크기, 모든 빌라에 바다 쪽 개별 풀</h2>
+      <p>요금은 1박 기준 예시이며 조식(한식·필리핀식 중 선택)이 포함됩니다. 금·토요일 밤과 공휴일 전날은 15% 추가됩니다.</p>
+    </div>
+    <div class="vl">
+      <article class="v-hero rv">
+        <div class="pic">
+          <svg viewBox="0 0 700 440" preserveAspectRatio="xMidYMid slice" role="img" aria-label="클리프 빌라 데크의 인피니티 풀과 바다">
+            <defs>
+              <linearGradient id="vs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#BCD3D0"/><stop offset="1" stop-color="#E6E3D4"/></linearGradient>
+              <linearGradient id="vsea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3F8C8B"/><stop offset="1" stop-color="#245B5D"/></linearGradient>
+              <linearGradient id="vpool" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8FD0CB"/><stop offset="1" stop-color="#4E9E9C"/></linearGradient>
+              <linearGradient id="deck" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9B7A58"/><stop offset="1" stop-color="#6E5338"/></linearGradient>
+            </defs>
+            <rect width="700" height="440" fill="url(#vs)"/>
+            <path d="M0 200 C100 186 180 180 260 188 L260 200 Z" fill="#94ABA6"/>
+            <rect y="198" width="700" height="80" fill="url(#vsea)"/>
+            <g stroke="#B4DCD6" stroke-width="1.5" opacity=".5"><line x1="80" y1="220" x2="160" y2="220"/><line x1="400" y1="236" x2="500" y2="236"/><line x1="240" y1="256" x2="300" y2="256"/></g>
+            <!-- infinity pool -->
+            <rect y="270" width="700" height="70" fill="url(#vpool)"/>
+            <rect y="268" width="700" height="4" fill="#E6F4F1" opacity=".8"/>
+            <g stroke="#E6F4F1" stroke-width="2" opacity=".5" fill="none"><path d="M60 300 c20 -6 40 6 60 0 s40 -6 60 0"/><path d="M380 312 c20 -6 40 6 60 0 s40 -6 60 0"/></g>
+            <!-- deck -->
+            <rect y="340" width="700" height="100" fill="url(#deck)"/>
+            <g stroke="#5E4730" stroke-width="1" opacity=".6"><line x1="0" y1="360" x2="700" y2="360"/><line x1="0" y1="382" x2="700" y2="382"/><line x1="0" y1="406" x2="700" y2="406"/></g>
+            <!-- dive gear drying -->
+            <g transform="translate(520 300)">
+              <rect x="0" y="0" width="4" height="70" fill="#3A3A36"/><rect x="80" y="0" width="4" height="70" fill="#3A3A36"/>
+              <rect x="0" y="0" width="84" height="4" fill="#3A3A36"/>
+              <path d="M14 4 h20 v40 l-4 8 h-12 l-4 -8 z" fill="#26393B"/>
+              <path d="M48 4 h18 v34 h-18 z" fill="#CEDA4C"/>
+              <path d="M58 38 l-8 22 h14 z" fill="#20302F"/>
+            </g>
+            <!-- daybed -->
+            <g transform="translate(70 352)">
+              <rect width="200" height="26" rx="6" fill="#F1EBDF"/>
+              <rect y="26" width="200" height="10" fill="#7C6248"/>
+              <rect x="10" y="-14" width="60" height="18" rx="6" fill="#DCCFB8"/>
+            </g>
+          </svg>
+        </div>
+        <div class="body">
+          <p class="v-tag">5채 중 2채</p>
+          <h3 class="v-name">클리프 빌라 2베드</h3>
+          <p class="v-desc">절벽 가장자리에 붙은 빌라입니다. 인피니티 풀 끝이 바다와 겹쳐 보이고, 데크 한쪽에 장비 건조대와 민물 샤워기가 있습니다.</p>
+          <dl class="spec">
+            <div><dt>인원</dt><dd>기준 4 · 최대 5인</dd></div>
+            <div><dt>크기</dt><dd>96㎡ · 데크 40㎡</dd></div>
+            <div><dt>침대</dt><dd>퀸 1 · 트윈 1</dd></div>
+            <div><dt>풀</dt><dd>인피니티 풀 9m</dd></div>
+          </dl>
+          <div class="v-price"><b>₱22,000</b><span>1박부터 · 조식 포함</span></div>
+        </div>
+      </article>
+
+      <article class="v-card rv">
+        <div class="ico">
+          <svg viewBox="0 0 120 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <rect width="120" height="120" fill="#1F4144"/>
+            <rect y="0" width="120" height="50" fill="#BCD3D0"/>
+            <rect y="48" width="120" height="30" fill="#3F8C8B"/>
+            <ellipse cx="60" cy="96" rx="44" ry="16" fill="#6EB8B4"/>
+            <ellipse cx="60" cy="93" rx="36" ry="11" fill="#8FD0CB"/>
+            <rect x="0" y="108" width="120" height="12" fill="#8A6C4E"/>
+          </svg>
+        </div>
+        <div>
+          <h3 class="v-name">리프 빌라 1베드</h3>
+          <p class="v-desc">둘이 다이빙하러 오는 분들께. 플런지 풀과 야외 욕조가 있습니다.</p>
+          <dl class="spec">
+            <div><dt>인원 · 크기</dt><dd>2인 · 54㎡</dd></div>
+            <div><dt>침대 · 풀</dt><dd>킹 1 · 플런지 풀 4m</dd></div>
+          </dl>
+          <div class="v-price"><b>₱14,500</b><span>1박부터</span></div>
+        </div>
+      </article>
+
+      <article class="v-card rv">
+        <div class="ico">
+          <svg viewBox="0 0 120 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <rect width="120" height="120" fill="#E9E2D3"/>
+            <path d="M10 60 L60 26 L110 60 Z" fill="#6A5640"/>
+            <rect x="18" y="60" width="84" height="34" fill="#F1EBDF"/>
+            <rect x="26" y="68" width="24" height="20" fill="#2F4A4C"/><rect x="58" y="68" width="24" height="20" fill="#2F4A4C"/><rect x="88" y="68" width="10" height="26" fill="#D8B072"/>
+            <rect x="0" y="94" width="120" height="16" fill="#6EB8B4"/>
+            <rect x="8" y="96" width="30" height="12" fill="#A7DCD7"/>
+            <rect x="0" y="110" width="120" height="10" fill="#8A6C4E"/>
+          </svg>
+        </div>
+        <div>
+          <h3 class="v-name">패밀리 빌라 3베드</h3>
+          <p class="v-desc">아이용 얕은 풀이 따로 있고, 주방에 밥솥과 한국식 양념을 둡니다.</p>
+          <dl class="spec">
+            <div><dt>인원 · 크기</dt><dd>기준 6 · 최대 7인 · 140㎡</dd></div>
+            <div><dt>침대</dt><dd>퀸 2 · 2층 침대 1</dd></div>
+            <div><dt>풀</dt><dd>8m 풀 + 유아 풀</dd></div>
+          </dl>
+          <div class="v-price"><b>₱31,000</b><span>1박부터</span></div>
+        </div>
+      </article>
+    </div>
+    <p class="note">기준 인원 초과 시 1인 ₱1,800(조식 포함). 7세 미만 무료. 요금은 모두 예시입니다.</p>
+  </div>
+</section>
+
+<section class="sec wk-sec" id="weekend">
+  <div class="wrap">
+    <div class="sec-hd rv">
+      <p class="k">02 · 주말 일정</p>
+      <h2>금요일 퇴근 후 출발하는 2박 예시</h2>
+      <p>마닐라에서 금요일 저녁에 출발해 일요일 오후에 돌아가는 일정입니다. 다이빙을 안 하는 가족은 같은 시간에 스노클링이나 빌라 풀에서 쉬시면 됩니다.</p>
+    </div>
+    <div class="days rv">
+      <div class="day">
+        <h3>금요일<span>첫날</span></h3>
+        <ol>
+          <li><time>18:30</time><p>BGC·마카티 픽업 밴 출발</p></li>
+          <li><time>21:30</time><p>도착, 매니저가 빌라 안내</p></li>
+          <li><time>22:00</time><p>준비해 둔 라면·김밥으로 늦은 저녁</p></li>
+        </ol>
+      </div>
+      <div class="day">
+        <h3>토요일<span>둘째 날</span></h3>
+        <ol>
+          <li><time>07:00</time><p>한식 조식 (김치찌개·계란말이)</p></li>
+          <li class="dv"><time>08:30</time><p><span class="dv-mark">다이브 1</span><b>하우스리프</b> · 수심 12~18m</p></li>
+          <li class="dv"><time>11:00</time><p><span class="dv-mark">다이브 2</span><b>방카 보트 포인트</b> · 예약 대행</p></li>
+          <li><time>15:00</time><p>빌라 풀, 낮잠</p></li>
+          <li><time>18:00</time><p>데크 바비큐 (삼겹살 세트 선택)</p></li>
+        </ol>
+      </div>
+      <div class="day">
+        <h3>일요일<span>마지막 날</span></h3>
+        <ol>
+          <li class="dv"><time>07:30</time><p><span class="dv-mark">다이브 3</span><b>하우스리프</b> 아침 다이빙</p></li>
+          <li><time>10:00</time><p>장비 세척·건조실 이용, 조식</p></li>
+          <li><time>12:00</time><p>체크아웃, 픽업 밴 출발</p></li>
+          <li><time>15:30</time><p>마닐라 도착</p></li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="facility">
+  <div class="wrap">
+    <div class="sec-hd rv">
+      <p class="k">03 · 다이빙과 시설</p>
+      <h2>장비를 들고 오셔도, 빈손으로 오셔도</h2>
+      <p>다이빙은 제휴한 현지 다이브 센터의 강사·가이드가 진행합니다. 빌라는 장비를 보관하고 말리는 공간과 교통편을 맡습니다.</p>
+    </div>
+    <div class="fac rv">
+      <div>
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 22c4 0 4-3 8-3s4 3 8 3 4-3 8-3"/><path d="M8 16V8l4-3M16 16V6M24 16V9l-3-3"/></svg>
+        <h3>하우스리프 입수 계단</h3><p>계단 62개, 중간에 장비 내려놓는 쉼터. 밀물·썰물 상관없이 들어갈 수 있는 돌출 데크.</p>
+      </div>
+      <div>
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 6h20v6H6z"/><path d="M10 12v14M16 12v10M22 12v14"/><path d="M8 26h4M20 26h4"/></svg>
+        <h3>장비 세척·건조실</h3><p>민물 수조 3개, 선풍기 건조대, 빌라별 잠금 보관함. 카메라 세척용 수조 따로.</p>
+      </div>
+      <div>
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 20h24l-3 6H7z"/><path d="M16 20V6l8 10h-8"/></svg>
+        <h3>방카 보트 예약 대행</h3><p>트윈 록·카테드랄 같은 주변 포인트로 가는 보트를 매니저가 잡아 드립니다(보트비 별도).</p>
+      </div>
+      <div>
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 14h20v4a10 8 0 0 1-20 0z"/><path d="M11 10c0-2 2-2 2-4M16 10c0-2 2-2 2-4M21 10c0-2 2-2 2-4"/></svg>
+        <h3>한식 조식과 바비큐</h3><p>매일 아침 한식·필리핀식 중 선택. 저녁 바비큐 세트는 전날 오후 6시까지 주문.</p>
+      </div>
+      <div>
+        <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="12" width="22" height="10" rx="3"/><circle cx="10" cy="22" r="3"/><circle cx="22" cy="22" r="3"/><path d="M8 12l3-5h10l3 5"/></svg>
+        <h3>마닐라 왕복 픽업</h3><p>12인승 밴. BGC·마카티·파사이 한인 타운 출발, 시간은 문의 시 조정.</p>
+      </div>
+      <div>
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 26V12a8 8 0 0 1 16 0v14"/><path d="M5 26h22"/><path d="M13 18h6"/></svg>
+        <h3>발전기·정수 설비</h3><p>정전 시 자동 발전기 전환. 빌라 수돗물은 정수해 공급하고 생수는 무료로 채워 둡니다.</p>
+      </div>
+      <div>
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 9h22v14H5z"/><path d="M5 9l11 8 11-8"/></svg>
+        <h3>와이파이</h3><p>빌라와 데크 전체. 원격 근무용 책상이 클리프 빌라 2층에 있습니다.</p>
+      </div>
+      <div>
+        <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="10"/><path d="M16 10v6l4 3"/></svg>
+        <h3>한국인 매니저 상주</h3><p>오전 8시부터 밤 10시까지 현장 상주. 그 밖의 시간은 현지 스태프가 응대합니다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="location" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-hd rv">
+      <p class="k">04 · 오시는 길</p>
+      <h2>마닐라에서 남쪽으로 약 3시간</h2>
+      <p>SLEX와 STAR 톨웨이를 지나 바탕가스 시내를 거쳐 마비니 해안도로로 들어옵니다. 마지막 20분은 굽은 해안 언덕길입니다.</p>
+    </div>
+    <div class="loc">
+      <div class="rv">
+        <ol class="route">
+          <li><b>BGC · 마카티</b><p>SLEX 남쪽 방향 진입</p></li>
+          <li><b>STAR 톨웨이 끝, 바탕가스 시티</b><p><span class="mono">약 1시간 50분</span> · 휴게소에서 한 번 쉬기 좋은 지점</p></li>
+          <li><b>마비니 · 아닐라오 해안도로</b><p><span class="mono">+40분</span> · 해안 리조트 간판들을 따라 남쪽으로</p></li>
+          <li class="end"><b>숨비 풀빌라</b><p><span class="mono">+20분</span> · 언덕 위 나무 대문, 빌라 앞 주차 5대</p></li>
+        </ol>
+        <div class="pick">
+          <h3>픽업 밴 요금 (편도, 예시)</h3>
+          <table>
+            <tr><td>BGC · 마카티 · 파사이</td><td>₱6,500</td></tr>
+            <tr><td>알라방 · 문틴루파</td><td>₱5,500</td></tr>
+            <tr><td>NAIA 공항</td><td>₱7,000</td></tr>
+          </table>
+        </div>
+      </div>
+      <div class="map rv" role="img" aria-label="마닐라에서 바탕가스, 아닐라오로 가는 약도">
+        <svg viewBox="0 0 700 600">
+          <rect width="700" height="600" fill="#16292C"/>
+          <!-- land -->
+          <path d="M120 0 L520 0 C540 60 520 120 560 170 C600 220 640 260 620 330 C600 400 560 430 520 470 C480 510 430 520 400 560 L380 600 L240 600 C250 560 230 520 200 500 C160 470 150 420 170 380 C190 340 160 300 140 260 C120 220 150 180 130 140 C110 100 100 50 120 0 Z" fill="#22393C"/>
+          <!-- bay (Manila Bay) -->
+          <path d="M120 0 C100 50 110 100 130 140 C80 140 40 100 0 90 L0 0 Z" fill="#1A3033"/>
+          <!-- Taal lake -->
+          <ellipse cx="300" cy="360" rx="60" ry="40" fill="#1A3033"/>
+          <ellipse cx="296" cy="362" rx="12" ry="9" fill="#2A4245"/>
+          <!-- Anilao peninsula -->
+          <path d="M240 600 C250 560 230 520 200 500 C180 520 170 560 180 600 Z" fill="#2A4245"/>
+          <!-- route -->
+          <path d="M230 70 C260 120 300 160 330 200 C360 240 380 280 390 330 C398 380 380 430 340 460 C300 490 250 500 214 540" fill="none" stroke="#9DB0AD" stroke-width="3" stroke-dasharray="1 0"/>
+          <path d="M340 460 C300 490 250 500 214 540" fill="none" stroke="#CEDA4C" stroke-width="3"/>
+          <g fill="#E4ECE9"><circle cx="230" cy="70" r="7"/><circle cx="390" cy="330" r="5"/><circle cx="340" cy="460" r="6"/></g>
+          <circle cx="214" cy="540" r="10" fill="#CEDA4C"/>
+          <g font-family="Noto Sans KR" font-size="20" fill="#E4ECE9">
+            <text x="248" y="66">마닐라</text>
+            <text x="404" y="336" fill="#9DB0AD">STAR 톨웨이</text>
+            <text x="356" y="470">바탕가스 시티</text>
+            <text x="234" y="560" font-weight="700" fill="#CEDA4C">숨비 풀빌라</text>
+            <text x="240" y="430" fill="#A9BDBA" font-size="20">따알 호수</text>
+            <text x="40" y="44" fill="#A9BDBA" font-size="20">마닐라 만</text>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="info" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-hd rv">
+      <p class="k">05 · 이용 안내</p>
+      <h2>이용 안내와 취소 규정</h2>
+      <p>아래 내용은 예시입니다. 문의하시면 받으시는 확인 메시지에 실제 규정을 적어 드립니다.</p>
+    </div>
+    <div class="info rv">
+      <div class="ibox">
+        <h3>머무는 시간</h3>
+        <dl>
+          <div><dt>체크인</dt><dd class="mono">14:00 ~ 23:00</dd></div>
+          <div><dt>체크아웃</dt><dd>12:00 · 다이빙 후 샤워실은 15시까지</dd></div>
+          <div><dt>풀</dt><dd>24시간, 밤 10시 이후 조용히</dd></div>
+          <div><dt>다이빙</dt><dd>자격증·다이브 로그 지참, 비행 전 24시간은 다이빙 안내를 하지 않습니다</dd></div>
+          <div><dt>결제</dt><dd>문의 확인 후 계좌 이체 또는 현장 결제(₱·원 계좌 안내)</dd></div>
+        </dl>
+      </div>
+      <div class="ibox">
+        <h3>취소·환불</h3>
+        <table class="rf">
+          <tr><td>이용 14일 전까지</td><td>100%</td></tr>
+          <tr><td>7~13일 전</td><td>50%</td></tr>
+          <tr><td>6일 전 ~ 당일</td><td>환불 없음</td></tr>
+          <tr><td>태풍 시그널 2 이상 발령</td><td>날짜 변경 · 100%</td></tr>
+        </table>
+        <p class="sub">PAGASA 태풍 시그널이 바탕가스에 발령되면 위약금 없이 날짜를 옮기거나 전액 환불합니다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="wrap">
+    <div>
+      <h2>이번 주말, 빈 빌라가 있는지 물어보세요</h2>
+      <p>카카오톡 ID: example · 전화 0917-000-0000</p>
+    </div>
+    <div class="acts">
+      <a href="#book" class="btn">주말 문의</a>
+      <a href="#villas" class="s">빌라 다시 보기</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>숨비 풀빌라 아닐라오 · Mabini, Batangas (예시 주소)</span>
+    <span>다이빙 프로그램은 제휴 다이브 센터가 운영합니다</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var d=new Date();var add=(5-d.getDay()+7)%7||7;d.setDate(d.getDate()+add+7);
+  var e=new Date(d);e.setDate(e.getDate()+2);
+  function f(x){return x.toISOString().slice(0,10)}
+  document.getElementById('ci').value=f(d);document.getElementById('co').value=f(e);
+  var form=document.getElementById('bf');
+  form.addEventListener('submit',function(ev){ev.preventDefault();form.classList.add('sent')});
+  var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{rootMargin:'0px 0px -60px 0px'}):null;
+  document.querySelectorAll('.rv').forEach(function(el){io?io.observe(el):el.classList.add('in')});
+})();
+</script>
+</body>
+</html>

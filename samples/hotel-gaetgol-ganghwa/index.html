@@ -1,0 +1,823 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>갯골 풀빌라 강화 — 동막 갯벌 앞 독채 풀빌라 네 채</title>
+<meta name="description" content="강화 남단 동막 갯벌 앞 독채 풀빌라 네 채. 빌라마다 온수 풀, 썰물 시간에 맞춘 장화 대여, 노을 바비큐 데크.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600&family=Gothic+A1:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --silt:#ECE7DF;
+  --surface:#F6F2EB;
+  --card:#FBF9F5;
+  --ink:#2A231E;
+  --mud:#5E4F43;
+  --muted:#6A5D53;
+  --line:#D5CCC0;
+  --line2:#E2DBD1;
+  --water:#9FADB0;
+  --red:#963430;
+  --red-d:#7C2926;
+  --serif:'Noto Serif KR',serif;
+  --sans:'Gothic A1',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--silt);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.65;word-break:keep-all;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+svg{display:block}
+button,input,select,textarea{font:inherit;color:inherit}
+.wrap{max-width:1280px;margin:0 auto;padding:0 40px}
+.num{font-variant-numeric:tabular-nums}
+.serif{font-family:var(--serif)}
+
+/* header */
+.hd{position:absolute;top:0;left:0;right:0;z-index:5}
+.hd .wrap{display:flex;align-items:center;height:80px;gap:40px}
+.logo{display:flex;align-items:center;gap:12px}
+.logo svg{flex:none}
+.logo b{font-family:var(--serif);font-weight:600;font-size:20px;letter-spacing:-.01em;display:block;line-height:1.2}
+.logo small{display:block;font-size:12px;color:var(--muted);line-height:1.3}
+.nav{display:flex;gap:32px;margin-left:auto;font-size:15px}
+.nav a{padding:12px 0;border-bottom:1px solid transparent;transition:border-color .2s}
+.nav a:hover{border-color:var(--ink)}
+.hd-btn{height:40px;padding:0 20px;border:1px solid var(--ink);border-radius:8px;display:inline-flex;align-items:center;font-size:15px;font-weight:500;transition:background .2s,color .2s}
+.hd-btn:hover{background:var(--ink);color:var(--silt)}
+
+/* hero */
+.hero{position:relative;background:#D9D5CF;overflow:hidden}
+.hero-art{width:100%;height:auto;aspect-ratio:1440/820}
+.hero-art svg{width:100%;height:100%}
+.hero-copy{position:absolute;left:0;right:0;top:136px}
+.hero-copy .in{max-width:560px}
+.hero-place{font-size:14px;color:var(--mud);display:flex;align-items:center;gap:8px}
+.hero-place i{display:inline-block;width:24px;height:1px;background:var(--mud)}
+.hero h1{font-family:var(--serif);font-weight:600;font-size:48px;line-height:1.3;letter-spacing:-.02em;margin-top:20px;color:var(--ink)}
+.hero-lead{margin-top:20px;font-size:17px;color:#3F352D;max-width:480px}
+
+/* tide strip */
+.tide{background:var(--surface);border-bottom:1px solid var(--line)}
+.tide .wrap{display:grid;grid-template-columns:minmax(0,1fr) 440px;gap:48px;padding-top:48px;padding-bottom:56px}
+.tide h2{font-family:var(--serif);font-weight:600;font-size:24px;line-height:1.4}
+.tide-sub{font-size:15px;color:var(--muted);margin-top:8px}
+.tide-chart{margin-top:24px}
+.tide-chart svg{width:100%;height:auto}
+.tide-axis{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin-top:8px}
+.walk-m{display:none;font-size:13px;color:var(--red);margin-top:8px}
+.tide-legend{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);margin-top:8px}
+.tide-legend div{padding:12px 12px 0 0}
+.tide-legend span{display:block;font-size:13px;color:var(--muted)}
+.tide-legend b{font-size:20px;font-weight:600;font-variant-numeric:tabular-nums}
+.tide-note{display:flex;gap:12px;align-items:flex-start;margin-top:24px;font-size:15px;color:var(--mud)}
+.tide-note svg{flex:none;margin-top:2px}
+
+.book{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:28px;align-self:start;margin-top:-120px;position:relative;z-index:3;box-shadow:0 1px 0 rgba(42,35,30,.04),0 12px 32px -16px rgba(42,35,30,.25)}
+.book h3{font-family:var(--serif);font-weight:600;font-size:20px}
+.book p.s{font-size:14px;color:var(--muted);margin-top:4px}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
+.f{display:flex;flex-direction:column;gap:4px}
+.f.full{grid-column:1/-1}
+.f label{font-size:13px;color:var(--muted);font-weight:500}
+.f input,.f select{height:44px;border:1px solid var(--line);border-radius:8px;background:#fff;padding:0 12px;font-size:15px;width:100%;min-width:0}
+.f input:focus,.f select:focus{outline:2px solid var(--ink);outline-offset:-1px}
+.btn{height:48px;border:0;border-radius:8px;background:var(--red);color:#fff;font-size:16px;font-weight:600;cursor:pointer;width:100%;margin-top:20px;transition:background .2s}
+.btn:hover{background:var(--red-d)}
+.book .fine{font-size:13px;color:var(--muted);margin-top:12px;line-height:1.55}
+.book .done{display:none;margin-top:16px;padding:12px 16px;border-radius:8px;background:#EFE7DA;font-size:14px;color:var(--ink)}
+.book.sent .done{display:block}
+
+/* section base */
+section.sec{padding:96px 0}
+.sec-hd{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px;align-items:end;margin-bottom:48px}
+.sec-hd h2{font-family:var(--serif);font-weight:600;font-size:36px;line-height:1.35;letter-spacing:-.015em}
+.sec-hd p{font-size:16px;color:var(--muted);max-width:560px}
+.kicker{font-size:14px;color:var(--red);font-weight:600;margin-bottom:12px}
+
+/* villas */
+.villas{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:24px}
+.v-main{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.v-main .pic{aspect-ratio:16/9;background:#CFC6BA}
+.v-main .pic svg,.v-sm .pic svg{width:100%;height:100%}
+.v-body{padding:28px 32px 32px;display:flex;flex-direction:column;gap:16px;flex:1}
+.v-top{display:flex;justify-content:space-between;align-items:baseline;gap:16px}
+.v-name{font-family:var(--serif);font-weight:600;font-size:26px}
+.v-name small{font-family:var(--sans);font-size:14px;color:var(--muted);font-weight:400;margin-left:8px}
+.price{text-align:right;white-space:nowrap}
+.price b{font-size:22px;font-weight:600;font-variant-numeric:tabular-nums}
+.price span{display:block;font-size:13px;color:var(--muted)}
+.specs{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line2);border-bottom:1px solid var(--line2)}
+.specs div{padding:12px 0}
+.specs span{display:block;font-size:13px;color:var(--muted)}
+.specs b{font-weight:600;font-size:16px}
+.v-desc{font-size:15px;color:#4A4038}
+.amen{display:flex;flex-wrap:wrap;gap:8px}
+.amen li{list-style:none;font-size:13px;padding:4px 10px;border:1px solid var(--line);border-radius:6px;color:var(--mud)}
+.v-side{display:grid;grid-template-rows:repeat(3,auto);gap:24px}
+.v-sm{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:grid;grid-template-columns:160px minmax(0,1fr)}
+.v-sm .pic{background:#CFC6BA;min-height:100%}
+.v-sm .v-body{padding:20px 24px;gap:8px}
+.v-sm .v-name{font-size:20px}
+.v-sm .meta{font-size:14px;color:var(--muted)}
+.v-sm .row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:4px}
+.v-sm .row b{font-size:18px;font-weight:600;font-variant-numeric:tabular-nums}
+.v-sm .row span{font-size:13px;color:var(--muted)}
+.rate-note{font-size:14px;color:var(--muted);margin-top:24px}
+
+/* day flow */
+.flow-sec{background:var(--ink);color:#EDE6DC}
+.flow-sec .sec-hd p{color:#BFB3A6}
+.flow-sec .kicker{color:#E0A49A}
+.flow{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid #4A4038}
+.flow li{list-style:none;padding:24px 24px 0 0;position:relative}
+.flow li::before{content:"";position:absolute;top:-5px;left:0;width:9px;height:9px;border-radius:50%;background:#EDE6DC}
+.flow li.on::before{background:#D9665D}
+.flow time{font-size:28px;font-weight:600;font-variant-numeric:tabular-nums;display:block;letter-spacing:-.01em}
+.flow h3{font-family:var(--serif);font-weight:600;font-size:18px;margin-top:8px}
+.flow p{font-size:14px;color:#BFB3A6;margin-top:8px;line-height:1.6}
+
+/* facilities */
+.fac{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--line)}
+.fac div{padding:28px 32px 28px 0;border-bottom:1px solid var(--line)}
+.fac div:not(:nth-child(3n+1)){padding-left:32px;border-left:1px solid var(--line)}
+.fac svg{width:28px;height:28px;stroke:var(--ink);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.fac h3{font-size:17px;font-weight:600;margin-top:16px}
+.fac p{font-size:15px;color:var(--muted);margin-top:4px}
+
+/* location */
+.loc{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:48px;align-items:start}
+.map{background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden;aspect-ratio:7/5}
+.map svg{width:100%;height:100%}
+.routes{display:flex;flex-direction:column}
+.route{padding:20px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:96px minmax(0,1fr);gap:16px}
+.route:first-child{border-top:1px solid var(--ink)}
+.route b{font-size:15px;font-weight:600}
+.route p{font-size:15px;color:var(--muted)}
+.route p strong{color:var(--ink);font-weight:600}
+.addr{margin-top:24px;font-size:15px}
+.addr span{display:block;font-size:13px;color:var(--muted)}
+
+/* info */
+.info{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px}
+.info h3{font-family:var(--serif);font-weight:600;font-size:20px;margin-bottom:16px}
+.dl{border-top:1px solid var(--ink)}
+.dl div{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;padding:14px 0;border-bottom:1px solid var(--line);font-size:15px}
+.dl dt{color:var(--muted)}
+.refund{width:100%;border-collapse:collapse;font-size:15px}
+.refund th,.refund td{text-align:left;padding:14px 0;border-bottom:1px solid var(--line)}
+.refund thead th{border-top:1px solid var(--ink);font-size:13px;color:var(--muted);font-weight:500}
+.refund td:last-child,.refund th:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.refund-note{font-size:13px;color:var(--muted);margin-top:12px}
+
+/* cta */
+.cta{background:var(--surface);border-top:1px solid var(--line)}
+.cta .wrap{display:flex;justify-content:space-between;align-items:center;gap:32px;padding-top:56px;padding-bottom:56px}
+.cta h2{font-family:var(--serif);font-weight:600;font-size:28px;line-height:1.4}
+.cta p{font-size:15px;color:var(--muted);margin-top:4px}
+.cta-act{display:flex;gap:12px;flex:none}
+.cta-act a{height:48px;padding:0 24px;border-radius:8px;display:inline-flex;align-items:center;font-weight:600;font-size:15px;transition:background .2s}
+.cta-act .p{background:var(--red);color:#fff}
+.cta-act .p:hover{background:var(--red-d)}
+.cta-act .s{border:1px solid var(--ink)}
+.cta-act .s:hover{background:var(--line2)}
+
+footer{padding:40px 0 48px;font-size:13px;color:#54483F}
+footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+
+.rv{opacity:0;transform:translateY(12px);transition:opacity .6s ease,transform .6s ease}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+
+@media (max-width:1080px){
+  .nav{display:none}
+  .hd-btn{margin-left:auto}
+  .hero-copy{top:112px}
+  .hero h1{font-size:40px}
+  .tide .wrap{grid-template-columns:1fr}
+  .book{margin-top:0}
+  .villas,.loc,.info,.sec-hd{grid-template-columns:1fr}
+  .flow{grid-template-columns:repeat(2,1fr);row-gap:32px;border-top:0}
+  .flow li{border-top:1px solid #4A4038}
+}
+@media (max-width:720px){
+  .wrap{padding:0 20px}
+  .hd .wrap{height:64px}
+  .logo small{display:none}
+  .hero-art{aspect-ratio:auto;height:640px}
+  .hero-art svg{width:auto;height:100%;margin-left:-640px}
+  .hero-copy{top:88px}
+  .hero h1{font-size:30px}
+  .hero-lead{font-size:15px;max-width:330px}
+  .tide .wrap{padding-top:40px;padding-bottom:40px;gap:32px}
+  .tide-legend{grid-template-columns:repeat(2,1fr)}
+  .walk-l{display:none}
+  .walk-m{display:block}
+  .book{padding:20px}
+  section.sec{padding:64px 0}
+  .sec-hd{margin-bottom:32px;gap:16px}
+  .sec-hd h2{font-size:28px}
+  .v-body{padding:20px}
+  .v-top{flex-direction:column;align-items:flex-start;gap:8px}
+  .price{text-align:left}
+  .v-sm{grid-template-columns:112px minmax(0,1fr)}
+  .v-sm .v-body{padding:16px}
+  .flow{grid-template-columns:1fr}
+  .fac{grid-template-columns:1fr}
+  .fac div,.fac div:not(:nth-child(3n+1)){padding:24px 0;border-left:0}
+  .map{aspect-ratio:auto;height:428px}
+  .map svg{width:600px;height:428px;margin-left:-172px}
+  .route{grid-template-columns:80px minmax(0,1fr)}
+  .dl div{grid-template-columns:96px minmax(0,1fr)}
+  .cta .wrap{flex-direction:column;align-items:flex-start}
+  .cta-act{width:100%;flex-direction:column}
+  .cta-act a{justify-content:center}
+}
+</style>
+</head>
+<body>
+
+<header class="hd">
+  <div class="wrap">
+    <a href="#" class="logo" aria-label="갯골 풀빌라 강화">
+      <svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect x="1" y="1" width="34" height="34" rx="8" fill="#2A231E"/><path d="M6 23c4 0 5-5 9-5s4 6 8 6 4-4 7-4" fill="none" stroke="#ECE7DF" stroke-width="2" stroke-linecap="round"/><circle cx="24" cy="11" r="3" fill="#C9665E"/></svg>
+      <span><b>갯골 풀빌라</b><small>강화 동막 · 독채 네 채</small></span>
+    </a>
+    <nav class="nav">
+      <a href="#villas">빌라</a>
+      <a href="#flow">하루</a>
+      <a href="#facility">부대시설</a>
+      <a href="#location">오시는 길</a>
+      <a href="#info">이용 안내</a>
+    </nav>
+    <a href="#book" class="hd-btn">예약 문의</a>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="hero-art" role="img" aria-label="썰물 때 드러난 갯벌과 갯골 물줄기, 둑 위의 풀빌라와 붉은 칠면초 군락">
+    <svg viewBox="0 0 1440 820" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#C7CBCB"/>
+          <stop offset=".45" stop-color="#DCD6CD"/>
+          <stop offset="1" stop-color="#EBD7C2"/>
+        </linearGradient>
+        <radialGradient id="sunGlow" cx="1060" cy="470" r="260" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stop-color="#F4DEC4" stop-opacity=".9"/>
+          <stop offset="1" stop-color="#F4DEC4" stop-opacity="0"/>
+        </radialGradient>
+        <linearGradient id="flat" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#9C8C7E"/>
+          <stop offset=".35" stop-color="#7D6C5E"/>
+          <stop offset="1" stop-color="#4E4037"/>
+        </linearGradient>
+        <linearGradient id="chan" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#E8D9C6"/>
+          <stop offset="1" stop-color="#B7BEBE"/>
+        </linearGradient>
+        <linearGradient id="chan2" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="#C9C8C2"/>
+          <stop offset=".6" stop-color="#E9D7C2"/>
+          <stop offset="1" stop-color="#CBC9C2"/>
+        </linearGradient>
+        <linearGradient id="bank" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#6E6A58"/>
+          <stop offset="1" stop-color="#4C4A3D"/>
+        </linearGradient>
+        <linearGradient id="pool" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#B9C7C6"/>
+          <stop offset="1" stop-color="#7E9696"/>
+        </linearGradient>
+        <linearGradient id="wall" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="#EAE3D8"/>
+          <stop offset="1" stop-color="#CFC6B9"/>
+        </linearGradient>
+        <linearGradient id="win" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#F3D29C"/>
+          <stop offset="1" stop-color="#D99A55"/>
+        </linearGradient>
+        <filter id="soft" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="1.2"/></filter>
+        <filter id="haze"><feGaussianBlur stdDeviation="3"/></filter>
+      </defs>
+      <rect width="1440" height="820" fill="url(#sky)"/>
+      <rect width="1440" height="820" fill="url(#sunGlow)"/>
+      <g transform="translate(0 180)">
+      <circle cx="1060" cy="472" r="26" fill="#F6E4CC"/>
+      <!-- thin clouds -->
+      <g fill="#E7DED3" opacity=".7" filter="url(#haze)">
+                <ellipse cx="1260" cy="210" rx="180" ry="7"/>
+      </g>
+      <!-- far islands -->
+      <path d="M0 300 C60 292 120 284 170 288 C220 292 240 280 290 282 C330 284 360 296 420 300 Z" fill="#A9ABA7"/>
+      <path d="M620 304 C680 290 720 276 770 278 C820 280 850 294 900 298 C930 300 960 302 990 304 Z" fill="#B3B2AC"/>
+      <path d="M1180 302 C1230 286 1290 270 1340 274 C1390 278 1420 290 1440 294 L1440 304 Z" fill="#A2A49F"/>
+      <!-- sea sliver -->
+      <rect x="0" y="302" width="1440" height="8" fill="#D9CFC2"/>
+      <rect x="980" y="302" width="160" height="6" fill="#F1E1CC" opacity=".9"/>
+      <!-- tidal flat -->
+      <path d="M0 310 H1440 V640 H0 Z" fill="url(#flat)"/>
+      <!-- mud ripples -->
+      <g stroke="#B2A293" stroke-width="1" fill="none" opacity=".45">
+        <path d="M40 340 C140 336 220 344 320 338"/>
+        <path d="M380 332 C470 328 560 336 640 330"/>
+        <path d="M60 372 C180 366 260 378 380 370"/>
+        <path d="M720 350 C820 344 900 356 980 348"/>
+        <path d="M1100 340 C1180 336 1260 344 1340 338"/>
+        <path d="M20 420 C150 410 280 428 420 414"/>
+        <path d="M860 392 C980 384 1080 398 1220 388"/>
+        <path d="M200 470 C330 458 460 478 600 462"/>
+        <path d="M980 452 C1110 442 1240 460 1400 446"/>
+        <path d="M60 540 C220 526 380 552 560 534"/>
+        <path d="M820 560 C980 544 1160 572 1380 552"/>
+      </g>
+      <!-- main channel (갯골) meandering from horizon toward viewer -->
+      <path d="M1012 310 C1000 330 1060 340 1040 360 C1010 392 900 384 880 420 C858 460 960 486 930 530 C905 568 760 584 720 640 L860 640 C900 600 1030 580 1050 530 C1072 476 960 456 980 424 C1000 394 1090 396 1092 362 C1094 336 1040 328 1030 310 Z" fill="url(#chan)"/>
+      <path d="M1022 312 C1016 330 1066 344 1050 362 C1028 386 930 390 912 422 C894 456 990 480 962 528 C940 566 820 590 790 640" fill="none" stroke="#F4E6D3" stroke-width="2" opacity=".7"/>
+      <!-- branch channels -->
+      <path d="M560 316 C540 336 600 350 580 372 C556 398 450 404 440 436 C432 460 500 470 470 500 C450 520 380 530 360 560 L400 560 C420 534 496 526 512 500 C530 470 470 456 480 438 C492 414 600 410 612 376 C622 350 580 336 584 316 Z" fill="url(#chan2)" opacity=".85"/>
+      <path d="M1250 330 C1232 350 1290 368 1260 392 C1236 410 1180 420 1200 448 L1230 448 C1216 426 1270 416 1290 396 C1318 368 1270 350 1270 330 Z" fill="url(#chan2)" opacity=".8"/>
+      <path d="M150 330 C170 350 120 366 150 384 C176 400 220 408 200 430 L226 430 C246 406 200 396 176 382 C150 366 196 350 176 330 Z" fill="url(#chan2)" opacity=".7"/>
+      <!-- sun reflection in channel -->
+      <g fill="#FBEBD3" opacity=".8">
+        <rect x="1036" y="352" width="30" height="3" rx="1.5"/>
+        <rect x="1030" y="360" width="20" height="2" rx="1"/>
+        <rect x="946" y="420" width="26" height="2" rx="1"/>
+      </g>
+      <!-- embankment with villa on the right -->
+      <path d="M1440 386 C1360 384 1290 390 1230 398 C1200 402 1180 410 1172 420 L1440 420 Z" fill="url(#bank)"/>
+      <path d="M1172 420 L1440 420 L1440 432 L1164 432 Z" fill="#3E3B31"/>
+      <!-- pines -->
+      <g>
+        <path d="M1206 398 C1200 380 1214 362 1210 340 C1224 352 1232 370 1226 398 Z" fill="#3E4836"/>
+        <path d="M1398 392 C1392 366 1410 344 1404 316 C1422 334 1430 360 1420 392 Z" fill="#3A4433"/>
+        <path d="M1420 392 C1416 374 1428 360 1426 344 C1436 356 1440 372 1436 392 Z" fill="#46503D"/>
+      </g>
+      <!-- villa -->
+      <g>
+        <rect x="1238" y="352" width="150" height="40" fill="url(#wall)"/>
+        <rect x="1230" y="346" width="166" height="8" fill="#3B332C"/>
+        <rect x="1300" y="330" width="80" height="18" fill="#E2DACE"/>
+        <rect x="1294" y="326" width="92" height="6" fill="#3B332C"/>
+        <rect x="1252" y="362" width="38" height="24" fill="url(#win)"/>
+        <rect x="1300" y="362" width="38" height="24" fill="url(#win)"/>
+        <rect x="1348" y="362" width="28" height="24" fill="#8C7F72"/>
+        <rect x="1312" y="335" width="56" height="10" fill="url(#win)" opacity=".85"/>
+        <line x1="1271" y1="362" x2="1271" y2="386" stroke="#9C6E3E" stroke-width="1"/>
+        <line x1="1319" y1="362" x2="1319" y2="386" stroke="#9C6E3E" stroke-width="1"/>
+        <!-- pool -->
+        <rect x="1240" y="392" width="140" height="10" fill="url(#pool)"/>
+        <rect x="1250" y="395" width="40" height="2" fill="#F1DEC4" opacity=".8"/>
+        <rect x="1386" y="390" width="2" height="14" fill="#2D2722"/>
+      </g>
+      <!-- smaller villa further -->
+      <g opacity=".9">
+        <rect x="1440" y="0" width="0" height="0"/>
+      </g>
+      <!-- 칠면초 군락 left foreground -->
+      <g>
+        <path d="M0 470 C80 452 160 456 240 470 C300 480 340 500 330 530 C300 560 180 570 80 560 C40 556 10 548 0 544 Z" fill="#7E2C29"/>
+        <path d="M0 486 C70 470 150 474 220 486 C270 494 300 510 292 532 C262 550 160 556 70 548 C40 545 14 538 0 534 Z" fill="#963430"/>
+        <path d="M20 500 C90 488 160 492 220 504 C250 510 260 522 250 534 C210 546 120 548 50 540 C30 538 14 534 0 530 L0 508 Z" fill="#AC4A40"/>
+        <g stroke="#C05F52" stroke-width="1.4" stroke-linecap="round" opacity=".8">
+          <path d="M40 500 l-4 -10"/><path d="M58 498 l2 -11"/><path d="M76 496 l-3 -9"/><path d="M96 494 l3 -10"/><path d="M116 494 l-2 -12"/><path d="M134 494 l4 -9"/><path d="M152 496 l-3 -10"/><path d="M172 498 l2 -11"/><path d="M190 500 l-4 -9"/><path d="M208 503 l3 -10"/><path d="M226 507 l-2 -9"/>
+        </g>
+        <g stroke="#6E2422" stroke-width="1.2" stroke-linecap="round" opacity=".7">
+          <path d="M30 530 l-3 -8"/><path d="M70 534 l2 -9"/><path d="M110 536 l-2 -8"/><path d="M150 536 l3 -9"/><path d="M190 532 l-2 -8"/><path d="M230 526 l3 -7"/>
+        </g>
+      </g>
+      <!-- 칠면초 right foreground patch -->
+      <g>
+        <path d="M1110 560 C1180 540 1280 536 1380 548 C1420 552 1440 558 1440 562 L1440 640 L1080 640 C1070 610 1080 576 1110 560 Z" fill="#83302C"/>
+        <path d="M1130 572 C1200 556 1290 554 1380 562 C1410 565 1430 570 1440 574 L1440 640 L1110 640 C1104 612 1110 584 1130 572 Z" fill="#9C3A33"/>
+        <g stroke="#BE5A4D" stroke-width="1.4" stroke-linecap="round" opacity=".8">
+          <path d="M1150 574 l-3 -10"/><path d="M1172 568 l2 -11"/><path d="M1196 564 l-3 -10"/><path d="M1220 562 l3 -11"/><path d="M1246 560 l-2 -10"/><path d="M1272 560 l3 -11"/><path d="M1298 560 l-3 -10"/><path d="M1324 561 l2 -11"/><path d="M1350 562 l-3 -10"/><path d="M1376 564 l3 -10"/><path d="M1404 567 l-2 -10"/><path d="M1428 571 l2 -9"/>
+        </g>
+      </g>
+      <!-- footprints along channel -->
+      <g fill="#3F332B" opacity=".55">
+        <ellipse cx="820" cy="600" rx="6" ry="3"/><ellipse cx="806" cy="586" rx="6" ry="3"/>
+        <ellipse cx="826" cy="572" rx="5.5" ry="2.8"/><ellipse cx="812" cy="560" rx="5.5" ry="2.8"/>
+        <ellipse cx="830" cy="548" rx="5" ry="2.5"/><ellipse cx="818" cy="538" rx="5" ry="2.5"/>
+        <ellipse cx="834" cy="528" rx="4.5" ry="2.2"/><ellipse cx="822" cy="520" rx="4.5" ry="2.2"/>
+      </g>
+      <!-- two walkers on the flat -->
+      <g>
+        <g transform="translate(860 470)">
+          <ellipse cx="0" cy="36" rx="14" ry="3" fill="#3B302A" opacity=".5"/>
+          <rect x="-5" y="22" width="4" height="14" fill="#2F2A24"/><rect x="1" y="22" width="4" height="14" fill="#2F2A24"/>
+          <rect x="-6" y="30" width="5" height="6" fill="#8E3A30"/><rect x="1" y="30" width="5" height="6" fill="#8E3A30"/>
+          <path d="M-7 4 Q0 0 7 4 L6 24 L-6 24 Z" fill="#E4DCCF"/>
+          <circle cx="0" cy="-4" r="5" fill="#5A4636"/>
+        </g>
+        <g transform="translate(884 478) scale(.72)">
+          <ellipse cx="0" cy="36" rx="14" ry="3" fill="#3B302A" opacity=".5"/>
+          <rect x="-5" y="22" width="4" height="14" fill="#2F2A24"/><rect x="1" y="22" width="4" height="14" fill="#2F2A24"/>
+          <rect x="-6" y="30" width="5" height="6" fill="#C9A04A"/><rect x="1" y="30" width="5" height="6" fill="#C9A04A"/>
+          <path d="M-7 4 Q0 0 7 4 L6 24 L-6 24 Z" fill="#6E7F86"/>
+          <circle cx="0" cy="-4" r="5" fill="#3E3029"/>
+        </g>
+      </g>
+      <!-- shorebirds -->
+      <g stroke="#4A3F37" stroke-width="1.6" fill="none" stroke-linecap="round">
+        <path d="M640 210 q6 -6 12 0 q6 -6 12 0"/>
+        <path d="M676 226 q5 -5 10 0 q5 -5 10 0"/>
+        <path d="M610 236 q4 -4 8 0 q4 -4 8 0"/>
+      </g>
+      <g fill="#4A3F37">
+        <ellipse cx="660" cy="396" rx="6" ry="3"/><rect x="659" y="398" width="1.2" height="5"/>
+        <ellipse cx="682" cy="400" rx="5" ry="2.6"/><rect x="681" y="402" width="1.2" height="5"/>
+      </g>
+      <!-- foreground mud texture shade -->
+      <rect x="0" y="600" width="1440" height="40" fill="#3E322A" opacity=".35"/>
+      </g>
+    </svg>
+  </div>
+  <div class="hero-copy">
+    <div class="wrap">
+      <div class="in">
+        <p class="hero-place"><i></i>인천 강화군 화도면 · 동막 갯벌 앞</p>
+        <h1>물이 빠지면 앞마당이<br>4km 갯벌이 되는<br>풀빌라 네 채</h1>
+        <p class="hero-lead">빌라마다 온수 풀이 있고, 썰물 시간에 맞춰 장화와 갯벌 도구를 빌려 드립니다. 해 질 녘에는 데크에서 갯골에 비친 노을을 봅니다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="tide" id="book">
+  <div class="wrap">
+    <div>
+      <h2>오늘의 물때를 보고 날짜를 고르세요</h2>
+      <p class="tide-sub num">12월 19일(토) 동막 앞바다 물때 · 예시 자료</p>
+      <div class="tide-chart">
+        <svg viewBox="0 0 760 172" role="img" aria-label="하루 물높이 곡선. 오후 3시부터 6시까지 갯벌 산책 시간">
+          <rect x="475" y="0" width="95" height="170" fill="#963430" opacity=".08"/>
+          <line x1="475" y1="0" x2="475" y2="170" stroke="#963430" stroke-width="1" stroke-dasharray="3 3"/>
+          <line x1="570" y1="0" x2="570" y2="170" stroke="#963430" stroke-width="1" stroke-dasharray="3 3"/>
+          <text class="walk-l" x="522" y="20" text-anchor="middle" font-size="14" fill="#963430" font-family="Gothic A1" font-weight="600">산책</text>
+          <g stroke="#D5CCC0" stroke-width="1">
+            <line x1="0" y1="170" x2="760" y2="170"/>
+            <line x1="0" y1="100" x2="760" y2="100" stroke-dasharray="2 4"/>
+          </g>
+          <path d="M0 70 C50 110 100 160 139 160 C190 160 270 40 323 40 C376 40 470 160 526 160 C582 160 670 42 722 40 C740 40 752 44 760 48" fill="none" stroke="#2A231E" stroke-width="2"/>
+          <path d="M0 70 C50 110 100 160 139 160 C190 160 270 40 323 40 C376 40 470 160 526 160 C582 160 670 42 722 40 C740 40 752 44 760 48 L760 170 L0 170 Z" fill="#9FADB0" opacity=".28"/>
+          <g fill="#2A231E"><circle cx="139" cy="160" r="4"/><circle cx="323" cy="40" r="4"/><circle cx="526" cy="160" r="4"/><circle cx="722" cy="40" r="4"/></g>
+        </svg>
+      </div>
+      <div class="tide-axis num"><span>0시</span><span>6시</span><span>12시</span><span>18시</span><span>24시</span></div>
+      <p class="walk-m">붉은 칸: 갯벌 산책 시간 15시~18시</p>
+      <div class="tide-legend">
+        <div><span>간조</span><b>04:24</b></div>
+        <div><span>만조</span><b>10:12</b></div>
+        <div><span>간조</span><b>16:36</b></div>
+        <div><span>만조</span><b>22:48</b></div>
+      </div>
+      <p class="tide-note">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5E4F43" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16v.5"/></svg>
+        체크인하실 때 그날 물때표를 드립니다. 물이 들어오기 시작하면 관리동에서 안내 방송을 하니, 갯골 안쪽으로는 들어가지 마세요.
+      </p>
+    </div>
+
+    <form class="book" id="bookForm" novalidate>
+      <h3>날짜·인원 문의</h3>
+      <p class="s">남겨 주시면 빈 빌라와 요금을 문자로 알려 드립니다</p>
+      <div class="fgrid">
+        <div class="f"><label for="ci">체크인</label><input type="date" id="ci" required></div>
+        <div class="f"><label for="co">체크아웃</label><input type="date" id="co" required></div>
+        <div class="f"><label for="ad">성인</label>
+          <select id="ad"><option>1명</option><option selected>2명</option><option>3명</option><option>4명</option><option>5명</option><option>6명</option></select></div>
+        <div class="f"><label for="kd">어린이</label>
+          <select id="kd"><option selected>없음</option><option>1명</option><option>2명</option><option>3명</option></select></div>
+        <div class="f full"><label for="vl">빌라</label>
+          <select id="vl"><option>상관없음</option><option>갯골채 · 4인</option><option>칠면채 · 2인</option><option>장화채 · 6인</option><option>노을채 · 4인</option></select></div>
+        <div class="f full"><label for="ph">연락처</label><input type="tel" id="ph" placeholder="000-0000-0000"></div>
+      </div>
+      <button class="btn" type="submit">빈 빌라 문의하기</button>
+      <p class="fine">문의만 접수되며 결제나 예약 확정은 되지 않습니다.</p>
+      <p class="done" role="status">문의가 접수되었습니다. 확인 후 연락드리겠습니다.</p>
+    </form>
+  </div>
+</section>
+
+<section class="sec" id="villas">
+  <div class="wrap">
+    <div class="sec-hd rv">
+      <div><p class="kicker">빌라 네 채</p><h2>둑 위에 한 줄로,<br>창마다 갯벌을 향해</h2></div>
+      <p>네 채 모두 독채이고 개별 주차 자리가 있습니다. 풀은 실내외 연결형이라 겨울에도 28도로 데워 둡니다. 요금은 1박 기준 예시입니다.</p>
+    </div>
+
+    <div class="villas">
+      <article class="v-main rv">
+        <div class="pic">
+          <svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice" role="img" aria-label="갯골채 거실과 실내 풀, 큰 창 너머 갯벌">
+            <defs>
+              <linearGradient id="g1sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D3D1CB"/><stop offset="1" stop-color="#EBD6BF"/></linearGradient>
+              <linearGradient id="g1flat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8E7E70"/><stop offset="1" stop-color="#6A594C"/></linearGradient>
+              <linearGradient id="g1pool" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9DB3B3"/><stop offset="1" stop-color="#5F7B7C"/></linearGradient>
+              <linearGradient id="g1floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B49B80"/><stop offset="1" stop-color="#8C735C"/></linearGradient>
+              <linearGradient id="g1wall" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#E9E2D7"/><stop offset="1" stop-color="#D8CFC2"/></linearGradient>
+            </defs>
+            <rect width="640" height="360" fill="url(#g1wall)"/>
+            <!-- window -->
+            <rect x="60" y="40" width="520" height="190" fill="url(#g1sky)"/>
+            <rect x="60" y="150" width="520" height="80" fill="url(#g1flat)"/>
+            <path d="M250 150 C240 170 320 176 300 200 C286 216 210 222 200 230 L250 230 C262 220 330 214 342 198 C358 176 288 168 296 150 Z" fill="#E3D3BF" opacity=".9"/>
+            <circle cx="430" cy="128" r="12" fill="#F5E2C9"/>
+            <path d="M60 148 C120 140 180 138 230 144 L230 150 L60 150 Z" fill="#A6A7A2"/>
+            <g stroke="#3B332C" stroke-width="6"><line x1="233" y1="40" x2="233" y2="230"/><line x1="406" y1="40" x2="406" y2="230"/></g>
+            <rect x="56" y="36" width="528" height="198" fill="none" stroke="#3B332C" stroke-width="8"/>
+            <!-- floor -->
+            <rect x="0" y="234" width="640" height="126" fill="url(#g1floor)"/>
+            <!-- pool inset -->
+            <path d="M120 262 L600 262 L640 330 L80 330 Z" fill="url(#g1pool)"/>
+            <path d="M120 262 L600 262 L604 268 L116 268 Z" fill="#E7DED2"/>
+            <g stroke="#D9E3E1" stroke-width="2" opacity=".55" fill="none">
+              <path d="M180 290 c20 -4 40 4 60 0 s40 -4 60 0"/>
+              <path d="M360 304 c20 -4 40 4 60 0 s40 -4 60 0"/>
+            </g>
+            <rect x="300" y="276" width="120" height="6" fill="#F0DFC6" opacity=".55"/>
+            <!-- lounge chair -->
+            <g>
+              <path d="M10 300 L70 300 L100 268 L92 264 L64 294 L10 294 Z" fill="#EFE8DD"/>
+              <rect x="14" y="300" width="4" height="22" fill="#5B4A3C"/><rect x="62" y="300" width="4" height="22" fill="#5B4A3C"/>
+            </g>
+            <!-- towel stack & boots -->
+            <rect x="560" y="226" width="40" height="8" rx="2" fill="#963430"/>
+            <rect x="562" y="218" width="36" height="8" rx="2" fill="#EFE8DD"/>
+            <path d="M24 230 h10 v-22 h8 v26 h-18 Z" fill="#3B332C"/>
+          </svg>
+        </div>
+        <div class="v-body">
+          <div class="v-top">
+            <h3 class="v-name">갯골채<small>가장 큰 창</small></h3>
+            <div class="price"><b>390,000원</b><span>평일 1박부터 · 주말 460,000원</span></div>
+          </div>
+          <div class="specs">
+            <div><span>인원</span><b>최대 5인</b></div>
+            <div><span>크기</span><b>82㎡ · 복층</b></div>
+            <div><span>침대</span><b>퀸 2</b></div>
+          </div>
+          <p class="v-desc">거실 창이 갯골 물줄기와 정면으로 마주 보는 빌라입니다. 실내에서 바로 들어가는 7m 온수 풀이 창 아래로 이어지고, 2층 침실에서도 갯벌이 보입니다.</p>
+          <ul class="amen">
+            <li>실내외 온수 풀 7m</li><li>개별 바비큐 데크</li><li>욕조</li><li>주방·식기</li><li>장화 4켤레</li>
+          </ul>
+        </div>
+      </article>
+
+      <div class="v-side">
+        <article class="v-sm rv">
+          <div class="pic">
+            <svg viewBox="0 0 160 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <rect width="160" height="200" fill="#D8CEC1"/>
+              <rect x="0" y="0" width="160" height="110" fill="#E2D2BE"/>
+              <circle cx="110" cy="70" r="10" fill="#F5E1C7"/>
+              <rect x="0" y="96" width="160" height="14" fill="#8C7B6D"/>
+              <ellipse cx="80" cy="150" rx="62" ry="28" fill="#6F8C8C"/>
+              <ellipse cx="80" cy="146" rx="54" ry="22" fill="#94ABAA"/>
+              <g stroke="#E6EEEC" stroke-width="1.5" fill="none" opacity=".6"><path d="M50 146 q8 -4 16 0 t16 0"/><path d="M84 152 q8 -4 16 0 t16 0"/></g>
+              <rect x="0" y="180" width="160" height="20" fill="#9C8468"/>
+              <path d="M0 110 L0 96 C30 92 60 92 90 96 L90 110 Z" fill="#963430" opacity=".85"/>
+            </svg>
+          </div>
+          <div class="v-body">
+            <h3 class="v-name">칠면채</h3>
+            <p class="meta">2인 · 46㎡ · 퀸 1 · 원형 자쿠지 풀</p>
+            <p class="meta">창 앞이 바로 칠면초 군락입니다. 둘이 머물기 좋게 작게 지었습니다.</p>
+            <div class="row"><b>290,000원</b><span>평일 1박부터</span></div>
+          </div>
+        </article>
+        <article class="v-sm rv">
+          <div class="pic">
+            <svg viewBox="0 0 160 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <rect width="160" height="200" fill="#E4DCD0"/>
+              <rect x="16" y="24" width="128" height="84" fill="#D2C3B0"/>
+              <path d="M16 108 L80 60 L144 108 Z" fill="#C2B19C"/>
+              <rect x="0" y="120" width="160" height="80" fill="#A9927A"/>
+              <rect x="24" y="132" width="112" height="48" rx="6" fill="#7E9898"/>
+              <rect x="28" y="136" width="40" height="40" rx="4" fill="#A6BDBB"/>
+              <g fill="#963430"><path d="M100 112 h8 v-20 h6 v24 h-14 Z"/></g>
+              <g fill="#C9A04A"><path d="M118 116 h6 v-14 h5 v18 h-11 Z"/></g>
+              <g fill="#3B332C"><path d="M84 114 h9 v-22 h7 v26 h-16 Z"/></g>
+            </svg>
+          </div>
+          <div class="v-body">
+            <h3 class="v-name">장화채</h3>
+            <p class="meta">6인 · 112㎡ · 퀸 2 · 이층 침대 1 · 유아 풀 따로</p>
+            <p class="meta">아이용 얕은 풀이 큰 풀 옆에 붙어 있고, 현관에 장화 열 켤레를 둡니다.</p>
+            <div class="row"><b>480,000원</b><span>평일 1박부터</span></div>
+          </div>
+        </article>
+        <article class="v-sm rv">
+          <div class="pic">
+            <svg viewBox="0 0 160 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <rect width="160" height="200" fill="#DCCBB6"/>
+              <rect width="160" height="120" fill="#E9CFAE"/>
+              <circle cx="80" cy="112" r="20" fill="#F2D6B2"/>
+              <rect x="0" y="112" width="160" height="12" fill="#9E8B7B"/>
+              <rect x="0" y="124" width="160" height="44" fill="#86A0A0"/>
+              <rect x="56" y="130" width="48" height="4" fill="#F4DCBB" opacity=".8"/>
+              <rect x="64" y="140" width="32" height="3" fill="#F4DCBB" opacity=".6"/>
+              <rect x="0" y="168" width="160" height="6" fill="#E9E2D7"/>
+              <rect x="0" y="174" width="160" height="26" fill="#6F5E50"/>
+              <g stroke="#3B332C" stroke-width="2"><line x1="0" y1="100" x2="160" y2="100"/><line x1="20" y1="100" x2="20" y2="124"/><line x1="140" y1="100" x2="140" y2="124"/></g>
+            </svg>
+          </div>
+          <div class="v-body">
+            <h3 class="v-name">노을채</h3>
+            <p class="meta">4인 · 74㎡ · 퀸 1 · 더블 1 · 옥상 인피니티 풀</p>
+            <p class="meta">옥상 풀 가장자리가 서쪽 수평선과 같은 높이에 맞춰져 있습니다.</p>
+            <div class="row"><b>420,000원</b><span>평일 1박부터</span></div>
+          </div>
+        </article>
+      </div>
+    </div>
+    <p class="rate-note">요금은 예시이며 성수기(7~8월)·연휴에는 달라집니다. 기준 인원 초과 시 1인 20,000원, 24개월 미만 무료.</p>
+  </div>
+</section>
+
+<section class="sec flow-sec" id="flow">
+  <div class="wrap">
+    <div class="sec-hd rv">
+      <div><p class="kicker">하룻밤의 흐름</p><h2>물때에 맞춰<br>움직이는 하루</h2></div>
+      <p>썰물 시간은 날마다 50분쯤 늦어집니다. 아래는 12월 19일 물때를 기준으로 한 예시입니다.</p>
+    </div>
+    <ol class="flow rv">
+      <li><time>15:00</time><h3>체크인</h3><p>비밀번호는 당일 오전 문자로 보내 드립니다. 관리동에서 장화를 고르세요.</p></li>
+      <li class="on"><time>15:30</time><h3>갯벌 산책</h3><p>둑 계단으로 내려가 갯골 가장자리를 따라 걷습니다. 칠게와 짱뚱어 구멍이 보입니다.</p></li>
+      <li><time>17:10</time><h3>노을</h3><p>12월 일몰은 17시 20분 무렵. 물이 들어오는 갯골에 하늘색이 그대로 비칩니다.</p></li>
+      <li><time>18:30</time><h3>바비큐</h3><p>숯과 그릴을 데크에 준비해 둡니다. 강화 순무 김치를 한 통 드립니다.</p></li>
+      <li><time>21:00</time><h3>밤 수영</h3><p>풀 조명은 밤 11시까지 켜 둡니다. 만조 때는 창 아래까지 물이 찹니다.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec" id="facility">
+  <div class="wrap">
+    <div class="sec-hd rv">
+      <div><p class="kicker">부대시설</p><h2>갯벌에서 돌아와<br>바로 씻을 수 있게</h2></div>
+      <p>관리동은 둑 입구에 있습니다. 갯벌 도구 대여와 세척장은 투숙객 모두 무료로 쓰실 수 있습니다.</p>
+    </div>
+    <div class="fac rv">
+      <div>
+        <svg viewBox="0 0 28 28" aria-hidden="true"><path d="M9 4v14h-4v6h10v-4l-2-2V4z"/><path d="M15 10h6l2 2v6"/></svg>
+        <h3>장화·갯벌 도구 대여</h3><p>아동 150mm부터 성인 290mm까지. 호미와 바구니, 장갑도 함께 드립니다.</p>
+      </div>
+      <div>
+        <svg viewBox="0 0 28 28" aria-hidden="true"><path d="M6 6h16"/><path d="M14 6v4"/><path d="M9 14c0 2 1 3 1 5M14 13c0 2 1 4 1 6M19 14c0 2 1 3 1 5"/><path d="M5 24h18"/></svg>
+        <h3>둑 아래 세척장</h3><p>온수 샤워기와 장화 씻는 수조. 겨울에도 따뜻한 물이 나옵니다.</p>
+      </div>
+      <div>
+        <svg viewBox="0 0 28 28" aria-hidden="true"><path d="M4 18c3 0 3-2 6-2s3 2 6 2 3-2 6-2"/><path d="M4 23c3 0 3-2 6-2s3 2 6 2 3-2 6-2"/><path d="M9 14V6a2 2 0 0 1 4 0M17 14V6a2 2 0 0 1 4 0M9 9h8"/></svg>
+        <h3>빌라별 온수 풀</h3><p>연중 28도. 풀 물은 매일 아침 순환 여과하고 퇴실 후 전부 갈아 넣습니다.</p>
+      </div>
+      <div>
+        <svg viewBox="0 0 28 28" aria-hidden="true"><path d="M5 12h18l-2 6H7z"/><path d="M9 18l-2 6M19 18l2 6"/><path d="M10 8c0-2 2-2 2-4M15 8c0-2 2-2 2-4"/></svg>
+        <h3>바비큐 데크</h3><p>숯·그릴·집게 기본 제공. 숯 추가는 1회 15,000원(예시).</p>
+      </div>
+      <div>
+        <svg viewBox="0 0 28 28" aria-hidden="true"><rect x="4" y="9" width="20" height="11" rx="2"/><circle cx="9" cy="20" r="2.5"/><circle cx="19" cy="20" r="2.5"/><path d="M7 9l2-4h10l2 4"/></svg>
+        <h3>빌라 앞 주차</h3><p>빌라마다 1대, 장화채는 2대. 전기차 완속 충전기 2기.</p>
+      </div>
+      <div>
+        <svg viewBox="0 0 28 28" aria-hidden="true"><path d="M6 22V9l8-5 8 5v13"/><path d="M11 22v-7h6v7"/><path d="M4 22h20"/></svg>
+        <h3>관리동 매대</h3><p>숯, 생수, 즉석밥, 강화 쌀 막걸리 같은 기본 물품을 둡니다. 밤 9시까지.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="location" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-hd rv">
+      <div><p class="kicker">오시는 길</p><h2>초지대교를 건너<br>남쪽 해안도로 끝</h2></div>
+      <p>강화 남단 해안도로를 따라 동막해변을 지나면 둑길 입구에 작은 나무 간판이 있습니다.</p>
+    </div>
+    <div class="loc">
+      <div class="map rv" role="img" aria-label="강화도 남단 약도. 초지대교, 동막해변, 갯골 풀빌라 위치">
+        <svg viewBox="0 0 700 500">
+          <rect width="700" height="500" fill="#E3E5E2"/>
+          <!-- mainland -->
+          <path d="M600 0 L700 0 L700 500 L640 500 C630 420 660 360 640 300 C620 240 650 180 630 120 C620 80 610 40 600 0 Z" fill="#E8E1D6"/>
+          <!-- island -->
+          <path d="M80 40 C180 20 300 30 420 50 C520 66 580 110 590 180 C600 250 560 300 540 350 C520 390 470 410 400 418 C320 426 240 420 170 400 C110 382 60 340 50 280 C40 210 30 120 80 40 Z" fill="#F1EBE1" stroke="#CFC5B7"/>
+          <!-- tidal flat band -->
+          <path d="M170 400 C240 420 320 426 400 418 C470 410 520 390 540 350 C560 390 540 440 480 462 C400 488 280 486 190 460 C150 448 130 430 120 410 C140 402 156 396 170 400 Z" fill="#CDBFAE"/>
+          <g stroke="#B8A896" stroke-width="1" fill="none" opacity=".8">
+            <path d="M200 440 C260 452 320 454 380 446"/><path d="M240 466 C300 474 360 474 420 464"/>
+          </g>
+          <!-- strait -->
+          <path d="M590 180 C600 250 560 300 540 350" fill="none" stroke="#9FADB0" stroke-width="2"/>
+          <!-- roads -->
+          <path d="M630 140 L578 150 C540 160 500 220 470 270 C440 320 400 360 340 380 C300 392 270 396 250 398" fill="none" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round"/>
+          <path d="M630 140 L578 150 C540 160 500 220 470 270 C440 320 400 360 340 380 C300 392 270 396 250 398" fill="none" stroke="#A89A8A" stroke-width="2" stroke-linecap="round"/>
+          <path d="M650 60 L572 74" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round"/>
+          <!-- bridges -->
+          <line x1="640" y1="138" x2="580" y2="150" stroke="#2A231E" stroke-width="3"/>
+          <line x1="660" y1="58" x2="590" y2="72" stroke="#2A231E" stroke-width="3"/>
+          <g font-family="Gothic A1" font-size="15" fill="#5E4F43">
+            <text x="570" y="126" text-anchor="end">초지대교</text>
+            <text x="574" y="52" text-anchor="end">강화대교</text>
+            <text x="404" y="392">동막해변</text>
+            <text x="230" y="150" font-size="17" fill="#8D8075">강화도</text>
+            <text x="626" y="250" fill="#8D8075">김포</text>
+            <text x="440" y="462" fill="#3F342C" font-weight="600">동막 갯벌</text>
+          </g>
+          <circle cx="395" cy="362" r="4" fill="#5E4F43"/>
+          <!-- pin -->
+          <g transform="translate(250 398)">
+            <circle r="22" fill="#963430" opacity=".14"/>
+            <circle r="9" fill="#963430"/>
+            <circle r="3.5" fill="#FBF9F5"/>
+          </g>
+          <rect x="236" y="420" width="124" height="34" rx="6" fill="#2A231E"/>
+          <text x="298" y="442" text-anchor="middle" font-family="Gothic A1" font-size="15" fill="#F6F2EB" font-weight="600">갯골 풀빌라</text>
+          <!-- compass -->
+          <g transform="translate(70 450)" font-family="Gothic A1" font-size="13" fill="#6A5D53"><path d="M0 -18 L6 0 L0 -4 L-6 0 Z" fill="#2A231E"/><text x="-4" y="16">N</text></g>
+        </svg>
+      </div>
+      <div class="rv">
+        <div class="routes">
+          <div class="route"><b>자가용</b><p>서울 신촌에서 <strong>약 1시간 30분</strong>. 김포 지나 초지대교를 건너 해안남로를 따라 15분.</p></div>
+          <div class="route"><b>버스</b><p>신촌·영등포에서 강화터미널행 광역버스, 터미널에서 화도면 방면 군내버스로 갈아타 동막해변 하차 후 걸어서 <strong>10분</strong>.</p></div>
+          <div class="route"><b>픽업</b><p>동막해변 정류장에서 15시~18시 사이 미리 말씀 주시면 차로 모시러 갑니다.</p></div>
+        </div>
+        <p class="addr"><span>주소</span>인천광역시 강화군 화도면 해안남로 0000 (예시)</p>
+        <p class="addr"><span>문의</span>000-0000-0000 · 카카오톡 ID: example</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="info" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-hd rv">
+      <div><p class="kicker">이용 안내</p><h2>오시기 전에<br>읽어 주세요</h2></div>
+      <p>아래 규정은 예시입니다. 예약 문의 후 받으시는 안내 문자에 실제 규정이 적혀 있습니다.</p>
+    </div>
+    <div class="info rv">
+      <div>
+        <h3>머무는 시간과 규칙</h3>
+        <dl class="dl">
+          <div><dt>체크인</dt><dd class="num">15:00 ~ 21:00</dd></div>
+          <div><dt>체크아웃</dt><dd class="num">11:00 (늦은 퇴실 1시간 20,000원)</dd></div>
+          <div><dt>풀 운영</dt><dd class="num">07:00 ~ 23:00, 어린이는 보호자와 함께</dd></div>
+          <div><dt>바비큐</dt><dd class="num">17:00 ~ 22:00, 데크에서만</dd></div>
+          <div><dt>반려동물</dt><dd>장화채만 소형견 1마리 가능(1박 30,000원)</dd></div>
+          <div><dt>금연</dt><dd>빌라 안과 데크 전 구역 금연</dd></div>
+        </dl>
+      </div>
+      <div>
+        <h3>취소·환불</h3>
+        <table class="refund">
+          <thead><tr><th>취소 시점</th><th>환불</th></tr></thead>
+          <tbody>
+            <tr><td>이용 10일 전까지</td><td>100%</td></tr>
+            <tr><td>7~9일 전</td><td>70%</td></tr>
+            <tr><td>4~6일 전</td><td>50%</td></tr>
+            <tr><td>3일 전 ~ 당일</td><td>환불 없음</td></tr>
+          </tbody>
+        </table>
+        <p class="refund-note">기상 특보로 강화 진입 도로가 통제되면 날짜 변경이나 전액 환불을 해 드립니다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="wrap">
+    <div>
+      <h2>원하는 날 썰물 시간이 궁금하다면</h2>
+      <p>날짜만 알려 주시면 그날 물때와 빈 빌라를 함께 보내 드립니다.</p>
+    </div>
+    <div class="cta-act">
+      <a href="#book" class="p">날짜 문의하기</a>
+      <a href="#villas" class="s">빌라 다시 보기</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>갯골 풀빌라 강화 · 인천광역시 강화군 화도면 (예시) · 000-0000-0000</span>
+    <span>사업자 정보는 예약 안내 시 제공</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var d=new Date();d.setDate(d.getDate()+14);
+  var e=new Date(d);e.setDate(e.getDate()+1);
+  function f(x){return x.toISOString().slice(0,10)}
+  document.getElementById('ci').value=f(d);
+  document.getElementById('co').value=f(e);
+  var form=document.getElementById('bookForm');
+  form.addEventListener('submit',function(ev){ev.preventDefault();form.classList.add('sent');});
+  var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{rootMargin:'0px 0px -60px 0px'}):null;
+  document.querySelectorAll('.rv').forEach(function(el){io?io.observe(el):el.classList.add('in')});
+})();
+</script>
+</body>
+</html>

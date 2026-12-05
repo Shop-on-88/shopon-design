@@ -1,0 +1,666 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Holding Point Hotel — Airport hotel five minutes from NAIA</title>
+<meta name="description" content="A 64-room airport hotel in Pasay, five minutes from NAIA terminals. Overnight and 6- or 12-hour day-use rooms, free terminal shuttle every 30 minutes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#EFF1ED;
+  --surface:#FFFFFF;
+  --soft:#E4E8E2;
+  --ink:#18221F;
+  --ink2:#2B3632;
+  --muted:#55615C;
+  --line:#D2D8D2;
+  --line2:#E3E7E2;
+  --green:#1E7A4C;
+  --green-d:#17633D;
+  --green-t:#E2EFE7;
+  --sans:'Archivo',sans-serif;
+  --mono:'JetBrains Mono',monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+svg{display:block}
+button,input,select{font:inherit;color:inherit}
+.wrap{max-width:1280px;margin:0 auto;padding:0 40px}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+
+/* header */
+.hd{border-bottom:1px solid var(--line);background:var(--bg)}
+.hd .wrap{display:flex;align-items:center;height:72px;gap:40px}
+.logo{display:flex;align-items:center;gap:12px}
+.logo b{font-weight:700;font-size:18px;letter-spacing:-.01em;display:block;line-height:1.2}
+.logo small{display:block;font-size:12px;color:var(--muted);line-height:1.3}
+.nav{display:flex;gap:28px;margin-left:auto;font-size:15px}
+.nav a{padding:12px 0;border-bottom:2px solid transparent;transition:border-color .2s}
+.nav a:hover{border-color:var(--green)}
+.hd-btn{height:40px;padding:0 18px;border-radius:8px;border:1px solid var(--ink);display:inline-flex;align-items:center;font-weight:600;font-size:15px;white-space:nowrap;flex:none;transition:background .2s,color .2s}
+.hd-btn:hover{background:var(--ink);color:var(--bg)}
+
+/* hero */
+.hero{padding:48px 0 64px}
+.hero-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px;align-items:start}
+.hero-meta{display:flex;align-items:center;gap:12px;font-size:14px;color:var(--muted)}
+.sign{display:inline-flex;align-items:center;height:28px;padding:0 8px;background:var(--ink);color:#F2D04A;font-family:var(--mono);font-weight:500;font-size:13px;border-radius:4px}
+.hero h1{font-size:50px;line-height:1.12;font-weight:600;letter-spacing:-.025em;margin-top:20px}
+.hero-lead{font-size:17px;color:var(--muted);margin-top:20px;max-width:460px}
+
+/* boarding-pass booking */
+.pass{margin-top:32px;background:var(--surface);border:1px solid var(--line);border-radius:16px;position:relative}
+.pass-top{padding:20px 24px}
+.pass-top h2{font-size:16px;font-weight:600}
+.stay{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.stay label{position:relative;cursor:pointer}
+.stay input{position:absolute;opacity:0;pointer-events:none}
+.stay span{display:flex;flex-direction:column;justify-content:center;height:56px;padding:0 12px;border:1px solid var(--line);border-radius:8px;font-size:14px;font-weight:600;line-height:1.3;transition:border-color .2s,background .2s}
+.stay span small{font-weight:400;font-size:12px;color:var(--muted)}
+.stay input:checked+span{border-color:var(--green);background:var(--green-t)}
+.stay input:focus-visible+span{outline:2px solid var(--green)}
+.perf{position:relative;height:0;border-top:1px dashed var(--line)}
+.perf::before,.perf::after{content:"";position:absolute;top:-12px;width:24px;height:24px;border-radius:50%;background:var(--bg);border:1px solid var(--line)}
+.perf::before{left:-13px;clip-path:inset(0 0 0 50%)}
+.perf::after{right:-13px;clip-path:inset(0 50% 0 0)}
+.pass-bot{padding:20px 24px 24px}
+.fgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.f{display:flex;flex-direction:column;gap:4px}
+.f.full{grid-column:1/-1}
+.f label{font-size:13px;color:var(--muted);font-weight:500}
+.f input,.f select{height:44px;border:1px solid var(--line);border-radius:8px;background:var(--bg);padding:0 12px;font-size:15px;width:100%;min-width:0}
+.f input:focus,.f select:focus{outline:2px solid var(--green);outline-offset:-1px}
+.pass-act{display:flex;align-items:center;gap:16px;margin-top:16px}
+.btn{height:48px;padding:0 24px;border:0;border-radius:8px;background:var(--green);color:#fff;font-weight:600;font-size:16px;cursor:pointer;transition:background .2s;white-space:nowrap}
+.btn:hover{background:var(--green-d)}
+.pass-act p{font-size:13px;color:var(--muted);line-height:1.45}
+.done{display:none;margin-top:12px;padding:10px 14px;border-radius:8px;background:var(--green-t);font-size:14px}
+form.sent .done{display:block}
+
+.window{border-radius:24px;overflow:hidden;background:#2A3640;aspect-ratio:7/6}
+.window svg{width:100%;height:100%}
+.win-cap{display:flex;justify-content:space-between;gap:16px;font-size:14px;color:var(--muted);margin-top:12px}
+
+/* rate strip */
+.rates{background:var(--ink);color:#E9EEEA}
+.rates .wrap{display:grid;grid-template-columns:repeat(3,1fr)}
+.rates .r{padding:28px 32px 28px 0}
+.rates .r+.r{padding-left:32px;border-left:1px solid #34413C}
+.rates span{display:block;font-size:14px;color:#A9B6B0}
+.rates b{display:block;font-size:30px;font-weight:600;letter-spacing:-.02em;margin-top:4px;font-variant-numeric:tabular-nums}
+.rates b small{font-size:15px;font-weight:400;color:#A9B6B0;margin-left:4px}
+.rates p{font-size:14px;color:#C6D0CB;margin-top:4px}
+
+/* sections */
+.sec{padding:104px 0}
+.sec-hd{display:flex;justify-content:space-between;align-items:flex-end;gap:48px;margin-bottom:48px}
+.sec-hd h2{font-size:38px;font-weight:600;line-height:1.2;letter-spacing:-.02em;max-width:620px}
+.sec-hd p{font-size:16px;color:var(--muted);max-width:460px}
+
+/* rooms list */
+.rooms{border-top:1px solid var(--ink)}
+.room{display:grid;grid-template-columns:200px minmax(0,1.3fr) minmax(0,1fr) 220px;gap:32px;padding:28px 0;border-bottom:1px solid var(--line);align-items:center}
+.plan{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px;aspect-ratio:4/3}
+.plan svg{width:100%;height:100%}
+.room h3{font-size:22px;font-weight:600;letter-spacing:-.01em}
+.room .d{font-size:15px;color:var(--muted);margin-top:4px}
+.room ul{list-style:none;display:grid;grid-template-columns:auto auto;gap:4px 24px;font-size:14px}
+.room ul li{display:flex;gap:8px;align-items:center}
+.room ul svg{flex:none;width:16px;height:16px;stroke:var(--ink2);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.room .px{text-align:right}
+.room .px div{display:flex;justify-content:flex-end;align-items:baseline;gap:8px}
+.room .px span{font-size:13px;color:var(--muted)}
+.room .px b{font-size:22px;font-weight:600;font-variant-numeric:tabular-nums}
+.room .px .day b{font-size:16px;font-weight:500}
+.rooms-note{font-size:14px;color:var(--muted);margin-top:20px}
+
+/* shuttle */
+.shuttle{background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.sh-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:56px;align-items:start}
+.sh-grid h2{font-size:38px;font-weight:600;line-height:1.2;letter-spacing:-.02em}
+.sh-grid .lead{font-size:16px;color:var(--muted);margin-top:16px}
+.sh-facts{margin-top:32px;border-top:1px solid var(--line)}
+.sh-facts div{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid var(--line);font-size:15px}
+.sh-facts dt{color:var(--muted)}
+.board{border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.board-hd{display:flex;justify-content:space-between;align-items:center;padding:16px 24px;background:var(--soft);font-size:14px;font-weight:600}
+.board-hd span{font-weight:400;color:var(--muted)}
+.board table{width:100%;border-collapse:collapse}
+.board th{text-align:left;font-size:13px;color:var(--muted);font-weight:500;padding:12px 24px;border-bottom:1px solid var(--line)}
+.board td{padding:16px 24px;border-bottom:1px solid var(--line2);font-size:15px}
+.board tr:last-child td{border-bottom:0}
+.board td.t{font-family:var(--mono);font-size:16px;font-weight:500}
+.term{display:inline-flex;align-items:center;justify-content:center;min-width:40px;height:28px;padding:0 8px;border-radius:4px;background:var(--ink);color:#F2D04A;font-family:var(--mono);font-size:13px;font-weight:500}
+.board td.s{color:var(--muted);font-size:14px}
+.board td.s.on{color:var(--green);font-weight:600}
+
+/* facilities */
+.fac{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.fbox{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:28px}
+.fbox.big{grid-row:span 2;display:flex;flex-direction:column;background:var(--ink);color:#E9EEEA;border-color:var(--ink)}
+.fbox svg.i{width:28px;height:28px;stroke:var(--ink);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.fbox.big svg.i{stroke:#E9EEEA}
+.fbox h3{font-size:18px;font-weight:600;margin-top:16px}
+.fbox p{font-size:15px;color:var(--muted);margin-top:6px}
+.fbox.big p{color:#BAC6C0;margin-bottom:24px}
+.menu{margin-top:auto;padding-top:24px;border-top:1px solid #34413C}
+.menu div{display:flex;justify-content:space-between;gap:16px;padding:10px 0;font-size:15px;border-bottom:1px solid #2B3632}
+.menu div:last-child{border-bottom:0}
+.menu span{font-variant-numeric:tabular-nums;color:#E9EEEA}
+
+/* location */
+.loc{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:48px;align-items:start}
+.map{border-radius:20px;overflow:hidden;border:1px solid var(--line);aspect-ratio:7/5;background:#E6E9E3}
+.map svg{width:100%;height:100%}
+.ways{border-top:1px solid var(--ink)}
+.way{padding:20px 0;border-bottom:1px solid var(--line)}
+.way h3{font-size:17px;font-weight:600;display:flex;justify-content:space-between;gap:16px}
+.way h3 span{font-family:var(--mono);font-size:14px;font-weight:500;color:var(--green)}
+.way p{font-size:15px;color:var(--muted);margin-top:4px}
+.addr{margin-top:24px;font-size:15px}
+.addr span{display:block;font-size:13px;color:var(--muted)}
+
+/* info */
+.info{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.ib{border-top:2px solid var(--ink);padding-top:20px}
+.ib h3{font-size:18px;font-weight:600}
+.ib dl{margin-top:12px}
+.ib dl div{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}
+.ib dt{color:var(--muted)}
+.ib dd{text-align:right;font-variant-numeric:tabular-nums}
+.ib p{font-size:15px;color:var(--muted);margin-top:12px}
+
+/* cta */
+.cta{background:var(--ink);color:#fff}
+.cta .wrap{display:flex;justify-content:space-between;align-items:center;gap:32px;padding-top:56px;padding-bottom:56px}
+.cta h2{font-size:30px;font-weight:600;letter-spacing:-.02em;line-height:1.25}
+.cta p{font-size:15px;color:#BAC6C0;margin-top:6px}
+.cta a{height:48px;padding:0 24px;border-radius:8px;background:var(--green);color:#fff;font-weight:600;display:inline-flex;align-items:center;flex:none;transition:background .2s}
+.cta a:hover{background:var(--green-d)}
+footer{padding:32px 0 48px;font-size:13px;color:var(--muted)}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+.rv{opacity:0;transform:translateY(12px);transition:opacity .5s ease,transform .5s ease}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+
+@media (max-width:1100px){
+  .nav{display:none}
+  .hd-btn{margin-left:auto}
+  .hero-grid{grid-template-columns:minmax(0,1fr)}
+  .window{aspect-ratio:16/10}
+  .room{grid-template-columns:160px minmax(0,1fr);gap:20px 24px}
+  .room ul{grid-column:2}
+  .room .px{grid-column:2;text-align:left}
+  .room .px div{justify-content:flex-start}
+  .sh-grid,.loc{grid-template-columns:minmax(0,1fr)}
+  .fac{grid-template-columns:repeat(2,1fr)}
+  .info{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:720px){
+  .wrap{padding:0 20px}
+  .hd .wrap{height:64px}
+  .logo small{display:none}
+  .logo b{font-size:16px;white-space:nowrap}
+  .hd .wrap{gap:12px;justify-content:space-between}
+  .board th:nth-child(3),.board td:nth-child(3){display:none}
+  .term{min-width:32px;padding:0 6px}
+  .hero{padding:24px 0 48px}
+  .hero-grid{gap:28px}
+  .window{aspect-ratio:4/3;border-radius:16px}
+  .win-cap{flex-direction:column;gap:2px}
+  .hero h1{font-size:34px}
+  .hero-lead{font-size:16px}
+  .pass-top,.pass-bot{padding:16px}
+  .stay span{padding:0 8px;font-size:13px}
+  .pass-act{flex-direction:column;align-items:stretch}
+  .rates .wrap{grid-template-columns:1fr}
+  .rates .r,.rates .r+.r{padding:20px 0;border-left:0}
+  .rates .r+.r{border-top:1px solid #34413C}
+  .sec{padding:72px 0}
+  .sec-hd{flex-direction:column;align-items:flex-start;gap:12px;margin-bottom:32px}
+  .sec-hd h2,.sh-grid h2{font-size:30px}
+  .room{grid-template-columns:minmax(0,1fr)}
+  .room ul,.room .px{grid-column:1}
+  .plan{max-width:220px}
+  .map{aspect-ratio:auto;height:330px}
+  .map svg{width:462px;height:330px;margin-left:-12px}
+  .board th,.board td{padding:12px 14px}
+  .fac{grid-template-columns:1fr}
+  .fbox.big{grid-row:auto}
+  .cta .wrap{flex-direction:column;align-items:stretch}
+  .cta a{justify-content:center}
+}
+</style>
+</head>
+<body>
+
+<header class="hd">
+  <div class="wrap">
+    <a href="#" class="logo" aria-label="Holding Point Hotel">
+      <svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="8" fill="#18221F"/><g stroke="#F2D04A" stroke-width="2"><line x1="8" y1="12" x2="28" y2="12"/><line x1="8" y1="16" x2="28" y2="16"/></g><g stroke="#F2D04A" stroke-width="2" stroke-dasharray="3 2"><line x1="8" y1="21" x2="28" y2="21"/><line x1="8" y1="25" x2="28" y2="25"/></g></svg>
+      <span><b>Holding Point Hotel</b><small>Pasay · 5 min from NAIA</small></span>
+    </a>
+    <nav class="nav">
+      <a href="#rooms">Rooms</a>
+      <a href="#shuttle">Shuttle</a>
+      <a href="#facilities">Facilities</a>
+      <a href="#location">Getting here</a>
+      <a href="#info">Stay info</a>
+    </nav>
+    <a href="#book" class="hd-btn">Send inquiry</a>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="hero-meta"><span class="sign">T1 T2 T3</span>Free shuttle every 30 minutes, all night</p>
+      <h1>Sleep five minutes from your gate, even if it's only for six hours</h1>
+      <p class="hero-lead">64 quiet rooms in Pasay with blackout curtains and double glazing. Book a full night, or a 6- or 12-hour day-use room for an early flight or a long layover.</p>
+
+      <form class="pass" id="book" novalidate>
+        <div class="pass-top">
+          <h2>What kind of stay?</h2>
+          <div class="stay" role="radiogroup" aria-label="Stay type">
+            <label><input type="radio" name="st" value="6"><span>6 hours<small>from ₱1,950</small></span></label>
+            <label><input type="radio" name="st" value="12"><span>12 hours<small>from ₱2,900</small></span></label>
+            <label><input type="radio" name="st" value="n" checked><span>Overnight<small>from ₱3,800</small></span></label>
+          </div>
+        </div>
+        <div class="perf" aria-hidden="true"></div>
+        <div class="pass-bot">
+          <div class="fgrid">
+            <div class="f"><label for="d1">Arrival date</label><input type="date" id="d1"></div>
+            <div class="f"><label for="t1">Arrival time</label><input type="time" id="t1" value="22:30"></div>
+            <div class="f"><label for="g1">Guests</label><select id="g1"><option>1 adult</option><option selected>2 adults</option><option>2 adults, 1 child</option><option>2 adults, 2 children</option><option>3 adults</option><option>4 adults</option></select></div>
+            <div class="f"><label for="fl">Flight no. (optional)</label><input id="fl" placeholder="e.g. XX 000"></div>
+          </div>
+          <div class="pass-act">
+            <button class="btn" type="submit">Check availability</button>
+            <p>This sends an inquiry only. Nothing is booked or charged.</p>
+          </div>
+          <p class="done" role="status">Thanks. Our front desk will reply by SMS or email.</p>
+        </div>
+      </form>
+    </div>
+
+    <div>
+      <div class="window" role="img" aria-label="Hotel room at dusk, a plane climbing past the window over the runway lights">
+        <svg viewBox="0 0 700 600" preserveAspectRatio="xMidYMid slice">
+          <defs>
+            <linearGradient id="dusk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3A4E66"/><stop offset=".55" stop-color="#8A8FA0"/><stop offset=".85" stop-color="#D9A57E"/><stop offset="1" stop-color="#E8BE8E"/></linearGradient>
+            <linearGradient id="apron" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4A5258"/><stop offset="1" stop-color="#2B3136"/></linearGradient>
+            <linearGradient id="roomwall" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#C9CDC6"/><stop offset="1" stop-color="#A8AEA6"/></linearGradient>
+            <linearGradient id="bed" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F4F2EC"/><stop offset="1" stop-color="#D8D6CE"/></linearGradient>
+            <linearGradient id="throw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2A7E52"/><stop offset="1" stop-color="#1B5C3B"/></linearGradient>
+            <linearGradient id="curt" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3C4743"/><stop offset=".5" stop-color="#55615C"/><stop offset="1" stop-color="#3C4743"/></linearGradient>
+            <linearGradient id="lamp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6DDA9"/><stop offset="1" stop-color="#E7B969"/></linearGradient>
+            <radialGradient id="lampGlow" cx="610" cy="330" r="160" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#F6DDA9" stop-opacity=".45"/><stop offset="1" stop-color="#F6DDA9" stop-opacity="0"/></radialGradient>
+          </defs>
+          <!-- wall -->
+          <rect width="700" height="600" fill="url(#roomwall)"/>
+          <rect width="700" height="600" fill="url(#lampGlow)"/>
+          <!-- window opening -->
+          <g>
+            <rect x="80" y="50" width="470" height="300" fill="url(#dusk)"/>
+            <!-- city skyline far -->
+            <path d="M80 262 h20 v-14 h14 v8 h18 v-22 h10 v22 h16 v-10 h22 v16 h30 v-28 h12 v28 h20 v-8 h26 v14 h40 v-18 h14 v18 h30 v-12 h20 v16 h40 v-24 h10 v24 h30 v-8 h22 v12 h26 v-16 h12 v18 h8 V280 H80Z" fill="#5C6273" opacity=".7"/>
+            <!-- runway area -->
+            <rect x="80" y="276" width="470" height="74" fill="url(#apron)"/>
+            <path d="M80 300 L550 288 L550 300 L80 318 Z" fill="#3A4045"/>
+            <g fill="#F4E3A1"><circle cx="100" cy="316" r="2"/><circle cx="150" cy="314" r="2"/><circle cx="200" cy="312" r="2"/><circle cx="250" cy="310" r="2"/><circle cx="300" cy="308" r="2"/><circle cx="350" cy="306" r="2"/><circle cx="400" cy="304" r="2"/><circle cx="450" cy="302" r="2"/><circle cx="500" cy="300" r="2"/></g>
+            <g fill="#9FD6B5"><circle cx="110" cy="300" r="1.8"/><circle cx="170" cy="299" r="1.8"/><circle cx="230" cy="297" r="1.8"/><circle cx="290" cy="296" r="1.8"/><circle cx="350" cy="294" r="1.8"/><circle cx="410" cy="293" r="1.8"/><circle cx="470" cy="291" r="1.8"/><circle cx="530" cy="289" r="1.8"/></g>
+            <g fill="#8FB4E0"><circle cx="130" cy="328" r="1.6"/><circle cx="210" cy="326" r="1.6"/><circle cx="290" cy="323" r="1.6"/><circle cx="370" cy="321" r="1.6"/><circle cx="450" cy="318" r="1.6"/></g>
+            <!-- control tower -->
+            <g fill="#3F4654"><rect x="470" y="210" width="10" height="70"/><path d="M458 196 h34 l-6 16 h-22 Z"/></g>
+            <rect x="462" y="200" width="26" height="6" fill="#E8C98E"/>
+            <!-- climbing plane -->
+            <g transform="translate(300 150) rotate(-14)">
+              <path d="M-80 0 C-60 -6 40 -8 70 -4 C82 -2 86 4 74 6 C40 10 -60 10 -80 6 Z" fill="#E9ECEF"/>
+              <path d="M-10 2 L-40 34 L-26 34 L20 4 Z" fill="#C9CED4"/>
+              <path d="M-10 -2 L-30 -22 L-20 -22 L14 -3 Z" fill="#D9DDE2"/>
+              <path d="M-72 0 L-86 -24 L-76 -24 L-56 -2 Z" fill="#C9CED4"/>
+              <rect x="-30" y="12" width="20" height="8" rx="4" fill="#AEB4BB"/>
+              <g fill="#5A6470"><circle cx="40" cy="-1" r="1.4"/><circle cx="30" cy="-1" r="1.4"/><circle cx="20" cy="-1" r="1.4"/><circle cx="10" cy="-1" r="1.4"/><circle cx="0" cy="-1" r="1.4"/><circle cx="-10" cy="-1" r="1.4"/><circle cx="-20" cy="-1" r="1.4"/></g>
+              <circle cx="-84" cy="-22" r="2" fill="#E25A4A"/>
+            </g>
+            <!-- double glazing frame -->
+            <rect x="80" y="50" width="470" height="300" fill="none" stroke="#E4E6E1" stroke-width="12"/>
+            <line x1="315" y1="50" x2="315" y2="350" stroke="#E4E6E1" stroke-width="8"/>
+            <path d="M92 62 L200 62 L120 160 Z" fill="#FFFFFF" opacity=".06"/>
+          </g>
+          <!-- blackout curtain -->
+          <path d="M30 30 L110 30 C104 120 116 240 108 380 L30 380 Z" fill="url(#curt)"/>
+          <g stroke="#2F3935" stroke-width="2" opacity=".6"><path d="M52 34 C48 140 56 260 50 378"/><path d="M78 34 C74 140 84 260 78 378"/></g>
+          <rect x="20" y="22" width="580" height="8" rx="4" fill="#3C4743"/>
+          <!-- headboard & bed -->
+          <rect x="0" y="380" width="700" height="220" fill="#8C8F86"/>
+          <rect x="60" y="360" width="460" height="70" rx="10" fill="#4A5550"/>
+          <path d="M40 430 H560 L600 600 H0 Z" fill="url(#bed)"/>
+          <rect x="90" y="408" width="150" height="44" rx="14" fill="#FBFAF6"/>
+          <rect x="260" y="408" width="150" height="44" rx="14" fill="#FBFAF6"/>
+          <path d="M20 500 H580 L600 600 H0 Z" fill="url(#throw)"/>
+          <path d="M20 500 H580 L582 510 H18 Z" fill="#2F8A5B"/>
+          <!-- eye mask & boarding pass on bed -->
+          <g transform="translate(330 470) rotate(-8)"><rect width="90" height="36" rx="4" fill="#FFFFFF"/><rect x="62" width="28" height="36" fill="#F2D04A"/><line x1="62" y1="0" x2="62" y2="36" stroke="#C9CCC6" stroke-dasharray="2 2"/><rect x="8" y="8" width="40" height="4" fill="#AAB0AB"/><rect x="8" y="18" width="30" height="4" fill="#C9CCC6"/></g>
+          <!-- nightstand + lamp -->
+          <rect x="580" y="430" width="100" height="90" rx="4" fill="#5B5246"/>
+          <rect x="580" y="430" width="100" height="10" fill="#6D6355"/>
+          <rect x="626" y="380" width="8" height="52" fill="#3B3F3C"/>
+          <path d="M596 330 h68 l10 52 h-88 Z" fill="url(#lamp)"/>
+          <!-- carry-on suitcase -->
+          <g transform="translate(600 470)">
+            <rect x="0" y="0" width="70" height="110" rx="10" fill="#2B3632"/>
+            <rect x="26" y="-28" width="18" height="30" rx="4" fill="none" stroke="#2B3632" stroke-width="5"/>
+            <g stroke="#3B4743" stroke-width="3"><line x1="18" y1="12" x2="18" y2="98"/><line x1="52" y1="12" x2="52" y2="98"/></g>
+            <rect x="46" y="18" width="16" height="26" rx="2" fill="#F2D04A"/>
+          </g>
+        </svg>
+      </div>
+      <div class="win-cap"><span>Runway-view King, 7th floor</span><span class="mono">Sunset · 17:31</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="rates">
+  <div class="wrap">
+    <div class="r"><span>Day use · 6 hours</span><b>₱1,950<small>/ room</small></b><p>Any start time, 24 hours a day</p></div>
+    <div class="r"><span>Day use · 12 hours</span><b>₱2,900<small>/ room</small></b><p>Good for a long layover or a red-eye</p></div>
+    <div class="r"><span>Overnight</span><b>₱3,800<small>/ night</small></b><p>Check in 2 PM, check out 12 noon</p></div>
+  </div>
+</section>
+
+<section class="sec" id="rooms">
+  <div class="wrap">
+    <div class="sec-hd rv">
+      <h2>Four room types, all with blackout curtains and a desk</h2>
+      <p>Rates below are sample rates for a Quiet Queen and up. Every room has its own bathroom with a rain shower, a kettle and a USB-C charging point by the bed.</p>
+    </div>
+    <div class="rooms">
+      <article class="room rv">
+        <div class="plan">
+          <svg viewBox="0 0 200 150" aria-hidden="true">
+            <rect x="10" y="10" width="180" height="130" fill="#F6F7F4" stroke="#18221F" stroke-width="3"/>
+            <rect x="10" y="10" width="58" height="56" fill="#E4E8E2" stroke="#18221F" stroke-width="2"/>
+            <rect x="96" y="40" width="70" height="80" rx="4" fill="#E2EFE7" stroke="#1E7A4C" stroke-width="2"/>
+            <rect x="102" y="44" width="26" height="14" rx="3" fill="#fff" stroke="#1E7A4C"/><rect x="134" y="44" width="26" height="14" rx="3" fill="#fff" stroke="#1E7A4C"/>
+            <rect x="20" y="104" width="50" height="22" fill="#fff" stroke="#55615C"/>
+            <line x1="40" y1="140" x2="170" y2="140" stroke="#8FB4E0" stroke-width="5"/>
+            <path d="M68 66 A22 22 0 0 1 68 88" fill="none" stroke="#55615C"/>
+          </svg>
+        </div>
+        <div><h3>Quiet Queen</h3><p class="d">Inner-courtyard side, the quietest rooms in the building.</p></div>
+        <ul>
+          <li><svg viewBox="0 0 16 16"><circle cx="6" cy="5" r="2.5"/><path d="M1.5 14c.5-3 2.5-4.5 4.5-4.5s4 1.5 4.5 4.5"/><circle cx="11.5" cy="6" r="2"/></svg>2 guests</li>
+          <li><svg viewBox="0 0 16 16"><rect x="2" y="2" width="12" height="12"/><path d="M2 8h4M10 2v4"/></svg>18 m²</li>
+          <li><svg viewBox="0 0 16 16"><path d="M1 12V5M15 12V8H1"/><rect x="3" y="6" width="4" height="2"/></svg>1 queen bed</li>
+          <li><svg viewBox="0 0 16 16"><path d="M3 14V4l5-2 5 2v10"/></svg>Courtyard view</li>
+        </ul>
+        <div class="px"><div><span>Overnight</span><b>₱3,800</b></div><div class="day"><span>6h / 12h</span><b>₱1,950 / ₱2,900</b></div></div>
+      </article>
+
+      <article class="room rv">
+        <div class="plan">
+          <svg viewBox="0 0 200 150" aria-hidden="true">
+            <rect x="10" y="10" width="180" height="130" fill="#F6F7F4" stroke="#18221F" stroke-width="3"/>
+            <rect x="10" y="10" width="58" height="56" fill="#E4E8E2" stroke="#18221F" stroke-width="2"/>
+            <rect x="88" y="34" width="38" height="86" rx="4" fill="#E2EFE7" stroke="#1E7A4C" stroke-width="2"/>
+            <rect x="140" y="34" width="38" height="86" rx="4" fill="#E2EFE7" stroke="#1E7A4C" stroke-width="2"/>
+            <rect x="94" y="38" width="26" height="14" rx="3" fill="#fff" stroke="#1E7A4C"/><rect x="146" y="38" width="26" height="14" rx="3" fill="#fff" stroke="#1E7A4C"/>
+            <rect x="20" y="104" width="50" height="22" fill="#fff" stroke="#55615C"/>
+            <line x1="40" y1="140" x2="170" y2="140" stroke="#8FB4E0" stroke-width="5"/>
+          </svg>
+        </div>
+        <div><h3>Twin Transit</h3><p class="d">Two single beds for colleagues, friends or a parent and grown-up child.</p></div>
+        <ul>
+          <li><svg viewBox="0 0 16 16"><circle cx="6" cy="5" r="2.5"/><path d="M1.5 14c.5-3 2.5-4.5 4.5-4.5s4 1.5 4.5 4.5"/><circle cx="11.5" cy="6" r="2"/></svg>2 guests</li>
+          <li><svg viewBox="0 0 16 16"><rect x="2" y="2" width="12" height="12"/><path d="M2 8h4M10 2v4"/></svg>22 m²</li>
+          <li><svg viewBox="0 0 16 16"><path d="M1 12V5M15 12V8H1"/><rect x="3" y="6" width="4" height="2"/></svg>2 single beds</li>
+          <li><svg viewBox="0 0 16 16"><path d="M2 12h12M4 12V6h8v6"/></svg>Street side</li>
+        </ul>
+        <div class="px"><div><span>Overnight</span><b>₱4,200</b></div><div class="day"><span>6h / 12h</span><b>₱2,150 / ₱3,200</b></div></div>
+      </article>
+
+      <article class="room rv">
+        <div class="plan">
+          <svg viewBox="0 0 200 150" aria-hidden="true">
+            <rect x="10" y="10" width="180" height="130" fill="#F6F7F4" stroke="#18221F" stroke-width="3"/>
+            <rect x="10" y="10" width="50" height="50" fill="#E4E8E2" stroke="#18221F" stroke-width="2"/>
+            <rect x="84" y="24" width="88" height="70" rx="4" fill="#E2EFE7" stroke="#1E7A4C" stroke-width="2"/>
+            <rect x="92" y="28" width="34" height="14" rx="3" fill="#fff" stroke="#1E7A4C"/><rect x="132" y="28" width="34" height="14" rx="3" fill="#fff" stroke="#1E7A4C"/>
+            <rect x="20" y="104" width="50" height="22" fill="#fff" stroke="#55615C"/>
+            <rect x="130" y="102" width="44" height="26" rx="3" fill="#fff" stroke="#55615C"/>
+            <line x1="30" y1="140" x2="180" y2="140" stroke="#8FB4E0" stroke-width="5"/>
+            <line x1="30" y1="140" x2="180" y2="140" stroke="#F2D04A" stroke-width="2" stroke-dasharray="4 4"/>
+          </svg>
+        </div>
+        <div><h3>Runway-view King</h3><p class="d">Floors 6 to 8 facing the airfield. Triple glazing keeps engine noise down.</p></div>
+        <ul>
+          <li><svg viewBox="0 0 16 16"><circle cx="6" cy="5" r="2.5"/><path d="M1.5 14c.5-3 2.5-4.5 4.5-4.5s4 1.5 4.5 4.5"/><circle cx="11.5" cy="6" r="2"/></svg>2 guests</li>
+          <li><svg viewBox="0 0 16 16"><rect x="2" y="2" width="12" height="12"/><path d="M2 8h4M10 2v4"/></svg>26 m²</li>
+          <li><svg viewBox="0 0 16 16"><path d="M1 12V5M15 12V8H1"/><rect x="3" y="6" width="4" height="2"/></svg>1 king bed</li>
+          <li><svg viewBox="0 0 16 16"><path d="M1 9l14-4-2 6z"/></svg>Airfield view</li>
+        </ul>
+        <div class="px"><div><span>Overnight</span><b>₱5,200</b></div><div class="day"><span>6h / 12h</span><b>₱2,600 / ₱3,900</b></div></div>
+      </article>
+
+      <article class="room rv">
+        <div class="plan">
+          <svg viewBox="0 0 200 150" aria-hidden="true">
+            <rect x="10" y="10" width="180" height="130" fill="#F6F7F4" stroke="#18221F" stroke-width="3"/>
+            <rect x="10" y="10" width="50" height="50" fill="#E4E8E2" stroke="#18221F" stroke-width="2"/>
+            <rect x="74" y="20" width="62" height="64" rx="4" fill="#E2EFE7" stroke="#1E7A4C" stroke-width="2"/>
+            <rect x="146" y="20" width="34" height="80" rx="4" fill="#E2EFE7" stroke="#1E7A4C" stroke-width="2"/>
+            <line x1="146" y1="60" x2="180" y2="60" stroke="#1E7A4C" stroke-width="2"/>
+            <rect x="80" y="24" width="22" height="12" rx="3" fill="#fff" stroke="#1E7A4C"/><rect x="108" y="24" width="22" height="12" rx="3" fill="#fff" stroke="#1E7A4C"/>
+            <rect x="20" y="104" width="62" height="24" fill="#fff" stroke="#55615C"/>
+            <line x1="30" y1="140" x2="180" y2="140" stroke="#8FB4E0" stroke-width="5"/>
+          </svg>
+        </div>
+        <div><h3>Family Gate Room</h3><p class="d">A queen bed and a bunk bed, with a larger luggage bench for balikbayan boxes.</p></div>
+        <ul>
+          <li><svg viewBox="0 0 16 16"><circle cx="6" cy="5" r="2.5"/><path d="M1.5 14c.5-3 2.5-4.5 4.5-4.5s4 1.5 4.5 4.5"/><circle cx="11.5" cy="6" r="2"/></svg>4 guests</li>
+          <li><svg viewBox="0 0 16 16"><rect x="2" y="2" width="12" height="12"/><path d="M2 8h4M10 2v4"/></svg>32 m²</li>
+          <li><svg viewBox="0 0 16 16"><path d="M1 12V5M15 12V8H1"/><rect x="3" y="6" width="4" height="2"/></svg>Queen + bunk</li>
+          <li><svg viewBox="0 0 16 16"><rect x="3" y="4" width="10" height="9" rx="1"/><path d="M6 4V2h4v2"/></svg>Box storage</li>
+        </ul>
+        <div class="px"><div><span>Overnight</span><b>₱5,900</b></div><div class="day"><span>6h / 12h</span><b>₱2,900 / ₱4,300</b></div></div>
+      </article>
+    </div>
+    <p class="rooms-note">Sample rates in Philippine pesos, inclusive of VAT, for up to 2 guests (4 in the Family Gate Room). Extra bed ₱900. Children under 7 stay free.</p>
+  </div>
+</section>
+
+<section class="sec shuttle" id="shuttle">
+  <div class="wrap sh-grid">
+    <div class="rv">
+      <h2>A van to every terminal, every half hour</h2>
+      <p class="lead">The shuttle leaves the hotel lobby at :00 and :30, around the clock. Coming in from a flight, call the front desk from the arrival curb and we will tell you where the van is waiting.</p>
+      <dl class="sh-facts">
+        <div><dt>Cost</dt><dd>Free for guests</dd></div>
+        <div><dt>Ride time</dt><dd class="mono">T3 5 min · T1/T2 12 min</dd></div>
+        <div><dt>Luggage</dt><dd>2 large bags per guest</dd></div>
+        <div><dt>Leave by</dt><dd>3 h before intl. flights</dd></div>
+      </dl>
+    </div>
+    <div class="board rv">
+      <div class="board-hd">Lobby departures <span class="mono">Sample · 04:10</span></div>
+      <table>
+        <thead><tr><th>Time</th><th>Terminals</th><th>Seats</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td class="t">04:30</td><td><span class="term">T3</span> <span class="term">T1</span></td><td>4 left</td><td class="s on">Boarding at lobby</td></tr>
+          <tr><td class="t">05:00</td><td><span class="term">T3</span> <span class="term">T2</span></td><td>9 left</td><td class="s">On time</td></tr>
+          <tr><td class="t">05:30</td><td><span class="term">T3</span> <span class="term">T1</span></td><td>12 left</td><td class="s">On time</td></tr>
+          <tr><td class="t">06:00</td><td><span class="term">T3</span> <span class="term">T2</span></td><td>12 left</td><td class="s">On time</td></tr>
+          <tr><td class="t">06:30</td><td><span class="term">T3</span> <span class="term">T1</span></td><td>12 left</td><td class="s">On time</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="facilities">
+  <div class="wrap">
+    <div class="sec-hd rv">
+      <h2>Built around odd hours</h2>
+      <p>Front desk, canteen and luggage room stay open all night, because flights leave at 3 AM too.</p>
+    </div>
+    <div class="fac">
+      <div class="fbox big rv">
+        <svg class="i" viewBox="0 0 28 28" aria-hidden="true"><path d="M5 12h18v3a9 7 0 0 1-18 0z"/><path d="M10 8c0-2 2-2 2-4M15 8c0-2 2-2 2-4"/><path d="M4 24h20"/></svg>
+        <h3>24-hour canteen, ground floor</h3>
+        <p>Silog plates and hot soup at any hour. Ask for a packed breakfast if your shuttle leaves before 6.</p>
+        <div class="menu">
+          <div>Tapsilog<span>₱240</span></div>
+          <div>Longsilog<span>₱220</span></div>
+          <div>Arroz caldo<span>₱160</span></div>
+          <div>Packed breakfast box<span>₱280</span></div>
+          <div>Brewed coffee<span>₱90</span></div>
+        </div>
+      </div>
+      <div class="fbox rv">
+        <svg class="i" viewBox="0 0 28 28" aria-hidden="true"><rect x="6" y="8" width="16" height="16" rx="2"/><path d="M11 8V5h6v3M10 13h8"/></svg>
+        <h3>Luggage room</h3><p>Leave bags before check-in or after check-out. Free for 24 hours, then ₱150 per bag per day.</p>
+      </div>
+      <div class="fbox rv">
+        <svg class="i" viewBox="0 0 28 28" aria-hidden="true"><path d="M8 6h6a4 4 0 0 1 4 4v1"/><path d="M14 14h8"/><path d="M15 17v1M18 17v2M21 17v1M16 21v1M20 21v1"/><path d="M6 6v18"/></svg>
+        <h3>Shower pass</h3><p>Not staying? Use a shower room and locker for an hour for ₱450, towel included.</p>
+      </div>
+      <div class="fbox rv">
+        <svg class="i" viewBox="0 0 28 28" aria-hidden="true"><rect x="4" y="7" width="20" height="13" rx="1.5"/><path d="M9 24h10M14 20v4"/></svg>
+        <h3>Work booths</h3><p>Six soundproof booths on the mezzanine with fast Wi-Fi, for a call before boarding.</p>
+      </div>
+      <div class="fbox rv">
+        <svg class="i" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="9"/><path d="M14 9v5l3 3"/></svg>
+        <h3>Flight-time wake-up</h3><p>Give us your flight number and we call your room in time for the right shuttle.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="location" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-hd rv">
+      <h2>Between Terminal 3 and the bay</h2>
+      <p>On a quiet side street behind the airport road, with its own drop-off lane so cars do not queue outside.</p>
+    </div>
+    <div class="loc">
+      <div class="map rv" role="img" aria-label="Map of NAIA terminals and the hotel location in Pasay">
+        <svg viewBox="0 0 700 500">
+          <rect width="700" height="500" fill="#E6E9E3"/>
+          <!-- airfield -->
+          <path d="M240 60 L640 60 L660 420 L280 440 Z" fill="#D7DCD4"/>
+          <path d="M270 330 L650 150" stroke="#B9C0B7" stroke-width="22" stroke-linecap="round"/>
+          <path d="M270 330 L650 150" stroke="#F6F7F4" stroke-width="2" stroke-dasharray="10 10"/>
+          <path d="M300 120 L620 380" stroke="#B9C0B7" stroke-width="16" stroke-linecap="round"/>
+          <!-- roads -->
+          <path d="M0 250 C120 250 180 240 230 220 C300 190 360 120 420 40" fill="none" stroke="#FFFFFF" stroke-width="14"/>
+          <path d="M120 0 L160 500" fill="none" stroke="#FFFFFF" stroke-width="12"/>
+          <path d="M160 470 C260 470 380 460 520 470" fill="none" stroke="#FFFFFF" stroke-width="10"/>
+          <!-- terminals -->
+          <g font-family="JetBrains Mono" font-size="24" font-weight="500">
+            <rect x="196" y="176" width="54" height="34" rx="5" fill="#18221F"/><text x="223" y="200" text-anchor="middle" fill="#F2D04A">T3</text>
+            <rect x="410" y="414" width="54" height="34" rx="5" fill="#18221F"/><text x="437" y="438" text-anchor="middle" fill="#F2D04A">T1</text>
+            <rect x="500" y="414" width="54" height="34" rx="5" fill="#18221F"/><text x="527" y="438" text-anchor="middle" fill="#F2D04A">T2</text>
+          </g>
+          <!-- shuttle route -->
+          <path d="M100 290 C140 280 170 240 196 200" fill="none" stroke="#1E7A4C" stroke-width="4"/>
+          <path d="M100 290 C130 360 150 440 220 462 C300 480 380 456 410 440" fill="none" stroke="#1E7A4C" stroke-width="4" stroke-dasharray="8 6"/>
+          <!-- hotel -->
+          <circle cx="96" cy="292" r="22" fill="#1E7A4C" opacity=".16"/>
+          <circle cx="96" cy="292" r="10" fill="#1E7A4C"/>
+          <g font-family="Archivo" font-size="26" fill="#18221F">
+            <rect x="12" y="320" width="196" height="42" rx="6" fill="#18221F"/><text x="110" y="349" font-weight="600" fill="#F6F7F4" text-anchor="middle">Holding Point</text>
+            <text x="20" y="44" fill="#55615C">Manila Bay side</text>
+            <text x="400" y="112" fill="#55615C">NAIA airfield</text>
+          </g>
+        </svg>
+      </div>
+      <div class="rv">
+        <div class="ways">
+          <div class="way"><h3>From Terminal 3 <span>5 min</span></h3><p>Hotel shuttle from Bay 6, arrivals level. Or walk 15 minutes via the covered footbridge.</p></div>
+          <div class="way"><h3>From Terminal 1 or 2 <span>12 min</span></h3><p>Hotel shuttle from the arrivals curb, or the inter-terminal bus to T3 then our van.</p></div>
+          <div class="way"><h3>From Makati or BGC <span>25–50 min</span></h3><p>By car via the NAIA Expressway, depending on traffic. Parking for guests is free.</p></div>
+        </div>
+        <p class="addr"><span>Address</span>0000 Sample Street, Pasay City, Metro Manila (sample)</p>
+        <p class="addr"><span>Front desk, 24 hours</span>0917-000-0000 · frontdesk@example.com</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="info" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-hd rv">
+      <h2>Stay information</h2>
+      <p>Sample policy. The exact terms are sent with our reply to your inquiry.</p>
+    </div>
+    <div class="info rv">
+      <div class="ib">
+        <h3>Times</h3>
+        <dl>
+          <div><dt>Overnight check-in</dt><dd>from 2:00 PM</dd></div>
+          <div><dt>Overnight check-out</dt><dd>12:00 noon</dd></div>
+          <div><dt>Day use</dt><dd>Start any time</dd></div>
+          <div><dt>Extend day use</dt><dd>₱350 / hour</dd></div>
+        </dl>
+      </div>
+      <div class="ib">
+        <h3>Cancellation</h3>
+        <dl>
+          <div><dt>48 hours or more before</dt><dd>Full refund</dd></div>
+          <div><dt>24–48 hours before</dt><dd>50% refund</dd></div>
+          <div><dt>Under 24 hours / no-show</dt><dd>No refund</dd></div>
+        </dl>
+        <p>Show a cancelled-flight notice and we move your stay to a new date at no cost.</p>
+      </div>
+      <div class="ib">
+        <h3>Good to know</h3>
+        <dl>
+          <div><dt>Payment</dt><dd>Cash, card or bank transfer</dd></div>
+          <div><dt>ID</dt><dd>Passport or government ID</dd></div>
+          <div><dt>Smoking</dt><dd>Outdoor area only</dd></div>
+          <div><dt>Pets</dt><dd>Not allowed</dd></div>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="wrap">
+    <div>
+      <h2>Landing late or leaving early?</h2>
+      <p>Send your arrival time and we will tell you which room and rate fits.</p>
+    </div>
+    <a href="#book">Send an inquiry</a>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Holding Point Hotel · Pasay City, Metro Manila (sample)</span>
+    <span>Front desk open 24 hours</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var d=new Date();d.setDate(d.getDate()+10);
+  document.getElementById('d1').value=d.toISOString().slice(0,10);
+  var form=document.getElementById('book');
+  form.addEventListener('submit',function(e){e.preventDefault();form.classList.add('sent')});
+  var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{rootMargin:'0px 0px -60px 0px'}):null;
+  document.querySelectorAll('.rv').forEach(function(el){io?io.observe(el):el.classList.add('in')});
+})();
+</script>
+</body>
+</html>
