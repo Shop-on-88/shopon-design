@@ -1,0 +1,659 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>잣향 풀빌라 홍천 · 잣나무 숲 속 독채 네 동</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<style>
+:root{
+  --moss:#eef0e5; --moss-2:#e3e7d8; --paper:#f7f8f1;
+  --pine:#1d2e25; --pine-2:#2c4135; --needle:#4d6656;
+  --ink:#1f2620; --muted:#55604f; --line:#cdd3c1;
+  --cone:#9a4a26; --cone-d:#7e3a1c;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--moss);color:var(--ink);font-family:'Gowun Dodum',sans-serif;font-size:16px;line-height:1.65;word-break:keep-all;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+h1,h2,h3,.serif{font-family:'Nanum Myeongjo',serif;font-weight:700;letter-spacing:-.01em}
+.wrap{max-width:1200px;margin:0 auto;padding:0 32px}
+.num{font-variant-numeric:tabular-nums}
+
+/* header */
+.top{position:absolute;inset:0 0 auto 0;z-index:5;color:var(--pine)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:80px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand b{font-family:'Nanum Myeongjo',serif;font-size:22px;font-weight:700}
+.brand span{font-size:13px;color:var(--muted)}
+.top nav{display:flex;gap:32px;font-size:15px}
+.top nav a{text-decoration:none;color:var(--pine-2)}
+.top nav a:hover{text-decoration:underline;text-underline-offset:6px}
+.top .call{font-size:15px;text-decoration:none;color:var(--pine);padding:8px 4px;border-bottom:1px solid var(--pine)}
+.top .call:hover{color:var(--cone);border-color:var(--cone)}
+
+/* hero */
+.hero{position:relative;height:880px;overflow:hidden;background:#e7eadf;padding:0!important}
+.hero svg.scene{position:absolute;inset:0;width:100%;height:100%}
+.hero .inner{position:relative;height:100%}
+.hero .copy{position:absolute;left:32px;top:124px;max-width:560px;z-index:2}
+.hero .place{font-size:15px;color:var(--muted);margin-bottom:16px}
+.hero h1{font-size:50px;line-height:1.25;margin-bottom:16px;color:var(--pine)}
+.hero p.lead{font-size:17px;line-height:1.75;color:#3f4a3f;max-width:440px}
+
+/* booking side card */
+.book{position:absolute;right:32px;top:196px;width:320px;z-index:3}
+.book form{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:24px;display:grid;gap:12px;box-shadow:0 16px 40px rgba(29,46,37,.16)}
+.book h2{font-size:20px;margin:0 0 4px;line-height:1.4}
+.book .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.book .row>*,.book form>*{min-width:0}
+.book label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--muted)}
+.book input,.book select{font:inherit;font-size:15px;color:var(--ink);border:1px solid var(--line);border-radius:8px;background:#fff;padding:8px 10px;min-height:44px;width:100%;min-width:0}
+.book input:focus,.book select:focus{outline:2px solid var(--cone);outline-offset:1px}
+.book button{border:0;border-radius:10px;background:var(--cone);color:#fff;font:inherit;font-size:16px;cursor:pointer;min-height:48px;margin-top:4px}
+.book button:hover{background:var(--cone-d)}
+.book small{font-size:13px;color:var(--muted);line-height:1.5}
+
+section{padding:96px 0}
+.eyebrow{font-size:14px;color:var(--cone);margin-bottom:12px}
+h2{font-size:38px;line-height:1.3;margin-bottom:16px}
+.sub{color:var(--muted);max-width:560px}
+
+/* intro */
+.intro .wrap{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start}
+.intro h2{font-size:34px}
+.seasons{list-style:none;border-top:1px solid var(--pine);margin-top:8px}
+.seasons li{display:grid;grid-template-columns:64px 1fr;gap:16px;padding:14px 0;border-bottom:1px solid var(--line);font-size:15px;color:var(--muted)}
+.seasons b{font-family:'Nanum Myeongjo',serif;font-size:18px;color:var(--pine)}
+.intro p+p{margin-top:16px}
+
+/* villas */
+.villas{background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.villa-head{display:flex;justify-content:space-between;align-items:end;gap:32px;margin-bottom:48px}
+.villa{display:grid;grid-template-columns:320px 1fr 220px;gap:40px;padding:40px 0;border-top:1px solid var(--line);align-items:center}
+.villa:last-child{border-bottom:1px solid var(--line)}
+.plan{background:var(--moss);border-radius:12px;aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;padding:16px}
+.plan svg{width:100%;height:100%}
+.villa h3{font-size:26px;margin-bottom:8px}
+.villa .meta{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:14px;color:var(--muted);margin-bottom:12px}
+.villa .meta span{display:inline-flex;align-items:center;gap:6px}
+.villa .meta svg{width:16px;height:16px;stroke:var(--needle);fill:none;stroke-width:1.6}
+.villa ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px}
+.villa li{font-size:13px;border:1px solid var(--line);border-radius:6px;padding:4px 10px;background:#fff}
+.price{text-align:right}
+.price small{display:block;font-size:13px;color:var(--muted)}
+.price b{font-family:'Nanum Myeongjo',serif;font-size:30px;color:var(--pine)}
+.price b em{font-style:normal;font-size:16px}
+.price a{display:inline-block;margin-top:12px;font-size:15px;color:var(--cone);text-underline-offset:4px}
+.villa.lead{grid-template-columns:420px 1fr 220px}
+.villa.lead h3{font-size:30px}
+
+/* facilities */
+.fac-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr;grid-template-rows:auto auto;gap:16px;margin-top:40px}
+.fac{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:28px}
+.fac svg{width:28px;height:28px;stroke:var(--pine);fill:none;stroke-width:1.5;margin-bottom:16px}
+.fac h3{font-size:20px;margin-bottom:8px}
+.fac p{font-size:15px;color:var(--muted)}
+.fac.big{grid-row:span 2;gap:24px;background:var(--pine);color:#eef0e5;border-color:var(--pine);display:flex;flex-direction:column;justify-content:space-between}
+.fac.big svg{stroke:#e7c9b6}
+.fac.big p{color:#c9d2c4}
+.fac.big .temp{font-family:'Nanum Myeongjo',serif;font-size:56px;line-height:1}
+.fac.big .temp small{font-size:18px}
+
+/* info */
+.info{background:var(--moss-2)}
+.info .wrap{display:grid;grid-template-columns:1fr 1.4fr;gap:64px}
+.times{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:32px}
+.times div{background:var(--paper);border-radius:12px;padding:20px 24px;border:1px solid var(--line)}
+.times span{font-size:14px;color:var(--muted)}
+.times b{display:block;font-family:'Nanum Myeongjo',serif;font-size:34px;color:var(--pine)}
+.rules dl{display:grid;grid-template-columns:140px 1fr;border-top:1px solid var(--pine)}
+.rules dt,.rules dd{padding:16px 0;border-bottom:1px solid var(--line);font-size:15px}
+.rules dt{color:var(--pine);font-weight:700}
+.rules dd{color:var(--ink)}
+.refund{margin-top:32px}
+.refund h3{font-size:20px;margin-bottom:12px}
+.refund table{width:100%;border-collapse:collapse;font-size:15px;background:var(--paper);border-radius:12px;overflow:hidden}
+.refund td{padding:12px 20px;border-bottom:1px solid var(--line)}
+.refund td:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.refund tr:last-child td{border-bottom:0}
+
+/* location */
+.loc .wrap{display:grid;grid-template-columns:1.2fr 1fr;gap:56px;align-items:center}
+.map{background:var(--paper);border:1px solid var(--line);border-radius:20px;aspect-ratio:5/4;overflow:hidden}
+.map svg{width:100%;height:100%;display:block}
+.routes{margin-top:24px;display:grid;gap:12px}
+.route{display:grid;grid-template-columns:96px 1fr;gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
+.route b{font-family:'Nanum Myeongjo',serif;font-size:20px;color:var(--pine)}
+.route p{font-size:15px;color:var(--muted)}
+.addr{margin-top:24px;font-size:15px}
+
+/* inquiry */
+.inq{background:var(--pine);color:#eef0e5}
+.inq .wrap{display:grid;grid-template-columns:1fr 1.25fr;gap:64px}
+.inq .wrap>*,.intro .wrap>*,.info .wrap>*,.loc .wrap>*{min-width:0}
+.inq h2{font-size:32px}
+.inq input,.inq select,.inq textarea{width:100%;min-width:0}
+.inq .eyebrow{color:#e2b49a}
+.inq .sub{color:#c3cdbf}
+.inq .contact{margin-top:32px;display:grid;gap:12px;font-size:15px;color:#d8dfd3}
+.inq form{background:var(--paper);color:var(--ink);border-radius:20px;padding:32px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.inq form .full{grid-column:1/-1}
+.inq label{display:flex;flex-direction:column;gap:6px;font-size:14px;color:var(--muted)}
+.inq input,.inq select,.inq textarea{font:inherit;font-size:16px;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:10px 12px;background:#fff;min-height:44px}
+.inq textarea{min-height:96px;resize:vertical}
+.inq input:focus,.inq select:focus,.inq textarea:focus{outline:2px solid var(--cone);outline-offset:1px;border-color:transparent}
+.est{grid-column:1/-1;display:flex;justify-content:space-between;align-items:baseline;padding:16px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.est span{font-size:14px;color:var(--muted)}
+.est b{font-family:'Nanum Myeongjo',serif;font-size:24px;color:var(--pine)}
+.inq button{grid-column:1/-1;border:0;border-radius:10px;background:var(--cone);color:#fff;font:inherit;font-size:16px;min-height:48px;cursor:pointer}
+.inq button:hover{background:var(--cone-d)}
+.note{grid-column:1/-1;font-size:13px;color:var(--muted)}
+.done{grid-column:1/-1;display:none;background:var(--moss);border-radius:10px;padding:16px;font-size:15px;color:var(--pine)}
+.done.on{display:block}
+
+footer{background:#16231c;color:#aab5a6;font-size:14px;padding:40px 0}
+footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+footer b{font-family:'Nanum Myeongjo',serif;color:#eef0e5;font-size:18px}
+
+.rv{opacity:0;transform:translateY(12px);transition:opacity .6s ease,transform .6s ease}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+
+@media (max-width:1080px){
+  .hero .copy{max-width:480px}
+  .hero h1{font-size:44px}
+  .villa,.villa.lead{grid-template-columns:260px 1fr}
+  .villa .price{grid-column:2;text-align:left}
+}
+@media (max-width:760px){
+  .wrap{padding:0 20px}
+  .top nav{display:none}
+  .top .call{padding:8px 12px;font-size:14px}
+  .hero{height:auto;padding:380px 0 40px!important}
+  .hero svg.scene{height:400px;bottom:auto}
+  .hero::before{content:'';position:absolute;left:0;right:0;top:300px;height:104px;background:linear-gradient(rgba(231,234,223,0),#e7eadf 92%);z-index:1}
+  .hero .copy{position:relative;left:auto;top:auto;max-width:none}
+  .hero h1{font-size:34px}
+  .hero p.lead{font-size:16px}
+  .book{position:relative;right:auto;top:auto;width:auto;margin-top:28px}
+  .book form{padding:20px}
+  section{padding:64px 0}
+  h2{font-size:28px}
+  .intro .wrap,.info .wrap,.loc .wrap,.inq .wrap{grid-template-columns:1fr;gap:40px}
+  .intro h2{font-size:26px}
+  .villa-head{flex-direction:column;align-items:start}
+  .villa,.villa.lead{grid-template-columns:1fr;gap:20px;padding:32px 0}
+  .villa .price{grid-column:auto}
+  .villa.lead h3,.villa h3{font-size:24px}
+  .fac-grid{grid-template-columns:1fr}
+  .fac.big{grid-row:auto;gap:24px}
+  .rules dl{grid-template-columns:104px 1fr}
+  .inq form{grid-template-columns:1fr;padding:24px}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#"><b>잣향</b><span>풀빌라 홍천</span></a>
+    <nav><a href="#villas">독채 안내</a><a href="#facilities">시설</a><a href="#info">이용 안내</a><a href="#location">오시는 길</a></nav>
+    <a class="call" href="#inquiry">예약 문의</a>
+  </div>
+</header>
+
+<section class="hero" aria-label="잣향 풀빌라 첫 화면">
+  <svg class="scene" viewBox="0 0 1440 880" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f1f2ea"/><stop offset=".55" stop-color="#e3e7da"/><stop offset="1" stop-color="#d3dbc9"/></linearGradient>
+      <linearGradient id="mist" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3f4ec" stop-opacity="0"/><stop offset=".5" stop-color="#f3f4ec" stop-opacity=".75"/><stop offset="1" stop-color="#f3f4ec" stop-opacity="0"/></linearGradient>
+      <linearGradient id="meadow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a3b08b"/><stop offset="1" stop-color="#6f7f5c"/></linearGradient>
+      <linearGradient id="trunk" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6e4630"/><stop offset=".45" stop-color="#9a6a49"/><stop offset="1" stop-color="#5d3a27"/></linearGradient>
+      <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#eef3ee"/><stop offset=".6" stop-color="#d2e0db"/><stop offset="1" stop-color="#bccfc9"/></linearGradient>
+      <linearGradient id="pool" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fcac4"/><stop offset="1" stop-color="#3e8b86"/></linearGradient>
+      <linearGradient id="wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b8875c"/><stop offset="1" stop-color="#946640"/></linearGradient>
+      <linearGradient id="stream" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fb9b3"/><stop offset="1" stop-color="#5f8580"/></linearGradient>
+      <radialGradient id="moss" cx=".5" cy=".2" r=".8"><stop offset="0" stop-color="#8a9c5c"/><stop offset="1" stop-color="#5e7041"/></radialGradient>
+      <symbol id="pine" viewBox="0 0 100 300"><path d="M50 0 L58 30 L54 30 L66 64 L60 64 L74 102 L66 102 L82 144 L72 144 L90 190 L78 190 L98 240 L54 240 L54 300 L46 300 L46 240 L2 240 L22 190 L10 190 L28 144 L18 144 L34 102 L26 102 L40 64 L34 64 L46 30 L42 30 Z"/></symbol>
+      <symbol id="cone" viewBox="0 0 40 60">
+        <ellipse cx="20" cy="32" rx="15" ry="24" fill="#9a4a26"/>
+        <g fill="none" stroke="#5e2c14" stroke-width="2.2" stroke-linecap="round">
+          <path d="M8 18 Q14 24 20 18 Q26 24 32 18"/><path d="M6 28 Q13 34 20 28 Q27 34 34 28"/><path d="M6 38 Q13 44 20 38 Q27 44 34 38"/><path d="M9 48 Q14 53 20 48 Q26 53 31 48"/>
+        </g>
+        <path d="M20 8 V2" stroke="#5e2c14" stroke-width="3" stroke-linecap="round"/>
+      </symbol>
+    </defs>
+    <rect width="1440" height="880" fill="url(#sky)"/>
+    <!-- far ridges in mist -->
+    <path d="M0 470 C180 430 300 455 460 420 C620 388 760 440 920 410 C1080 380 1240 420 1440 396 V600 H0 Z" fill="#cdd5c6"/>
+    <g fill="#bcc7b5"><use href="#pine" x="720" y="384" width="42" height="126"/><use href="#pine" x="1180" y="370" width="46" height="138"/><use href="#pine" x="1300" y="388" width="40" height="120"/></g>
+    <path d="M0 520 C200 496 380 520 560 500 C760 478 980 516 1180 494 C1300 482 1380 496 1440 490 V620 H0 Z" fill="#b2bfaa"/>
+    <g fill="#a2b19b"><use href="#pine" x="420" y="470" width="44" height="140"/><use href="#pine" x="1000" y="424" width="54" height="166"/><use href="#pine" x="1250" y="430" width="50" height="160"/></g>
+    <rect y="420" width="1440" height="200" fill="url(#mist)"/>
+    <!-- tall pine trunks -->
+    <g>
+      <rect x="1180" y="-20" width="16" height="650" fill="url(#trunk)" opacity=".6"/>
+      <rect x="1090" y="-20" width="20" height="660" fill="url(#trunk)" opacity=".75"/>
+      <path d="M1100 160 L1150 132 M1100 230 L1056 206" stroke="#6e4630" stroke-width="4" opacity=".7"/>
+    </g>
+    <!-- meadow -->
+    <path d="M0 640 C240 618 460 650 720 636 C980 622 1200 646 1440 630 V880 H0 Z" fill="url(#meadow)"/>
+    <!-- cabin -->
+    <g transform="translate(-60 34)">
+      <ellipse cx="770" cy="664" rx="300" ry="22" fill="#5b6b49" opacity=".45"/>
+      <!-- firewood stack -->
+      <g transform="translate(470 584)">
+        <rect x="0" y="0" width="84" height="64" fill="#7a5236"/>
+        <g fill="#c99a6a" stroke="#8a5c3a" stroke-width="2">
+          <circle cx="14" cy="12" r="10"/><circle cx="36" cy="12" r="10"/><circle cx="58" cy="12" r="10"/><circle cx="76" cy="14" r="8"/>
+          <circle cx="12" cy="34" r="10"/><circle cx="34" cy="34" r="10"/><circle cx="56" cy="34" r="10"/><circle cx="76" cy="36" r="8"/>
+          <circle cx="14" cy="54" r="9"/><circle cx="36" cy="54" r="9"/><circle cx="58" cy="54" r="9"/><circle cx="76" cy="54" r="8"/>
+        </g>
+        <g fill="#8a5c3a"><circle cx="14" cy="12" r="3"/><circle cx="36" cy="34" r="3"/><circle cx="58" cy="12" r="3"/><circle cx="56" cy="34" r="3"/><circle cx="36" cy="54" r="3"/></g>
+      </g>
+      <!-- roof slab -->
+      <rect x="540" y="426" width="480" height="20" fill="#2e2d28"/>
+      <rect x="540" y="446" width="480" height="6" fill="#55534a"/>
+      <!-- side wall wood boards -->
+      <rect x="960" y="452" width="44" height="196" fill="url(#wood)"/>
+      <g stroke="#8a5c3a" stroke-width="2" opacity=".6"><path d="M971 452 V648 M982 452 V648 M993 452 V648"/></g>
+      <!-- glass box -->
+      <rect x="572" y="452" width="388" height="196" fill="url(#glass)"/>
+      <!-- interior: back wall & floor -->
+      <rect x="572" y="452" width="388" height="80" fill="#c8b394" opacity=".55"/>
+      <rect x="590" y="584" width="250" height="52" fill="url(#pool)"/>
+      <path d="M600 600 C640 594 680 606 720 600 S800 594 830 600" stroke="#dff2ee" stroke-width="2" fill="none"/>
+      <path d="M604 618 C650 612 700 624 750 618" stroke="#c5e6e1" stroke-width="2" fill="none" opacity=".7"/>
+      <rect x="572" y="636" width="388" height="12" fill="#a77b52"/>
+      <path d="M866 636 L866 606 Q866 596 878 596 L926 596 L934 636" fill="#7a5236"/>
+      <rect x="872" y="586" width="40" height="12" rx="4" fill="#e9dcc4"/>
+      <path d="M760 452 V500" stroke="#3a3a33" stroke-width="2"/><path d="M746 500 h28 l-6 14 h-16 Z" fill="#3a3a33"/>
+      <circle cx="760" cy="520" r="18" fill="#f3d79b" opacity=".35"/>
+      <!-- glass reflections & mullions -->
+      <g fill="#ffffff" opacity=".35"><path d="M600 452 L640 452 L590 560 L572 560 L572 512 Z"/><path d="M700 452 L716 452 L650 600 L636 600 Z"/></g>
+      <g stroke="#2e2d28" stroke-width="5"><path d="M572 452 V648 M701 452 V648 M830 452 V648 M960 452 V648"/></g>
+      <!-- stove pipe & smoke -->
+      <rect x="920" y="392" width="12" height="36" fill="#2e2d28"/>
+      <path d="M926 386 C918 360 940 344 928 318 C920 300 936 286 932 266" stroke="#ffffff" stroke-width="6" fill="none" opacity=".55" stroke-linecap="round"/>
+      <!-- deck -->
+      <path d="M520 648 L1030 648 L1046 664 L504 664 Z" fill="#9a6a45"/>
+      <rect x="504" y="664" width="542" height="8" fill="#6a452d"/>
+      <path d="M700 672 h60 v10 h-60 Z M690 682 h80 v10 h-80 Z" fill="#8a5c3a"/>
+      <use href="#cone" x="1000" y="626" width="16" height="24"/>
+    </g>
+    <!-- stream -->
+    <path d="M0 752 C180 732 360 770 560 748 C760 726 940 770 1140 750 C1280 736 1380 752 1440 746 V808 C1300 818 1180 798 1060 810 C860 830 700 788 520 810 C320 834 160 796 0 818 Z" fill="url(#stream)"/>
+    <g stroke="#e6efec" stroke-width="2" fill="none" opacity=".7" stroke-linecap="round"><path d="M80 776 C140 768 200 782 260 774"/><path d="M640 770 C700 762 760 776 820 768"/><path d="M1160 772 C1210 766 1260 778 1310 772"/></g>
+    <!-- mossy rocks -->
+    <g>
+      <ellipse cx="420" cy="800" rx="70" ry="26" fill="#6d7466"/><path d="M356 792 C380 770 450 766 486 790 C460 784 400 784 356 792 Z" fill="url(#moss)"/>
+      <ellipse cx="930" cy="812" rx="56" ry="20" fill="#646b5e"/><path d="M878 806 C900 788 950 786 982 804 C958 800 910 800 878 806 Z" fill="url(#moss)"/>
+      <ellipse cx="1240" cy="790" rx="40" ry="15" fill="#6d7466"/><path d="M1204 786 C1220 774 1256 772 1278 784 Z" fill="url(#moss)"/>
+    </g>
+    <!-- ferns -->
+    <g stroke="#4f6b3c" stroke-width="3" fill="none" stroke-linecap="round">
+      <path d="M150 870 C150 830 140 806 120 790"/><path d="M150 870 C156 834 172 812 196 800"/><path d="M150 870 C146 840 128 826 104 820"/>
+      <path d="M1340 870 C1340 836 1352 812 1372 800"/><path d="M1340 870 C1334 838 1318 820 1296 812"/>
+    </g>
+    <use href="#cone" x="560" y="838" width="22" height="33" transform="rotate(-20 571 854)"/>
+    <use href="#cone" x="592" y="846" width="18" height="27"/>
+    <!-- foreground trunks -->
+    <rect x="30" y="-20" width="44" height="900" fill="url(#trunk)"/>
+    <rect x="1372" y="-20" width="40" height="900" fill="url(#trunk)"/>
+    <path d="M52 140 L0 110 M52 260 L110 224 M1392 120 L1440 96 M1392 220 L1334 190" stroke="#5d3a27" stroke-width="6"/>
+    <g fill="#33493a"><path d="M-40 -20 H130 C116 16 90 38 56 42 C20 40 -20 26 -40 10 Z"/><path d="M1290 -20 H1480 V30 C1450 56 1400 70 1360 62 C1320 50 1300 20 1290 -20 Z"/></g>
+  </svg>
+  <div class="wrap inner">
+    <div class="copy">
+      <p class="place">강원 홍천군 · 잣나무 숲 속 독채 네 동</p>
+      <h1>안개 걷히는 잣나무 숲,<br>유리 독채 안에<br>데워 둔 물</h1>
+      <p class="lead">동마다 실내 온수풀과 장작 화로를 두었습니다. 옆 동과 나무 서른 그루 이상 떨어져 있어, 창을 열면 계곡 소리만 들립니다.</p>
+    </div>
+    <div class="book">
+      <form id="quick" aria-label="빠른 예약 문의">
+        <h2>빈 독채 알아보기</h2>
+        <div class="row">
+          <label>체크인<input type="date" name="in" required></label>
+          <label>체크아웃<input type="date" name="out" required></label>
+        </div>
+        <div class="row">
+          <label>인원<select name="guests"><option>2명</option><option>3명</option><option selected>4명</option><option>5명</option><option>6명</option><option>7명</option><option>8명</option></select></label>
+          <label>독채<select name="villa"><option>상관없음</option><option>솔방울채</option><option>이끼채</option><option>계곡채</option><option>장작채</option></select></label>
+        </div>
+        <button type="submit">가능 여부 문의</button>
+        <small>문의만 받습니다. 확인 후 연락드려요.</small>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section class="intro">
+  <div class="wrap rv">
+    <div>
+      <p class="eyebrow">숲 안쪽 이야기</p>
+      <h2>마을에서 임도로 1.4km 더 들어온 잣나무 숲에 네 동만 지었습니다</h2>
+      <ul class="seasons">
+        <li><b>가을</b>마당에 잣송이가 떨어지고, 수확철 잣 줍기를 엽니다</li>
+        <li><b>겨울</b>풀 유리창 너머로 눈 쌓인 숲을 보며 물에 들어갑니다</li>
+        <li><b>여름</b>독채 앞 계곡에 발을 담그고 데크에서 저녁을 굽습니다</li>
+      </ul>
+    </div>
+    <div>
+      <p>예전 잣 수확 길이던 숲을 그대로 두고, 나무를 베지 않을 자리를 먼저 골라 집을 앉혔습니다. 그래서 동마다 크기와 창 방향이 다릅니다.</p>
+      <p>가을이면 마당에 잣송이가 떨어지고, 겨울에는 풀 유리창 너머로 눈 쌓인 숲이 보입니다. 바비큐 숯과 장작, 아침 식재료는 미리 말씀 주시면 독채 앞에 준비해 둡니다.</p>
+    </div>
+  </div>
+</section>
+
+<section class="villas" id="villas">
+  <div class="wrap">
+    <div class="villa-head rv">
+      <div>
+        <p class="eyebrow">독채 안내</p>
+        <h2>네 동, 네 가지 평면</h2>
+        <p class="sub">요금은 비수기 평일 1박 기준 예시입니다. 주말·성수기·연휴는 문의 시 안내드립니다.</p>
+      </div>
+    </div>
+
+    <article class="villa lead rv">
+      <div class="plan" aria-label="솔방울채 평면도">
+        <svg viewBox="0 0 400 300" fill="none" stroke="#2c4135" stroke-width="2">
+          <rect x="20" y="20" width="360" height="260" stroke-width="4"/>
+          <rect x="40" y="170" width="200" height="90" fill="#bfe0da" stroke="#3f8f88"/>
+          <text x="140" y="220" font-size="19" fill="#2c4135" stroke="none" text-anchor="middle" font-family="Gowun Dodum">실내 온수풀</text>
+          <line x1="260" y1="20" x2="260" y2="150"/><line x1="260" y1="150" x2="380" y2="150"/>
+          <text x="320" y="90" font-size="19" fill="#2c4135" stroke="none" text-anchor="middle" font-family="Gowun Dodum">침실 1</text>
+          <line x1="260" y1="150" x2="260" y2="280"/>
+          <text x="320" y="220" font-size="19" fill="#2c4135" stroke="none" text-anchor="middle" font-family="Gowun Dodum">침실 2</text>
+          <text x="140" y="90" font-size="19" fill="#2c4135" stroke="none" text-anchor="middle" font-family="Gowun Dodum">거실 · 주방</text>
+          <circle cx="210" cy="60" r="14" stroke="#9a4a26"/>
+          <text x="210" y="96" font-size="17" fill="#9a4a26" stroke="none" text-anchor="middle" font-family="Gowun Dodum">화로</text>
+                  </svg>
+      </div>
+      <div>
+        <h3>솔방울채</h3>
+        <div class="meta">
+          <span><svg viewBox="0 0 16 16"><circle cx="8" cy="5" r="3"/><path d="M2 15c0-3.3 2.7-6 6-6s6 2.7 6 6"/></svg>기준 4명 · 최대 6명</span>
+          <span><svg viewBox="0 0 16 16"><rect x="2" y="2" width="12" height="12"/></svg>112㎡ · 2층 다락</span>
+          <span><svg viewBox="0 0 16 16"><path d="M1 12h14M2 12V6h12v6M4 6V3h8v3"/></svg>퀸 2 · 다락 매트 2</span>
+        </div>
+        <p style="font-size:15px;color:var(--muted);margin-bottom:12px">가장 큰 동. 풀 쪽 유리벽이 숲 안쪽을 향해 있고, 다락 창으로 잣나무 꼭대기가 보입니다.</p>
+        <ul><li>실내 온수풀 6×3m</li><li>장작 화로</li><li>개별 바비큐 데크</li><li>건식 사우나</li></ul>
+      </div>
+      <div class="price">
+        <small>1박 요금 예시</small>
+        <b class="num">490,000<em>원부터</em></b><br>
+        <a href="#inquiry" data-villa="솔방울채">이 독채로 문의</a>
+      </div>
+    </article>
+
+    <article class="villa rv">
+      <div class="plan" aria-label="이끼채 평면도">
+        <svg viewBox="0 0 400 300" fill="none" stroke="#2c4135" stroke-width="2">
+          <path d="M20 20 L380 20 L380 200 L240 200 L240 280 L20 280 Z" stroke-width="4"/>
+          <rect x="40" y="200" width="180" height="64" fill="#bfe0da" stroke="#3f8f88"/>
+          <text x="130" y="238" font-size="19" fill="#2c4135" stroke="none" text-anchor="middle" font-family="Gowun Dodum">실내 온수풀</text>
+          <line x1="230" y1="20" x2="230" y2="180"/>
+          <text x="305" y="110" font-size="19" fill="#2c4135" stroke="none" text-anchor="middle" font-family="Gowun Dodum">침실</text>
+          <text x="125" y="110" font-size="19" fill="#2c4135" stroke="none" text-anchor="middle" font-family="Gowun Dodum">거실 · 주방</text>
+          <path d="M240 200 L380 200 L380 280 L240 280" stroke-dasharray="6 6"/>
+          <text x="310" y="245" font-size="17" fill="#55604f" stroke="none" text-anchor="middle" font-family="Gowun Dodum">이끼 정원</text>
+        </svg>
+      </div>
+      <div>
+        <h3>이끼채</h3>
+        <div class="meta">
+          <span><svg viewBox="0 0 16 16"><circle cx="8" cy="5" r="3"/><path d="M2 15c0-3.3 2.7-6 6-6s6 2.7 6 6"/></svg>기준 2명 · 최대 3명</span>
+          <span><svg viewBox="0 0 16 16"><rect x="2" y="2" width="12" height="12"/></svg>66㎡ · 단층</span>
+          <span><svg viewBox="0 0 16 16"><path d="M1 12h14M2 12V6h12v6M4 6V3h8v3"/></svg>킹 1</span>
+        </div>
+        <ul><li>실내 온수풀 5×2.5m</li><li>이끼 정원 욕조</li><li>턴테이블</li></ul>
+      </div>
+      <div class="price">
+        <small>1박 요금 예시</small>
+        <b class="num">320,000<em>원부터</em></b><br>
+        <a href="#inquiry" data-villa="이끼채">이 독채로 문의</a>
+      </div>
+    </article>
+
+    <article class="villa rv">
+      <div class="plan" aria-label="계곡채 평면도">
+        <svg viewBox="0 0 400 300" fill="none" stroke="#2c4135" stroke-width="2">
+          <rect x="20" y="40" width="360" height="220" stroke-width="4"/>
+          <rect x="200" y="60" width="160" height="120" fill="#bfe0da" stroke="#3f8f88"/>
+          <text x="280" y="124" font-size="19" fill="#2c4135" stroke="none" text-anchor="middle" font-family="Gowun Dodum">실내 온수풀</text>
+          <line x1="20" y1="150" x2="180" y2="150"/><line x1="180" y1="40" x2="180" y2="260"/>
+          <text x="100" y="100" font-size="19" fill="#2c4135" stroke="none" text-anchor="middle" font-family="Gowun Dodum">침실</text>
+          <text x="100" y="210" font-size="19" fill="#2c4135" stroke="none" text-anchor="middle" font-family="Gowun Dodum">거실 · 주방</text>
+          <path d="M20 284 C120 270 220 296 380 280" stroke="#3f8f88" stroke-dasharray="4 6"/>
+          <text x="280" y="230" font-size="17" fill="#55604f" stroke="none" text-anchor="middle" font-family="Gowun Dodum">계곡 쪽 데크</text>
+        </svg>
+      </div>
+      <div>
+        <h3>계곡채</h3>
+        <div class="meta">
+          <span><svg viewBox="0 0 16 16"><circle cx="8" cy="5" r="3"/><path d="M2 15c0-3.3 2.7-6 6-6s6 2.7 6 6"/></svg>기준 2명 · 최대 4명</span>
+          <span><svg viewBox="0 0 16 16"><rect x="2" y="2" width="12" height="12"/></svg>79㎡ · 단층</span>
+          <span><svg viewBox="0 0 16 16"><path d="M1 12h14M2 12V6h12v6M4 6V3h8v3"/></svg>퀸 1 · 소파베드 1</span>
+        </div>
+        <ul><li>실내 온수풀 4×4m</li><li>계곡 쪽 데크</li><li>반려견 동반 가능(1마리)</li></ul>
+      </div>
+      <div class="price">
+        <small>1박 요금 예시</small>
+        <b class="num">360,000<em>원부터</em></b><br>
+        <a href="#inquiry" data-villa="계곡채">이 독채로 문의</a>
+      </div>
+    </article>
+
+    <article class="villa rv">
+      <div class="plan" aria-label="장작채 평면도">
+        <svg viewBox="0 0 400 300" fill="none" stroke="#2c4135" stroke-width="2">
+          <rect x="20" y="20" width="240" height="260" stroke-width="4"/>
+          <rect x="260" y="80" width="120" height="200" stroke-width="4"/>
+          <rect x="276" y="110" width="88" height="150" fill="#bfe0da" stroke="#3f8f88"/>
+          <text x="320" y="190" font-size="18" fill="#2c4135" stroke="none" text-anchor="middle" font-family="Gowun Dodum">온수풀</text>
+          <line x1="20" y1="140" x2="260" y2="140"/><line x1="140" y1="140" x2="140" y2="280"/>
+          <text x="140" y="86" font-size="19" fill="#2c4135" stroke="none" text-anchor="middle" font-family="Gowun Dodum">거실 · 주방</text>
+          <text x="80" y="215" font-size="19" fill="#2c4135" stroke="none" text-anchor="middle" font-family="Gowun Dodum">침실 1</text>
+          <text x="200" y="215" font-size="19" fill="#2c4135" stroke="none" text-anchor="middle" font-family="Gowun Dodum">침실 2</text>
+          <circle cx="56" cy="56" r="14" stroke="#9a4a26"/>
+        </svg>
+      </div>
+      <div>
+        <h3>장작채</h3>
+        <div class="meta">
+          <span><svg viewBox="0 0 16 16"><circle cx="8" cy="5" r="3"/><path d="M2 15c0-3.3 2.7-6 6-6s6 2.7 6 6"/></svg>기준 6명 · 최대 8명</span>
+          <span><svg viewBox="0 0 16 16"><rect x="2" y="2" width="12" height="12"/></svg>128㎡ · 단층 두 채 연결</span>
+          <span><svg viewBox="0 0 16 16"><path d="M1 12h14M2 12V6h12v6M4 6V3h8v3"/></svg>퀸 2 · 싱글 2</span>
+        </div>
+        <ul><li>별동 온수풀</li><li>무쇠 화목 난로</li><li>긴 원목 식탁 10인</li></ul>
+      </div>
+      <div class="price">
+        <small>1박 요금 예시</small>
+        <b class="num">560,000<em>원부터</em></b><br>
+        <a href="#inquiry" data-villa="장작채">이 독채로 문의</a>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section id="facilities">
+  <div class="wrap">
+    <div class="rv">
+      <p class="eyebrow">시설</p>
+      <h2>독채 밖에서 쓰는 것들</h2>
+      <p class="sub">숲 안쪽은 차가 들어오지 않습니다. 주차장에서 독채까지는 전동 카트로 짐을 옮겨 드립니다.</p>
+    </div>
+    <div class="fac-grid">
+      <div class="fac big rv">
+        <div>
+          <svg viewBox="0 0 28 28"><path d="M3 20c3-2 5-2 8 0s5 2 8 0 5-2 6-1"/><path d="M3 25c3-2 5-2 8 0s5 2 8 0 5-2 6-1"/><path d="M9 16V5a3 3 0 0 1 6 0"/><path d="M19 16V7"/></svg>
+          <h3 style="color:#eef0e5">실내 온수풀</h3>
+          <p>동마다 개별 풀이 있고, 사계절 31℃ 안팎으로 데워 둡니다. 체크인 전날 물을 새로 채웁니다.</p>
+        </div>
+        <svg viewBox="0 0 320 96" style="width:100%;height:auto;stroke:none;margin:0" aria-hidden="true"><rect x="0" y="40" width="320" height="56" rx="6" fill="#2c4135"/><rect x="12" y="52" width="296" height="36" rx="4" fill="#3e8b86"/><path d="M24 64 C64 58 104 70 144 64 S224 58 264 64 S296 68 300 66" stroke="#bfe0da" stroke-width="2" fill="none"/><path d="M40 78 C80 72 120 84 160 78" stroke="#9fd0c9" stroke-width="2" fill="none"/><path d="M268 40 V12 Q268 4 276 4 Q284 4 284 12" stroke="#e7c9b6" stroke-width="3" fill="none"/><path d="M292 40 V12 Q292 4 300 4 Q308 4 308 12" stroke="#e7c9b6" stroke-width="3" fill="none"/><path d="M268 22 H292 M268 32 H292" stroke="#e7c9b6" stroke-width="3"/></svg>
+        <p class="temp num">31<small>℃ 안팎</small></p>
+      </div>
+      <div class="fac rv">
+        <svg viewBox="0 0 28 28"><path d="M14 3c2 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-5 3-7 1 2 2 3 3 3"/><path d="M5 25h18"/></svg>
+        <h3>장작 화로 · 바비큐</h3>
+        <p>데크마다 화로대와 그릴. 참나무 장작 한 망 기본 제공, 숯·그릴 세트는 신청제(1회 30,000원 예시).</p>
+      </div>
+      <div class="fac rv">
+        <svg viewBox="0 0 28 28"><path d="M4 24 14 4l10 20Z"/><path d="M14 24v-7"/></svg>
+        <h3>잣나무 숲 산책로</h3>
+        <p>독채 뒤로 이어지는 2.1km 순환로. 가을 수확철에는 잣 줍기 체험을 엽니다.</p>
+      </div>
+      <div class="fac rv">
+        <svg viewBox="0 0 28 28"><path d="M5 11h18v6a9 9 0 0 1-18 0Z"/><path d="M23 13h2a3 3 0 0 1 0 6h-2"/><path d="M10 4v4M14 3v5M18 4v4"/></svg>
+        <h3>아침 바구니</h3>
+        <p>잣죽, 구운 감자, 동네 빵집 식빵을 바구니에 담아 독채 문 앞에 둡니다. 1인 15,000원 예시.</p>
+      </div>
+      <div class="fac rv">
+        <svg viewBox="0 0 28 28"><rect x="3" y="10" width="22" height="12" rx="3"/><circle cx="8" cy="22" r="2"/><circle cx="20" cy="22" r="2"/><path d="M7 10V6h10l3 4"/></svg>
+        <h3>짐 운반 카트</h3>
+        <p>주차장에서 독채까지 전동 카트로 짐을 옮깁니다. 도착 10분 전 연락 주세요.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="info" id="info">
+  <div class="wrap">
+    <div class="rv">
+      <p class="eyebrow">이용 안내</p>
+      <h2>머무르기 전에 알아 두실 것</h2>
+      <div class="times">
+        <div><span>체크인</span><b class="num">15:00</b></div>
+        <div><span>체크아웃</span><b class="num">11:00</b></div>
+      </div>
+      <div class="refund">
+        <h3>환불 규정 예시</h3>
+        <table>
+          <tr><td>이용일 10일 전까지</td><td>전액 환불</td></tr>
+          <tr><td>7~9일 전</td><td>결제액의 70%</td></tr>
+          <tr><td>3~6일 전</td><td>결제액의 40%</td></tr>
+          <tr><td>2일 전 ~ 당일</td><td>환불 불가</td></tr>
+        </table>
+      </div>
+    </div>
+    <div class="rules rv">
+      <dl>
+        <dt>인원</dt><dd>기준 인원 초과 시 1인 1박 30,000원 예시. 최대 인원을 넘는 방문객은 받지 않습니다.</dd>
+        <dt>온수풀</dt><dd>밤 11시 이후에는 조명이 꺼집니다. 어린이는 보호자와 함께 이용해 주세요.</dd>
+        <dt>화로·불</dt><dd>데크 화로대에서만 불을 피울 수 있습니다. 건조주의보 기간에는 바비큐만 가능합니다.</dd>
+        <dt>반려견</dt><dd>계곡채에 한해 10kg 이하 1마리 동반 가능(1박 20,000원 예시).</dd>
+        <dt>소음</dt><dd>밤 10시 이후 실외 음악은 삼가 주세요. 숲에 사는 동물도 함께 자는 시간입니다.</dd>
+        <dt>주차</dt><dd>숲 입구 공용 주차장 동마다 2대. 숲 안쪽은 카트만 다닙니다.</dd>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section class="loc" id="location">
+  <div class="wrap">
+    <div class="map rv" aria-label="잣향 풀빌라 약도">
+      <svg viewBox="0 0 500 400">
+        <rect width="500" height="400" fill="#f7f8f1"/>
+        <g fill="#dfe5d3">
+          <path d="M0 0 H220 C190 80 230 140 170 200 C120 250 60 240 0 260 Z"/>
+          <path d="M320 0 H500 V300 C440 280 400 220 380 160 C360 100 330 60 320 0 Z"/>
+        </g>
+        <g fill="#c5d0b8" opacity=".9">
+          <circle cx="400" cy="90" r="6"/><circle cx="420" cy="120" r="6"/><circle cx="440" cy="80" r="6"/><circle cx="460" cy="140" r="6"/><circle cx="410" cy="170" r="6"/><circle cx="450" cy="200" r="6"/><circle cx="470" cy="100" r="6"/>
+          <circle cx="60" cy="60" r="6"/><circle cx="100" cy="100" r="6"/><circle cx="40" cy="140" r="6"/><circle cx="140" cy="50" r="6"/>
+        </g>
+        <path d="M0 330 C120 320 220 350 340 320 C400 304 450 320 500 310" stroke="#9fc4bd" stroke-width="14" fill="none"/>
+        <text x="40" y="372" font-size="18" fill="#4f7d77" font-family="Gowun Dodum">홍천강</text>
+        <path d="M0 280 L180 260 L300 250 L500 240" stroke="#b7bfa9" stroke-width="10" fill="none"/>
+        <text x="20" y="250" font-size="18" fill="#55604f" font-family="Gowun Dodum">국도 44호선</text>
+        <path d="M300 250 C300 210 330 190 350 160 C370 130 390 110 420 100" stroke="#55604f" stroke-width="3" fill="none" stroke-dasharray="8 6"/>
+        <text x="210" y="196" font-size="18" fill="#55604f" font-family="Gowun Dodum">숲길 1.4km</text>
+        <circle cx="300" cy="250" r="7" fill="#fff" stroke="#55604f" stroke-width="3"/>
+        <text x="290" y="284" font-size="18" fill="#1f2620" font-family="Gowun Dodum">마을 입구</text>
+        <circle cx="420" cy="100" r="12" fill="#9a4a26"/>
+        <circle cx="420" cy="100" r="4" fill="#fff"/>
+        <text x="386" y="72" font-size="22" fill="#1d2e25" font-family="Nanum Myeongjo" font-weight="700">잣향</text>
+      </svg>
+    </div>
+    <div class="rv">
+      <p class="eyebrow">오시는 길</p>
+      <h2>서울에서 차로 1시간 40분</h2>
+      <div class="routes">
+        <div class="route"><b>자가용</b><p>서울양양고속도로 화도IC → 국도 44호선 홍천 방면 → 마을 입구에서 숲길 1.4km. 내비게이션에 '잣향 풀빌라 주차장'.</p></div>
+        <div class="route"><b>대중교통</b><p>동서울터미널 → 홍천터미널(약 1시간 10분), 터미널에서 택시 약 20분. 미리 말씀 주시면 터미널 픽업(유료) 가능.</p></div>
+        <div class="route"><b>도착하면</b><p>숲 입구 주차장에 차를 두고 관리동 벨을 눌러 주세요. 카트로 독채까지 모셔다 드립니다.</p></div>
+      </div>
+      <p class="addr">강원특별자치도 홍천군 ○○면 ○○리 000 · 관리동 000-0000-0000</p>
+    </div>
+  </div>
+</section>
+
+<section class="inq" id="inquiry">
+  <div class="wrap">
+    <div class="rv">
+      <p class="eyebrow">예약 문의</p>
+      <h2>날짜와 인원을 남겨 주시면 비어 있는 독채를 알려 드립니다</h2>
+      <p class="sub">문의만 받는 양식입니다. 가능 여부와 정확한 요금을 확인해 연락드린 뒤 예약이 진행됩니다.</p>
+      <div class="contact">
+        <span>전화 000-0000-0000 (10:00~20:00)</span>
+        <span>카카오톡 ID: example</span>
+        <span>이메일 hello@example.com</span>
+      </div>
+    </div>
+    <form id="inqForm" class="rv" novalidate>
+      <label>체크인<input type="date" name="in" required></label>
+      <label>체크아웃<input type="date" name="out" required></label>
+      <label>인원<select name="guests"><option>2명</option><option>3명</option><option selected>4명</option><option>5명</option><option>6명</option><option>7명</option><option>8명</option></select></label>
+      <label>독채<select name="villa"><option data-rate="0">상관없음</option><option data-rate="490000">솔방울채</option><option data-rate="320000">이끼채</option><option data-rate="360000">계곡채</option><option data-rate="560000">장작채</option></select></label>
+      <label>이름<input type="text" name="name" placeholder="홍길동" required></label>
+      <label>연락처<input type="tel" name="tel" placeholder="010-0000-0000" required></label>
+      <label class="full">요청 사항<textarea name="memo" placeholder="아침 바구니, 바비큐 세트, 터미널 픽업 등"></textarea></label>
+      <div class="est"><span id="estLabel">날짜와 독채를 고르면 예상 요금이 표시됩니다</span><b class="num" id="estVal"></b></div>
+      <button type="submit">문의 보내기</button>
+      <p class="note">예상 요금은 비수기 평일 기준 예시이며 주말·성수기에는 달라집니다.</p>
+      <div class="done" id="done" role="status"></div>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div><b>잣향 풀빌라 홍천</b><br>강원특별자치도 홍천군 ○○면 · <span style="white-space:nowrap">사업자등록번호 000-00-00000</span></div>
+    <div>예약 문의 000-0000-0000 · 카카오톡 ID: example</div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var sc=document.querySelector('.scene');function vb(){if(innerWidth<=760){sc.setAttribute('viewBox','320 280 720 740')}else{sc.setAttribute('viewBox','0 0 1440 880')}}vb();addEventListener('resize',vb);
+  var pad=function(n){return n<10?'0'+n:n};
+  var fmt=function(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
+  var t=new Date(); var a=new Date(t); a.setDate(t.getDate()+14); var b=new Date(a); b.setDate(a.getDate()+1);
+  document.querySelectorAll('input[type=date]').forEach(function(el){el.min=fmt(t); el.value=el.name==='in'?fmt(a):fmt(b)});
+  var f=document.getElementById('inqForm'), q=document.getElementById('quick');
+  function est(){
+    var i=new Date(f.in.value), o=new Date(f.out.value), n=Math.round((o-i)/864e5);
+    var r=+f.villa.selectedOptions[0].dataset.rate;
+    var L=document.getElementById('estLabel'), V=document.getElementById('estVal');
+    if(n>0&&r){L.textContent=f.villa.value+' · '+n+'박 예상 요금';V.textContent=(r*n).toLocaleString('ko-KR')+'원~'}
+    else if(n>0){L.textContent=n+'박 · 독채를 고르면 예상 요금이 표시됩니다';V.textContent=''}
+    else{L.textContent='체크아웃 날짜를 체크인 이후로 골라 주세요';V.textContent=''}
+  }
+  f.addEventListener('change',est); est();
+  q.addEventListener('submit',function(e){e.preventDefault();
+    ['in','out','guests','villa'].forEach(function(k){f[k].value=q[k].value}); est();
+    document.getElementById('inquiry').scrollIntoView({behavior:'smooth'}); setTimeout(function(){f.name.focus({preventScroll:true})},500)});
+  document.querySelectorAll('[data-villa]').forEach(function(a){a.addEventListener('click',function(){f.villa.value=a.dataset.villa;est()})});
+  f.addEventListener('submit',function(e){e.preventDefault();var d=document.getElementById('done');
+    if(!f.name.value.trim()||!f.tel.value.trim()){d.textContent='이름과 연락처를 적어 주세요.';d.classList.add('on');return}
+    d.textContent=f.name.value.trim()+'님, '+f.in.value+' 체크인 문의가 접수되었습니다. 비어 있는 독채를 확인해 영업시간 안에 연락드립니다. 아직 예약이 확정된 것은 아닙니다.';d.classList.add('on')});
+  var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.12});
+  document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});
+})();
+</script>
+</body>
+</html>

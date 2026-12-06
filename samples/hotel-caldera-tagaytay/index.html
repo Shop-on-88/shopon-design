@@ -1,0 +1,588 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>빌라 칼데라 타가이타이 · 호수가 내려다보이는 능선 풀빌라</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --fog:#f2f3ef; --fog-2:#e6e9e4; --white:#fbfbf9;
+  --slate:#23343c; --slate-2:#344a54; --lake:#5d7d89; --lake-l:#a9bfc6;
+  --ink:#1d2a30; --muted:#566770; --line:#d3d9d8;
+  --pine:#e9b43c; --pine-d:#d29f2a; --barako:#5a3a2a;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--fog);color:var(--ink);font-family:'Noto Sans KR',sans-serif;font-size:16px;line-height:1.65;word-break:keep-all}
+a{color:inherit}
+h1,h2,h3,.dh{font-family:'Do Hyeon',sans-serif;font-weight:400;letter-spacing:0}
+.wrap{max-width:1200px;margin:0 auto;padding:0 32px}
+.num{font-variant-numeric:tabular-nums}
+
+/* hero split */
+.hero{display:grid;grid-template-columns:520px 1fr;min-height:820px;background:var(--slate)}
+.hero>*{min-width:0}
+.hero-l{color:#eef2f2;padding:32px 48px 48px;display:flex;flex-direction:column}
+.logo{display:flex;align-items:baseline;gap:8px;text-decoration:none;margin-bottom:auto}
+.logo b{font-family:'Do Hyeon',sans-serif;font-weight:400;font-size:26px;color:#fff}
+.logo span{font-size:13px;color:var(--lake-l)}
+.hero-l .kicker{font-size:14px;color:var(--pine);margin:48px 0 12px}
+.hero-l h1{font-size:52px;line-height:1.2;margin-bottom:20px;color:#fff}
+.hero-l p{color:#c8d4d7;font-size:16px;max-width:400px}
+.hero-form{margin-top:32px;background:var(--white);color:var(--ink);border-radius:16px;padding:20px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.hero-form label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--muted)}
+.hero-form input,.hero-form select{font:inherit;font-size:15px;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px 10px;min-height:44px;background:#fff;width:100%;min-width:0}
+.hero-form button{grid-column:1/-1}
+.btn{border:0;border-radius:10px;background:var(--pine);color:var(--slate);font:inherit;font-weight:700;font-size:16px;min-height:48px;padding:0 24px;cursor:pointer}
+.btn:hover{background:var(--pine-d)}
+.hero-r{position:relative;overflow:hidden}
+.hero-r svg{position:absolute;inset:0;width:100%;height:100%}
+.hero-r nav{position:absolute;top:24px;right:32px;display:flex;gap:4px;z-index:2;background:rgba(251,251,249,.9);border-radius:10px;padding:4px}
+.hero-r nav a{text-decoration:none;font-size:14px;padding:8px 14px;border-radius:8px;color:var(--slate)}
+.hero-r nav a:hover{background:var(--fog-2)}
+.tag{position:absolute;left:32px;top:24px;z-index:2;background:rgba(35,52,60,.82);color:#eef2f2;border-radius:12px;padding:12px 16px;font-size:14px;display:flex;gap:16px}
+.tag b{font-family:'Do Hyeon',sans-serif;font-weight:400;font-size:20px;color:#fff;display:block;line-height:1.2}
+
+section{padding:96px 0}
+.label{font-size:14px;color:var(--lake);font-weight:500;margin-bottom:8px}
+h2{font-size:40px;line-height:1.25;margin-bottom:16px;color:var(--slate)}
+.sub{color:var(--muted);max-width:600px}
+
+/* numbers strip */
+.strip{padding:0;background:var(--white);border-bottom:1px solid var(--line)}
+.strip .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
+.strip div.s{padding:28px 24px;border-left:1px solid var(--line)}
+.strip div.s:first-child{border-left:0;padding-left:0}
+.strip b{font-family:'Do Hyeon',sans-serif;font-weight:400;font-size:30px;color:var(--slate);display:block;line-height:1.2}
+.strip span{font-size:14px;color:var(--muted)}
+
+/* villas tabs */
+.tabs{display:flex;gap:8px;margin:40px 0 24px;flex-wrap:wrap}
+.tabs button{font:inherit;font-size:15px;border:1px solid var(--line);background:var(--white);color:var(--slate);border-radius:10px;padding:10px 18px;cursor:pointer;min-height:44px}
+.tabs button:hover{border-color:var(--lake)}
+.tabs button[aria-selected=true]{background:var(--slate);color:#fff;border-color:var(--slate)}
+.panel{display:none;grid-template-columns:1.1fr 1fr;background:var(--white);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.panel.on{display:grid}
+.panel .art{background:var(--fog-2);min-height:400px;position:relative}
+.panel .art svg{position:absolute;inset:0;width:100%;height:100%}
+.panel .body{padding:40px}
+.panel h3{font-size:34px;color:var(--slate);margin-bottom:8px}
+.panel .one{color:var(--muted);margin-bottom:24px}
+.specs{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line);margin-bottom:24px}
+.specs div{padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}
+.specs div:nth-child(odd){padding-right:12px}
+.specs span{display:block;font-size:13px;color:var(--muted)}
+.amen{display:flex;flex-wrap:wrap;gap:8px 16px;margin-bottom:28px;font-size:14px;color:var(--ink);list-style:none}
+.amen li{display:flex;align-items:center;gap:6px}
+.amen li::before{content:'';width:6px;height:6px;border-radius:2px;background:var(--lake)}
+.rate{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;padding-top:20px;border-top:1px solid var(--line)}
+.rate small{display:block;font-size:13px;color:var(--muted)}
+.rate b{font-family:'Do Hyeon',sans-serif;font-weight:400;font-size:36px;color:var(--slate);line-height:1.1}
+.rate b em{font-style:normal;font-size:16px;font-family:'Noto Sans KR';color:var(--muted)}
+.ghost{font:inherit;font-size:15px;font-weight:500;color:var(--slate);border:1px solid var(--slate);border-radius:10px;padding:0 20px;min-height:44px;background:transparent;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.ghost:hover{background:var(--fog-2)}
+
+/* facilities */
+.fac{background:var(--slate);color:#e8eeef}
+.fac h2{color:#fff}
+.fac .label{color:var(--pine)}
+.fac .sub{color:#b9c7cb}
+.fac-list{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:48px;border-top:1px solid rgba(255,255,255,.18)}
+.fac-item{padding:28px 28px 28px 0;border-bottom:1px solid rgba(255,255,255,.18)}
+.fac-item+.fac-item{padding-left:28px;border-left:1px solid rgba(255,255,255,.18)}
+.fac-item:nth-child(4){padding-left:0;border-left:0}
+.fac-item svg{width:28px;height:28px;stroke:var(--pine);fill:none;stroke-width:1.6;margin-bottom:12px}
+.fac-item h3{font-size:22px;color:#fff;margin-bottom:6px}
+.fac-item p{font-size:15px;color:#b9c7cb}
+
+/* weekend timeline */
+.week .wrap{display:grid;grid-template-columns:400px 1fr;gap:64px}
+.tl{list-style:none;position:relative;border-left:2px solid var(--line);margin-left:8px}
+.tl li{position:relative;padding:0 0 28px 28px}
+.tl li::before{content:'';position:absolute;left:-7px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--fog);border:2px solid var(--lake)}
+.tl li.key::before{background:var(--pine);border-color:var(--pine-d)}
+.tl time{font-family:'Do Hyeon',sans-serif;font-size:22px;color:var(--slate);display:block;line-height:1.3}
+.tl p{font-size:15px;color:var(--muted)}
+.policy{margin-top:32px;background:var(--white);border:1px solid var(--line);border-radius:16px;padding:24px}
+.policy h3{font-size:22px;color:var(--slate);margin-bottom:12px}
+.policy ul{list-style:none}
+.policy li{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px dashed var(--line);font-size:15px}
+.policy li:last-child{border-bottom:0}
+.policy li b{font-weight:500;white-space:nowrap}
+.house{margin-top:24px;font-size:14px;color:var(--muted);display:grid;gap:6px}
+
+/* location */
+.loc{background:var(--white);border-top:1px solid var(--line)}
+.route{margin-top:40px;background:var(--fog);border-radius:20px;padding:32px;overflow:hidden}
+.route svg{width:100%;height:auto;display:block}
+.route-m{display:none;list-style:none;margin-top:32px;border-left:3px dotted var(--slate-2);margin-left:8px}
+.route-m li{position:relative;padding:0 0 20px 24px}
+.route-m li::before{content:'';position:absolute;left:-10px;top:5px;width:12px;height:12px;border-radius:50%;background:#fff;border:3px solid var(--slate-2)}
+.route-m li.end::before{background:var(--pine);border-color:var(--slate)}
+.route-m b{display:block;font-family:'Do Hyeon',sans-serif;font-weight:400;font-size:20px;color:var(--slate)}
+.route-m span{font-size:14px;color:var(--muted)}
+.loc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:32px}
+.loc-grid div{border-top:2px solid var(--slate);padding-top:16px}
+.loc-grid h3{font-size:22px;color:var(--slate);margin-bottom:6px}
+.loc-grid p{font-size:15px;color:var(--muted)}
+
+/* inquiry */
+.inq .wrap{display:grid;grid-template-columns:1fr 1.2fr;gap:64px;align-items:start}
+.inq .wrap>*{min-width:0}
+.inq .wrap>div:first-child{position:sticky;top:32px}
+.inq form{background:var(--white);border:1px solid var(--line);border-radius:20px;padding:32px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.inq label{display:flex;flex-direction:column;gap:6px;font-size:14px;color:var(--muted)}
+.inq .full{grid-column:1/-1}
+.inq input,.inq select,.inq textarea{font:inherit;font-size:16px;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:10px 12px;min-height:44px;background:#fff;width:100%;min-width:0}
+.inq textarea{min-height:96px;resize:vertical}
+.inq input:focus,.inq select:focus,.inq textarea:focus,.hero-form input:focus,.hero-form select:focus{outline:2px solid var(--lake);outline-offset:1px}
+.inq .btn{grid-column:1/-1}
+.est{grid-column:1/-1;background:var(--fog);border-radius:10px;padding:14px 16px;display:flex;justify-content:space-between;gap:12px;align-items:baseline;flex-wrap:wrap}
+.est span{font-size:14px;color:var(--muted)}
+.est b{font-family:'Do Hyeon',sans-serif;font-weight:400;font-size:24px;color:var(--slate)}
+.done{grid-column:1/-1;display:none;border-left:4px solid var(--pine);background:var(--fog);padding:14px 16px;font-size:15px;border-radius:0 8px 8px 0}
+.done.on{display:block}
+.contact{margin-top:24px;display:grid;gap:8px;font-size:15px}
+.contact span{display:flex;gap:12px}
+.contact em{font-style:normal;color:var(--muted);width:72px;flex:none}
+
+footer{background:var(--slate);color:#a9b9be;font-size:14px;padding:40px 0}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px}
+footer b{font-family:'Do Hyeon',sans-serif;font-weight:400;font-size:20px;color:#fff}
+
+.rv{opacity:0;transform:translateY(12px);transition:opacity .6s,transform .6s}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+
+@media (max-width:1100px){
+  .hero{grid-template-columns:440px 1fr}
+  .hero-l{padding:32px}
+  .hero-l h1{font-size:44px}
+  .hero-r nav{display:none}
+}
+@media (max-width:820px){
+  .wrap{padding:0 20px}
+  .hero{grid-template-columns:1fr;min-height:0}
+  .hero-r{order:-1;height:360px}
+  .hero-l{padding:24px 20px 40px}
+  .logo{position:absolute;top:20px;left:20px;z-index:3;background:rgba(35,52,60,.85);padding:8px 12px;border-radius:10px}
+  .hero-l .kicker{margin-top:8px}
+  .hero-l h1{font-size:38px}
+  .tag{display:none}
+  .hero-r{height:400px}
+  section{padding:64px 0}
+  h2{font-size:30px}
+  .strip .wrap{grid-template-columns:1fr 1fr}
+  .strip div.s{padding:20px 16px}
+  .strip div.s:nth-child(3){border-left:0;padding-left:0}
+  .strip div.s:nth-child(-n+2){border-bottom:1px solid var(--line)}
+  .panel,.panel.on{grid-template-columns:1fr}
+  .panel .art{min-height:240px}
+  .panel .body{padding:24px}
+  .panel h3{font-size:28px}
+  .fac-list{grid-template-columns:1fr}
+  .fac-item,.fac-item+.fac-item{padding:24px 0;border-left:0}
+  .week .wrap,.inq .wrap{grid-template-columns:1fr;gap:40px}
+  .route{display:none}
+  .route-m{display:block}
+  .inq .wrap>div:first-child{position:static}
+  .loc-grid{grid-template-columns:1fr}
+  .inq form{grid-template-columns:1fr;padding:24px}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-l">
+    <a class="logo" href="#"><b>빌라 칼데라</b><span>타가이타이</span></a>
+    <p class="kicker">마닐라에서 차로 1시간 30분 · 능선 위 풀빌라 다섯 동</p>
+    <h1>풀 끝선 너머로<br>타알 호수가<br>이어지는 집</h1>
+    <p>해발 600m 능선이라 한낮에도 선선합니다. 다섯 동 모두 호수 쪽으로 인피니티 풀을 냈고, 한국어로 예약과 안내를 도와 드립니다.</p>
+    <form class="hero-form" id="quick" aria-label="빠른 예약 문의">
+      <label>체크인<input type="date" name="in"></label>
+      <label>체크아웃<input type="date" name="out"></label>
+      <label>성인<select name="adult"><option>1명</option><option selected>2명</option><option>3명</option><option>4명</option><option>5명</option><option>6명</option><option>8명</option><option>10명</option></select></label>
+      <label>아이<select name="kid"><option selected>0명</option><option>1명</option><option>2명</option><option>3명</option><option>4명</option></select></label>
+      <button class="btn" type="submit">빈 빌라 문의하기</button>
+    </form>
+  </div>
+  <div class="hero-r">
+    <nav><a href="#villas">빌라</a><a href="#facilities">시설</a><a href="#stay">이용 안내</a><a href="#location">오시는 길</a><a href="#inquiry">문의</a></nav>
+    <svg class="hscene" viewBox="0 0 920 820" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="sky2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#aec4cb"/><stop offset=".55" stop-color="#dfe5df"/><stop offset="1" stop-color="#f1ecdd"/></linearGradient>
+        <linearGradient id="lake2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a4b9bd"/><stop offset=".5" stop-color="#7d99a2"/><stop offset="1" stop-color="#5f8590"/></linearGradient>
+        <linearGradient id="pool2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5f8f98"/><stop offset=".25" stop-color="#4f9aa0"/><stop offset="1" stop-color="#2a7480"/></linearGradient>
+        <linearGradient id="deck2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d2bea2"/><stop offset="1" stop-color="#a58c6e"/></linearGradient>
+        <linearGradient id="haze" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eef0ea" stop-opacity=".85"/><stop offset="1" stop-color="#eef0ea" stop-opacity="0"/></linearGradient>
+        <linearGradient id="volc" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6c7c70"/><stop offset=".55" stop-color="#93a088"/><stop offset="1" stop-color="#5c6c64"/></linearGradient>
+        <linearGradient id="slope" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#93a066"/><stop offset="1" stop-color="#6c7d48"/></linearGradient>
+        <linearGradient id="palm" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5b4a37"/><stop offset=".5" stop-color="#7d6a52"/><stop offset="1" stop-color="#4f402f"/></linearGradient>
+        <symbol id="pa" viewBox="0 0 48 32"><g fill="#55733e"><path d="M24 30 L2 14 L22 26 Z"/><path d="M24 30 L8 4 L23 25 Z"/><path d="M24 30 L22 0 L26 25 Z"/><path d="M24 30 L40 4 L25 25 Z"/><path d="M24 30 L46 14 L26 26 Z"/></g><g fill="#6f8f4d"><path d="M24 30 L14 10 L24 26 Z"/><path d="M24 30 L34 10 L24 26 Z"/></g></symbol>
+        <symbol id="pf" viewBox="0 0 48 44"><use href="#pa" x="0" y="12" width="48" height="32"/><ellipse cx="24" cy="24" rx="7" ry="10" fill="#e3a93a"/><path d="M19 18 l10 10 M29 18 l-10 10 M18 24 l6 6 M30 24 l-6 6" stroke="#b97e23" stroke-width="1.2"/><path d="M24 14 L20 4 L24 10 L28 3 L25 14 Z" fill="#55733e"/></symbol>
+      </defs>
+      <rect width="920" height="820" fill="url(#sky2)"/>
+      <path d="M90 150 C130 128 180 138 200 150 C240 140 290 150 310 168 L70 168 Z" fill="#f6f5ef" opacity=".7"/>
+      <path d="M560 104 C600 86 650 94 676 108 C720 98 770 110 790 126 L540 126 Z" fill="#f6f5ef" opacity=".6"/>
+      <!-- caldera rim -->
+      <path d="M0 304 C120 286 220 298 340 284 C470 270 600 292 720 278 C820 268 880 280 920 274 L920 370 L0 370 Z" fill="#a9bab7"/>
+      <path d="M0 334 C160 320 320 334 480 322 C640 310 800 328 920 318 L920 370 L0 370 Z" fill="#94aaa8"/>
+      <rect y="290" width="920" height="80" fill="url(#haze)" opacity=".6"/>
+      <!-- lake -->
+      <rect y="360" width="920" height="290" fill="url(#lake2)"/>
+      <g stroke="#cddadd" stroke-width="2" opacity=".5" fill="none"><path d="M60 420 H200 M300 448 H380 M640 412 H760 M120 520 H230 M520 560 H610 M200 600 H300"/></g>
+      <!-- volcano island -->
+      <path d="M300 470 C360 462 400 420 440 400 C462 390 482 390 504 400 C546 420 580 462 650 470 Z" fill="url(#volc)"/>
+      <path d="M446 404 C464 398 484 398 498 404 C490 412 456 412 446 404 Z" fill="#86a7ad"/>
+      <path d="M360 470 C410 456 460 452 520 460 C570 464 610 468 650 470 Z" fill="#56665c" opacity=".45"/>
+      <rect y="372" width="920" height="70" fill="url(#haze)" opacity=".55"/>
+      <path d="M330 472 C400 476 470 482 520 480 C570 478 620 474 650 472" stroke="#a9c0c4" stroke-width="2" fill="none" opacity=".6"/>
+      <!-- pineapple slope on the right -->
+      <path d="M600 650 C680 640 760 600 820 540 C860 500 890 480 920 470 V650 Z" fill="url(#slope)"/>
+      <g>
+        <use href="#pa" x="840" y="486" width="30" height="20"/><use href="#pa" x="880" y="476" width="30" height="20"/>
+        <use href="#pa" x="790" y="540" width="36" height="24"/><use href="#pf" x="843" y="533" width="23" height="21"/><use href="#pa" x="880" y="514" width="36" height="24"/>
+        <use href="#pa" x="720" y="592" width="42" height="28"/><use href="#pa" x="772" y="580" width="42" height="28"/><use href="#pf" x="830" y="575" width="27" height="24"/><use href="#pa" x="874" y="560" width="42" height="28"/>
+        <use href="#pa" x="650" y="626" width="46" height="30"/><use href="#pf" x="713" y="621" width="31" height="28"/><use href="#pa" x="760" y="616" width="46" height="30"/><use href="#pa" x="814" y="610" width="46" height="30"/><use href="#pf" x="875" y="611" width="31" height="28"/>
+      </g>
+      <!-- infinity pool: water runs to a thin vanishing edge -->
+      <rect x="0" y="648" width="920" height="96" fill="url(#pool2)"/>
+      <path d="M0 648 H920" stroke="#e3f1f1" stroke-width="1.5" opacity=".55"/>
+      <path d="M360 652 C410 656 460 664 486 662 C520 660 570 656 620 652 Z" fill="#45808a" opacity=".55"/>
+      <g stroke="#c9ebeb" stroke-width="2" fill="none" opacity=".6"><path d="M60 684 C100 678 140 690 180 684 S260 678 300 684"/><path d="M520 702 C560 696 600 708 640 702 S720 696 760 702"/><path d="M200 724 C240 718 280 730 320 724"/></g>
+      <!-- deck -->
+      <rect x="0" y="744" width="920" height="76" fill="url(#deck2)"/>
+      <path d="M0 744 H920" stroke="#efe5d2" stroke-width="4"/>
+      <g stroke="#957e62" stroke-width="1.5" opacity=".55"><path d="M0 766 H920 M0 790 H920 M0 812 H920"/><path d="M120 744 V766 M330 766 V790 M560 744 V766 M740 790 V812 M220 790 V812 M860 766 V790"/></g>
+      <!-- lounger & side table -->
+      <g transform="translate(420 708)">
+        <ellipse cx="96" cy="100" rx="110" ry="8" fill="#7a654c" opacity=".35"/>
+        <path d="M0 64 L150 64 L160 40 L196 4 L204 10 L172 46 L164 70 L0 70 Z" fill="#f4efe4"/>
+        <path d="M10 70 L10 96 M150 70 L150 96" stroke="#5a3a2a" stroke-width="5"/>
+        <rect x="24" y="52" width="60" height="12" rx="4" fill="#e9b43c"/>
+      </g>
+      <g transform="translate(650 742)">
+        <rect x="0" y="0" width="56" height="8" fill="#5a3a2a"/>
+        <path d="M8 8 L8 60 M48 8 L48 60" stroke="#5a3a2a" stroke-width="5"/>
+        <path d="M18 -18 L38 -18 L36 0 L20 0 Z" fill="#f4efe4"/>
+        <path d="M38 -14 C46 -14 46 -4 37 -4" stroke="#f4efe4" stroke-width="3" fill="none"/>
+      </g>
+      <!-- coconut palm at the left edge -->
+      <path d="M70 770 C74 680 70 520 52 330" stroke="url(#palm)" stroke-width="18" fill="none" stroke-linecap="round"/>
+      <g stroke="#6d5a44" stroke-width="2" opacity=".55"><path d="M62 720 h18 M60 660 h18 M58 600 h18 M56 540 h18 M54 480 h18 M52 420 h18 M50 370 h18"/></g>
+      <g fill="none" stroke-linecap="round">
+        <path d="M52 330 C10 304 -30 310 -60 340" stroke="#3f5a3e" stroke-width="14"/>
+        <path d="M52 330 C30 270 -10 250 -50 252" stroke="#4b6a45" stroke-width="14"/>
+        <path d="M52 330 C60 270 50 220 20 190" stroke="#3f5a3e" stroke-width="12"/>
+        <path d="M52 330 C100 280 150 270 196 282" stroke="#4b6a45" stroke-width="14"/>
+        <path d="M52 330 C110 322 160 344 196 386" stroke="#3f5a3e" stroke-width="12"/>
+        <path d="M52 330 C90 360 110 396 116 440" stroke="#36503a" stroke-width="10"/>
+      </g>
+      <g><rect x="26" y="756" width="92" height="64" rx="4" fill="#8b6f52"/><rect x="22" y="750" width="100" height="12" rx="3" fill="#a3876a"/><path d="M34 776 H110 M34 796 H110" stroke="#765d44" stroke-width="2"/></g>
+      <g fill="#7a5a33"><circle cx="46" cy="340" r="9"/><circle cx="60" cy="342" r="9"/><circle cx="52" cy="352" r="8"/></g>
+    </svg>
+    <div class="tag"><div><b class="num">22℃</b>12~2월 아침 평균</div><div><b class="num">600m</b>능선 해발 높이</div></div>
+  </div>
+</header>
+
+<section class="strip" aria-label="빌라 칼데라 요약">
+  <div class="wrap">
+    <div class="s"><b class="num">5동</b><span>모든 동 인피니티 풀</span></div>
+    <div class="s"><b class="num">2~10명</b><span>동별 최대 인원</span></div>
+    <div class="s"><b>한국어 상주</b><span>예약·체크인·차량 안내</span></div>
+    <div class="s"><b class="num">1시간 30분</b><span>마카티 기준</span></div>
+  </div>
+</section>
+
+<section id="villas">
+  <div class="wrap">
+    <div class="rv">
+      <p class="label">빌라</p>
+      <h2>인원과 일정에 맞춰 고르는 다섯&nbsp;동</h2>
+      <p class="sub">요금은 일~목 1박 기준 예시입니다. 금·토와 공휴일, 성수기(12월 말·부활절 주간)는 문의 시 안내드립니다.</p>
+    </div>
+    <div class="tabs" role="tablist">
+      <button role="tab" aria-selected="true" data-t="0">릿지 하우스</button>
+      <button role="tab" aria-selected="false" data-t="1">레이크 스위트</button>
+      <button role="tab" aria-selected="false" data-t="2">커플 캐빈</button>
+      <button role="tab" aria-selected="false" data-t="3">파인애플 코티지</button>
+      <button role="tab" aria-selected="false" data-t="4">그랜드 테라스</button>
+    </div>
+
+    <div class="panel on rv" role="tabpanel">
+      <div class="art" data-art="0"></div>
+      <div class="body">
+        <h3>릿지 하우스</h3>
+        <p class="one">두 가족이 함께 오기 좋은 단층 빌라. 거실 통유리 앞이 바로 풀입니다.</p>
+        <div class="specs">
+          <div><span>인원</span>기준 4명 · 최대 6명</div>
+          <div><span>크기</span>140㎡ · 단층</div>
+          <div><span>침대</span>퀸 2 · 싱글 2</div>
+          <div><span>풀</span>인피니티 9×3.5m</div>
+        </div>
+        <ul class="amen"><li>한국식 주방(전기밥솥·김치냉장고)</li><li>그릴 데크</li><li>한국 방송 TV</li><li>무선 인터넷</li></ul>
+        <div class="rate"><div><small>1박 요금 예시</small><b class="num">₱18,500<em> 부터</em></b></div><a class="ghost" href="#inquiry" data-villa="릿지 하우스">이 빌라 문의</a></div>
+      </div>
+    </div>
+
+    <div class="panel" role="tabpanel">
+      <div class="art" data-art="1"></div>
+      <div class="body">
+        <h3>레이크 스위트</h3>
+        <p class="one">침대에 누운 채로 호수와 화산섬이 보이도록 침실을 풀 쪽으로 돌렸습니다.</p>
+        <div class="specs">
+          <div><span>인원</span>기준 2명 · 최대 4명</div>
+          <div><span>크기</span>96㎡ · 2층</div>
+          <div><span>침대</span>킹 1 · 소파베드 1</div>
+          <div><span>풀</span>인피니티 7×3m</div>
+        </div>
+        <ul class="amen"><li>침실 앞 발코니</li><li>욕조</li><li>캡슐 커피 머신</li><li>무선 인터넷</li></ul>
+        <div class="rate"><div><small>1박 요금 예시</small><b class="num">₱14,200<em> 부터</em></b></div><a class="ghost" href="#inquiry" data-villa="레이크 스위트">이 빌라 문의</a></div>
+      </div>
+    </div>
+
+    <div class="panel" role="tabpanel">
+      <div class="art" data-art="2"></div>
+      <div class="body">
+        <h3>커플 캐빈</h3>
+        <p class="one">파인애플 밭 끝에 따로 앉힌 작은 박공지붕 집. 두 사람에게 맞춘 플런지 풀이 있습니다.</p>
+        <div class="specs">
+          <div><span>인원</span>기준 2명 · 최대 2명</div>
+          <div><span>크기</span>48㎡ · 단층</div>
+          <div><span>침대</span>퀸 1</div>
+          <div><span>풀</span>플런지 4×2.5m</div>
+        </div>
+        <ul class="amen"><li>야외 욕조</li><li>해먹</li><li>아침 식사 포함</li></ul>
+        <div class="rate"><div><small>1박 요금 예시</small><b class="num">₱9,800<em> 부터</em></b></div><a class="ghost" href="#inquiry" data-villa="커플 캐빈">이 빌라 문의</a></div>
+      </div>
+    </div>
+
+    <div class="panel" role="tabpanel">
+      <div class="art" data-art="3"></div>
+      <div class="body">
+        <h3>파인애플 코티지</h3>
+        <p class="one">아이가 있는 가족을 위해 얕은 키즈 풀을 따로 붙인 집. 2층 침대 방이 있습니다.</p>
+        <div class="specs">
+          <div><span>인원</span>기준 4명 · 최대 6명</div>
+          <div><span>크기</span>120㎡ · 단층</div>
+          <div><span>침대</span>퀸 1 · 2층 침대 2</div>
+          <div><span>풀</span>인피니티 8×3m · 키즈 풀 0.5m</div>
+        </div>
+        <ul class="amen"><li>유아 의자·침대 가드</li><li>보드게임</li><li>세탁기</li></ul>
+        <div class="rate"><div><small>1박 요금 예시</small><b class="num">₱16,900<em> 부터</em></b></div><a class="ghost" href="#inquiry" data-villa="파인애플 코티지">이 빌라 문의</a></div>
+      </div>
+    </div>
+
+    <div class="panel" role="tabpanel">
+      <div class="art" data-art="4"></div>
+      <div class="body">
+        <h3>그랜드 테라스</h3>
+        <p class="one">교회·회사 모임이나 대가족 행사용. 12인 식탁과 노래방 기기가 있는 넓은 테라스.</p>
+        <div class="specs">
+          <div><span>인원</span>기준 8명 · 최대 10명</div>
+          <div><span>크기</span>260㎡ · 2층</div>
+          <div><span>침대</span>퀸 4 · 싱글 2</div>
+          <div><span>풀</span>인피니티 12×4m</div>
+        </div>
+        <ul class="amen"><li>12인 식탁</li><li>노래방 기기</li><li>대형 그릴</li><li>주차 3대</li></ul>
+        <div class="rate"><div><small>1박 요금 예시</small><b class="num">₱32,000<em> 부터</em></b></div><a class="ghost" href="#inquiry" data-villa="그랜드 테라스">이 빌라 문의</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="fac" id="facilities">
+  <div class="wrap">
+    <div class="rv">
+      <p class="label">시설과 서비스</p>
+      <h2>빌라 밖에서도 챙겨 드리는 것</h2>
+      <p class="sub">현지 직원과 한국인 매니저가 함께 일합니다. 장보기 대행과 차량 수배는 하루 전까지 말씀해 주세요.</p>
+    </div>
+    <div class="fac-list rv">
+      <div class="fac-item"><svg viewBox="0 0 28 28"><path d="M6 12h16l-2 12H8Z"/><path d="M10 12a4 4 0 0 1 8 0"/></svg><h3>장보기 대행</h3><p>삼겹살, 김치, 라면, 현지 과일까지 목록을 주시면 도착 전 냉장고에 채워 둡니다. 실비 + ₱500 예시.</p></div>
+      <div class="fac-item"><svg viewBox="0 0 28 28"><rect x="3" y="11" width="22" height="9" rx="3"/><circle cx="8" cy="21" r="2"/><circle cx="20" cy="21" r="2"/><path d="M6 11l3-5h10l3 5"/></svg><h3>마닐라 왕복 차량</h3><p>마카티·BGC·파라냐케에서 밴 픽업. 편도 ₱4,500 예시(최대 10명).</p></div>
+      <div class="fac-item"><svg viewBox="0 0 28 28"><path d="M6 10h14v6a7 7 0 0 1-14 0Z"/><path d="M20 12h2a3 3 0 0 1 0 6h-2"/><path d="M4 25h20"/></svg><h3>바라코 커피 아침</h3><p>능선 아래 농장 원두로 내린 커피와 현지식·한식 중 고르는 아침상. 1인 ₱450 예시.</p></div>
+      <div class="fac-item"><svg viewBox="0 0 28 28"><path d="M4 20c4-6 8-6 10 0s6 6 10 0"/><path d="M14 4v8M10 8h8"/></svg><h3>호수 전망 산책로</h3><p>빌라 뒤 능선을 따라 1.2km. 해 뜨는 시간에 화산섬 위로 안개가 걷히는 모습이 보입니다.</p></div>
+      <div class="fac-item"><svg viewBox="0 0 28 28"><circle cx="14" cy="14" r="10"/><path d="M14 8v6l4 3"/></svg><h3>늦은 체크아웃</h3><p>다음 손님이 없는 날은 오후 2시까지 무료로 연장해 드립니다. 전날 문의.</p></div>
+      <div class="fac-item"><svg viewBox="0 0 28 28"><path d="M5 22V9l9-5 9 5v13"/><path d="M11 22v-7h6v7"/></svg><h3>가정식 출장 셰프</h3><p>그릴 바비큐 또는 필리핀 가정식 저녁. 6인 ₱6,000 예시, 이틀 전 예약.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="week" id="stay">
+  <div class="wrap">
+    <div class="rv">
+      <p class="label">이용 안내</p>
+      <h2>금요일 저녁부터 일요일 낮까지, 이렇게 지냅니다</h2>
+      <div class="policy">
+        <h3>취소·환불 규정 예시</h3>
+        <ul>
+          <li><span>체크인 14일 전까지</span><b>전액 환불</b></li>
+          <li><span>7~13일 전</span><b>50% 환불</b></li>
+          <li><span>6일 전 ~ 당일</span><b>환불 불가</b></li>
+          <li><span>태풍 시그널 2 이상 발령</span><b>날짜 변경 무료</b></li>
+        </ul>
+      </div>
+      <div class="house">
+        <span>예약금은 1박 요금의 50%, 잔금은 체크인 때 현금·계좌이체.</span>
+        <span>보증금 ₱5,000은 체크아웃 점검 후 돌려드립니다.</span>
+        <span>실내 금연 · 밤 10시 이후 야외 음악 자제.</span>
+      </div>
+    </div>
+    <ol class="tl rv">
+      <li><time class="num">금 17:00</time><p>마카티 출발. 금요일 저녁은 SLEX가 막히니 차량 이용 시 1시간 여유를 두세요.</p></li>
+      <li class="key"><time class="num">14:00 이후 체크인</time><p>정문에서 이름을 말씀하시면 매니저가 빌라까지 안내합니다. 늦은 도착은 미리 알려 주세요.</p></li>
+      <li><time class="num">토 06:00</time><p>해 뜨는 시간. 풀 데크에서 화산섬 위 안개가 걷히는 것을 보기 좋은 때입니다.</p></li>
+      <li><time class="num">토 낮</time><p>풀, 산책로, 능선 아래 과일 시장. 정오 무렵에도 그늘은 25℃ 안팎입니다.</p></li>
+      <li><time class="num">토 저녁</time><p>그릴 바비큐나 출장 셰프 저녁. 능선 위라 밤에는 얇은 겉옷이 필요합니다.</p></li>
+      <li class="key"><time class="num">일 12:00 체크아웃</time><p>열쇠는 빌라 식탁에 두시면 됩니다. 늦은 체크아웃은 전날 문의.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="loc" id="location">
+  <div class="wrap">
+    <div class="rv">
+      <p class="label">오시는 길</p>
+      <h2>마닐라 남쪽으로 60km, 능선&nbsp;도로&nbsp;끝</h2>
+    </div>
+    <div class="route rv" aria-label="마닐라에서 빌라 칼데라까지 경로">
+      <svg viewBox="0 0 1100 220">
+        <path d="M60 150 C220 150 260 110 420 110 C560 110 600 150 760 150 C880 150 940 90 1040 80" stroke="#c3cdcc" stroke-width="16" fill="none" stroke-linecap="round"/>
+        <path d="M60 150 C220 150 260 110 420 110 C560 110 600 150 760 150 C880 150 940 90 1040 80" stroke="#344a54" stroke-width="3" fill="none" stroke-dasharray="2 10" stroke-linecap="round"/>
+        <g font-family="Noto Sans KR" font-size="20" fill="#1d2a30">
+          <circle cx="60" cy="150" r="10" fill="#fff" stroke="#344a54" stroke-width="4"/>
+          <text x="30" y="196">마카티·BGC</text>
+          <circle cx="420" cy="110" r="10" fill="#fff" stroke="#344a54" stroke-width="4"/>
+          <text x="360" y="72">SLEX 남쪽</text>
+          <circle cx="760" cy="150" r="10" fill="#fff" stroke="#344a54" stroke-width="4"/>
+          <text x="690" y="196">실랑 출구</text>
+          <circle cx="1040" cy="80" r="16" fill="#e9b43c" stroke="#23343c" stroke-width="4"/>
+          <text x="930" y="40" font-family="Do Hyeon" font-size="26">빌라 칼데라</text>
+        </g>
+        <g font-family="Noto Sans KR" font-size="18" fill="#566770">
+          <text x="200" y="104">약 35분</text>
+          <text x="560" y="168">약 25분</text>
+          <text x="930" y="166">능선 도로 약 30분</text>
+        </g>
+      </svg>
+    </div>
+    <ol class="route-m" aria-label="마닐라에서 빌라 칼데라까지 경로">
+      <li><b>마카티·BGC</b><span>출발</span></li>
+      <li><b>SLEX 남쪽</b><span>약 35분</span></li>
+      <li><b>실랑 출구</b><span>약 25분</span></li>
+      <li class="end"><b>빌라 칼데라</b><span>능선 도로 약 30분</span></li>
+    </ol>
+    <div class="loc-grid rv">
+      <div><h3>자가용</h3><p>SLEX → 실랑(Silang) 출구 → 타가이타이 능선 도로. 정문 앞 주차 동마다 2대(그랜드 테라스 3대).</p></div>
+      <div><h3>차량 수배</h3><p>마닐라 시내 픽업 밴을 연결해 드립니다. 편도 ₱4,500 예시, 하루 전 예약.</p></div>
+      <div><h3>주소</h3><p>Tagaytay City, Cavite (상세 주소는 예약 확정 후 안내)<br>현지 전화 0000-000-0000</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="inq" id="inquiry">
+  <div class="wrap">
+    <div class="rv">
+      <p class="label">예약 문의</p>
+      <h2>날짜를 남겨 주시면 한국어로 답해 드립니다</h2>
+      <p class="sub">문의만 받는 양식입니다. 빈 빌라와 요금을 확인한 뒤 카카오톡이나 전화로 연락드리고, 예약금 안내는 그때 드립니다.</p>
+      <div class="contact">
+        <span><em>카카오톡</em>ID: example</span>
+        <span><em>현지 전화</em>0000-000-0000</span>
+        <span><em>응답 시간</em>매일 09:00~21:00 (필리핀 시간)</span>
+      </div>
+    </div>
+    <form id="inqForm" class="rv" novalidate>
+      <label>체크인<input type="date" name="in"></label>
+      <label>체크아웃<input type="date" name="out"></label>
+      <label>성인<select name="adult"><option>1명</option><option selected>2명</option><option>3명</option><option>4명</option><option>5명</option><option>6명</option><option>8명</option><option>10명</option></select></label>
+      <label>아이<select name="kid"><option selected>0명</option><option>1명</option><option>2명</option><option>3명</option><option>4명</option></select></label>
+      <label class="full">빌라<select name="villa"><option data-rate="0">추천받기</option><option data-rate="18500">릿지 하우스</option><option data-rate="14200">레이크 스위트</option><option data-rate="9800">커플 캐빈</option><option data-rate="16900">파인애플 코티지</option><option data-rate="32000">그랜드 테라스</option></select></label>
+      <label>이름<input type="text" name="name" placeholder="홍길동"></label>
+      <label>연락처·카카오톡 ID<input type="text" name="tel" placeholder="0917-000-0000"></label>
+      <label class="full">요청 사항<textarea name="memo" placeholder="차량 픽업, 장보기 목록, 아이 나이 등"></textarea></label>
+      <div class="est"><span id="estLabel">빌라와 날짜를 고르면 예상 요금이 나옵니다</span><b class="num" id="estVal"></b></div>
+      <button class="btn" type="submit">문의 보내기</button>
+      <div class="done" id="done" role="status"></div>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div><b>빌라 칼데라 타가이타이</b><br>Tagaytay City, Cavite · 카카오톡 ID: example</div>
+    <div>요금은 예시이며 날짜와 인원에 따라 달라집니다.</div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var ART=[
+    {sky:['#b9cbd0','#eceae0'],kind:'gable',w:300,roof:'#344a54',wall:'#f4efe4',ix:150,sun:null,lounger:400},
+    {sky:['#c9b9a6','#f1e2c8'],kind:'flat',w:260,roof:'#3b3a36',wall:'#ece4d4',ix:380,sun:[120,70],lounger:110},
+    {sky:['#a9bfc8','#e4e7df'],kind:'cabin',w:170,roof:'#5a3a2a',wall:'#f2ebdd',ix:420,sun:null,lounger:390,pine:1},
+    {sky:['#bfd0cf','#f0eadb'],kind:'twin',w:330,roof:'#7a5a3f',wall:'#f4efe4',ix:120,sun:null,lounger:430,kids:1},
+    {sky:['#9fb3bf','#dfe4e0'],kind:'long',w:380,roof:'#23343c',wall:'#f6f1e6',ix:300,sun:null,lounger:380}
+  ];
+  function art(o,i){
+    var id='a'+i, x0=280-o.w/2, b=246, s='';
+    s+='<defs><linearGradient id="'+id+'s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+o.sky[0]+'"/><stop offset="1" stop-color="'+o.sky[1]+'"/></linearGradient>'
+      +'<linearGradient id="'+id+'l" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fb4b9"/><stop offset="1" stop-color="#6a8b95"/></linearGradient>'
+      +'<linearGradient id="'+id+'p" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5c929a"/><stop offset="1" stop-color="#2c7682"/></linearGradient>'
+      +'<linearGradient id="'+id+'d" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d2bea2"/><stop offset="1" stop-color="#a68d6f"/></linearGradient>'
+      +'<linearGradient id="'+id+'g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d9e6e6"/><stop offset="1" stop-color="#9ab7bd"/></linearGradient>'
+      +'<linearGradient id="'+id+'w" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="'+o.wall+'"/><stop offset="1" stop-color="#d9cfbd"/></linearGradient></defs>';
+    s+='<rect width="560" height="400" fill="url(#'+id+'s)"/>';
+    if(o.sun) s+='<circle cx="'+o.sun[0]+'" cy="'+o.sun[1]+'" r="22" fill="#f6dfaa" opacity=".9"/>';
+    s+='<path d="M0 150 C120 136 240 146 360 134 C440 128 500 138 560 132 V176 H0 Z" fill="#a3b5b3"/>';
+    s+='<rect y="170" width="560" height="96" fill="url(#'+id+'l)"/>';
+    s+='<path d="M'+(o.ix-70)+' 200 C'+(o.ix-40)+' 196 '+(o.ix-20)+' 180 '+o.ix+' 176 C'+(o.ix+20)+' 180 '+(o.ix+40)+' 196 '+(o.ix+70)+' 200 Z" fill="#7d8c7c"/>';
+    s+='<rect y="170" width="560" height="26" fill="#eef0ea" opacity=".35"/>';
+    s+='<path d="M0 236 C140 226 300 232 560 222 V270 H0 Z" fill="#8c9c6c"/>';
+    if(o.pine) s+='<g fill="#55733e"><path d="M60 240 l14 -46 l14 46 Z"/><path d="M470 236 l12 -40 l12 40 Z"/></g>';
+    s+='<ellipse cx="280" cy="'+(b+6)+'" rx="'+(o.w/2+30)+'" ry="8" fill="#5f6d48" opacity=".4"/>';
+    var g='', w=o.w, wall='url(#'+id+'w)', gl='url(#'+id+'g)';
+    if(o.kind==='gable'){g+='<rect x="'+x0+'" y="'+(b-90)+'" width="'+w+'" height="90" fill="'+wall+'"/><path d="M'+(x0-16)+' '+(b-88)+' L280 '+(b-150)+' L'+(x0+w+16)+' '+(b-88)+' Z" fill="'+o.roof+'"/><rect x="'+(x0+24)+'" y="'+(b-72)+'" width="'+(w*0.55)+'" height="72" fill="'+gl+'"/><rect x="'+(x0+w*0.66)+'" y="'+(b-72)+'" width="'+(w*0.26)+'" height="46" fill="'+gl+'"/>';}
+    if(o.kind==='flat'){g+='<rect x="'+x0+'" y="'+(b-120)+'" width="'+w+'" height="120" fill="'+wall+'"/><rect x="'+(x0-12)+'" y="'+(b-130)+'" width="'+(w+24)+'" height="12" fill="'+o.roof+'"/><rect x="'+(x0+20)+'" y="'+(b-108)+'" width="'+(w-40)+'" height="44" fill="'+gl+'"/><rect x="'+(x0+20)+'" y="'+(b-52)+'" width="'+(w-40)+'" height="52" fill="'+gl+'"/><rect x="'+(x0+10)+'" y="'+(b-60)+'" width="'+(w-20)+'" height="6" fill="#8b7a62"/>';}
+    if(o.kind==='cabin'){g+='<path d="M'+x0+' '+b+' L280 '+(b-150)+' L'+(x0+w)+' '+b+' Z" fill="'+o.roof+'"/><path d="M'+(x0+30)+' '+b+' L280 '+(b-110)+' L'+(x0+w-30)+' '+b+' Z" fill="'+wall+'"/><path d="M'+(x0+56)+' '+b+' L280 '+(b-72)+' L'+(x0+w-56)+' '+b+' Z" fill="'+gl+'"/><path d="M280 '+(b-72)+' V'+b+'" stroke="'+o.roof+'" stroke-width="3"/>';}
+    if(o.kind==='twin'){var hw=w/2-10;[x0,x0+w/2+10].forEach(function(xx,k){var c=xx+hw/2;g+='<rect x="'+xx+'" y="'+(b-80)+'" width="'+hw+'" height="80" fill="'+wall+'"/><path d="M'+(xx-10)+' '+(b-78)+' L'+c+' '+(b-128)+' L'+(xx+hw+10)+' '+(b-78)+' Z" fill="'+o.roof+'"/><rect x="'+(xx+16)+'" y="'+(b-62)+'" width="'+(hw-32)+'" height="'+(k?62:44)+'" fill="'+gl+'"/>';});g+='<rect x="'+(x0+w/2-10)+'" y="'+(b-50)+'" width="20" height="50" fill="#cbbfa8"/>';}
+    if(o.kind==='long'){g+='<rect x="'+x0+'" y="'+(b-130)+'" width="'+w+'" height="130" fill="'+wall+'"/><rect x="'+(x0-10)+'" y="'+(b-140)+'" width="'+(w+20)+'" height="12" fill="'+o.roof+'"/><rect x="'+(x0-10)+'" y="'+(b-70)+'" width="'+(w+20)+'" height="8" fill="'+o.roof+'"/>';for(var k=0;k<4;k++){g+='<rect x="'+(x0+16+k*(w-32)/4)+'" y="'+(b-120)+'" width="'+((w-32)/4-12)+'" height="40" fill="'+gl+'"/><rect x="'+(x0+16+k*(w-32)/4)+'" y="'+(b-56)+'" width="'+((w-32)/4-12)+'" height="56" fill="'+gl+'"/>';}}
+    s+=g;
+    s+='<g fill="#ffffff" opacity=".25"><path d="M'+(x0+30)+' '+(b-60)+' l18 0 l-24 40 l-10 0 Z"/></g>';
+    s+='<rect y="'+(b+8)+'" width="560" height="70" fill="url(#'+id+'p)"/><path d="M0 '+(b+8)+' H560" stroke="#e3f1f1" stroke-width="1.5" opacity=".6"/>';
+    s+='<path d="M60 '+(b+36)+' C100 '+(b+30)+' 140 '+(b+42)+' 180 '+(b+36)+' M340 '+(b+52)+' C380 '+(b+46)+' 420 '+(b+58)+' 460 '+(b+52)+'" stroke="#c9ebeb" stroke-width="2" fill="none" opacity=".6"/>';
+    if(o.kids) s+='<rect x="40" y="'+(b+40)+'" width="120" height="38" fill="#7cc1c4" opacity=".7"/><path d="M40 '+(b+40)+' H160" stroke="#f4efe4" stroke-width="3"/>';
+    s+='<rect y="'+(b+78)+'" width="560" height="'+(400-b-78)+'" fill="url(#'+id+'d)"/><path d="M0 '+(b+78)+' H560" stroke="#efe5d2" stroke-width="3"/><g stroke="#957e62" stroke-width="1.5" opacity=".5"><path d="M0 '+(b+100)+' H560 M0 '+(b+122)+' H560"/></g>';
+    var lx=o.lounger; s+='<g transform="translate('+lx+' '+(b+64)+') scale(.6)"><path d="M0 64 L150 64 L160 40 L196 4 L204 10 L172 46 L164 70 L0 70 Z" fill="#f4efe4"/><path d="M10 70 L10 96 M150 70 L150 96" stroke="#5a3a2a" stroke-width="6"/><rect x="24" y="52" width="60" height="12" rx="4" fill="#e9b43c"/></g>';
+    return '<svg viewBox="0 0 560 400" preserveAspectRatio="xMidYMid slice">'+s+'</svg>';
+  }
+  document.querySelectorAll('[data-art]').forEach(function(el){el.innerHTML=art(ART[+el.dataset.art],+el.dataset.art)});
+  var hs=document.querySelector('.hscene');function hvb(){hs.setAttribute('viewBox',innerWidth<=820?'210 240 560 580':'0 0 920 820')}hvb();addEventListener('resize',hvb);
+  var pad=function(n){return n<10?'0'+n:n}, fmt=function(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
+  var t=new Date(), a=new Date(t); a.setDate(t.getDate()+((5-t.getDay()+7)%7||7)+7); var b=new Date(a); b.setDate(a.getDate()+2);
+  document.querySelectorAll('input[type=date]').forEach(function(el){el.min=fmt(t); el.value=el.name==='in'?fmt(a):fmt(b)});
+  var tabs=document.querySelectorAll('[role=tab]'), panels=document.querySelectorAll('[role=tabpanel]');
+  function show(i){tabs.forEach(function(x,j){x.setAttribute('aria-selected',i===j)});panels.forEach(function(p,j){p.classList.toggle('on',i===j);if(i===j)p.classList.add('in')})}
+  tabs.forEach(function(x){x.addEventListener('click',function(){show(+x.dataset.t)})});
+  var f=document.getElementById('inqForm'), q=document.getElementById('quick');
+  function est(){var n=Math.round((new Date(f.out.value)-new Date(f.in.value))/864e5), r=+f.villa.selectedOptions[0].dataset.rate, L=document.getElementById('estLabel'), V=document.getElementById('estVal');
+    if(n>0&&r){L.textContent=f.villa.value+' · '+n+'박 (일~목 기준)';V.textContent='₱'+(r*n).toLocaleString('en-US')+'~'}
+    else if(n>0){L.textContent=n+'박 · 빌라를 고르면 예상 요금이 나옵니다';V.textContent=''}
+    else{L.textContent='체크아웃을 체크인 다음 날 이후로 골라 주세요';V.textContent=''}}
+  f.addEventListener('change',est); est();
+  q.addEventListener('submit',function(e){e.preventDefault();['in','out','adult','kid'].forEach(function(k){f[k].value=q[k].value});est();document.getElementById('inquiry').scrollIntoView({behavior:'smooth'})});
+  document.querySelectorAll('[data-villa]').forEach(function(x){x.addEventListener('click',function(){f.villa.value=x.dataset.villa;est()})});
+  f.addEventListener('submit',function(e){e.preventDefault();var d=document.getElementById('done');
+    if(!f.name.value.trim()||!f.tel.value.trim()){d.textContent='이름과 연락처를 적어 주세요.';d.classList.add('on');return}
+    d.textContent='문의가 접수되었습니다. '+f.in.value+' ~ '+f.out.value+' 일정으로 빈 빌라를 확인해 연락드리겠습니다. 예약은 예약금 안내 후 확정됩니다.';d.classList.add('on')});
+  var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.1});
+  document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});
+})();
+</script>
+</body>
+</html>
