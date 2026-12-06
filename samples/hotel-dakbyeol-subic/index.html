@@ -1,0 +1,496 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>닻별 풀빌라 수빅 · 수빅만이 내려다보이는 빌라 네 동</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cv:#ece6d4; --cv-2:#e1d9c3; --cv-3:#d4cab0; --white:#f8f5ec;
+  --ol:#2c3626; --ol-2:#465339; --ol-3:#5f6c50; --muted:#626b55; --line:#cdc3a8;
+  --red:#bf3328; --red-d:#9f271e;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--cv);color:var(--ol);font-family:'Noto Sans KR',sans-serif;font-size:16px;line-height:1.7;word-break:keep-all;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+h1,h2,h3{font-weight:700;letter-spacing:-.02em;line-height:1.35}
+.bc{font-family:'Barlow Condensed',sans-serif;font-weight:600;letter-spacing:.01em}
+.num{font-variant-numeric:tabular-nums}
+.wrap{max-width:1232px;margin:0 auto;padding:0 40px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border-radius:6px;background:var(--red);color:#fff;font:700 16px 'Noto Sans KR',sans-serif;text-decoration:none;border:0;cursor:pointer;transition:background .2s}
+.btn:hover{background:var(--red-d)}
+.btn.ghost{background:transparent;color:var(--ol);border:1.5px solid var(--ol)}
+.btn.ghost:hover{background:var(--ol);color:var(--cv)}
+
+/* header */
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:76px;gap:24px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand b{font-size:20px;font-weight:700;letter-spacing:-.02em}
+.brand span{font-size:13px;color:var(--muted);display:block;line-height:1.3}
+.top nav{display:flex;gap:28px;font-size:15px;font-weight:500}
+.top nav a{text-decoration:none}
+.top nav a:hover{color:var(--red)}
+.top .kakao{font-size:14px;color:var(--muted)}
+
+/* hero */
+.hero{position:relative}
+.hero .art{height:600px;background:#cfd3c4;overflow:hidden}
+.hero .art svg{display:block;width:100%;height:100%}
+.hero .inner{display:grid;grid-template-columns:640px 1fr;gap:56px;align-items:end}
+.hero .card{position:relative;margin-top:-200px;background:var(--white);border-radius:4px;max-width:640px;padding:40px 48px 40px 40px;border-top:6px solid var(--ol)}
+.hero .card .where{display:flex;gap:12px;align-items:center;font-size:14px;color:var(--muted);margin-bottom:16px}
+.hero .card .where i{display:inline-block;width:20px;height:14px;background:linear-gradient(90deg,var(--red) 50%,#f2efe6 50%);border:1px solid var(--ol)}
+.hero h1{font-size:40px;margin-bottom:16px}
+.hero p{color:var(--ol-2);font-size:17px;margin-bottom:28px}
+.hero .acts{display:flex;gap:12px;flex-wrap:wrap}
+
+/* facts */
+.facts{display:grid;grid-template-columns:1fr 1fr;row-gap:8px;margin:0;border-top:1.5px solid var(--ol)}
+.facts div{padding:16px 24px 0 0}
+.facts b{display:block;font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:40px;line-height:1.1}
+.facts span{font-size:14px;color:var(--muted)}
+
+/* booking */
+.booking{background:var(--ol);color:var(--cv);margin-top:80px}
+.booking .wrap{display:grid;grid-template-columns:220px 1fr;gap:40px;align-items:center;padding-top:32px;padding-bottom:32px}
+.booking h2{font-size:22px}
+.booking h2 small{display:block;font-size:14px;font-weight:400;color:#c9c8b3;margin-top:4px}
+.booking form{display:grid;grid-template-columns:1fr 1fr 1fr 1fr auto;gap:12px;align-items:end}
+.booking label{display:flex;flex-direction:column;gap:6px;font-size:13px;color:#c9c8b3;min-width:0}
+.booking input,.booking select{width:100%;min-width:0;font:500 15px 'Noto Sans KR',sans-serif;color:var(--ol);background:var(--cv);border:0;border-radius:4px;padding:0 12px;height:48px}
+.booking input:focus,.booking select:focus{outline:2px solid var(--red)}
+
+section{padding:96px 0}
+.head{display:flex;justify-content:space-between;align-items:end;gap:40px;margin-bottom:40px;flex-wrap:wrap}
+.head .no{font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:15px;color:var(--red);letter-spacing:.04em;margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.head h2{font-size:34px}
+.head p{max-width:460px;color:var(--ol-2);font-size:15px}
+
+/* villa table */
+.vt{border-top:1.5px solid var(--ol)}
+.vrow{display:grid;grid-template-columns:72px 1.6fr 2fr 1.1fr;gap:32px;padding:32px 0;border-bottom:1px solid var(--line);align-items:start}
+.flag{width:56px;height:56px;border:1.5px solid var(--ol);display:block}
+.vrow h3{font-size:24px;margin-bottom:4px}
+.vrow .en{font-family:'Barlow Condensed',sans-serif;font-size:15px;color:var(--muted);font-weight:500;letter-spacing:.02em}
+.vrow .desc{font-size:15px;color:var(--ol-2);margin-top:12px}
+.spec{display:grid;grid-template-columns:repeat(2,1fr);gap:12px 24px;font-size:14px}
+.spec dt{color:var(--muted);font-size:13px}
+.spec dd{font-weight:500}
+.price{text-align:right}
+.price b{display:block;font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:34px;line-height:1.1}
+.price span{font-size:13px;color:var(--muted)}
+.vrow.feat{grid-template-columns:72px 1.6fr 2fr 1.1fr}
+.feat-art{grid-column:2/-1;border-radius:4px;overflow:hidden;aspect-ratio:21/8;background:var(--cv-2);margin-top:8px}
+.feat-art svg{display:block;width:100%;height:100%}
+.vt-note{font-size:14px;color:var(--muted);margin-top:20px}
+
+/* service */
+.svc{background:var(--cv-2)}
+.svc-g{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5px;background:var(--cv-3);border:1.5px solid var(--cv-3)}
+.svc-g div{background:var(--cv-2);padding:32px}
+.svc-g svg{width:28px;height:28px;fill:none;stroke:var(--ol);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;margin-bottom:16px}
+.svc-g h3{font-size:18px;margin-bottom:8px}
+.svc-g p{font-size:14px;color:var(--ol-2);line-height:1.65}
+.svc-g .cost{display:block;margin-top:12px;font-size:13px;color:var(--muted)}
+
+/* map */
+.map-g{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.map{aspect-ratio:1/1;background:#d9d3bf;border-radius:4px;overflow:hidden;border:1.5px solid var(--ol)}
+.map svg{display:block;width:100%;height:100%}
+.dist{width:100%;border-collapse:collapse;font-size:15px}
+.dist th{text-align:left;font-weight:500;padding:16px 0;border-bottom:1px solid var(--line)}
+.dist td{padding:16px 0;border-bottom:1px solid var(--line);text-align:right;font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:22px;white-space:nowrap}
+.dist tr:first-child th,.dist tr:first-child td{border-top:1.5px solid var(--ol)}
+.dist small{display:block;font-family:'Noto Sans KR',sans-serif;font-weight:400;font-size:13px;color:var(--muted)}
+.addr{margin-top:24px;font-size:14px;color:var(--muted)}
+
+/* rules */
+.rules{background:var(--ol);color:var(--cv)}
+.rules .head .no{color:#e98a7f}
+.rules .head p{color:#c9c8b3}
+.rules-g{display:grid;grid-template-columns:1fr 1fr 1fr;gap:40px}
+.rules h3{font-size:18px;padding-bottom:12px;border-bottom:1px solid #56634a;margin-bottom:16px}
+.rules ul{list-style:none;font-size:15px;color:#dcd9c6}
+.rules li{padding:6px 0 6px 20px;position:relative}
+.rules li::before{content:"";position:absolute;left:0;top:16px;width:8px;height:2px;background:#e98a7f}
+.rules .t{display:flex;gap:32px;margin-bottom:12px}
+.rules .t b{font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:40px;line-height:1.1;display:block;color:#fff}
+.rules .t span{font-size:13px;color:#c9c8b3}
+
+/* ask */
+.ask-g{display:grid;grid-template-columns:5fr 7fr;gap:64px}
+.ask h2{font-size:34px;margin-bottom:16px}
+.ask .side p{color:var(--ol-2);margin-bottom:24px}
+.contact{border-top:1.5px solid var(--ol)}
+.contact div{display:flex;justify-content:space-between;padding:14px 0;border-bottom:1px solid var(--line);font-size:15px}
+.contact span{color:var(--muted)}
+.ask form{display:grid;grid-template-columns:1fr 1fr;gap:20px;background:var(--white);padding:40px;border-radius:4px;border-top:6px solid var(--red)}
+.ask label{display:flex;flex-direction:column;gap:8px;font-size:14px;font-weight:500;min-width:0}
+.ask input,.ask select,.ask textarea{width:100%;min-width:0;font:400 16px 'Noto Sans KR',sans-serif;color:var(--ol);background:#fff;border:1px solid var(--line);border-radius:4px;padding:12px;min-height:48px}
+.ask input:focus,.ask select:focus,.ask textarea:focus{outline:2px solid var(--ol);outline-offset:-1px}
+.ask textarea{min-height:104px;resize:vertical}
+.full{grid-column:1/-1}
+.agree{flex-direction:row!important;align-items:center;font-weight:400!important}
+.agree input{width:20px;height:20px;min-height:0;accent-color:var(--red)}
+.done{display:none;color:var(--ol-2);font-size:15px}
+.done.show{display:block}
+
+footer{padding:40px 0;border-top:1.5px solid var(--ol);font-size:14px;color:var(--muted)}
+footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+footer b{color:var(--ol)}
+
+@media (max-width:1080px){
+  .top nav{display:none}
+  .booking .wrap{grid-template-columns:1fr;gap:20px}
+  .booking form{grid-template-columns:1fr 1fr}
+  .booking form .btn{grid-column:1/-1}
+  .vrow,.vrow.feat{grid-template-columns:64px 1fr 1fr;gap:24px}
+  .vrow .price{grid-column:2/-1;text-align:left;display:flex;gap:12px;align-items:baseline}
+  .feat-art{grid-column:1/-1}
+  .svc-g{grid-template-columns:1fr 1fr}
+  .map-g,.ask-g{grid-template-columns:1fr;gap:40px}
+  .rules-g{grid-template-columns:1fr;gap:32px}
+  .hero .inner{grid-template-columns:1fr;gap:40px}
+  .hero .card{max-width:none}
+}
+@media (max-width:720px){
+  .wrap{padding:0 20px}
+  .top .wrap{height:64px}
+  .top .kakao{display:none}
+  .hero .art{height:320px;position:relative}
+  .hero .art svg{position:absolute;top:0;left:-470px;width:860px;height:100%}
+  .hero h1 br{display:none}
+  .hero .card{margin:-32px 12px 0;padding:28px 24px}
+  .feat-art{display:none}
+  .hero h1{font-size:28px}
+  .hero p{font-size:16px}
+  .facts b{font-size:32px}
+  section{padding:64px 0}
+  .head h2,.ask h2{font-size:26px}
+  .vrow,.vrow.feat{grid-template-columns:48px 1fr;gap:16px}
+  .flag{width:44px;height:44px}
+  .vrow .spec,.vrow .price{grid-column:2/-1}
+  .svc-g{grid-template-columns:1fr}
+  .svc-g div{padding:24px}
+  .ask form{grid-template-columns:1fr;padding:24px}
+  .booking{margin-top:56px}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="fA" viewBox="0 0 56 56"><rect width="56" height="56" fill="#f8f5ec"/><rect width="28" height="56" fill="#bf3328"/></symbol>
+    <symbol id="fB" viewBox="0 0 56 56"><rect width="56" height="56" fill="#2c3626"/><rect x="18" y="18" width="20" height="20" fill="#f8f5ec"/></symbol>
+    <symbol id="fC" viewBox="0 0 56 56"><rect width="56" height="56" fill="#f8f5ec"/><rect y="0" width="56" height="14" fill="#2c3626"/><rect y="28" width="56" height="14" fill="#2c3626"/></symbol>
+    <symbol id="fD" viewBox="0 0 56 56"><rect width="56" height="56" fill="#d9b44a"/><path d="M0 0L56 56M56 0L0 56" stroke="#2c3626" stroke-width="10"/></symbol>
+  </defs>
+</svg>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#">
+      <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect x="1" y="1" width="38" height="38" fill="none" stroke="#2c3626" stroke-width="1.5"/><path d="M20 8v22M13 14h14M10 24c2 6 6 8 10 8s8-2 10-8" fill="none" stroke="#2c3626" stroke-width="2" stroke-linecap="round"/><circle cx="20" cy="7" r="2.5" fill="#bf3328"/></svg>
+      <div><b>닻별 풀빌라</b><span>수빅 · 한국인 운영</span></div>
+    </a>
+    <nav><a href="#villa">빌라</a><a href="#svc">서비스</a><a href="#map">위치</a><a href="#rules">이용 안내</a><a href="#ask">예약 문의</a></nav>
+    <span class="kakao">카카오톡 ID: example</span>
+  </div>
+</header>
+
+<main>
+<section class="hero" style="padding:0">
+  <div class="art">
+    <svg viewBox="0 0 1440 600" preserveAspectRatio="xMidYMid slice" role="img" aria-label="수빅만과 정글 산, 언덕 위 풀빌라와 신호기 깃발 줄을 그린 일러스트">
+      <defs>
+        <linearGradient id="hs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9d0c6"/><stop offset=".7" stop-color="#ece0c6"/><stop offset="1" stop-color="#f1dcb8"/></linearGradient>
+        <linearGradient id="hb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8ea39c"/><stop offset="1" stop-color="#5b7671"/></linearGradient>
+        <linearGradient id="hp" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7fb0ac"/><stop offset="1" stop-color="#4e8681"/></linearGradient>
+        <linearGradient id="hw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6f1e4"/><stop offset="1" stop-color="#e3dac4"/></linearGradient>
+      </defs>
+      <rect width="1440" height="600" fill="url(#hs)"/>
+      <circle cx="1080" cy="170" r="46" fill="#f3d9a6" opacity=".9"/>
+      <path d="M0 150c60-8 140 4 200-2" stroke="#e7e2d4" stroke-width="12" stroke-linecap="round" opacity=".7"/>
+      <path d="M760 110c70-6 120 4 190-4" stroke="#e7e2d4" stroke-width="9" stroke-linecap="round" opacity=".7"/>
+      <!-- far mountains -->
+      <path d="M0 290c90-60 170-90 260-70s140-60 230-50 150 70 240 60 170-80 260-60 150 50 230 40 120-40 220-20v100H0z" fill="#9aa592"/>
+      <path d="M0 320c100-40 200-50 300-30s180-40 280-30 160 40 260 30 200-60 300-40 200 40 300 30v60H0z" fill="#7f8c73"/>
+      <rect y="200" width="1440" height="140" fill="#efe6cf" opacity=".28"/>
+      <path d="M0 320c100-40 200-50 300-30s180-40 280-30 160 40 260 30 200-60 300-40 200 40 300 30" fill="none" stroke="#a2ad93" stroke-width="2" opacity=".7"/>
+      <!-- bay -->
+      <rect y="330" width="1440" height="120" fill="url(#hb)"/>
+      <g fill="#c6d1c8" opacity=".5"><rect x="140" y="360" width="120" height="2"/><rect x="520" y="380" width="80" height="2"/><rect x="980" y="352" width="140" height="2"/><rect x="1180" y="392" width="90" height="2"/><rect x="1020" y="374" width="60" height="2" fill="#f3d9a6"/></g>
+      <!-- port cranes -->
+      <g fill="none" stroke="#56645a" stroke-width="3">
+        <path d="M300 334v-62h40l20 30M300 272l-30 16M330 334v-62"/>
+        <path d="M380 334v-48h34l16 22M380 286l-24 12M404 334v-48"/>
+      </g>
+      <rect x="250" y="326" width="220" height="10" fill="#56645a"/>
+      <!-- ship -->
+      <g transform="translate(700 336)"><path d="M0 10h120l-10 14H12z" fill="#3e4a3d"/><rect x="70" y="-6" width="30" height="16" fill="#e7e2d4"/><rect x="20" y="0" width="40" height="10" fill="#8b5a3c"/></g>
+      <!-- jungle hill foreground left -->
+      <path d="M0 360c80-20 160-10 230 20s130 80 160 220H0z" fill="#3f4d35"/>
+      <g fill="#2f3b28">
+        <circle cx="40" cy="380" r="40"/><circle cx="110" cy="372" r="34"/><circle cx="180" cy="394" r="38"/><circle cx="240" cy="430" r="34"/><circle cx="80" cy="430" r="44"/>
+      </g>
+      <!-- terrace -->
+      <path d="M380 470h1060v130H300z" fill="#d8ccae"/>
+      <rect x="380" y="466" width="1060" height="8" fill="#efe7d2"/>
+      <!-- villa -->
+      <rect x="820" y="300" width="460" height="170" fill="url(#hw)"/>
+      <rect x="800" y="288" width="500" height="16" fill="#3a4632"/>
+      <rect x="820" y="304" width="460" height="20" fill="#2c3626" opacity=".16"/>
+      <rect x="1250" y="304" width="30" height="166" fill="#2c3626" opacity=".07"/>
+      <rect x="860" y="330" width="120" height="140" fill="#6a7f78"/><rect x="860" y="330" width="120" height="140" fill="none" stroke="#3a4632" stroke-width="4"/><line x1="920" y1="330" x2="920" y2="470" stroke="#3a4632" stroke-width="3"/>
+      <rect x="1010" y="330" width="120" height="140" fill="#f0cf9a"/><rect x="1010" y="330" width="120" height="140" fill="none" stroke="#3a4632" stroke-width="4"/><line x1="1070" y1="330" x2="1070" y2="470" stroke="#3a4632" stroke-width="3"/>
+      <rect x="1160" y="340" width="90" height="70" fill="#8ea39c" stroke="#3a4632" stroke-width="4"/>
+      <g fill="#fff" opacity=".2"><path d="M866 336h28l-28 50z"/><path d="M926 336h20l-20 36z"/><path d="M1016 336h26l-26 46z"/><path d="M1166 346h22l-22 40z"/></g>
+      <rect x="840" y="466" width="440" height="6" fill="#2c3626" opacity=".12"/>
+      <!-- pergola -->
+      <g stroke="#6b4b34" stroke-width="6"><line x1="560" y1="330" x2="560" y2="470"/><line x1="780" y1="330" x2="780" y2="470"/></g>
+      <rect x="540" y="322" width="260" height="10" fill="#6b4b34"/>
+      <g stroke="#8a6447" stroke-width="4"><line x1="580" y1="327" x2="580" y2="340"/><line x1="620" y1="327" x2="620" y2="340"/><line x1="660" y1="327" x2="660" y2="340"/><line x1="700" y1="327" x2="700" y2="340"/><line x1="740" y1="327" x2="740" y2="340"/></g>
+      <!-- pool -->
+      <path d="M420 500h900l-30 70H400z" fill="url(#hp)"/>
+      <path d="M422 503h896l-5 12H420z" fill="#2b5c58" opacity=".35"/>
+      <path d="M420 500h900" stroke="#f3eedf" stroke-width="5"/>
+      <g fill="#e6f1ec" opacity=".35"><ellipse cx="700" cy="540" rx="40" ry="4"/><ellipse cx="980" cy="556" rx="30" ry="3"/><ellipse cx="1180" cy="530" rx="34" ry="3"/></g>
+      <g stroke="#cfe3dc" stroke-width="2" opacity=".7" fill="none"><path d="M500 526c20-6 40 6 60 0s40-6 60 0"/><path d="M800 544c20-6 40 6 60 0s40-6 60 0"/><path d="M1100 520c20-6 40 6 60 0"/></g>
+      <g fill="#6d5f45" opacity=".35"><ellipse cx="645" cy="478" rx="52" ry="5"/><ellipse cx="745" cy="478" rx="52" ry="5"/><ellipse cx="486" cy="472" rx="30" ry="5"/></g>
+      <!-- loungers -->
+      <g transform="translate(600 440)"><path d="M0 26h90l-4-8H34L16 2H8z" fill="#f6f1e4"/><rect x="6" y="26" width="4" height="10" fill="#3a4632"/><rect x="80" y="26" width="4" height="10" fill="#3a4632"/></g>
+      <g transform="translate(700 440)"><path d="M0 26h90l-4-8H34L16 2H8z" fill="#f6f1e4"/><rect x="6" y="26" width="4" height="10" fill="#3a4632"/><rect x="80" y="26" width="4" height="10" fill="#3a4632"/></g>
+      <!-- mast + signal flags -->
+      <line x1="1360" y1="470" x2="1360" y2="180" stroke="#3a4632" stroke-width="5"/>
+      <path d="M1360 186L840 286" stroke="#3a4632" stroke-width="1.5"/>
+      <g>
+        <g transform="translate(1316 194) rotate(-11)"><rect width="30" height="30" fill="#f8f5ec"/><rect width="15" height="30" fill="#bf3328"/></g>
+        <g transform="translate(1262 204) rotate(-11)"><rect width="30" height="30" fill="#2c3626"/><rect x="10" y="10" width="10" height="10" fill="#f8f5ec"/></g>
+        <g transform="translate(1208 215) rotate(-11)"><rect width="30" height="30" fill="#d9b44a"/><path d="M0 0L30 30M30 0L0 30" stroke="#2c3626" stroke-width="5"/></g>
+        <g transform="translate(1154 225) rotate(-11)"><rect width="30" height="30" fill="#f8f5ec"/><rect width="30" height="8" fill="#2c3626"/><rect y="15" width="30" height="8" fill="#2c3626"/></g>
+        <g transform="translate(1100 236) rotate(-11)"><rect width="30" height="30" fill="#bf3328"/><rect x="10" width="10" height="30" fill="#f8f5ec"/></g>
+        <g transform="translate(1046 246) rotate(-11)"><rect width="30" height="30" fill="#f8f5ec"/><rect width="15" height="30" fill="#bf3328"/></g>
+        <g transform="translate(992 256) rotate(-11)"><rect width="30" height="30" fill="#2c3626"/><rect x="10" y="10" width="10" height="10" fill="#f8f5ec"/></g>
+      </g>
+      <!-- palms -->
+      <g>
+        <path d="M480 470c-4-80 6-150 30-210" stroke="#4d3a2a" stroke-width="10" fill="none" stroke-linecap="round"/>
+        <g fill="#33412c">
+          <path d="M510 260c-40-10-80 0-110 30 40-10 70-12 110-30z"/>
+          <path d="M510 260c-30-30-70-40-110-30 40 10 70 18 110 30z"/>
+          <path d="M510 260c20-36 60-50 100-44-36 12-66 26-100 44z"/>
+          <path d="M510 260c40-6 80 10 100 40-40-14-70-24-100-40z"/>
+          <path d="M510 260c0 40-20 70-40 90 10-36 22-64 40-90z"/>
+        </g>
+      </g>
+      <g opacity=".95">
+        <path d="M1420 600c-6-90 0-170 -30-240" stroke="#4d3a2a" stroke-width="12" fill="none" stroke-linecap="round"/>
+        <g fill="#2f3b28"><path d="M1390 360c-50-6-90 14-120 50 44-18 80-26 120-50z"/><path d="M1390 360c-20-40-60-60-110-56 44 16 80 30 110 56z"/><path d="M1390 360c30-30 70-40 110-30-40 6-74 14-110 30z"/></g>
+      </g>
+      <rect y="570" width="1440" height="30" fill="#c9bc9a"/>
+    </svg>
+  </div>
+  <div class="wrap inner">
+    <div class="card">
+      <p class="where"><i aria-hidden="true"></i>필리핀 잠발레스 · 수빅만 동쪽 언덕</p>
+      <h1>옛 군항이 내려다보이는 언덕, <br>전용 풀이 딸린 빌라 네 동</h1>
+      <p>골프 라운드 뒤에도, 가족 휴가에도 한국어로 바로 통하는 숙소입니다. 클락공항 픽업부터 한식 아침까지 한국인 매니저가 직접 챙깁니다.</p>
+      <div class="acts"><a class="btn" href="#ask">예약 문의</a><a class="btn ghost" href="#villa">빌라 보기</a></div>
+    </div>
+    <div class="facts">
+      <div><b class="num">4동</b><span>빌라마다 전용 풀</span></div>
+      <div><b class="num">60분</b><span>클락공항에서 차로</span></div>
+      <div><b class="num">24시간</b><span>한국어 응대 · 발전기</span></div>
+      <div><b class="num">2.5km</b><span>수빅 프리포트 정문까지</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="booking" id="book">
+  <div class="wrap">
+    <h2>빈 날짜 확인<small>문의만 받습니다. 결제는 답변 후 안내</small></h2>
+    <form onsubmit="event.preventDefault();location.hash='ask';">
+      <label>체크인<input type="date" value="2027-02-11"></label>
+      <label>체크아웃<input type="date" value="2027-02-14"></label>
+      <label>인원<select><option>성인 2명</option><option>성인 4명</option><option>성인 4 · 아이 2</option><option>성인 8명</option><option>성인 10명</option></select></label>
+      <label>빌라<select><option>상관없음</option><option>알파동</option><option>브라보동</option><option>찰리동</option><option>델타동</option></select></label>
+      <button class="btn" type="submit">문의하기</button>
+    </form>
+  </div>
+</div>
+
+<section id="villa">
+  <div class="wrap">
+    <div class="head">
+      <div><p class="no">01 빌라</p><h2>네 동, 네 개의 깃발</h2></div>
+      <p>동마다 신호기 깃발 하나씩을 문패로 달았습니다. 요금은 동 전체 1박 기준이며 에어컨·전기·와이파이·한식 아침이 포함된 예시 금액입니다.</p>
+    </div>
+    <div class="vt">
+      <div class="vrow feat">
+        <svg class="flag" aria-hidden="true"><use href="#fA"/></svg>
+        <div><h3>알파동</h3><p class="en">Villa A · 가장 큰 동</p><p class="desc">침실 네 칸이 풀을 둘러싼 ㄷ자 구조. 골프 모임, 대가족 여행에 맞춘 동이라 거실에 12인 식탁이 있습니다.</p></div>
+        <dl class="spec"><div><dt>인원</dt><dd>기준 8명 · 최대 10명</dd></div><div><dt>크기</dt><dd>260㎡ · 침실 4</dd></div><div><dt>침대</dt><dd>킹 2 · 퀸 1 · 싱글 2</dd></div><div><dt>풀</dt><dd>12×4m · 수심 1.4m</dd></div><div><dt>그 밖</dt><dd>노래방 기기 · 바비큐</dd></div><div><dt>주차</dt><dd>3대</dd></div></dl>
+        <div class="price"><b class="num">₱26,000</b><span>1박부터</span></div>
+        <div class="feat-art">
+          <svg viewBox="0 0 840 320" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <rect width="840" height="320" fill="#e1d9c3"/>
+            <g fill="none" stroke="#2c3626" stroke-width="2">
+              <rect x="120" y="40" width="600" height="240"/>
+              <path d="M120 40h180v110H120zM540 40h180v110H540zM120 170h140v110H120zM580 170h140v110H580z"/>
+              <path d="M300 40v40M540 40v40"/>
+            </g>
+            <rect x="300" y="110" width="240" height="140" fill="#7fb0ac" stroke="#2c3626" stroke-width="2"/>
+            <g stroke="#e9f2ee" stroke-width="2" fill="none" opacity=".8"><path d="M330 150c20-6 40 6 60 0s40-6 60 0"/><path d="M380 200c20-6 40 6 60 0s40-6 60 0"/></g>
+            <g font-family="Noto Sans KR" font-size="15" fill="#2c3626">
+              <text x="150" y="100">침실 1</text><text x="570" y="100">침실 2</text><text x="150" y="230">침실 3</text><text x="610" y="230">침실 4</text>
+              <text x="380" y="80">거실 · 12인 식탁</text><text x="395" y="186" fill="#f8f5ec">풀 12×4m</text>
+            </g>
+            <rect x="300" y="260" width="240" height="20" fill="#d4cab0"/><text x="372" y="275" font-family="Noto Sans KR" font-size="13" fill="#2c3626">바비큐 데크</text>
+            <path d="M760 280v-60M760 220l-8 14M760 220l8 14" stroke="#2c3626" stroke-width="2" fill="none"/><text x="752" y="300" font-family="Barlow Condensed" font-size="16" fill="#2c3626">N</text>
+          </svg>
+        </div>
+      </div>
+      <div class="vrow">
+        <svg class="flag" aria-hidden="true"><use href="#fB"/></svg>
+        <div><h3>브라보동</h3><p class="en">Villa B · 만이 정면</p><p class="desc">2층 침실 발코니에서 수빅만 항구 불빛이 보입니다. 아이 둘 가족에게 맞는 크기.</p></div>
+        <dl class="spec"><div><dt>인원</dt><dd>기준 4명 · 최대 6명</dd></div><div><dt>크기</dt><dd>140㎡ · 침실 2</dd></div><div><dt>침대</dt><dd>킹 1 · 퀸 1</dd></div><div><dt>풀</dt><dd>8×3m · 아이 얕은 칸</dd></div></dl>
+        <div class="price"><b class="num">₱14,500</b><span>1박부터</span></div>
+      </div>
+      <div class="vrow">
+        <svg class="flag" aria-hidden="true"><use href="#fC"/></svg>
+        <div><h3>찰리동</h3><p class="en">Villa C · 정글 쪽</p><p class="desc">숲으로 둘러싸여 가장 조용한 동. 아침에 원숭이와 새 소리가 들립니다.</p></div>
+        <dl class="spec"><div><dt>인원</dt><dd>기준 4명 · 최대 5명</dd></div><div><dt>크기</dt><dd>120㎡ · 침실 2</dd></div><div><dt>침대</dt><dd>퀸 2</dd></div><div><dt>풀</dt><dd>7×3m</dd></div></dl>
+        <div class="price"><b class="num">₱12,800</b><span>1박부터</span></div>
+      </div>
+      <div class="vrow">
+        <svg class="flag" aria-hidden="true"><use href="#fD"/></svg>
+        <div><h3>델타동</h3><p class="en">Villa D · 둘이서</p><p class="desc">원룸형 빌라. 풀 옆 야외 샤워와 해먹, 부부 여행이나 한 달 살기 손님이 주로 머뭅니다.</p></div>
+        <dl class="spec"><div><dt>인원</dt><dd>2명</dd></div><div><dt>크기</dt><dd>68㎡ · 원룸</dd></div><div><dt>침대</dt><dd>킹 1</dd></div><div><dt>풀</dt><dd>5×2.5m</dd></div></dl>
+        <div class="price"><b class="num">₱7,900</b><span>1박부터 · 30박 할인</span></div>
+      </div>
+    </div>
+    <p class="vt-note">설 연휴·4월 성주간·12월 20일–1월 3일은 1박 ₱2,000–5,000 추가 (예시). 추가 인원 1명 ₱1,200.</p>
+  </div>
+</section>
+
+<section class="svc" id="svc">
+  <div class="wrap">
+    <div class="head">
+      <div><p class="no">02 서비스</p><h2>필리핀에서 신경 쓰이는 것들을 미리</h2></div>
+      <p>정전, 물, 이동, 식사. 교민·한국 여행객이 가장 많이 묻는 것부터 준비했습니다.</p>
+    </div>
+    <div class="svc-g">
+      <div><svg viewBox="0 0 28 28"><path d="M3 18h22l-3-7H6zM8 18v3M20 18v3M6 11l3-5h10l3 5"/></svg><h3>공항 픽업</h3><p>클락공항·마닐라공항 왕복 밴. 도착 시간에 맞춰 한국어 가능한 기사가 나갑니다.</p><span class="cost">클락 편도 ₱3,500 · 마닐라 편도 ₱6,500</span></div>
+      <div><svg viewBox="0 0 28 28"><path d="M5 12h18v4a9 9 0 0 1-18 0zM9 4c0 2 2 2 2 4M14 4c0 2 2 2 2 4M19 4c0 2 2 2 2 4"/></svg><h3>한식 아침</h3><p>된장국·김치·계란말이를 매일 07:30 빌라로. 저녁 삼겹살 세트는 전날 주문.</p><span class="cost">아침 포함 · 저녁 세트 1인 ₱650</span></div>
+      <div><svg viewBox="0 0 28 28"><path d="M14 24V5l9 4-9 4M8 24h12"/></svg><h3>골프 예약 대행</h3><p>수빅·클락 인근 골프장 티타임과 카트, 캐디를 대신 잡아 드립니다.</p><span class="cost">대행 수수료 없음 · 그린피 현지 결제</span></div>
+      <div><svg viewBox="0 0 28 28"><path d="M3 20c3 2 5 2 8 0s5-2 8 0 5 2 6 0M6 16l4-9 4 9M14 16h8l-2-5h-6"/></svg><h3>호핑·스노클링</h3><p>수빅만 섬 호핑과 아이 체험 다이빙을 현지 업체와 연결해 드립니다.</p><span class="cost">반나절 1인 ₱1,800부터</span></div>
+      <div><svg viewBox="0 0 28 28"><path d="M15 3 7 16h6l-1 9 8-13h-6z"/></svg><h3>발전기 대기</h3><p>정전이 되면 30초 안에 자가 발전기로 전환. 에어컨과 풀 펌프가 멈추지 않습니다.</p><span class="cost">요금 포함</span></div>
+      <div><svg viewBox="0 0 28 28"><path d="M14 4c4 6 7 9 7 13a7 7 0 0 1-14 0c0-4 3-7 7-13z"/></svg><h3>정수 · 생수</h3><p>주방에 정수기, 냉장고에 생수 6병을 매일 채웁니다. 양치는 수돗물도 괜찮습니다.</p><span class="cost">요금 포함</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="map">
+  <div class="wrap">
+    <div class="head">
+      <div><p class="no">03 위치</p><h2>수빅 프리포트 정문에서 언덕으로</h2></div>
+      <p>SCTEX 고속도로 티풀로 출구에서 내려 바리오 바레토 방향으로 오시면 됩니다. 마지막 1km는 포장된 언덕길입니다.</p>
+    </div>
+    <div class="map-g">
+      <div class="map">
+        <svg viewBox="0 0 560 560" role="img" aria-label="수빅만과 숙소, 프리포트 정문, 고속도로 위치 약도">
+          <rect width="560" height="560" fill="#d9d3bf"/>
+          <path d="M0 220c60 10 120 0 170 30s60 100 40 160-80 90-60 150H0z" fill="#9fb1a8"/>
+          <text x="30" y="400" font-family="Noto Sans KR" font-size="22" fill="#2c3626">수빅만</text>
+          <path d="M170 250c40-10 70-40 120-40s110 30 160 10 80-40 110-40" fill="none" stroke="#f8f5ec" stroke-width="10"/>
+          <path d="M290 210c10 60 40 120 50 200s30 110 50 150" fill="none" stroke="#bf3328" stroke-width="5"/>
+          <text x="392" y="470" font-family="Barlow Condensed" font-weight="600" font-size="24" fill="#bf3328">SCTEX</text>
+                    <rect x="196" y="262" width="16" height="16" fill="#2c3626"/>
+          <text x="40" y="276" font-family="Noto Sans KR" font-size="20" fill="#2c3626">프리포트 정문</text>
+          <g fill="#7f8c73" opacity=".6"><circle cx="380" cy="120" r="40"/><circle cx="440" cy="90" r="30"/><circle cx="470" cy="150" r="36"/></g>
+          <g transform="translate(318 168)"><rect x="-22" y="-22" width="44" height="44" fill="#f8f5ec" stroke="#2c3626" stroke-width="2"/><rect x="-22" y="-22" width="22" height="44" fill="#bf3328"/></g>
+          <rect x="350" y="148" width="150" height="42" fill="#2c3626"/><text x="364" y="177" font-family="Noto Sans KR" font-weight="700" font-size="20" fill="#f8f5ec">닻별 풀빌라</text>
+          <path d="M318 190c-6 10-14 16-24 22" fill="none" stroke="#2c3626" stroke-width="2" stroke-dasharray="4 5"/>
+          <text x="410" y="270" font-family="Noto Sans KR" font-size="20" fill="#626b55">바리오 바레토</text>
+          <text x="396" y="532" font-family="Noto Sans KR" font-size="20" fill="#626b55">↓ 클락 · 마닐라</text>
+        </svg>
+      </div>
+      <div>
+        <table class="dist">
+          <tr><th>클락 국제공항<small>SCTEX 경유</small></th><td class="num">60분</td></tr>
+          <tr><th>마닐라 니노이아키노 공항<small>NLEX · SCTEX 경유</small></th><td class="num">2시간 30분</td></tr>
+          <tr><th>수빅 프리포트 정문<small>면세 쇼핑 · 해변 식당가</small></th><td class="num">8분</td></tr>
+          <tr><th>인근 골프장<small>세 곳 · 예약 대행</small></th><td class="num">15–40분</td></tr>
+        </table>
+        <p class="addr">Example St., Barangay 00, Subic, Zambales<br>필리핀 전화 0900-000-0000 · 카카오톡 ID: example</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="rules" id="rules">
+  <div class="wrap">
+    <div class="head">
+      <div><p class="no">04 이용 안내</p><h2>체크인 전에 확인해 주세요</h2></div>
+      <p>아래 규정은 예시이며, 예약 문의 답변 때 날짜별로 다시 안내해 드립니다.</p>
+    </div>
+    <div class="rules-g">
+      <div>
+        <h3>시간</h3>
+        <div class="t"><div><b class="num">14:00</b><span>체크인</span></div><div><b class="num">12:00</b><span>체크아웃</span></div></div>
+        <ul><li>늦은 밤 도착도 매니저가 기다립니다</li><li>체크아웃 연장 18:00까지 ₱2,500</li></ul>
+      </div>
+      <div>
+        <h3>취소 · 환불 (예시)</h3>
+        <ul><li>14일 전까지 전액 환불</li><li>7–13일 전 50% 환불</li><li>6일 전부터 환불 불가, 날짜 변경 1회 가능</li><li>태풍 신호 2단계 이상이면 전액 환불 또는 변경</li></ul>
+      </div>
+      <div>
+        <h3>보증금과 규칙</h3>
+        <ul><li>보증금 ₱5,000, 체크아웃 때 현금 반환</li><li>실내 금연, 풀 주변 유리잔 금지</li><li>22시 이후 노래방 기기는 실내 문 닫고</li><li>반려동물은 델타동만 문의</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="ask" id="ask">
+  <div class="wrap ask-g">
+    <div class="side">
+      <p class="head no" style="font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:15px;color:var(--red);letter-spacing:.04em;margin-bottom:8px;display:block">05 예약 문의</p>
+      <h2>날짜와 인원을 보내 주시면 한국어로 답해 드립니다</h2>
+      <p>이 양식은 예약 확정이 아닌 문의입니다. 빈 빌라와 요금을 확인한 뒤 카카오톡이나 문자로 입금 방법(필리핀 페소 또는 원화 계좌)을 안내합니다.</p>
+      <div class="contact">
+        <div><span>카카오톡</span>ID: example</div>
+        <div><span>필리핀 전화</span><b class="num" style="font-weight:500">0900-000-0000</b></div>
+        <div><span>한국 번호</span><b class="num" style="font-weight:500">070-0000-0000</b></div>
+        <div><span>답변 시간</span>필리핀 시간 08:00–22:00</div>
+      </div>
+    </div>
+    <form onsubmit="event.preventDefault();this.querySelector('.done').classList.add('show');">
+      <label>체크인<input type="date" value="2027-02-11" required></label>
+      <label>체크아웃<input type="date" value="2027-02-14" required></label>
+      <label>인원<select><option>성인 2명</option><option>성인 4명</option><option>성인 4 · 아이 2</option><option>성인 8명</option><option>성인 10명</option></select></label>
+      <label>빌라<select><option>상관없음</option><option>알파동</option><option>브라보동</option><option>찰리동</option><option>델타동</option></select></label>
+      <label>이름<input type="text" placeholder="홍길동" required></label>
+      <label>카카오톡 ID 또는 전화<input type="text" placeholder="example / 010-0000-0000" required></label>
+      <label class="full">필요한 것<select><option>공항 픽업 필요 없음</option><option>클락공항 픽업</option><option>마닐라공항 픽업</option></select></label>
+      <label class="full">요청 사항<textarea placeholder="골프 티타임, 호핑, 저녁 삼겹살 세트, 아이 침대 등"></textarea></label>
+      <label class="agree full"><input type="checkbox" required> 문의 답변을 위한 연락처 수집에 동의합니다</label>
+      <button class="btn full" type="submit">문의 보내기</button>
+      <p class="done full" role="status">문의가 접수되었습니다 (예시 화면이라 실제로 전송되지는 않습니다)</p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><b>닻별 풀빌라 수빅</b> · Example St., Subic, Zambales</div>
+    <div>상호 예시 · 0900-000-0000</div>
+  </div>
+</footer>
+</body>
+</html>

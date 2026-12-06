@@ -1,0 +1,620 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hotel Payaman Batanes · Stone rooms above Basco</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600&family=Spectral:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#e7ece6; --bg-2:#dce3dc; --bg-3:#cfd8cf; --card:#f7f8f4;
+  --ink:#1e2524; --ink-2:#38423f; --muted:#59645f; --line:#c3cdc4;
+  --blue:#1e4c8c; --blue-d:#163b6e; --blue-l:#dbe4ef;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:'Albert Sans',sans-serif;font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+h1,h2,h3,.sp{font-family:'Spectral',serif;font-weight:600;letter-spacing:-.01em;line-height:1.2}
+.num{font-variant-numeric:tabular-nums lining-nums}
+.wrap{max-width:1240px;margin:0 auto;padding:0 40px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:6px;background:var(--blue);color:#fff;font:600 16px 'Albert Sans',sans-serif;text-decoration:none;border:0;cursor:pointer;transition:background .2s}
+.btn:hover{background:var(--blue-d)}
+.ul{text-decoration:none;font-weight:600;border-bottom:1.5px solid currentColor;padding-bottom:2px}
+.ul:hover{color:var(--blue)}
+
+/* header over hero */
+.top{position:absolute;top:0;left:0;right:0;z-index:2}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:84px;gap:24px}
+.brand{text-decoration:none;display:flex;align-items:center;gap:12px}
+.brand b{font-family:'Spectral',serif;font-weight:600;font-size:22px;line-height:1}
+.brand small{display:block;font-size:13px;color:var(--ink-2);margin-top:4px}
+.top nav{display:flex;gap:32px;font-size:15px;font-weight:500}
+.top nav a{text-decoration:none}
+.top nav a:hover{color:var(--blue)}
+
+/* hero */
+.hero{position:relative;height:760px;overflow:hidden;background:#bcd0d8}
+.hero svg.land{position:absolute;inset:0;width:100%;height:100%}
+.hero .wrap{position:relative;z-index:1}
+.hero .copy{padding-top:136px;max-width:640px}
+.hero .copy p.k{font-size:15px;font-weight:500;color:var(--ink-2);margin-bottom:16px}
+.hero h1{font-size:58px;line-height:1.08;margin-bottom:24px}
+.hero h1 i{font-style:italic;font-weight:500}
+.hero .lead{font-size:18px;color:var(--ink-2);max-width:500px}
+
+/* booking card */
+.bk{position:relative;z-index:3;margin-top:-64px}
+.bk form{background:var(--card);border-radius:12px;display:grid;grid-template-columns:1fr 1fr 1fr 1fr auto;gap:0;align-items:stretch;border:1px solid var(--line)}
+.bk label{display:flex;flex-direction:column;justify-content:center;gap:2px;padding:16px 24px;border-right:1px solid var(--line);font-size:13px;color:var(--muted);font-weight:500;min-width:0}
+.bk input,.bk select{width:100%;min-width:0;border:0;background:transparent;font:500 16px 'Albert Sans',sans-serif;color:var(--ink);padding:4px 0;min-height:32px;outline:none}
+.bk input:focus,.bk select:focus{box-shadow:0 2px 0 var(--blue)}
+.bk .btn{margin:12px;align-self:center}
+
+section{padding:112px 0}
+.k2{font-size:14px;font-weight:600;color:var(--blue);margin-bottom:12px}
+h2{font-size:44px;margin-bottom:20px}
+
+/* intro */
+.intro .g{display:grid;grid-template-columns:7fr 4fr;gap:80px;align-items:start}
+.intro .big{font-family:'Spectral',serif;font-weight:500;font-size:30px;line-height:1.45;color:var(--ink)}
+.intro .big em{font-style:italic;color:var(--blue)}
+.intro dl{border-top:1.5px solid var(--ink)}
+.intro dl div{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
+.intro dt{color:var(--muted);font-size:15px}
+.intro dd{font-family:'Spectral',serif;font-size:24px;font-weight:600}
+
+/* rooms */
+.rooms{background:var(--card)}
+.rooms .hd{display:flex;justify-content:space-between;align-items:end;gap:40px;margin-bottom:56px;flex-wrap:wrap}
+.rooms .hd p{max-width:440px;color:var(--ink-2)}
+.room{display:grid;grid-template-columns:7fr 5fr;gap:64px;align-items:center;padding:48px 0;border-top:1px solid var(--line)}
+.room:nth-of-type(even){grid-template-columns:5fr 7fr}
+.room:nth-of-type(even) .pic{order:2}
+.room .pic{border-radius:12px;overflow:hidden;aspect-ratio:3/2;background:var(--bg-2)}
+.room .pic svg{display:block;width:100%;height:100%}
+.room h3{font-size:34px;margin-bottom:8px}
+.room .sub{color:var(--muted);font-size:15px;margin-bottom:20px}
+.room p.d{color:var(--ink-2);margin-bottom:24px}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:12px 24px;margin-bottom:28px;font-size:15px}
+.facts span{display:block;font-size:13px;color:var(--muted)}
+.rate{display:flex;align-items:baseline;gap:12px;padding-top:20px;border-top:1px solid var(--line)}
+.rate b{font-family:'Spectral',serif;font-size:34px;font-weight:600;color:var(--blue)}
+.rate span{color:var(--muted);font-size:14px}
+.rnote{font-size:14px;color:var(--muted);padding-top:24px;border-top:1px solid var(--line)}
+
+/* days */
+.days .g{display:grid;grid-template-columns:4fr 8fr;gap:64px}
+.days .g>div:first-child p{color:var(--ink-2)}
+.tours{display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px}
+.tour{background:var(--card);border-radius:12px;padding:28px;border:1px solid var(--line);display:flex;flex-direction:column}
+.tour .ill{height:48px;margin-bottom:20px}
+.tour .ill svg{height:48px;width:48px;display:block;fill:none;stroke:var(--blue);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.tour h3{font-size:22px;margin-bottom:8px}
+.tour p{font-size:15px;color:var(--ink-2);margin-bottom:20px}
+.tour .p{margin-top:auto;font-size:14px;color:var(--muted)}
+.tour .p b{font-size:18px;color:var(--ink);font-weight:600}
+
+/* amenities */
+.am{background:var(--bg-2)}
+.am .g{display:grid;grid-template-columns:4fr 8fr;gap:64px}
+.am ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;column-gap:48px}
+.am li{display:grid;grid-template-columns:32px 1fr;gap:16px;padding:20px 0;border-bottom:1px solid var(--line)}
+.am li svg{width:28px;height:28px;fill:none;stroke:var(--ink);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.am li b{display:block;font-weight:600;margin-bottom:2px}
+.am li span{font-size:15px;color:var(--ink-2)}
+
+/* getting here */
+.go .g{display:grid;grid-template-columns:5fr 7fr;gap:64px;align-items:start}
+.map{border-radius:12px;overflow:hidden;aspect-ratio:5/6;background:#b9cdd6;border:1px solid var(--line)}
+.map svg{display:block;width:100%;height:100%}
+.steps{list-style:none;margin-top:32px}
+.steps li{display:grid;grid-template-columns:120px 1fr;gap:24px;padding:24px 0;border-top:1px solid var(--line)}
+.steps li:last-child{border-bottom:1px solid var(--line)}
+.steps b{font-family:'Spectral',serif;font-size:24px;font-weight:600}
+.steps span{color:var(--ink-2)}
+.steps small{display:block;color:var(--muted);font-size:14px;margin-top:4px}
+.wind{margin-top:32px;background:var(--blue-l);border-radius:12px;padding:24px 28px;color:var(--ink-2);font-size:15px}
+.wind b{color:var(--blue-d)}
+
+/* policies */
+.pol{background:var(--ink);color:#e6ebe7}
+.pol h2{color:#fff}
+.pol .k2{color:#9db8dc}
+.pol .g{display:grid;grid-template-columns:repeat(3,1fr);gap:48px;margin-top:48px}
+.pol h3{font-size:22px;color:#fff;margin-bottom:16px;padding-bottom:16px;border-bottom:1px solid #3b4644}
+.pol .tm{display:flex;gap:40px;margin-bottom:16px}
+.pol .tm b{font-family:'Spectral',serif;font-size:40px;font-weight:600;color:#fff;display:block;line-height:1.1}
+.pol .tm span{font-size:14px;color:#a9b4b0}
+.pol ul{list-style:none;font-size:15px;color:#cdd5d1}
+.pol li{padding:8px 0;border-bottom:1px solid #2f3937}
+.pol li:last-child{border-bottom:0}
+.pol table{width:100%;border-collapse:collapse;font-size:15px;color:#cdd5d1}
+.pol td{padding:8px 0;border-bottom:1px solid #2f3937}
+.pol td:last-child{text-align:right;color:#fff;padding-left:16px;white-space:nowrap}
+
+/* inquiry */
+.inq .g{display:grid;grid-template-columns:5fr 7fr;gap:64px}
+.inq .side p{color:var(--ink-2);margin-bottom:28px}
+.inq dl{display:grid;grid-template-columns:auto 1fr;gap:10px 24px;font-size:15px}
+.inq dt{color:var(--muted)}
+.inq form{background:var(--card);border-radius:12px;border:1px solid var(--line);padding:40px;display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.inq label{display:flex;flex-direction:column;gap:8px;font-size:14px;font-weight:600;min-width:0}
+.inq input,.inq select,.inq textarea{width:100%;min-width:0;border:1px solid var(--line);border-radius:6px;background:#fff;font:400 16px 'Albert Sans',sans-serif;color:var(--ink);padding:12px;min-height:48px}
+.inq input:focus,.inq select:focus,.inq textarea:focus{outline:2px solid var(--blue);outline-offset:-1px}
+.inq textarea{min-height:100px;resize:vertical}
+.full{grid-column:1/-1}
+.agree{flex-direction:row!important;align-items:center;gap:12px!important;font-weight:400!important}
+.agree input{width:20px;height:20px;min-height:0;accent-color:var(--blue)}
+.done{display:none;font-size:15px;color:var(--blue)}
+.done.show{display:block}
+
+footer{padding:40px 0;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+footer b{font-family:'Spectral',serif;color:var(--ink);font-size:17px}
+
+@media (max-width:1080px){
+  .top nav{display:none}
+  .bk form{grid-template-columns:1fr 1fr}
+  .bk label:nth-child(2n){border-right:0}
+  .bk label{border-bottom:1px solid var(--line)}
+  .bk .btn{grid-column:1/-1}
+  .intro .g,.days .g,.am .g,.go .g,.inq .g{grid-template-columns:1fr;gap:40px}
+  .room,.room:nth-of-type(even){grid-template-columns:1fr;gap:32px}
+  .room:nth-of-type(even) .pic{order:0}
+  .tours{grid-template-columns:1fr 1fr}
+  .pol .g{grid-template-columns:1fr;gap:40px}
+  .map{aspect-ratio:4/3}
+}
+@media (max-width:720px){
+  .wrap{padding:0 20px}
+  .top .wrap{height:68px}
+  .hero{height:720px}
+  .hero svg.land{top:auto;bottom:0;left:-640px;width:1100px;height:580px}
+  .hero .copy{padding-top:100px}
+  .hero h1{font-size:38px}
+  .hero .lead{font-size:16px}
+  .bk{margin-top:-40px}
+  .bk label{padding:12px 16px}
+  section{padding:72px 0}
+  h2{font-size:32px}
+  .intro .big{font-size:23px}
+  .room{padding:32px 0}
+  .room h3{font-size:28px}
+  .tours{grid-template-columns:1fr}
+  .am ul{grid-template-columns:1fr}
+  .steps li{grid-template-columns:88px 1fr;gap:16px}
+  .inq form{grid-template-columns:1fr;padding:24px}
+  .hero .clouds{display:none}
+  .map{aspect-ratio:5/6}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#">
+      <svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><path d="M4 30V17L18 6l14 11v13z" fill="none" stroke="#1e2524" stroke-width="1.6"/><path d="M2 18 18 5l16 13" fill="none" stroke="#1e2524" stroke-width="1.6"/><rect x="14" y="20" width="8" height="10" fill="#1e4c8c"/></svg>
+      <span><b>Hotel Payaman</b><small>Basco, Batanes</small></span>
+    </a>
+    <nav><a href="#rooms">Rooms</a><a href="#days">Island days</a><a href="#amenities">Amenities</a><a href="#getting-here">Getting here</a><a href="#policies">Policies</a></nav>
+    <a class="btn" href="#inquire" style="min-height:40px;padding:0 18px;font-size:15px">Inquire</a>
+  </div>
+</header>
+
+<main>
+<section class="hero" style="padding:0">
+  <svg class="land" viewBox="0 0 1440 760" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Rolling green pastures with stone walls, a cogon-roofed limestone house, a lighthouse on the headland and the Pacific under a high sky">
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bcd0d8"/><stop offset=".6" stop-color="#dde6e3"/><stop offset="1" stop-color="#eef0e8"/></linearGradient>
+      <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6d90b3"/><stop offset=".3" stop-color="#3f6c9c"/><stop offset="1" stop-color="#244f84"/></linearGradient>
+      <linearGradient id="haze" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e6ece8" stop-opacity=".7"/><stop offset="1" stop-color="#e6ece8" stop-opacity="0"/></linearGradient>
+      <linearGradient id="h1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9db87e"/><stop offset="1" stop-color="#78985a"/></linearGradient>
+      <linearGradient id="h2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#86a862"/><stop offset="1" stop-color="#5b8043"/></linearGradient>
+      <linearGradient id="h3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#628a48"/><stop offset="1" stop-color="#3c5f30"/></linearGradient>
+      <linearGradient id="stone" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f1ebde"/><stop offset=".7" stop-color="#e2d9c6"/><stop offset="1" stop-color="#cbc0a9"/></linearGradient>
+      <linearGradient id="thatch" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c8a466"/><stop offset=".6" stop-color="#a7834b"/><stop offset="1" stop-color="#7e5f34"/></linearGradient>
+      <linearGradient id="lh" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fbf9f4"/><stop offset=".6" stop-color="#ece7dc"/><stop offset="1" stop-color="#cfc8b8"/></linearGradient>
+      <linearGradient id="cloud" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbfcfa"/><stop offset="1" stop-color="#dfe6e6"/></linearGradient>
+    </defs>
+    <rect width="1440" height="760" fill="url(#sky)"/>
+    <g class="clouds" fill="url(#cloud)">
+      <g transform="translate(860 120)"><ellipse cx="60" cy="40" rx="60" ry="22"/><circle cx="40" cy="30" r="24"/><circle cx="76" cy="22" r="30"/><circle cx="108" cy="36" r="20"/></g>
+      <g transform="translate(1160 70)" opacity=".85"><ellipse cx="50" cy="30" rx="54" ry="16"/><circle cx="34" cy="22" r="18"/><circle cx="62" cy="16" r="22"/></g>
+    </g>
+    <rect y="412" width="1440" height="200" fill="url(#sea)"/>
+    <g stroke="#a9c1d8" stroke-width="2" opacity=".45" stroke-linecap="round"><path d="M700 438h120M960 452h90M1180 440h120M860 476h60M1080 492h90"/></g>
+    <path d="M1180 412c30-18 70-26 110-22s56 14 76 22z" fill="#8199ab"/>
+    <!-- far hills with haze -->
+    <path d="M0 492c120-40 240-58 380-54s200 40 300 48 120-22 200-14v300H0z" fill="url(#h1)"/>
+    <rect y="430" width="900" height="90" fill="url(#haze)"/>
+    <!-- headland + lighthouse -->
+    <path d="M740 478c50-44 130-62 210-56s110 30 140 56z" fill="#8cad6a"/>
+    <path d="M760 478c40-30 100-44 170-42" fill="none" stroke="#a9c287" stroke-width="3"/>
+    <g transform="translate(762 314)">
+      <path d="M12 140 18 34h28l6 106z" fill="url(#lh)"/>
+      <path d="M14 108h36M15 80h34" stroke="#ddd5c5" stroke-width="2"/>
+      <rect x="10" y="26" width="44" height="8" fill="#2a3533"/>
+      <path d="M10 26h44" stroke="#2a3533" stroke-width="2"/>
+      <g stroke="#2a3533" stroke-width="1.5"><path d="M12 26v-6M20 26v-6M28 26v-6M36 26v-6M44 26v-6M52 26v-6M10 20h44"/></g>
+      <rect x="20" y="6" width="24" height="14" fill="#f4dc95"/>
+      <path d="M20 6h24M32 6v14" stroke="#2a3533" stroke-width="1.5"/>
+      <path d="M16 6h32l-8-6H24z" fill="#2a3533"/>
+      <rect x="27" y="58" width="10" height="14" rx="5" fill="#9aa9b1"/>
+      <path d="M2 140h60v6H2z" fill="#cbc3b1"/>
+      <ellipse cx="32" cy="148" rx="40" ry="4" fill="#4d6e3a" opacity=".5"/>
+    </g>
+    <!-- mid pasture -->
+    <path d="M0 568c160-74 300-102 460-86s240 66 380 66 220-56 360-56 200 28 240 36v232H0z" fill="url(#h2)"/>
+    <!-- stone walls with thickness -->
+    <g fill="none" stroke-linecap="round">
+      <g stroke="#4e6d3b" stroke-width="7" opacity=".55"><path d="M110 574c80-30 180-46 290-40"/><path d="M40 626c130-42 270-60 420-44"/><path d="M500 528c60 10 120 26 170 46"/></g>
+      <g stroke="#ebe5d6" stroke-width="5"><path d="M110 570c80-30 180-46 290-40"/><path d="M40 622c130-42 270-60 420-44"/><path d="M500 524c60 10 120 26 170 46"/></g>
+      <g stroke="#c9c0ac" stroke-width="1.5" stroke-dasharray="6 10"><path d="M110 570c80-30 180-46 290-40"/><path d="M40 622c130-42 270-60 420-44"/></g>
+    </g>
+    <!-- cows -->
+    <g fill="#5b3f2b">
+      <g transform="translate(290 572)"><rect x="0" y="0" width="26" height="11" rx="5"/><rect x="22" y="-4" width="9" height="8" rx="3"/><rect x="3" y="10" width="3" height="7"/><rect x="19" y="10" width="3" height="7"/></g>
+      <g transform="translate(424 590)"><rect x="0" y="0" width="26" height="11" rx="5"/><rect x="-6" y="-3" width="9" height="8" rx="3"/><rect x="4" y="10" width="3" height="7"/><rect x="20" y="10" width="3" height="7"/></g>
+    </g>
+    <!-- stone house -->
+    <g transform="translate(930 372) scale(1.2)">
+      <ellipse cx="130" cy="196" rx="170" ry="10" fill="#3f5f2f" opacity=".45"/>
+      <rect x="0" y="80" width="260" height="112" fill="url(#stone)"/>
+      <g fill="none" stroke="#c4b89f" stroke-width="1.2"><path d="M0 108h260M0 136h260M0 164h260"/><path d="M30 80v28M90 80v28M160 80v28M220 80v28M60 108v28M130 108v28M200 108v28M20 136v28M100 136v28M180 136v28M240 136v28M50 164v28M140 164v28M210 164v28"/></g>
+      <rect x="0" y="80" width="260" height="22" fill="#5a4a33" opacity=".22"/>
+      <!-- thatch -->
+      <path d="M-22 90 38 -4h184l60 94z" fill="url(#thatch)"/>
+      <g stroke="#8a6a3a" stroke-width="1.3" opacity=".7" fill="none">
+        <path d="M-10 74h280M2 56h256M14 38h232M26 20h208"/>
+        <path d="M0 90l44-86M24 90l36-86M50 90l26-86M76 90l18-86M102 90l10-86M128 90l2-86M154 90l-6-86M180 90l-14-86M206 90l-24-86M232 90l-34-86M258 90l-44-86"/>
+      </g>
+      <g stroke="#d7b97e" stroke-width="1" opacity=".6"><path d="M-14 82h288M8 46h244"/></g>
+      <path d="M36 -4h188" stroke="#6d5128" stroke-width="6" stroke-linecap="round"/>
+      <path d="M-22 90h304" stroke="#6d5128" stroke-width="4"/>
+      <!-- door & windows -->
+      <rect x="40" y="118" width="38" height="74" fill="#2c3a44"/>
+      <rect x="40" y="118" width="38" height="74" fill="none" stroke="#5a4a33" stroke-width="3"/>
+      <rect x="112" y="116" width="44" height="34" fill="#f2d68a"/><rect x="112" y="116" width="44" height="34" fill="none" stroke="#5a4a33" stroke-width="3"/>
+      <rect x="190" y="116" width="44" height="34" fill="#9fb4bf"/><rect x="190" y="116" width="44" height="34" fill="none" stroke="#5a4a33" stroke-width="3"/>
+      <path d="M194 120h14l-14 22z" fill="#fff" opacity=".35"/>
+      <!-- stone fence & shrubs -->
+      <path d="M-80 194h70v-14h-70zM290 194h80v-14h-80z" fill="#e6dfcf"/>
+      <path d="M-80 180h70M290 180h80" stroke="#bfb39b" stroke-width="2"/>
+      <g fill="#3f6332"><circle cx="-30" cy="176" r="12"/><circle cx="-14" cy="180" r="9"/><circle cx="300" cy="176" r="11"/></g>
+    </g>
+    <!-- near hill with grass texture -->
+    <path d="M0 690c200-60 420-90 680-70s420 40 560 30 160-10 200-6v116H0z" fill="url(#h3)"/>
+    <g stroke="#6f9a52" stroke-width="2" stroke-linecap="round" opacity=".8"><path d="M60 700l-4-14M70 700l2-16M80 700l6-12M240 680l-3-12M250 680l3-14M420 664l-4-14M430 664l2-16M600 660l-3-12M760 664l-4-14M770 664l2-14M1100 668l-4-12M1110 668l3-14M1320 664l-4-14M1330 664l3-14"/></g>
+    <path d="M0 728c240-20 520-30 820-20s480 10 620 4v48H0z" fill="#33512a"/>
+  </svg>
+  <div class="wrap"><div class="copy">
+    <p class="k">12 rooms in limestone, Basco, Batanes</p>
+    <h1>Walls a metre thick, <i>hills to the sea</i></h1>
+    <p class="lead">A small hotel built the Ivatan way, with coral-stone walls and cogon roofs, on the slope where the town ends and the pastures begin.</p>
+  </div></div>
+</section>
+
+<div class="wrap bk" id="book">
+  <form onsubmit="event.preventDefault();location.hash='inquire';">
+    <label>Check-in<input type="date" value="2027-03-18"></label>
+    <label>Check-out<input type="date" value="2027-03-21"></label>
+    <label>Guests<select><option>2 adults</option><option>1 adult</option><option>2 adults, 1 child</option><option>4 adults</option><option>6 adults</option></select></label>
+    <label>Room<select><option>Any room</option><option>Stone Room</option><option>Pasture Loft</option><option>Whole Stone House</option></select></label>
+    <button class="btn" type="submit">Check dates</button>
+  </form>
+</div>
+
+<section class="intro">
+  <div class="wrap g">
+    <p class="big">Batanes weather decides a lot. We built for it: <em>stone that holds the cool in summer and the warmth in the amihan months</em>, shutters that close against typhoon wind, and a kitchen that keeps cooking when the ferry does not run.</p>
+    <dl>
+      <div><dt>Rooms</dt><dd class="num">12</dd></div>
+      <div><dt>From Basco airport</dt><dd class="num">8 min</dd></div>
+      <div><dt>Wall thickness</dt><dd class="num">1 m</dd></div>
+      <div><dt>Breakfast</dt><dd>Included</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="rooms" id="rooms">
+  <div class="wrap">
+    <div class="hd">
+      <div><p class="k2">Rooms</p><h2 style="margin:0">Three ways to stay</h2></div>
+      <p>All rates are sample nightly rates for the room, with breakfast for two, Wi-Fi and airport transfer included. VAT inclusive.</p>
+    </div>
+
+    <article class="room">
+      <div class="pic">
+        <svg viewBox="0 0 600 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs>
+            <linearGradient id="r1w" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e9e3d5"/><stop offset="1" stop-color="#d9d0bd"/></linearGradient>
+            <linearGradient id="r1f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b09670"/><stop offset="1" stop-color="#8c7352"/></linearGradient>
+            <linearGradient id="r1v" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b6cfdc"/><stop offset=".55" stop-color="#d9e4e4"/><stop offset=".56" stop-color="#7ea35b"/><stop offset="1" stop-color="#5e8444"/></linearGradient>
+            <linearGradient id="r1q" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a5a97"/><stop offset="1" stop-color="#1b4176"/></linearGradient>
+            <linearGradient id="r1l" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff6df" stop-opacity=".6"/><stop offset="1" stop-color="#fff6df" stop-opacity="0"/></linearGradient>
+          </defs>
+          <rect width="600" height="400" fill="url(#r1w)"/>
+          <g stroke="#cbc1ab" stroke-width="1.3" fill="none"><path d="M0 60h600M0 120h600M0 180h600M0 240h600"/><path d="M60 0v60M180 0v60M320 0v60M460 0v60M120 60v60M260 60v60M400 60v60M540 60v60M40 120v60M200 120v60M340 120v60M500 120v60M100 180v60M240 180v60M420 180v60M560 180v60"/></g>
+          <!-- deep window -->
+          <rect x="360" y="44" width="180" height="170" fill="#bdb29a"/>
+          <rect x="378" y="60" width="144" height="138" fill="url(#r1v)"/>
+          <path d="M378 150c40-14 90-18 144-10" stroke="#9db87e" stroke-width="3" fill="none"/>
+          <path d="M360 44l18 16v138l-18 16z" fill="#a89c82"/>
+          <rect x="356" y="210" width="188" height="10" fill="#cfc3ab"/>
+          <!-- floor + light patch -->
+          <rect x="0" y="300" width="600" height="100" fill="url(#r1f)"/>
+          <path d="M378 300h144l60 100H330z" fill="url(#r1l)"/>
+          <!-- bed -->
+          <ellipse cx="200" cy="352" rx="190" ry="10" fill="#5e4a35" opacity=".4"/>
+          <rect x="40" y="170" width="300" height="70" rx="6" fill="#6b5232"/>
+          <rect x="40" y="170" width="300" height="10" rx="4" fill="#7e6340"/>
+          <rect x="54" y="226" width="272" height="64" rx="6" fill="#f8f5ee"/>
+          <rect x="70" y="206" width="110" height="34" rx="12" fill="#f3efe6" stroke="#ddd5c6"/><rect x="196" y="206" width="110" height="34" rx="12" fill="#f3efe6" stroke="#ddd5c6"/>
+          <path d="M54 262h272v44c0 6-4 10-10 10H64c-6 0-10-4-10-10z" fill="url(#r1q)"/>
+          <path d="M54 262h272v10H54z" fill="#f8f5ee"/>
+          <path d="M54 272c90 8 180 8 272 0" stroke="#3d6ba7" stroke-width="2" fill="none"/>
+          <rect x="60" y="316" width="8" height="26" fill="#4c3a24"/><rect x="312" y="316" width="8" height="26" fill="#4c3a24"/>
+          <!-- reading chair -->
+          <g transform="translate(450 240)"><ellipse cx="50" cy="110" rx="60" ry="6" fill="#5e4a35" opacity=".35"/><path d="M10 20h80l-6 60H16z" fill="#c9a865"/><rect x="4" y="60" width="92" height="26" rx="8" fill="#b8954f"/><path d="M14 86l-4 24M86 86l4 24" stroke="#4c3a24" stroke-width="5"/></g>
+        </svg>
+      </div>
+      <div>
+        <h3>Stone Room</h3>
+        <p class="sub">Ground floor · garden door</p>
+        <p class="d">A deep-set window looks over the stone walls of the pasture. Ceiling fan and air-conditioning, rain shower, a reading chair by the sill.</p>
+        <div class="facts"><div><span>Guests</span>2 adults</div><div><span>Size</span>26 m²</div><div><span>Bed</span>1 queen</div><div><span>Extras</span>Garden terrace</div></div>
+        <div class="rate"><b class="num">₱5,800</b><span>per night, from</span></div>
+      </div>
+    </article>
+
+    <article class="room">
+      <div class="pic">
+        <svg viewBox="0 0 600 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs>
+            <linearGradient id="r2t" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c8a466"/><stop offset="1" stop-color="#93733f"/></linearGradient>
+            <linearGradient id="r2v" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b3cad8"/><stop offset=".5" stop-color="#dbe5e5"/><stop offset=".51" stop-color="#86a862"/><stop offset="1" stop-color="#557a3f"/></linearGradient>
+            <linearGradient id="r2w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#efe9dc"/><stop offset="1" stop-color="#e0d7c4"/></linearGradient>
+            <linearGradient id="r2q" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6f2ea"/><stop offset="1" stop-color="#e5ded1"/></linearGradient>
+          </defs>
+          <rect width="600" height="400" fill="url(#r2w)"/>
+          <!-- sloped thatch ceiling -->
+          <path d="M0 0h600v40L300 0 0 120z" fill="url(#r2t)"/>
+          <path d="M0 120 300 0l300 40" fill="none" stroke="#6d5128" stroke-width="6"/>
+          <g stroke="#7e5f34" stroke-width="2" opacity=".6"><path d="M60 96 70 0M120 72l6-72M180 48l4-48M240 24l2-24M360 8v-8M420 16v-16M480 24v-24M540 32v-32"/></g>
+          <!-- wide window -->
+          <rect x="150" y="110" width="320" height="150" fill="url(#r2v)"/>
+          <path d="M150 210c70-30 170-40 320-16" stroke="#a5c085" stroke-width="3" fill="none"/>
+          <g fill="#f4f1ea"><circle cx="230" cy="150" r="2"/></g>
+          <rect x="150" y="110" width="320" height="150" fill="none" stroke="#6b5232" stroke-width="10"/>
+          <path d="M310 110v150" stroke="#6b5232" stroke-width="6"/>
+          <!-- loft platform -->
+          <rect x="0" y="300" width="600" height="100" fill="#9b8259"/>
+          <rect x="0" y="292" width="600" height="12" fill="#7a5f3c"/>
+          <!-- low bed on platform -->
+          <ellipse cx="200" cy="296" rx="180" ry="6" fill="#4c3a24" opacity=".35"/>
+          <rect x="40" y="252" width="320" height="40" rx="6" fill="url(#r2q)"/>
+          <rect x="56" y="232" width="96" height="30" rx="12" fill="#fbf9f4" stroke="#ddd5c6"/>
+          <path d="M150 256h210v32c0 4-2 6-6 6H150z" fill="#1e4c8c"/>
+          <path d="M150 256c-12 4-14 26 0 36" fill="#2c5f9e"/>
+          <path d="M160 266h196" stroke="#3d6ba7" stroke-width="2"/>
+          <!-- ladder rail -->
+          <g stroke="#6b5232" stroke-width="6" stroke-linecap="round"><path d="M500 400V240M548 400V240"/><path d="M500 270h48M500 310h48M500 350h48"/></g>
+          <!-- woven mat basket -->
+          <g transform="translate(400 250)"><path d="M0 10h60l-6 40H6z" fill="#c9a865"/><path d="M4 22h52M6 34h48" stroke="#a5854a" stroke-width="2"/></g>
+        </svg>
+      </div>
+      <div>
+        <h3>Pasture Loft</h3>
+        <p class="sub">Upper floor · under the cogon roof</p>
+        <p class="d">A ladder-stair loft with the bed tucked under the thatch and a wide window facing the hills toward Mount Iraya. Sofa bed downstairs for a third guest.</p>
+        <div class="facts"><div><span>Guests</span>2 adults, up to 3</div><div><span>Size</span>34 m²</div><div><span>Beds</span>1 queen, 1 sofa bed</div><div><span>Extras</span>Bathtub, hill view</div></div>
+        <div class="rate"><b class="num">₱7,400</b><span>per night, from</span></div>
+      </div>
+    </article>
+
+    <article class="room">
+      <div class="pic">
+        <svg viewBox="0 0 600 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs>
+            <linearGradient id="r3s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c3d5de"/><stop offset="1" stop-color="#e3ebe8"/></linearGradient>
+            <linearGradient id="r3sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a84ae"/><stop offset="1" stop-color="#2d5a8e"/></linearGradient>
+            <linearGradient id="r3fl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9cfbb"/><stop offset="1" stop-color="#b9ab90"/></linearGradient>
+            <linearGradient id="r3e" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b48f55"/><stop offset="1" stop-color="#8a6a3a"/></linearGradient>
+          </defs>
+          <rect width="600" height="400" fill="url(#r3s)"/>
+          <rect y="180" width="600" height="80" fill="url(#r3sea)"/>
+          <path d="M0 230c120-20 220-24 330-12s170 18 270 10v32H0z" fill="#7ca25c"/>
+          <!-- porch eave -->
+          <path d="M0 0h600v70H0z" fill="url(#r3e)"/>
+          <g stroke="#7a5b30" stroke-width="1.5" opacity=".6"><path d="M0 20h600M0 40h600M0 58h600"/></g>
+          <rect x="0" y="66" width="600" height="8" fill="#5a4426"/>
+          <rect x="0" y="74" width="600" height="20" fill="#3d2f1d" opacity=".15"/>
+          <!-- posts -->
+          <g fill="#6b5232"><rect x="40" y="74" width="14" height="250"/><rect x="546" y="74" width="14" height="250"/></g>
+          <!-- hanging lamp -->
+          <path d="M300 74v40" stroke="#2a3533" stroke-width="2"/><path d="M286 114h28l-6 18h-16z" fill="#2a3533"/><ellipse cx="300" cy="134" rx="8" ry="3" fill="#f4dc95"/>
+          <!-- porch floor -->
+          <path d="M0 300h600v100H0z" fill="url(#r3fl)"/>
+          <g stroke="#a99a7e" stroke-width="1"><path d="M0 330h600M0 362h600"/></g>
+          <!-- stone low wall -->
+          <rect x="0" y="262" width="600" height="40" fill="#ece5d6"/>
+          <g stroke="#cfc4ad" stroke-width="1.2"><path d="M0 282h600M60 262v20M150 262v20M260 262v20M370 262v20M480 262v20M100 282v20M210 282v20M320 282v20M430 282v20M540 282v20"/></g>
+          <!-- bench + cups -->
+          <ellipse cx="300" cy="392" rx="170" ry="7" fill="#7a6a4d" opacity=".35"/>
+          <rect x="140" y="320" width="320" height="16" rx="4" fill="#7a5f3c"/>
+          <rect x="140" y="336" width="320" height="8" fill="#5e472c"/>
+          <path d="M160 344v40M440 344v40" stroke="#5e472c" stroke-width="10"/>
+          <g transform="translate(250 302)"><path d="M0 0h18l-2 18H2z" fill="#f7f4ec"/><path d="M30 2h18l-2 16H32z" fill="#f7f4ec"/></g>
+          <rect x="180" y="306" width="50" height="14" rx="6" fill="#1e4c8c"/>
+        </svg>
+      </div>
+      <div>
+        <h3>Whole Stone House</h3>
+        <p class="sub">Separate house · own kitchen</p>
+        <p class="d">The original 1930s house at the top of the lot, restored with two bedrooms, a kitchen and a porch facing the sea. For families or friends who want a door of their own.</p>
+        <div class="facts"><div><span>Guests</span>4 adults, up to 6</div><div><span>Size</span>78 m²</div><div><span>Beds</span>2 queens, 2 floor mattresses</div><div><span>Extras</span>Kitchen, porch, washer</div></div>
+        <div class="rate"><b class="num">₱12,500</b><span>per night, from</span></div>
+      </div>
+    </article>
+    <p class="rnote">Peak dates (Holy Week, April to May, Christmas to New Year): add ₱1,000–2,000 per night. Extra guest ₱900 with breakfast. Sample rates only.</p>
+  </div>
+</section>
+
+<section class="days" id="days">
+  <div class="wrap g">
+    <div>
+      <p class="k2">Island days</p>
+      <h2>We book the drivers and boats</h2>
+      <p>Tours run with licensed local guides, booked through the front desk. Prices are per person, sample rates, payable on the day.</p>
+    </div>
+    <div class="tours">
+      <div class="tour">
+        <div class="ill"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M18 44 21 14h6l3 30M16 44h16M20 14h8V8h-8zM18 8h12l-2-4h-8zM21 26h6M20 36h8"/><path d="M8 18l8 2M40 18l-8 2" opacity=".6"/></svg></div>
+        <h3>North Batan</h3>
+        <p>Naidi Hills lighthouse, Valugan boulder beach, Vayang rolling hills and the Basco town walk.</p>
+        <div class="p"><b class="num">₱1,500</b> · half day by tricycle</div>
+      </div>
+      <div class="tour">
+        <div class="ill"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 22 16 10h16l10 12M9 22v18h30V22M20 40v-10h8v10M13 26h4M31 26h4"/><path d="M14 14h20M11 18h26" opacity=".6"/></svg></div>
+        <h3>South Batan</h3>
+        <p>Old stone houses of Ivana, a roadside coffee stop, the high pastures of Uyugan and Alapad rock.</p>
+        <div class="p"><b class="num">₱1,800</b> · full day by van</div>
+      </div>
+      <div class="tour">
+        <div class="ill"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 32h36l-5 8H11zM24 32V8l12 20H24M4 44c4-2 8-2 12 0s8 2 12 0 8-2 12 0"/></svg></div>
+        <h3>Sabtang Island</h3>
+        <p>The early faluwa boat from Ivana port, Chavayan village, Morong beach. Runs only in calm sea.</p>
+        <div class="p"><b class="num">₱2,600</b> · boat and lunch</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="am" id="amenities">
+  <div class="wrap g">
+    <div><p class="k2">Amenities</p><h2>What is on the lot</h2></div>
+    <ul>
+      <li><svg viewBox="0 0 28 28"><path d="M5 12h18v3a9 9 0 0 1-18 0zM10 4v4M14 3v5M18 4v4"/></svg><div><b>Kitchen and breakfast</b><span>Ivatan breakfast with uvud and lunis, or eggs and pandesal. Dinner on request.</span></div></li>
+      <li><svg viewBox="0 0 28 28"><path d="M3 22h22M6 22V12l8-6 8 6v10"/><path d="M11 22v-6h6v6"/></svg><div><b>Stone courtyard</b><span>Lime-washed walls, a long table and wind-sheltered benches for stargazing.</span></div></li>
+      <li><svg viewBox="0 0 28 28"><path d="M15 3 7 16h6l-1 9 8-13h-6z"/></svg><div><b>Backup power</b><span>Generator for lights, fans and the kitchen during island brownouts.</span></div></li>
+      <li><svg viewBox="0 0 28 28"><circle cx="9" cy="20" r="4"/><circle cx="21" cy="20" r="4"/><path d="M9 20l5-9h5l2 9M14 11l-2-4h-3"/></svg><div><b>Bicycles</b><span>Six town bikes, free to use. Helmets and locks at the front desk.</span></div></li>
+      <li><svg viewBox="0 0 28 28"><path d="M4 11a14 14 0 0 1 20 0M8 15a8 8 0 0 1 12 0M12 19a3 3 0 0 1 4 0"/></svg><div><b>Wi-Fi</b><span>Satellite-backed connection in all rooms. Slower in storms.</span></div></li>
+      <li><svg viewBox="0 0 28 28"><rect x="5" y="4" width="18" height="20" rx="2"/><circle cx="14" cy="15" r="5"/></svg><div><b>Laundry</b><span>Same-day wash and line dry, ₱250 per load.</span></div></li>
+    </ul>
+  </div>
+</section>
+
+<section class="go" id="getting-here">
+  <div class="wrap g">
+    <div class="map">
+      <svg viewBox="0 0 500 600" role="img" aria-label="Map of Batan Island showing Basco on the west coast, the airport, the hotel, Mt Iraya and Ivana port">
+        <rect width="500" height="600" fill="#b9cdd6"/>
+        <g stroke="#c6d7de" stroke-width="1.5" fill="none" opacity=".8"><path d="M40 120c20 6 40 6 60 0M380 200c20 6 40 6 60 0M60 330c20 6 40 6 60 0M400 420c20 6 40 6 60 0"/></g>
+        <path d="M262 40c34 6 66 30 76 70 10 42-4 78 6 118s34 72 30 114-28 64-38 100-6 70-30 92-60 24-74 0-2-56-14-92-36-60-34-104 22-70 18-110-14-66 0-104 22-48 60-84z" fill="#a9c18c" stroke="#7e9c62" stroke-width="2"/>
+        <path d="M270 70c24 12 40 34 42 62" fill="none" stroke="#91ad73" stroke-width="2"/>
+        <ellipse cx="292" cy="118" rx="32" ry="26" fill="#8eaa70"/>
+        <path d="M282 106l10-10 10 10" fill="none" stroke="#5f7d4a" stroke-width="2"/>
+        <text x="262" y="168" font-family="Albert Sans" font-size="20" fill="#38423f">Mt Iraya</text>
+        <!-- road -->
+        <path d="M222 214c10 40 24 90 30 140s12 80 24 106" fill="none" stroke="#f7f8f4" stroke-width="5"/>
+        <!-- airport strip -->
+        <rect x="210" y="236" width="10" height="56" rx="2" fill="#38423f" transform="rotate(-14 215 264)"/>
+        <text x="240" y="276" font-family="Albert Sans" font-size="20" fill="#1e2524">Airport</text>
+        <!-- Basco -->
+        <circle cx="214" cy="212" r="7" fill="#1e2524"/>
+        <text x="236" y="218" font-family="Albert Sans" font-size="20" font-weight="600" fill="#1e2524">Basco</text>
+        <!-- hotel pin + tag in sea -->
+        <g transform="translate(228 188)"><rect x="-13" y="-13" width="26" height="26" rx="4" fill="#1e4c8c"/><path d="M-7 6v-6l7-6 7 6v6z" fill="#fff"/></g>
+        <path d="M215 188h-25" stroke="#1e2524" stroke-width="1.5"/>
+        <rect x="28" y="170" width="162" height="36" rx="6" fill="#1e2524"/>
+        <text x="40" y="194" font-family="Spectral" font-weight="600" font-size="18" fill="#fff">Hotel Payaman</text>
+        <!-- Ivana -->
+        <circle cx="244" cy="432" r="6" fill="#1e2524"/>
+        <text x="78" y="438" font-family="Albert Sans" font-size="20" fill="#1e2524">Ivana port</text>
+        <path d="M184 432h52" stroke="#1e2524" stroke-width="1.2" stroke-dasharray="3 4"/>
+        <text x="24" y="306" font-family="Spectral" font-style="italic" font-size="20" fill="#38423f"><tspan x="24">West</tspan><tspan x="24" dy="24">Philippine Sea</tspan></text>
+        <text x="390" y="290" font-family="Spectral" font-style="italic" font-size="19" fill="#38423f">Pacific</text>
+        <path d="M236 446c-20 30-50 60-90 80" fill="none" stroke="#38423f" stroke-dasharray="4 6" stroke-width="1.5"/>
+        <text x="40" y="560" font-family="Albert Sans" font-size="19" fill="#38423f">to Sabtang by boat</text>
+        <g stroke="#38423f" stroke-width="1.5" fill="none"><path d="M456 580v-30M456 550l-7 12M456 550l7 12"/></g>
+      </svg>
+    </div>
+    <div>
+      <p class="k2">Getting here</p>
+      <h2>Fly to Basco, we meet you at the gate</h2>
+      <p style="color:var(--ink-2)">Basco airport is a short ride from the hotel. Tell us your flight and we wait at arrivals with a sign in your name.</p>
+      <ol class="steps">
+        <li><b class="num">1 h 45</b><span>Manila to Basco by plane<small>Daily morning flights, sample time</small></span></li>
+        <li><b class="num">8 min</b><span>Basco airport to the hotel<small>Free pickup and drop-off</small></span></li>
+        <li><b class="num">5 min</b><span>Walk to Basco church and the town plaza<small>Down the hill, past the pastures</small></span></li>
+        <li><b class="num">25 min</b><span>Drive to Ivana port for Sabtang<small>Boats leave early, we pack breakfast</small></span></li>
+      </ol>
+      <p class="wind"><b>If your flight is cancelled by wind,</b> we hold your room for the next flight at no charge and move your tours.</p>
+    </div>
+  </div>
+</section>
+
+<section class="pol" id="policies">
+  <div class="wrap">
+    <p class="k2">Policies</p>
+    <h2>Before you arrive</h2>
+    <div class="g">
+      <div>
+        <h3>Check-in and out</h3>
+        <div class="tm"><div><b class="num">2:00 pm</b><span>Check-in</span></div><div><b class="num">11:00 am</b><span>Check-out</span></div></div>
+        <ul><li>Early morning flights: rest in the courtyard lounge</li><li>Late check-out until 3 pm, ₱1,200, when free</li></ul>
+      </div>
+      <div>
+        <h3>Cancellation (sample)</h3>
+        <table>
+          <tr><td>15 days or more before</td><td>Full refund</td></tr>
+          <tr><td>7 to 14 days before</td><td>50% refund</td></tr>
+          <tr><td>Less than 7 days</td><td>No refund</td></tr>
+          <tr><td>Typhoon or flight cancelled</td><td>Free date change</td></tr>
+        </table>
+      </div>
+      <div>
+        <h3>House rules</h3>
+        <ul><li>No smoking inside the stone rooms</li><li>Quiet hours from 10 pm</li><li>Children of all ages welcome</li><li>A 50% deposit holds the booking</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="inq" id="inquire">
+  <div class="wrap g">
+    <div class="side">
+      <p class="k2">Inquire</p>
+      <h2>Send your dates, we reply the same day</h2>
+      <p>This form is an inquiry, not a confirmed booking. We check rooms and flights, then send the rate and deposit details by email or Viber.</p>
+      <dl><dt>Phone</dt><dd class="num">0900 000 0000</dd><dt>Email</dt><dd>stay@example.com</dd><dt>Front desk</dt><dd>7:00 am to 9:00 pm daily</dd></dl>
+    </div>
+    <form onsubmit="event.preventDefault();this.querySelector('.done').classList.add('show');">
+      <label>Check-in<input type="date" value="2027-03-18" required></label>
+      <label>Check-out<input type="date" value="2027-03-21" required></label>
+      <label>Guests<select><option>2 adults</option><option>1 adult</option><option>2 adults, 1 child</option><option>4 adults</option><option>6 adults</option></select></label>
+      <label>Room<select><option>Any room</option><option>Stone Room</option><option>Pasture Loft</option><option>Whole Stone House</option></select></label>
+      <label>Full name<input type="text" placeholder="Juan dela Cruz" required></label>
+      <label>Mobile or email<input type="text" placeholder="0900 000 0000" required></label>
+      <label class="full">Flight number (if booked)<input type="text" placeholder="Arrival flight and time"></label>
+      <label class="full">Requests<textarea placeholder="Tours, dinner, pickup time, extra bed"></textarea></label>
+      <label class="agree full"><input type="checkbox" required> I agree to be contacted about this inquiry</label>
+      <button class="btn full" type="submit">Send inquiry</button>
+      <p class="done full" role="status">Inquiry received (sample page, nothing is actually sent)</p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><b>Hotel Payaman</b> · Example Road, Basco, Batanes</div>
+    <div>Sample business name · 0900 000 0000</div>
+  </div>
+</footer>
+</body>
+</html>
