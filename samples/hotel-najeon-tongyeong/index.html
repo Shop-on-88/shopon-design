@@ -1,0 +1,524 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>나전 풀빌라 통영 · 한려수도 언덕 위 독채 네 동</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<style>
+:root{
+  --lac:#1c1512; --lac-2:#261d18; --lac-3:#33271f; --lac-4:#43342a;
+  --pearl:#d9e4e2; --pearl-2:#aebfbe; --pearl-3:#7f918f;
+  --text:#ece6dd; --muted:#b4aa9d; --line:#4a3b30;
+  --ju:#c4462e; --ju-d:#a53823;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--lac);color:var(--text);font-family:'Gowun Dodum',sans-serif;font-size:16px;line-height:1.7;word-break:keep-all;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+h1,h2,h3,.serif{font-family:'Gowun Batang',serif;font-weight:700;letter-spacing:-.01em}
+.wrap{max-width:1200px;margin:0 auto;padding:0 32px}
+.num{font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:no-preference){
+  .rise{opacity:0;transform:translateY(12px);transition:opacity .6s ease,transform .6s ease}
+  .rise.on{opacity:1;transform:none}
+}
+
+/* header */
+header.top{border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:76px;gap:24px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand svg{flex:none}
+.brand b{font-family:'Gowun Batang',serif;font-size:21px;font-weight:700}
+.brand span{font-size:13px;color:var(--muted);display:block;line-height:1.3}
+.top nav{display:flex;gap:32px;font-size:15px;color:var(--muted)}
+.top nav a{text-decoration:none}
+.top nav a:hover{color:var(--pearl)}
+.top .cta{font-size:15px;text-decoration:none;color:var(--text);border:1px solid var(--pearl-3);border-radius:8px;padding:8px 16px;min-height:40px;display:inline-flex;align-items:center}
+.top .cta:hover{border-color:var(--ju);color:#fff;background:var(--ju)}
+
+/* hero */
+.hero{padding:56px 0 64px}
+.hero .grid{display:grid;grid-template-columns:5fr 7fr;gap:48px;align-items:center}
+.hero .place{font-size:15px;color:var(--pearl-2);margin-bottom:20px;display:flex;gap:12px;align-items:center}
+.hero .place::before{content:"";width:32px;height:1px;background:var(--pearl-3)}
+.hero h1{font-size:48px;line-height:1.3;margin-bottom:24px;color:var(--text)}
+.hero h1 em{font-style:normal;color:var(--pearl)}
+.hero p.lead{font-size:17px;color:var(--muted);max-width:420px;margin-bottom:32px}
+.hero .facts{display:grid;grid-template-columns:repeat(3,auto);gap:24px;justify-content:start;border-top:1px solid var(--line);padding-top:24px}
+.hero .facts div{font-size:13px;color:var(--muted);line-height:1.5}
+.hero .facts b{display:block;font-family:'Gowun Batang',serif;font-size:22px;color:var(--text);font-weight:700}
+.frame{position:relative;margin:0}
+.frame svg{display:block;width:100%;height:auto;aspect-ratio:700/520;border-radius:2px}
+.frame .cap{display:block;margin-top:12px;font-size:13px;color:var(--muted);text-align:right}
+
+/* booking strip */
+.strip{background:var(--lac-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.strip form{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) auto;gap:16px;align-items:end;padding:24px 0}
+.strip label,.ask label{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--muted);min-width:0}
+input,select,textarea{font:inherit;font-size:15px;color:var(--text);background:var(--lac);border:1px solid var(--line);border-radius:8px;padding:8px 12px;min-height:44px;width:100%;min-width:0;color-scheme:dark}
+textarea{min-height:96px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--ju);outline-offset:1px}
+.btn{border:0;border-radius:8px;background:var(--ju);color:#fff;font:inherit;font-size:16px;cursor:pointer;min-height:44px;padding:0 24px;white-space:nowrap}
+.btn:hover{background:var(--ju-d)}
+
+section{padding:96px 0}
+.head{display:flex;justify-content:space-between;align-items:end;gap:32px;margin-bottom:48px}
+.head h2{font-size:34px;line-height:1.35}
+.head p{color:var(--muted);max-width:420px;font-size:15px}
+.kicker{font-size:14px;color:var(--pearl-2);margin-bottom:12px}
+
+/* villas – row list */
+.villas{border-top:1px solid var(--line)}
+.villa{display:grid;grid-template-columns:240px minmax(0,1fr) 200px;gap:40px;padding:32px 0;border-bottom:1px solid var(--line);align-items:center}
+.villa svg{width:100%;height:auto;aspect-ratio:240/160;border-radius:6px;display:block}
+.villa h3{font-size:24px;margin-bottom:4px}
+.villa .sub{font-size:14px;color:var(--pearl-2);margin-bottom:12px}
+.villa p{color:var(--muted);font-size:15px;margin-bottom:16px;max-width:520px}
+.villa ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px}
+.villa li{font-size:13px;color:var(--text);border:1px solid var(--line);border-radius:6px;padding:4px 10px}
+.villa .rate{text-align:right}
+.villa .rate small{display:block;font-size:13px;color:var(--muted)}
+.villa .rate b{display:block;font-family:'Gowun Batang',serif;font-size:26px;color:var(--text);margin:4px 0 12px}
+.villa .rate b span{font-size:15px;color:var(--muted);font-weight:400}
+.villa .rate a{font-size:14px;color:var(--pearl);text-underline-offset:4px}
+.villa .rate a:hover{color:#fff}
+.villa.main{background:var(--lac-2);margin:0 -32px;padding:40px 32px;border-bottom:1px solid var(--line)}
+.villa.main .rate b{color:var(--ju);color:#e6765f}
+.note{font-size:13px;color:var(--muted);margin-top:16px}
+
+/* facilities */
+.fac{background:var(--lac-2)}
+.fac-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.fac-grid div{background:var(--lac-2);padding:32px 28px}
+.fac-grid svg{width:32px;height:32px;stroke:var(--pearl);fill:none;stroke-width:1.5;margin-bottom:16px}
+.fac-grid h3{font-size:19px;margin-bottom:8px}
+.fac-grid p{font-size:15px;color:var(--muted)}
+.fac-grid .tag{display:inline-block;font-size:13px;color:var(--pearl-2);margin-top:12px}
+
+/* workshop band */
+.work .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;align-items:center}
+.work svg{width:100%;height:auto;aspect-ratio:560/380;display:block;border-radius:12px}
+.work h2{font-size:32px;line-height:1.4;margin-bottom:20px}
+.work p{color:var(--muted);margin-bottom:16px}
+.work dl{display:grid;grid-template-columns:auto 1fr;gap:8px 24px;margin-top:24px;font-size:15px;border-top:1px solid var(--line);padding-top:24px}
+.work dt{color:var(--pearl-2)}
+
+/* info */
+.info-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px}
+.times{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:32px}
+.times div{border:1px solid var(--line);border-radius:12px;padding:20px 24px}
+.times small{font-size:13px;color:var(--muted)}
+.times b{display:block;font-family:'Gowun Batang',serif;font-size:32px}
+.rules{list-style:none;font-size:15px;color:var(--muted)}
+.rules li{padding:12px 0;border-bottom:1px solid var(--line)}
+.rules li b{color:var(--text);font-weight:400;margin-right:8px}
+table.refund{width:100%;border-collapse:collapse;font-size:15px}
+table.refund caption{text-align:left;font-family:'Gowun Batang',serif;font-size:20px;font-weight:700;margin-bottom:12px}
+table.refund th,table.refund td{padding:14px 0;border-bottom:1px solid var(--line);text-align:left}
+table.refund th{color:var(--muted);font-weight:400}
+table.refund td{text-align:right}
+table.refund tr:last-child td{color:#e6765f}
+
+/* location */
+.loc{background:var(--lac-2)}
+.loc .grid{display:grid;grid-template-columns:7fr 5fr;gap:48px;align-items:start}
+.loc svg{width:100%;height:auto;aspect-ratio:640/440;display:block;border-radius:12px;border:1px solid var(--line)}
+.route{list-style:none}
+.route li{display:grid;grid-template-columns:88px 1fr;gap:16px;padding:16px 0;border-bottom:1px solid var(--line);font-size:15px}
+.route li b{font-family:'Gowun Batang',serif;font-size:20px;color:var(--pearl)}
+.route li span{color:var(--muted)}
+.addr{margin-top:24px;font-size:15px;color:var(--muted)}
+.addr b{color:var(--text);font-weight:400}
+
+/* inquiry */
+.ask .grid{display:grid;grid-template-columns:4fr 6fr;gap:64px}
+.ask h2{font-size:34px;line-height:1.35;margin-bottom:16px}
+.ask .side p{color:var(--muted);margin-bottom:24px}
+.ask .side dl{font-size:15px;display:grid;grid-template-columns:auto 1fr;gap:8px 20px}
+.ask .side dt{color:var(--muted)}
+.ask form{display:grid;grid-template-columns:1fr 1fr;gap:16px;background:var(--lac-2);border:1px solid var(--line);border-radius:16px;padding:32px}
+.ask form .full{grid-column:1/-1}
+.ask .agree{flex-direction:row;align-items:center;gap:8px;font-size:14px}
+.ask .agree input{width:20px;min-height:20px;height:20px;accent-color:var(--ju)}
+.ask .done{grid-column:1/-1;font-size:15px;color:var(--pearl);border-left:2px solid var(--ju);padding-left:12px;display:none}
+.ask .done.show{display:block}
+
+footer{border-top:1px solid var(--line);padding:40px 0 48px;font-size:14px;color:var(--muted)}
+footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+footer b{font-family:'Gowun Batang',serif;color:var(--text);font-size:18px}
+
+@media (max-width:1080px){
+  .hero .grid{grid-template-columns:1fr}
+  .villa{grid-template-columns:200px minmax(0,1fr);}
+  .villa .rate{grid-column:2;text-align:left}
+  .strip form{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .strip form .btn{grid-column:1/-1}
+}
+@media (max-width:760px){
+  .wrap{padding:0 20px}
+  .top nav{display:none}
+  .hero{padding:32px 0 48px}
+  .hero h1{font-size:34px}
+  .hero .facts{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+  .hero .facts b{font-size:19px}
+  section{padding:64px 0}
+  .head{flex-direction:column;align-items:flex-start;gap:12px;margin-bottom:32px}
+  .head h2,.ask h2{font-size:27px}
+  .villa{grid-template-columns:1fr;gap:16px;padding:28px 0}
+  .villa svg{height:176px;aspect-ratio:auto}
+  .villa .rate{grid-column:auto;display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:8px}
+  .villa .rate b{margin:0}
+  .villa.main{margin:0 -20px;padding:28px 20px}
+  .fac-grid{grid-template-columns:1fr}
+  .work .grid,.info-grid,.loc .grid,.ask .grid{grid-template-columns:1fr;gap:40px}
+  .work h2{font-size:26px}
+  .ask form{grid-template-columns:1fr;padding:20px}
+  .times b{font-size:26px}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#">
+      <svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><g fill="#d9e4e2"><path d="M18 5 l4 7 l-6 2z"/><path d="M28 13 l-1 8 l-6 -3z"/><path d="M24 26 l-7 2 l1 -7z"/><path d="M10 25 l-3 -7 l7 0z"/><path d="M8 12 l7 -4 l0 7z"/></g><circle cx="18" cy="18" r="3" fill="#c4462e"/><path d="M6 33 h24" stroke="#c4462e" stroke-width="2"/></svg>
+      <div><b>나전 풀빌라</b><span>통영 산양읍 · 독채 4동</span></div>
+    </a>
+    <nav><a href="#villas">빌라</a><a href="#facility">부대시설</a><a href="#info">이용 안내</a><a href="#location">오시는 길</a></nav>
+    <a class="cta" href="#ask">예약 문의</a>
+  </div>
+</header>
+
+<section class="hero" style="padding-top:56px">
+  <div class="wrap grid">
+    <div class="copy rise">
+      <p class="place">경남 통영 · 한려수도 언덕</p>
+      <h1>섬 열두 개가 보이는<br>언덕 위 <em>네 채의 풀빌라</em></h1>
+      <p class="lead">한 동에 한 팀만 머뭅니다. 거실 창 앞 개별 풀에서 저녁 무렵 미륵도와 한산도 사이로 지는 해를 봅니다.</p>
+      <div class="facts">
+        <div><b class="num">4동</b>독채 풀빌라</div>
+        <div><b class="num">2–6인</b>동별 인원</div>
+        <div><b class="num">15:00</b>체크인</div>
+      </div>
+    </div>
+    <div class="frame rise">
+      <svg viewBox="0 0 700 520" role="img" aria-label="자개 테두리 안에 그린 통영 앞바다 섬들과 언덕 위 풀빌라 저녁 풍경">
+        <defs>
+          <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#23303a"/><stop offset=".45" stop-color="#5b5560"/><stop offset=".72" stop-color="#c58a6a"/><stop offset="1" stop-color="#e9b98f"/>
+          </linearGradient>
+          <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#6e7a82"/><stop offset=".5" stop-color="#3a4a55"/><stop offset="1" stop-color="#1d2830"/>
+          </linearGradient>
+          <linearGradient id="hill" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#2d2a24"/><stop offset="1" stop-color="#16120f"/>
+          </linearGradient>
+          <linearGradient id="pool" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#a9d3d6"/><stop offset="1" stop-color="#4f8c97"/>
+          </linearGradient>
+          <radialGradient id="sun" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff0d6"/><stop offset=".5" stop-color="#f6cf9c"/><stop offset="1" stop-color="#f6cf9c" stop-opacity="0"/></radialGradient>
+          <linearGradient id="nacre" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#e6f0ee"/><stop offset=".35" stop-color="#bcd6d6"/><stop offset=".6" stop-color="#e4d8e2"/><stop offset="1" stop-color="#c9dcc8"/>
+          </linearGradient>
+          <clipPath id="win"><rect x="40" y="40" width="620" height="440" rx="2"/></clipPath>
+        </defs>
+        <rect width="700" height="520" fill="#1c1512"/>
+        <g clip-path="url(#win)">
+          <rect x="40" y="40" width="620" height="300" fill="url(#sky)"/>
+          <circle cx="430" cy="292" r="70" fill="url(#sun)" opacity=".85"/>
+          <circle cx="430" cy="296" r="18" fill="#fff3dc"/>
+          <!-- far islands -->
+          <path d="M40 300 Q90 270 140 286 Q180 262 230 290 L230 312 L40 312Z" fill="#6c6670" opacity=".8"/>
+          <path d="M250 304 Q300 276 352 296 Q380 284 404 302 L404 314 L250 314Z" fill="#706a72" opacity=".75"/>
+          <path d="M470 300 Q520 262 580 288 Q620 270 660 290 L660 314 L470 314Z" fill="#665f6a" opacity=".8"/>
+          <!-- mid islands -->
+          <path d="M40 330 Q110 290 190 322 L190 338 L40 338Z" fill="#433f47"/>
+          <path d="M520 326 Q590 296 660 318 L660 340 L520 340Z" fill="#3d3941"/>
+          <path d="M330 330 Q370 312 410 328 L410 340 L330 340Z" fill="#48434b"/>
+          <rect x="40" y="336" width="620" height="144" fill="url(#sea)"/>
+          <!-- sun path -->
+          <g stroke="#f7dcb4" stroke-linecap="round" opacity=".75">
+            <path d="M410 346h40" stroke-width="2"/><path d="M398 358h64" stroke-width="2"/><path d="M414 370h30" stroke-width="2"/><path d="M392 384h52" stroke-width="1.5"/><path d="M420 398h36" stroke-width="1.5" opacity=".7"/><path d="M402 414h24" stroke-width="1.5" opacity=".6"/>
+          </g>
+          <!-- harbour lights -->
+          <g fill="#ffd9a0"><circle cx="560" cy="345" r="1.6"/><circle cx="572" cy="344" r="1.6"/><circle cx="586" cy="346" r="1.6"/><circle cx="600" cy="344" r="1.6"/><circle cx="110" cy="342" r="1.6"/><circle cx="124" cy="343" r="1.6"/></g>
+          <!-- boat -->
+          <path d="M240 392 L290 392 L282 400 L248 400Z" fill="#141010"/><path d="M262 392 V372 L276 390Z" fill="#d7c2a8"/>
+          <!-- hill -->
+          <path d="M40 430 Q150 370 300 392 Q420 404 520 380 Q600 366 660 384 L660 480 L40 480Z" fill="url(#hill)"/>
+          <!-- pines -->
+          <g fill="#0f0c0a">
+            <path d="M80 420 l14 -40 l14 40z"/><path d="M98 424 l12 -32 l12 32z"/><path d="M610 392 l12 -36 l12 36z"/><path d="M628 396 l10 -28 l10 28z"/>
+          </g>
+          <!-- villa -->
+          <g>
+            <rect x="300" y="404" width="210" height="10" fill="#0d0a08"/>
+            <path d="M318 404 V352 H490 V404" fill="#2a221d"/>
+            <path d="M306 352 H504 L496 340 H314Z" fill="#0f0b09"/>
+            <rect x="330" y="364" width="64" height="36" fill="#f2c88c"/>
+            <rect x="404" y="364" width="74" height="36" fill="#f6d6a4"/>
+            <path d="M362 364 V400 M441 364 V400" stroke="#2a221d" stroke-width="2"/>
+            <rect x="286" y="414" width="240" height="18" rx="2" fill="url(#pool)"/>
+            <path d="M296 422 h60 M380 424 h50 M450 421 h56" stroke="#e7f5f4" stroke-width="1.2" opacity=".8"/>
+            <rect x="286" y="432" width="240" height="6" fill="#0d0a08"/>
+          </g>
+          <!-- smaller villa -->
+          <g>
+            <path d="M560 392 V368 H620 V392" fill="#251e19"/>
+            <path d="M554 368 H626 L620 360 H560Z" fill="#0f0b09"/>
+            <rect x="570" y="374" width="40" height="16" fill="#efc488"/>
+          </g>
+        </g>
+        <!-- nacre frame -->
+        <path d="M40 40 H660 V480 H40Z M0 0 V520 H700 V0Z" fill="#1c1512" fill-rule="evenodd"/>
+        <rect x="22" y="22" width="656" height="476" fill="none" stroke="#aebfbe" stroke-width="1" opacity=".55"/>
+        <rect x="30" y="30" width="640" height="460" fill="none" stroke="#aebfbe" stroke-width="2.5" opacity=".8"/>
+        <g id="orn" fill="url(#nacre)" transform="translate(26 26)" opacity=".85">
+          <ellipse cx="0" cy="-15" rx="5" ry="11"/><ellipse cx="0" cy="-15" rx="5" ry="11" transform="rotate(72)"/><ellipse cx="0" cy="-15" rx="5" ry="11" transform="rotate(144)"/><ellipse cx="0" cy="-15" rx="5" ry="11" transform="rotate(216)"/><ellipse cx="0" cy="-15" rx="5" ry="11" transform="rotate(288)"/>
+          <circle r="4" fill="#c4462e"/>
+          <path d="M24 -3 q14 -6 26 0 q-12 6 -26 0z M-3 24 q-6 14 0 26 q6 -12 0 -26z"/>
+          <path d="M58 -2 l10 0 l-2 4 l-8 0z M-2 58 l0 10 l4 -2 l0 -8z" opacity=".8"/>
+        </g>
+        <use href="#orn" transform="translate(700 0) scale(-1 1)"/>
+        <use href="#orn" transform="translate(0 520) scale(1 -1)"/>
+        <use href="#orn" transform="translate(700 520) scale(-1 -1)"/>
+        <rect x="40" y="40" width="620" height="440" fill="none" stroke="#c4462e" stroke-width="1.5" opacity=".8"/>
+      </svg>
+      <span class="cap">한산 동 거실에서 본 저녁</span>
+    </div>
+  </div>
+</section>
+
+<div class="strip" id="book">
+  <div class="wrap">
+    <form onsubmit="event.preventDefault();location.hash='ask';document.getElementById('a-villa').value=this.villa.value;document.getElementById('a-in').value=this.in.value;document.getElementById('a-out').value=this.out.value;document.getElementById('a-guest').value=this.guest.value;">
+      <label>체크인<input type="date" name="in" value="2027-01-15"></label>
+      <label>체크아웃<input type="date" name="out" value="2027-01-16"></label>
+      <label>인원<select name="guest"><option>성인 2명</option><option>성인 2 · 아이 1</option><option>성인 4명</option><option>성인 6명</option></select></label>
+      <label>빌라<select name="villa"><option>윤슬 동</option><option selected>한산 동</option><option>미륵 동</option><option>소매물 동</option></select></label>
+      <button class="btn" type="submit">빈 날짜 문의하기</button>
+    </form>
+  </div>
+</div>
+
+<section id="villas">
+  <div class="wrap">
+    <div class="head rise">
+      <div><p class="kicker">빌라 네 동</p><h2>동마다 바라보는<br>섬이 다릅니다</h2></div>
+      <p>모든 동에 개별 풀, 주방, 바비큐 데크가 있습니다. 요금은 비수기 평일 1박 기준 예시이며 주말·성수기에는 달라집니다.</p>
+    </div>
+    <div class="villas">
+      <article class="villa rise">
+        <svg viewBox="0 0 240 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="v1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b7c4c6"/><stop offset="1" stop-color="#ead2b2"/></linearGradient><linearGradient id="v1w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5f7480"/><stop offset="1" stop-color="#2d3e48"/></linearGradient><linearGradient id="v1p" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fc3c4"/><stop offset="1" stop-color="#3f7f88"/></linearGradient><linearGradient id="v1i" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3a2c24"/><stop offset="1" stop-color="#4d3a2e"/></linearGradient></defs><rect width="240" height="160" fill="url(#v1)"/><path d="M40 78 Q80 66 120 74 Q160 64 200 76 L200 84 L40 84Z" fill="#7d8790"/><rect x="40" y="82" width="160" height="34" fill="url(#v1w)"/><g stroke="#fbe7c4" stroke-linecap="round"><path d="M128 88h16M120 94h28M132 100h12" stroke-width="1.5"/></g><circle cx="138" cy="58" r="8" fill="#fff4dc"/><rect width="40" height="160" fill="url(#v1i)"/><rect x="200" width="40" height="160" fill="url(#v1i)"/><rect width="240" height="14" fill="#2e231d"/><path d="M40 14v102M200 14v102M120 14v102" stroke="#2e231d" stroke-width="3"/><rect y="116" width="240" height="44" fill="url(#v1p)"/><path d="M14 128h40M80 136h56M160 130h52M40 148h36M120 150h70" stroke="#e8f7f5" stroke-width="1.5" opacity=".8"/><path d="M118 122h28M122 140h20" stroke="#fbe7c4" stroke-width="2" opacity=".7"/><rect y="114" width="240" height="4" fill="#d9c7ad"/><g fill="#fff3d6" opacity=".35"><ellipse cx="80" cy="7" rx="14" ry="3"/><ellipse cx="160" cy="7" rx="18" ry="3"/></g></svg>
+        <div>
+          <h3>윤슬 동</h3>
+          <p class="sub num">2인 · 52㎡ · 퀸 침대 1</p>
+          <p>실내 온수풀이 침실과 이어진 커플 동. 아침에 바다에 비친 햇빛이 천장에 어른거립니다.</p>
+          <ul><li>실내 온수풀 3×5m</li><li>반신욕 욕조</li><li>바비큐 데크</li></ul>
+        </div>
+        <div class="rate"><small>1박 요금 예시</small><b class="num">290,000<span>원부터</span></b><a href="#ask">이 동으로 문의</a></div>
+      </article>
+      <article class="villa main rise">
+        <svg viewBox="0 0 240 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="v2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4f4b58"/><stop offset=".6" stop-color="#c58a6a"/><stop offset="1" stop-color="#ebb88e"/></linearGradient><linearGradient id="v2s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7d7d86"/><stop offset="1" stop-color="#2f3d48"/></linearGradient><linearGradient id="v2p" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9b59a"/><stop offset=".4" stop-color="#7fa9b0"/><stop offset="1" stop-color="#355d68"/></linearGradient></defs><rect width="240" height="160" fill="url(#v2)"/><circle cx="162" cy="78" r="16" fill="#f6cf9c" opacity=".5"/><circle cx="162" cy="80" r="9" fill="#fff0d6"/><path d="M0 84 Q40 66 90 80 L90 90 L0 90Z" fill="#4a4550"/><path d="M196 86 Q220 74 240 82 L240 90 L196 90Z" fill="#4a4550"/><rect y="88" width="240" height="22" fill="url(#v2s)"/><path d="M150 94h24M146 100h32" stroke="#f7dcb4" stroke-width="1.5"/><rect y="108" width="240" height="30" fill="url(#v2p)"/><path d="M154 112h18M148 118h30M156 126h14" stroke="#ffe3bd" stroke-width="2" opacity=".85"/><path d="M14 122h46M80 130h40M196 124h34" stroke="#e7f5f4" stroke-width="1.2" opacity=".7"/><rect y="106" width="240" height="2.5" fill="#efe1cc"/><rect y="138" width="240" height="22" fill="#1c1512"/><path d="M0 146h240M0 154h240" stroke="#33271f" stroke-width="1"/><g stroke="#0f0b09" stroke-width="3" fill="none" stroke-linecap="round"><path d="M28 136 l34 0 l10 -12"/><path d="M32 136v8M58 136v8"/></g></svg>
+        <div>
+          <h3>한산 동</h3>
+          <p class="sub num">4인 · 84㎡ · 퀸 2 · 침실 2</p>
+          <p>거실 앞 인피니티풀 끝선이 바다와 이어지는 동. 해 질 녘 한산도 방향으로 정면이 열려 있습니다.</p>
+          <ul><li>야외 인피니티풀 3×9m</li><li>침실 2 · 욕실 2</li><li>바비큐 데크</li><li>빔프로젝터</li></ul>
+        </div>
+        <div class="rate"><small>1박 요금 예시</small><b class="num">420,000<span>원부터</span></b><a href="#ask">이 동으로 문의</a></div>
+      </article>
+      <article class="villa rise">
+        <svg viewBox="0 0 240 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="v3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f3b45"/><stop offset="1" stop-color="#8a8f8c"/></linearGradient><linearGradient id="v3h" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f3a2f"/><stop offset="1" stop-color="#1b211b"/></linearGradient><linearGradient id="v3p" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6aa3aa"/><stop offset="1" stop-color="#284f58"/></linearGradient></defs><rect width="240" height="160" fill="url(#v3)"/><g fill="#e9eef0" opacity=".7"><circle cx="30" cy="20" r="1"/><circle cx="200" cy="16" r="1"/><circle cx="160" cy="30" r="1"/></g><path d="M0 96 Q70 62 150 84 Q200 72 240 80 V160 H0Z" fill="url(#v3h)"/><path d="M62 124 V72 H178 V124" fill="#2a211c"/><path d="M54 72 H186 L176 62 H64Z" fill="#14100d"/><path d="M62 98 H178" stroke="#14100d" stroke-width="4"/><rect x="72" y="78" width="44" height="16" fill="#f2cc96"/><rect x="124" y="78" width="44" height="16" fill="#f6d6a4"/><rect x="72" y="102" width="96" height="20" fill="#f6d6a4"/><path d="M94 78v16M146 78v16M104 102v20M136 102v20" stroke="#2a211c" stroke-width="2"/><rect x="40" y="128" width="160" height="16" fill="url(#v3p)"/><path d="M76 132h44M126 134h40" stroke="#f6d6a4" stroke-width="2" opacity=".75"/><rect x="40" y="124" width="160" height="4" fill="#cdbf9e"/><g fill="#0f0c0a"><path d="M8 128 l12 -40 l12 40z"/><path d="M204 124 l12 -34 l12 34z"/><path d="M220 128 l9 -26 l9 26z"/></g></svg>
+        <div>
+          <h3>미륵 동</h3>
+          <p class="sub num">6인 · 2층 118㎡ · 퀸 2 · 싱글 2</p>
+          <p>두 가족이 함께 쓰기 좋은 2층 동. 1층은 거실과 주방, 2층 침실 셋은 모두 바다 쪽 창이 있습니다.</p>
+          <ul><li>야외풀 4×8m</li><li>침실 3 · 욕실 2</li><li>대형 식탁 8인</li></ul>
+        </div>
+        <div class="rate"><small>1박 요금 예시</small><b class="num">560,000<span>원부터</span></b><a href="#ask">이 동으로 문의</a></div>
+      </article>
+      <article class="villa rise">
+        <svg viewBox="0 0 240 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="v4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b2530"/><stop offset="1" stop-color="#43515d"/></linearGradient><linearGradient id="v4j" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fb7bd"/><stop offset="1" stop-color="#2f6670"/></linearGradient><radialGradient id="v4m" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#e9efee" stop-opacity=".5"/><stop offset="1" stop-color="#e9efee" stop-opacity="0"/></radialGradient></defs><rect width="240" height="160" fill="url(#v4)"/><g fill="#e9eef0"><circle cx="30" cy="22" r="1.2"/><circle cx="74" cy="12" r="1"/><circle cx="120" cy="30" r="1.2"/><circle cx="96" cy="44" r=".8"/><circle cx="214" cy="56" r="1"/></g><circle cx="182" cy="38" r="22" fill="url(#v4m)"/><circle cx="182" cy="38" r="10" fill="#e6ecea"/><path d="M0 84 Q60 70 120 82 Q180 72 240 84 V100 H0Z" fill="#1a232a"/><rect y="98" width="240" height="20" fill="#26323b"/><path d="M174 102h16M170 108h24M178 114h8" stroke="#dfe7e6" stroke-width="1.5" opacity=".7"/><rect y="116" width="240" height="44" fill="#17110e"/><path d="M0 116 h240" stroke="#5a4335" stroke-width="2"/><path d="M0 104 h240 M20 104 v12 M70 104 v12 M120 104 v12 M170 104 v12 M220 104 v12" stroke="#6d5444" stroke-width="1.5" opacity=".8"/><ellipse cx="96" cy="136" rx="58" ry="14" fill="#3a2c24"/><ellipse cx="96" cy="134" rx="50" ry="10" fill="url(#v4j)"/><path d="M70 134h20M100 136h22" stroke="#e7f5f4" stroke-width="1.2" opacity=".8"/><g stroke="#cfd9d8" stroke-width="1.5" fill="none" opacity=".45" stroke-linecap="round"><path d="M80 122 q-4 -6 0 -12"/><path d="M98 120 q4 -6 0 -12"/><path d="M114 122 q-4 -6 0 -12"/></g><rect x="180" y="124" width="10" height="16" rx="2" fill="#f2c88c"/><circle cx="185" cy="132" r="9" fill="#f2c88c" opacity=".2"/></svg>
+        <div>
+          <h3>소매물 동</h3>
+          <p class="sub num">2인 · 46㎡ · 킹 침대 1</p>
+          <p>가장 높은 자리의 작은 동. 옥상 자쿠지에서 소매물도 쪽 밤바다와 별을 봅니다.</p>
+          <ul><li>옥상 자쿠지</li><li>킹 침대</li><li>개별 데크</li></ul>
+        </div>
+        <div class="rate"><small>1박 요금 예시</small><b class="num">340,000<span>원부터</span></b><a href="#ask">이 동으로 문의</a></div>
+      </article>
+    </div>
+    <p class="note">기준 인원 초과 시 1인 20,000원(최대 인원까지). 11월–3월 온수풀 사용은 1박 50,000원 별도.</p>
+  </div>
+</section>
+
+<section class="fac" id="facility">
+  <div class="wrap">
+    <div class="head rise">
+      <div><p class="kicker">부대시설과 서비스</p><h2>머무는 동안 쓰실 수 있는 것</h2></div>
+    </div>
+    <div class="fac-grid rise">
+      <div><svg viewBox="0 0 32 32"><path d="M3 22c3 0 3-2 6.5-2s3.5 2 6.5 2 3-2 6.5-2 3.5 2 6.5 2"/><path d="M3 27c3 0 3-2 6.5-2s3.5 2 6.5 2 3-2 6.5-2 3.5 2 6.5 2"/><path d="M10 18V6a3 3 0 0 1 6 0M20 18V6a3 3 0 0 1 6 0M10 11h10"/></svg><h3>동별 개별 풀</h3><p>투숙 중에는 한 팀만 씁니다. 수온은 계절에 맞춰 관리합니다.</p><span class="tag">운영 09:00–23:00</span></div>
+      <div><svg viewBox="0 0 32 32"><path d="M6 14h20l-2 6H8z"/><path d="M10 20l-3 8M22 20l3 8M16 20v8"/><path d="M12 10c0-2 2-2 2-4M18 10c0-2 2-2 2-4"/></svg><h3>바비큐 데크</h3><p>숯과 그릴, 집게를 준비해 둡니다. 해산물 손질 도구도 빌려 드립니다.</p><span class="tag">숯 세트 30,000원</span></div>
+      <div><svg viewBox="0 0 32 32"><path d="M5 12h22v4a11 11 0 0 1-22 0z"/><path d="M27 14h2a2 2 0 0 1 0 4h-2"/><path d="M11 4v4M16 3v5M21 4v4"/></svg><h3>아침 바구니</h3><p>전날 저녁까지 신청하면 빵, 과일, 커피를 문 앞에 둡니다.</p><span class="tag">1인 15,000원</span></div>
+      <div><svg viewBox="0 0 32 32"><path d="M4 22h24l-3-8H7z"/><circle cx="10" cy="24" r="3"/><circle cx="22" cy="24" r="3"/><path d="M9 14l3-6h8l3 6"/></svg><h3>터미널 픽업</h3><p>통영종합버스터미널에서 정해진 시간에 모시러 갑니다. 하루 전 예약.</p><span class="tag">15:00 · 17:00 무료</span></div>
+      <div><svg viewBox="0 0 32 32"><path d="M6 26l20-20"/><path d="M20 6h6v6"/><path d="M6 6l6 6M14 14l2 2"/><path d="M6 20v6h6"/></svg><h3>자개 공방 체험</h3><p>관리동 1층 작업실에서 자개 조각으로 작은 거울이나 받침을 만듭니다.</p><span class="tag">1시간 25,000원</span></div>
+      <div><svg viewBox="0 0 32 32"><rect x="6" y="4" width="20" height="24" rx="2"/><path d="M11 10h10M11 15h10M11 20h6"/></svg><h3>주차 · 짐 보관</h3><p>동마다 차 2대 주차. 체크인 전과 체크아웃 후 관리동에 짐을 맡기실 수 있습니다.</p><span class="tag">무료</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="work">
+  <div class="wrap grid">
+    <svg viewBox="0 0 560 380" role="img" aria-label="옻칠 쟁반 위의 자개 조각과 작은 칼, 붓" class="rise">
+      <defs>
+        <linearGradient id="tray" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a2a22"/><stop offset="1" stop-color="#1c1411"/></linearGradient>
+        <linearGradient id="np" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#eef5f3"/><stop offset=".4" stop-color="#b9d4d5"/><stop offset=".7" stop-color="#e2d5df"/><stop offset="1" stop-color="#c5d9c3"/></linearGradient>
+        <linearGradient id="red" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c94e34"/><stop offset="1" stop-color="#8e2c1b"/></linearGradient>
+      </defs>
+      <rect width="560" height="380" fill="#261d18"/>
+      <rect x="40" y="40" width="480" height="300" rx="18" fill="url(#tray)"/>
+      <rect x="56" y="56" width="448" height="268" rx="12" fill="none" stroke="#5a4335" stroke-width="2"/>
+      <!-- round lacquer mirror -->
+      <circle cx="200" cy="190" r="96" fill="url(#red)"/>
+      <circle cx="200" cy="190" r="80" fill="#1a1210"/>
+      <g fill="url(#np)">
+        <path d="M150 236 Q170 200 200 196 Q236 192 246 156" stroke="#9fbcbc" stroke-width="3" fill="none" opacity=".8"/>
+        <path d="M168 214 l-14 -10 l16 -4z"/><path d="M184 200 l-4 -16 l12 8z"/><path d="M214 196 l10 12 l-16 2z"/><path d="M232 182 l16 2 l-10 10z"/><path d="M240 168 l-14 -6 l10 -8z"/><path d="M160 228 l-2 14 l-10 -8z"/>
+        <g transform="translate(250 146)"><path d="M0 -16 l7 10 l-9 4z"/><path d="M12 -6 l4 12 l-11 -2z"/><path d="M8 10 l-8 8 l-4 -11z"/><path d="M-9 9 l-12 -2 l8 -8z"/><path d="M-12 -6 l2 -12 l9 8z"/><circle r="4" fill="#c4462e"/></g>
+        <g transform="translate(176 170) scale(.7)"><path d="M0 -16 l7 10 l-9 4z"/><path d="M12 -6 l4 12 l-11 -2z"/><path d="M8 10 l-8 8 l-4 -11z"/><path d="M-9 9 l-12 -2 l8 -8z"/><path d="M-12 -6 l2 -12 l9 8z"/></g>
+        <path d="M206 140 l6 -3 l2 6 l-6 2z M140 196 l5 -4 l3 6z M222 230 l6 0 l-2 6z" opacity=".8"/>
+      </g>
+      <!-- loose shell pieces -->
+      <g fill="url(#np)">
+        <path d="M340 96 l40 -6 l10 26 l-36 12z"/><path d="M410 120 l30 4 l-8 22 l-26 -8z"/><path d="M360 150 l22 0 l4 14 l-26 2z"/><path d="M430 176 l18 -4 l6 16 l-20 4z"/>
+      </g>
+      <!-- knife -->
+      <g transform="rotate(-18 400 250)"><rect x="330" y="244" width="110" height="12" rx="3" fill="#8a6a4f"/><path d="M440 244 h44 l-10 12 h-34z" fill="#c9cfd0"/></g>
+      <!-- brush -->
+      <g transform="rotate(12 420 290)"><rect x="330" y="286" width="130" height="8" rx="4" fill="#b98d5f"/><path d="M460 284 q24 6 0 12z" fill="#2a1d17"/></g>
+    </svg>
+    <div class="rise">
+      <p class="kicker">관리동 작업실</p>
+      <h2>옻칠 위에 자개를 붙이는<br>한 시간</h2>
+      <p>통영은 오래전부터 나전칠기 공방이 많던 동네입니다. 관리동 1층 작업실에서 손바닥만 한 칠 판 위에 자개 조각을 골라 붙여 봅니다.</p>
+      <p>칠이 마르는 데 하루가 걸려, 완성품은 체크아웃할 때 포장해 드립니다.</p>
+      <dl>
+        <dt>시간</dt><dd>매일 10:00 · 16:00 (회당 4명)</dd>
+        <dt>요금</dt><dd class="num">1인 25,000원 · 초등학생부터</dd>
+        <dt>신청</dt><dd>예약 문의 때 함께 말씀해 주세요</dd>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section id="info" style="border-top:1px solid var(--line)">
+  <div class="wrap">
+    <div class="head rise"><div><p class="kicker">이용 안내</p><h2>오시기 전에 확인해 주세요</h2></div></div>
+    <div class="info-grid">
+      <div class="rise">
+        <div class="times"><div><small>체크인</small><b class="num">15:00</b></div><div><small>체크아웃</small><b class="num">11:00</b></div></div>
+        <ul class="rules">
+          <li><b>인원</b>동별 최대 인원을 넘는 방문객은 받지 않습니다.</li>
+          <li><b>풀 이용</b>만 13세 미만 어린이는 보호자와 함께 이용합니다.</li>
+          <li><b>바비큐</b>데크에서만, 22:00까지 가능합니다.</li>
+          <li><b>반려동물</b>동반 입실이 어렵습니다.</li>
+          <li><b>금연</b>실내·풀 주변 모두 금연, 지정 흡연 구역 이용.</li>
+        </ul>
+      </div>
+      <div class="rise">
+        <table class="refund">
+          <caption>취소·환불 규정 (예시)</caption>
+          <tr><th>이용일 7일 전까지</th><td>100% 환불</td></tr>
+          <tr><th>5–6일 전</th><td>70% 환불</td></tr>
+          <tr><th>3–4일 전</th><td>50% 환불</td></tr>
+          <tr><th>2일 전 – 당일</th><td>환불 불가</td></tr>
+        </table>
+        <p class="note">기상 악화로 통영 진입 도로가 통제되면 날짜 변경을 도와 드립니다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="loc" id="location">
+  <div class="wrap">
+    <div class="head rise"><div><p class="kicker">오시는 길</p><h2>미륵도 남쪽 끝,<br>산양 일주도로 언덕</h2></div></div>
+    <div class="grid">
+      <svg viewBox="0 0 640 440" role="img" aria-label="통영 시내와 미륵도, 나전 풀빌라 위치를 표시한 약도" class="rise">
+        <rect width="640" height="440" fill="#22303a"/>
+        <g fill="#3a3129" stroke="#5a4a3c" stroke-width="1.5">
+          <path d="M0 0 H640 V110 Q560 140 470 120 Q400 104 330 130 Q260 160 190 130 Q110 100 0 128Z"/>
+          <path d="M210 210 Q260 170 330 186 Q400 196 430 240 Q450 300 400 350 Q330 400 260 370 Q190 340 180 280 Q176 240 210 210Z"/>
+          <path d="M520 300 Q560 280 600 300 Q620 330 590 350 Q550 360 524 336Z"/>
+          <path d="M60 300 Q90 286 120 300 Q126 320 100 330 Q70 330 60 300Z"/>
+        </g>
+        <path d="M300 140 Q310 160 300 190" stroke="#d9e4e2" stroke-width="3" fill="none"/>
+        <path d="M150 70 Q250 80 300 140" stroke="#b4aa9d" stroke-width="2.5" fill="none"/>
+        <path d="M300 190 Q370 214 396 262 Q408 310 360 340" stroke="#d9e4e2" stroke-width="2" fill="none" stroke-dasharray="6 6"/>
+        <circle cx="150" cy="70" r="6" fill="#d9e4e2"/>
+        <circle cx="300" cy="140" r="5" fill="#d9e4e2"/>
+        <circle cx="250" cy="254" r="5" fill="#b4aa9d"/>
+        <circle cx="360" cy="340" r="11" fill="#c4462e"/><circle cx="360" cy="340" r="4" fill="#1c1512"/>
+        <g font-family="Gowun Dodum, sans-serif" font-size="23" fill="#ece6dd">
+          <text x="166" y="62">통영종합버스터미널</text>
+          <text x="316" y="146">통영대교</text>
+          <text x="140" y="240" fill="#b4aa9d">케이블카</text>
+          <text x="300" y="376" font-family="Gowun Batang, serif" font-weight="700" font-size="26">나전 풀빌라</text>
+          <text x="230" y="314" fill="#b4aa9d">미륵도</text>
+          <text x="508" y="392" fill="#aebfbe">한산도 방향</text>
+        </g>
+      </svg>
+      <div class="rise">
+        <ul class="route">
+          <li><b class="num">20분</b><span>통영종합버스터미널에서 차로. 15:00·17:00 무료 픽업</span></li>
+          <li><b class="num">25분</b><span>통영IC에서 통영대교 건너 산양 일주도로 방향</span></li>
+          <li><b class="num">10분</b><span>미륵산 케이블카 하부역까지 차로</span></li>
+          <li><b class="num">15분</b><span>중앙시장·동피랑 벽화마을까지 차로</span></li>
+        </ul>
+        <p class="addr"><b>주소</b> 경상남도 통영시 산양읍 예시로 00<br><b>전화</b> 000-0000-0000 · <b>카카오톡</b> ID: example</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="ask" id="ask">
+  <div class="wrap grid">
+    <div class="side rise">
+      <p class="kicker">예약 문의</p>
+      <h2>날짜와 동을 알려 주시면<br>빈 방을 확인해 드립니다</h2>
+      <p>이 양식은 예약 확정이 아니라 문의입니다. 확인 후 문자나 카카오톡으로 요금과 입금 안내를 보내 드립니다.</p>
+      <dl><dt>답변</dt><dd>매일 09:00–21:00 사이</dd><dt>전화</dt><dd class="num">000-0000-0000</dd></dl>
+    </div>
+    <form class="rise" onsubmit="event.preventDefault();this.querySelector('.done').classList.add('show');">
+      <label>체크인<input id="a-in" type="date" value="2027-01-15" required></label>
+      <label>체크아웃<input id="a-out" type="date" value="2027-01-16" required></label>
+      <label>인원<select id="a-guest"><option>성인 2명</option><option>성인 2 · 아이 1</option><option>성인 4명</option><option>성인 6명</option></select></label>
+      <label>빌라<select id="a-villa"><option>윤슬 동</option><option selected>한산 동</option><option>미륵 동</option><option>소매물 동</option></select></label>
+      <label>이름<input type="text" placeholder="홍길동" required></label>
+      <label>연락처<input type="tel" placeholder="010-0000-0000" required></label>
+      <label class="full">요청 사항<textarea placeholder="온수풀, 바비큐, 공방 체험, 픽업 시간 등"></textarea></label>
+      <label class="agree full"><input type="checkbox" required> 문의 답변을 위한 연락처 수집에 동의합니다</label>
+      <button class="btn full" type="submit">문의 보내기</button>
+      <p class="done" role="status">문의가 접수되었습니다(예시 화면). 실제로 전송되지는 않습니다.</p>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div><b>나전 풀빌라</b><br>경상남도 통영시 산양읍 예시로 00 · 000-0000-0000</div>
+    <div>상호 예시 · 사업자 정보 000-00-00000</div>
+  </div>
+</footer>
+
+<script>
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.rise').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>

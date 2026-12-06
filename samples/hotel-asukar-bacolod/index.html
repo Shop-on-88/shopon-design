@@ -1,0 +1,477 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hotel Asukar Bacolod · Rooms in an old sugar warehouse on Lacson Street</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --sugar:#fbf7ef; --cream:#f1eadb; --cream-2:#e7dcc6;
+  --musc:#4a2f1d; --musc-2:#5d3e28; --ink:#2b2118; --muted:#73665a; --line:#e0d5c2;
+  --cane:#4f7a2e; --cane-d:#3e6223; --cane-l:#a9c58a; --caramel:#b9783a;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--sugar);color:var(--ink);font-family:'Manrope',sans-serif;font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+h1,h2,h3,.serif{font-family:'Instrument Serif',serif;font-weight:400;letter-spacing:-.01em}
+.wrap{max-width:1240px;margin:0 auto;padding:0 40px}
+.num{font-variant-numeric:tabular-nums lining-nums}
+@media (prefers-reduced-motion:no-preference){
+  .rise{opacity:0;transform:translateY(12px);transition:opacity .6s ease,transform .6s ease}
+  .rise.on{opacity:1;transform:none}
+}
+
+/* header */
+header.top{border-bottom:1px solid var(--line)}
+header.top .wrap{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:72px;gap:24px}
+.top nav{display:flex;gap:28px;font-size:15px;color:var(--muted)}
+.top nav a{text-decoration:none;padding:8px 0}
+.top nav a:hover{color:var(--ink)}
+.brand{text-align:center;text-decoration:none;line-height:1.1}
+.brand b{font-family:'Instrument Serif',serif;font-weight:400;font-size:28px;display:block}
+.brand small{font-size:12px;color:var(--muted);letter-spacing:.08em}
+.top .tr{display:flex;justify-content:flex-end;align-items:center;gap:20px;font-size:15px}
+.top .tr a.ask{text-decoration:none;background:var(--cane);color:#fff;border-radius:6px;padding:0 16px;min-height:40px;display:inline-flex;align-items:center;font-weight:500}
+.top .tr a.ask:hover{background:var(--cane-d)}
+.top .tr span{color:var(--muted)}
+
+/* hero */
+.hero{padding:64px 0 0}
+.hero .head{display:grid;grid-template-columns:5fr 7fr;gap:48px;align-items:center;padding-bottom:56px}
+.hero h1{font-size:72px;line-height:1.02;margin-bottom:32px}
+.hero h1 em{font-style:italic;color:var(--musc-2)}
+.hero .side{font-size:16px;color:var(--muted);padding-bottom:12px;border-bottom:1px solid var(--line)}
+.hero .side b{display:block;color:var(--ink);font-weight:600;margin-bottom:8px;font-size:15px}
+.band svg{display:block;width:100%;height:auto;aspect-ratio:900/400;border-radius:4px}
+
+/* booking band */
+.bookband{background:var(--musc);color:#f3e9d8}
+.bookband form{display:grid;grid-template-columns:auto repeat(4,minmax(0,1fr)) auto;gap:32px;align-items:end;padding:28px 0 32px}
+.bookband .lead{font-family:'Instrument Serif',serif;font-size:28px;line-height:1.15;align-self:center;max-width:200px}
+.bookband label{display:flex;flex-direction:column;gap:6px;font-size:13px;color:#d4c3aa;min-width:0}
+.bookband input,.bookband select{font:inherit;font-size:16px;color:#fff;background:transparent;border:0;border-bottom:1px solid #8a6a52;border-radius:0;padding:6px 0;min-height:44px;width:100%;min-width:0;color-scheme:dark}
+.bookband select option{color:var(--ink)}
+.bookband input:focus,.bookband select:focus{outline:none;border-bottom-color:var(--cane-l)}
+.btn{border:0;border-radius:6px;background:var(--cane);color:#fff;font:inherit;font-size:16px;font-weight:600;cursor:pointer;min-height:48px;padding:0 24px;white-space:nowrap}
+.btn:hover{background:var(--cane-d)}
+
+section{padding:96px 0}
+.sh{display:flex;justify-content:space-between;align-items:end;gap:40px;margin-bottom:48px}
+.sh h2{font-size:52px;line-height:1.05}
+.sh h2 em{font-style:italic}
+.sh p{color:var(--muted);max-width:420px}
+.k{font-size:14px;color:var(--cane);font-weight:600;margin-bottom:12px}
+
+/* rooms table */
+.rooms .layout{display:grid;grid-template-columns:5fr 7fr;gap:56px;align-items:start}
+.feature{position:sticky;top:24px}
+.feature svg{width:100%;height:auto;display:block;aspect-ratio:520/600;border-radius:4px}
+.feature p{font-size:14px;color:var(--muted);margin-top:12px}
+.rtable{border-top:1px solid var(--ink)}
+.r{display:grid;grid-template-columns:56px minmax(0,1fr) 140px;gap:24px;padding:28px 0;border-bottom:1px solid var(--line)}
+.r .no{font-family:'Instrument Serif',serif;font-size:28px;color:var(--caramel);line-height:1}
+.r h3{font-size:32px;line-height:1.1;margin-bottom:8px}
+.r p{font-size:15px;color:var(--muted);margin-bottom:12px;max-width:440px}
+.r .specs{display:flex;flex-wrap:wrap;gap:4px 20px;font-size:14px;color:var(--ink)}
+.r .specs span{display:inline-flex;align-items:center;gap:6px}
+.r .specs svg{width:16px;height:16px;stroke:var(--cane);fill:none;stroke-width:1.6}
+.r .rate{text-align:right}
+.r .rate small{display:block;font-size:13px;color:var(--muted)}
+.r .rate b{font-family:'Instrument Serif',serif;font-weight:400;font-size:34px;display:block;line-height:1.1;margin-bottom:8px}
+.r .rate a{font-size:14px;color:var(--cane);font-weight:600;text-underline-offset:4px;display:inline-flex;align-items:center;min-height:44px}
+.r.sel{background:var(--cream);padding:28px 16px;border-bottom-color:transparent}
+.r.sel .rate b{color:var(--cane-d)}
+.fine{font-size:14px;color:var(--muted);margin-top:20px}
+
+/* facilities */
+.fac{background:var(--cream)}
+.fgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.fbox{background:var(--sugar);border:1px solid var(--line);border-radius:8px;padding:28px}
+.fbox svg{width:28px;height:28px;stroke:var(--musc);fill:none;stroke-width:1.5;margin-bottom:16px}
+.fbox h3{font-size:26px;line-height:1.15;margin-bottom:8px}
+.fbox p{font-size:15px;color:var(--muted)}
+.fbox .hrs{display:block;margin-top:12px;font-size:14px;color:var(--ink);font-weight:500}
+.fbox.wide{grid-column:span 2;display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center}
+.fbox.wide svg.pic{width:100%;height:auto;margin:0;stroke:none;aspect-ratio:400/240;border-radius:4px}
+
+/* around */
+.around .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:1px solid var(--ink)}
+.around .grid div{padding:24px 24px 0 0;border-right:1px solid var(--line)}
+.around .grid div+div{padding-left:24px}
+.around .grid div:last-child{border-right:0}
+.around .t{font-family:'Instrument Serif',serif;font-size:40px;line-height:1;color:var(--musc-2);display:block;margin-bottom:12px}
+.around .t small{font-family:'Manrope',sans-serif;font-size:14px;color:var(--muted);margin-left:4px}
+.around h3{font-size:24px;margin-bottom:6px}
+.around p{font-size:15px;color:var(--muted)}
+
+/* info + map */
+.visit{background:var(--musc);color:#f3e9d8}
+.visit .sh p{color:#d4c3aa}
+.visit .k{color:var(--cane-l)}
+.visit .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px}
+.visit svg.map{width:100%;height:auto;aspect-ratio:600/420;display:block;border-radius:8px}
+.legs{list-style:none;margin-top:24px}
+.legs li{display:grid;grid-template-columns:96px 1fr;gap:16px;padding:14px 0;border-top:1px solid #6e4f39;font-size:15px}
+.legs b{font-family:'Instrument Serif',serif;font-weight:400;font-size:26px;line-height:1.1;color:#fff}
+.legs span{color:#d4c3aa}
+.policy h3{font-size:30px;margin-bottom:16px;color:#fff}
+.clock{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:32px}
+.clock div{border:1px solid #6e4f39;border-radius:8px;padding:20px}
+.clock small{font-size:13px;color:#d4c3aa}
+.clock b{display:block;font-family:'Instrument Serif',serif;font-weight:400;font-size:40px;line-height:1.1;color:#fff}
+.refund{width:100%;border-collapse:collapse;font-size:15px;margin-bottom:24px}
+.refund td{padding:12px 0;border-top:1px solid #6e4f39}
+.refund td:last-child{text-align:right;color:#fff}
+.notes{list-style:none;font-size:15px;color:#d4c3aa}
+.notes li{padding:6px 0 6px 20px;position:relative}
+.notes li::before{content:"";position:absolute;left:0;top:16px;width:8px;height:1px;background:var(--cane-l)}
+.addr{font-size:14px;color:#d4c3aa;margin-top:20px}
+
+/* inquiry */
+.inq .grid{display:grid;grid-template-columns:4fr 8fr;gap:64px;align-items:start}
+.inq h2{font-size:52px;line-height:1.05;margin-bottom:16px}
+.inq .side p{color:var(--muted);margin-bottom:24px}
+.inq .side dl{display:grid;grid-template-columns:auto 1fr;gap:8px 20px;font-size:15px}
+.inq .side dt{color:var(--muted)}
+.inq form{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;border:1px solid var(--line);border-radius:8px;padding:32px;background:#fff}
+.inq label{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--muted);min-width:0}
+.inq input,.inq select,.inq textarea{font:inherit;font-size:15px;color:var(--ink);background:var(--sugar);border:1px solid var(--line);border-radius:6px;padding:8px 12px;min-height:44px;width:100%;min-width:0}
+.inq textarea{min-height:96px;resize:vertical}
+.inq input:focus,.inq select:focus,.inq textarea:focus{outline:2px solid var(--cane);outline-offset:1px}
+.inq .s2{grid-column:span 2}
+.inq .full{grid-column:1/-1}
+.inq .agree{flex-direction:row;align-items:center;gap:8px;font-size:14px;color:var(--ink)}
+.inq .agree input{width:20px;height:20px;min-height:20px;accent-color:var(--cane)}
+.inq .done{display:none;grid-column:1/-1;background:#eef3e6;color:var(--cane-d);border-radius:6px;padding:12px 16px;font-size:15px}
+.inq .done.show{display:block}
+
+footer{border-top:1px solid var(--line);padding:40px 0;font-size:14px;color:var(--muted)}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer b{font-family:'Instrument Serif',serif;font-weight:400;font-size:24px;color:var(--ink)}
+
+@media (max-width:1080px){
+  header.top .wrap{grid-template-columns:auto 1fr}
+  .top nav{display:none}
+  .brand{text-align:left}
+  .hero h1{font-size:64px}
+  .hero .head{grid-template-columns:1fr;gap:24px}
+  .bookband form{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+  .bookband .lead{grid-column:1/-1;max-width:none}
+  .bookband .btn{grid-column:1/-1}
+  .rooms .layout{grid-template-columns:1fr}
+  .feature{position:static}
+  .feature svg{max-width:420px}
+  .around .grid{grid-template-columns:1fr 1fr}
+  .around .grid div:nth-child(2){border-right:0}
+  .around .grid div:nth-child(3){padding-left:0}
+}
+@media (max-width:760px){
+  .wrap{padding:0 20px}
+  .top .tr span{display:none}
+  .brand b{font-size:24px}
+  .hero{padding-top:40px}
+  .hero h1{font-size:48px}
+  section{padding:64px 0}
+  .sh{flex-direction:column;align-items:flex-start;gap:12px;margin-bottom:32px}
+  .sh h2,.inq h2{font-size:40px}
+  .r{grid-template-columns:40px minmax(0,1fr);gap:16px}
+  .r .rate{grid-column:2;text-align:left;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+  .r .rate b{margin:0}
+  .r.sel{padding:28px 12px}
+  .r h3{font-size:28px}
+  .fgrid{grid-template-columns:1fr}
+  .fbox.wide{grid-column:auto;grid-template-columns:1fr}
+  .around .grid{grid-template-columns:1fr}
+  .around .grid div,.around .grid div+div{padding:24px 0;border-right:0;border-bottom:1px solid var(--line)}
+  .visit .grid,.inq .grid{grid-template-columns:1fr;gap:40px}
+  .inq form{grid-template-columns:1fr;padding:20px}
+  .inq .s2{grid-column:auto}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <nav><a href="#rooms">Rooms</a><a href="#facilities">Facilities</a><a href="#around">Around</a><a href="#visit">Visit</a></nav>
+    <a class="brand" href="#"><b>Hotel Asukar</b><small>BACOLOD CITY</small></a>
+    <div class="tr"><span class="num">0900-000-0000</span><a class="ask" href="#inquire">Inquire</a></div>
+  </div>
+</header>
+
+<section class="hero" style="padding-bottom:0">
+  <div class="wrap head">
+    <div class="txt rise"><h1>The sugar is gone. <em>The arches stayed.</em></h1>
+    <div class="side"><b>Bacolod, Negros Occidental · Lacson Street</b>The brick walls once held sacks of muscovado from the mills up north. We kept the arches and the roof trusses, and fitted thirty-two rooms in between.</div></div>
+  <div class="band rise">
+    <svg viewBox="80 40 900 400" role="img" aria-label="Brick sugar warehouse hotel with arched windows, a mill chimney and sugarcane fields at late afternoon">
+      <defs>
+        <linearGradient id="dsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6efe1"/><stop offset=".7" stop-color="#f3dfbf"/><stop offset="1" stop-color="#eccf9f"/></linearGradient>
+        <linearGradient id="brick" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a5603a"/><stop offset="1" stop-color="#7f4428"/></linearGradient>
+        <linearGradient id="cane1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7f9e4f"/><stop offset="1" stop-color="#4a6a2a"/></linearGradient>
+        <linearGradient id="cane2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9bb46a"/><stop offset="1" stop-color="#6d8a43"/></linearGradient>
+        <linearGradient id="win" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7d9a3"/><stop offset="1" stop-color="#e7b46e"/></linearGradient>
+        <pattern id="bricks" width="24" height="12" patternUnits="userSpaceOnUse"><path d="M0 12h24M12 0v6M0 6h24M0 6v6M24 6v6" stroke="#6e3a21" stroke-width=".8" opacity=".35" fill="none"/></pattern>
+      </defs>
+      <rect width="1440" height="440" fill="url(#dsky)"/>
+      <circle cx="1340" cy="100" r="40" fill="#f8e6c4"/>
+      <!-- distant mountain (Kanlaon) -->
+      <path d="M760 300 Q900 250 980 180 Q1010 156 1030 156 Q1052 158 1080 186 Q1160 254 1320 290 Q1400 304 1440 306 V330 H760Z" fill="#c9b79a" opacity=".8"/>
+      <!-- far cane -->
+      <path d="M0 320 Q200 300 400 312 Q700 296 1000 308 Q1240 298 1440 310 V360 H0Z" fill="url(#cane2)"/>
+      <!-- mill + chimney -->
+      <g>
+        <rect x="1060" y="236" width="120" height="80" fill="#8b6a52"/>
+        <path d="M1050 240 L1120 206 L1190 240Z" fill="#6e5240"/>
+        <rect x="1192" y="120" width="22" height="196" fill="#8f553a"/>
+        <rect x="1188" y="116" width="30" height="10" fill="#6e3a21"/>
+        <path d="M1203 112 q-10 -24 14 -40 q22 -14 50 -10" stroke="#e6d8c2" stroke-width="12" fill="none" stroke-linecap="round" opacity=".7"/>
+      </g>
+      <!-- warehouse hotel -->
+      <g>
+        <path d="M120 168 L420 120 L720 168 V380 H120Z" fill="url(#brick)"/>
+        <path d="M120 168 L420 120 L720 168 V380 H120Z" fill="url(#bricks)"/>
+        <path d="M108 172 L420 112 L732 172" stroke="#3e2615" stroke-width="10" fill="none"/>
+        <g fill="url(#win)">
+          <path d="M160 360 V236 a36 36 0 0 1 72 0 V360Z"/>
+          <path d="M268 360 V236 a36 36 0 0 1 72 0 V360Z"/>
+          <path d="M376 360 V226 a44 44 0 0 1 88 0 V360Z"/>
+          <path d="M500 360 V236 a36 36 0 0 1 72 0 V360Z"/>
+          <path d="M608 360 V236 a36 36 0 0 1 72 0 V360Z"/>
+        </g>
+        <g stroke="#3e2615" stroke-width="3" fill="none">
+          <path d="M196 200 V360 M160 280 H232"/><path d="M304 200 V360 M268 280 H340"/><path d="M420 182 V360 M376 270 H464"/><path d="M536 200 V360 M500 280 H572"/><path d="M644 200 V360 M608 280 H680"/>
+        </g>
+        <rect x="120" y="374" width="600" height="10" fill="#3e2615"/>
+        <!-- painted sign band -->
+        <rect x="300" y="144" width="240" height="30" fill="#efe2c8" opacity=".92"/>
+        <text x="420" y="167" text-anchor="middle" font-family="Instrument Serif, serif" font-size="24" letter-spacing="8" fill="#4a2f1d">ASUKAR</text>
+      </g>
+      <!-- acacia tree -->
+      <g>
+        <path d="M800 400 Q806 330 790 290 M796 330 Q830 300 866 300" stroke="#4a2f1d" stroke-width="8" fill="none"/>
+        <ellipse cx="800" cy="262" rx="110" ry="46" fill="#5c7a35"/>
+        <ellipse cx="870" cy="282" rx="64" ry="28" fill="#4d6a2c"/>
+        <ellipse cx="740" cy="280" rx="56" ry="24" fill="#6a8a3e"/>
+      </g>
+      <!-- near cane rows -->
+      <path d="M0 380 Q360 360 720 378 Q1080 360 1440 376 V440 H0Z" fill="url(#cane1)"/>
+      <g stroke="#3e5a22" stroke-width="2.5" stroke-linecap="round" fill="none" opacity=".9">
+        <path d="M20 440 q4 -50 -10 -80 M34 440 q0 -44 22 -72 M60 440 q-2 -40 -26 -66"/>
+        <path d="M940 440 q4 -56 -12 -84 M956 440 q0 -48 24 -76 M984 440 q-4 -44 -30 -70 M1000 440 q2 -50 22 -80"/>
+        <path d="M1300 440 q4 -50 -10 -80 M1316 440 q0 -44 22 -72 M1344 440 q-2 -40 -26 -66 M1380 440 q4 -48 -12 -78 M1410 440 q0 -40 20 -66"/>
+      </g>
+      <g stroke="#9bb46a" stroke-width="2" stroke-linecap="round" fill="none" opacity=".8">
+        <path d="M1100 440 q2 -40 -14 -64 M1116 440 q2 -36 20 -58 M1150 440 q0 -40 -18 -62 M1170 440 q2 -42 20 -66"/>
+      </g>
+    </svg>
+  </div>
+  </div>
+</section>
+
+<div class="bookband" id="book">
+  <div class="wrap">
+    <form onsubmit="event.preventDefault();document.getElementById('i-in').value=this.cin.value;document.getElementById('i-out').value=this.cout.value;document.getElementById('i-r').value=this.rm.value;document.getElementById('i-g').value=this.g.value;location.hash='inquire'">
+      <p class="lead">Check your dates</p>
+      <label>Check-in<input type="date" name="cin" value="2027-01-22"></label>
+      <label>Check-out<input type="date" name="cout" value="2027-01-24"></label>
+      <label>Guests<select name="g"><option>1 adult</option><option selected>2 adults</option><option>2 adults, 1 child</option><option>4 guests</option></select></label>
+      <label>Room<select name="rm"><option>Cane Room</option><option selected>Mill Loft</option><option>Family Corner</option><option>Warehouse Suite</option></select></label>
+      <button class="btn" type="submit">Send inquiry</button>
+    </form>
+  </div>
+</div>
+
+<section class="rooms" id="rooms">
+  <div class="wrap">
+    <div class="sh rise">
+      <div><p class="k">Rooms</p><h2>Four kinds of room,<br><em>one brick shell</em></h2></div>
+      <p>All rooms have air-conditioning, a rain shower, a work desk and fast wifi. Rates below are sample weekday rates per night, breakfast for two included.</p>
+    </div>
+    <div class="layout">
+      <div class="feature rise">
+        <svg viewBox="0 0 520 600" role="img" aria-label="Mill Loft room with a high brick arch window, timber trusses and a low bed">
+          <defs>
+            <linearGradient id="fw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#efe4cf"/><stop offset="1" stop-color="#e2d2b4"/></linearGradient>
+            <linearGradient id="fwin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7ead0"/><stop offset="1" stop-color="#cfe0b7"/></linearGradient>
+            <linearGradient id="fl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9a6a45"/><stop offset="1" stop-color="#6e4a2e"/></linearGradient>
+            <pattern id="fb" width="28" height="14" patternUnits="userSpaceOnUse"><rect width="28" height="14" fill="#a8653f"/><path d="M0 14h28M14 0v7M0 7h28M0 7v7M28 7v7" stroke="#7b4126" stroke-width="1" opacity=".5" fill="none"/></pattern>
+          </defs>
+          <rect width="520" height="600" fill="url(#fw)"/>
+          <rect x="0" y="0" width="520" height="430" fill="url(#fb)"/>
+          <path d="M150 400 V180 a110 110 0 0 1 220 0 V400Z" fill="url(#fwin)"/>
+          <path d="M150 400 V180 a110 110 0 0 1 220 0 V400Z" fill="none" stroke="#3e2615" stroke-width="8"/>
+          <path d="M260 70 V400 M150 250 H370 M150 330 H370" stroke="#3e2615" stroke-width="4"/>
+          <!-- cane outside -->
+          <path d="M156 400 q10 -60 -6 -100 M180 400 q0 -50 20 -90 M330 400 q4 -50 -14 -86 M354 400 q0 -60 14 -96" stroke="#6d8a43" stroke-width="3" fill="none"/>
+          <!-- trusses -->
+          <path d="M0 40 L260 0 L520 40" stroke="#4a2f1d" stroke-width="14" fill="none"/>
+          <path d="M60 32 L260 64 L460 32 M260 4 V64" stroke="#4a2f1d" stroke-width="6" fill="none"/>
+          <!-- floor -->
+          <rect y="430" width="520" height="170" fill="url(#fl)"/>
+          <path d="M0 470h520M0 520h520M0 570h520" stroke="#5a3a22" stroke-width="2" opacity=".5"/>
+          <!-- bed -->
+          <rect x="70" y="440" width="380" height="70" rx="6" fill="#f5efe3"/>
+          <rect x="70" y="490" width="380" height="40" fill="#3e2615"/>
+          <rect x="90" y="420" width="120" height="40" rx="14" fill="#fbf7ef"/>
+          <rect x="310" y="420" width="120" height="40" rx="14" fill="#fbf7ef"/>
+          <rect x="70" y="470" width="380" height="30" fill="#4f7a2e" opacity=".85"/>
+          <!-- lamp -->
+          <path d="M470 300 v130" stroke="#3e2615" stroke-width="3"/><path d="M450 300 h40 l-8 -30 h-24z" fill="#e8c48a"/>
+        </svg>
+        <p>Mill Loft, second floor, facing the old cane yard.</p>
+      </div>
+      <div class="rtable">
+        <article class="r rise">
+          <span class="no">01</span>
+          <div><h3>Cane Room</h3><p>The smallest room, on the ground floor around the courtyard. Good for one, comfortable for two on a short stay.</p>
+            <div class="specs num"><span><svg viewBox="0 0 16 16"><rect x="2" y="2" width="12" height="12" rx="1"/></svg>20 m²</span><span><svg viewBox="0 0 16 16"><path d="M2 12V5M2 9h12v3M14 12V8a2 2 0 0 0-2-2H7v3"/></svg>Queen</span><span><svg viewBox="0 0 16 16"><circle cx="8" cy="5" r="2.5"/><path d="M3 14c.5-3 2.4-4.5 5-4.5s4.5 1.5 5 4.5"/></svg>Up to 2</span></div>
+          </div>
+          <div class="rate"><small>from</small><b class="num">₱3,200</b><a href="#inquire">Inquire</a></div>
+        </article>
+        <article class="r sel rise">
+          <span class="no">02</span>
+          <div><h3>Mill Loft</h3><p>Upstairs under the old trusses, with a brick arch window two storeys tall. The room with the most afternoon light.</p>
+            <div class="specs num"><span><svg viewBox="0 0 16 16"><rect x="2" y="2" width="12" height="12" rx="1"/></svg>32 m²</span><span><svg viewBox="0 0 16 16"><path d="M2 12V5M2 9h12v3M14 12V8a2 2 0 0 0-2-2H7v3"/></svg>King</span><span><svg viewBox="0 0 16 16"><circle cx="8" cy="5" r="2.5"/><path d="M3 14c.5-3 2.4-4.5 5-4.5s4.5 1.5 5 4.5"/></svg>Up to 2</span><span><svg viewBox="0 0 16 16"><path d="M1.5 8h13v2a3 3 0 0 1-3 3h-7a3 3 0 0 1-3-3z"/><path d="M3.5 8V3.5a1.5 1.5 0 0 1 3 0M4 13l-1 2M12 13l1 2"/></svg>Bathtub</span></div>
+          </div>
+          <div class="rate"><small>from</small><b class="num">₱4,600</b><a href="#inquire">Inquire</a></div>
+        </article>
+        <article class="r rise">
+          <span class="no">03</span>
+          <div><h3>Family Corner</h3><p>Corner rooms with two windows, a queen bed and a bunk for kids. A small fridge and a kettle are in every one.</p>
+            <div class="specs num"><span><svg viewBox="0 0 16 16"><rect x="2" y="2" width="12" height="12" rx="1"/></svg>36 m²</span><span><svg viewBox="0 0 16 16"><path d="M2 12V5M2 9h12v3M14 12V8a2 2 0 0 0-2-2H7v3"/></svg>Queen + bunk</span><span><svg viewBox="0 0 16 16"><circle cx="8" cy="5" r="2.5"/><path d="M3 14c.5-3 2.4-4.5 5-4.5s4.5 1.5 5 4.5"/></svg>Up to 4</span></div>
+          </div>
+          <div class="rate"><small>from</small><b class="num">₱5,800</b><a href="#inquire">Inquire</a></div>
+        </article>
+        <article class="r rise">
+          <span class="no">04</span>
+          <div><h3>Warehouse Suite</h3><p>The old loading bay, now a living room with a separate bedroom and a long dining table for six.</p>
+            <div class="specs num"><span><svg viewBox="0 0 16 16"><rect x="2" y="2" width="12" height="12" rx="1"/></svg>58 m²</span><span><svg viewBox="0 0 16 16"><path d="M2 12V5M2 9h12v3M14 12V8a2 2 0 0 0-2-2H7v3"/></svg>King + sofa bed</span><span><svg viewBox="0 0 16 16"><circle cx="8" cy="5" r="2.5"/><path d="M3 14c.5-3 2.4-4.5 5-4.5s4.5 1.5 5 4.5"/></svg>Up to 4</span></div>
+          </div>
+          <div class="rate"><small>from</small><b class="num">₱6,900</b><a href="#inquire">Inquire</a></div>
+        </article>
+        <p class="fine">Extra guest ₱650 per night with breakfast. Rates change during MassKara week in October and over Christmas.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="fac" id="facilities">
+  <div class="wrap">
+    <div class="sh rise"><div><p class="k">Facilities</p><h2>What is in<br>the building</h2></div><p>The courtyard used to be the loading yard. Now it holds a lap pool and the breakfast tables.</p></div>
+    <div class="fgrid rise">
+      <div class="fbox wide">
+        <svg class="pic" viewBox="0 0 400 240" aria-hidden="true"><defs><linearGradient id="lp" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8fc7bf"/><stop offset="1" stop-color="#5ea39d"/></linearGradient></defs><rect width="400" height="240" fill="#e7dcc6"/><rect x="0" y="0" width="400" height="120" fill="#a5603a"/><path d="M40 120 V60 a26 26 0 0 1 52 0 V120Z M134 120 V60 a26 26 0 0 1 52 0 V120Z M228 120 V60 a26 26 0 0 1 52 0 V120Z M322 120 V60 a26 26 0 0 1 52 0 V120Z" fill="#f3dfbf"/><rect x="30" y="150" width="340" height="56" fill="url(#lp)"/><path d="M50 170h60M150 180h90M270 168h70" stroke="#e8f5f2" stroke-width="2"/><rect x="30" y="206" width="340" height="8" fill="#c8b590"/><circle cx="380" cy="140" r="14" fill="#5c7a35"/></svg>
+        <div><svg viewBox="0 0 28 28"><path d="M3 20c2.5 0 2.5-2 5.5-2s3 2 5.5 2 2.5-2 5.5-2 3 2 5.5 2"/><path d="M9 16V5a2.5 2.5 0 0 1 5 0M17 16V5a2.5 2.5 0 0 1 5 0M9 10h8"/></svg><h3>Courtyard lap pool</h3><p>A 15-metre pool under the brick arches, shaded by noon. Towels at the pool desk.</p><span class="hrs">6:00 AM – 9:00 PM</span></div>
+      </div>
+      <div class="fbox"><svg viewBox="0 0 28 28"><path d="M6 12h16v3a8 8 0 0 1-16 0z"/><path d="M22 13h2a2 2 0 0 1 0 4h-2"/><path d="M11 4v4M15 3v5M19 4v4"/></svg><h3>Roof deck café</h3><p>Breakfast, then coffee and piaya in the afternoon, with Mount Kanlaon on clear days.</p><span class="hrs">6:30 AM – 10:00 PM</span></div>
+      <div class="fbox"><svg viewBox="0 0 28 28"><rect x="4" y="6" width="20" height="14" rx="1"/><path d="M10 24h8M14 20v4"/></svg><h3>Meeting room</h3><p>Seats twelve, with a screen and good coffee. Half-day from ₱3,500.</p></div>
+      <div class="fbox"><svg viewBox="0 0 28 28"><path d="M4 18h20l-2-7H6z"/><circle cx="9" cy="20" r="2.5"/><circle cx="19" cy="20" r="2.5"/><path d="M9 11l2-5h6l2 5"/></svg><h3>Airport transfer</h3><p>Bacolod–Silay Airport pick-up, one way ₱600 per car. Book a day ahead.</p></div>
+      <div class="fbox"><svg viewBox="0 0 28 28"><rect x="6" y="4" width="16" height="20" rx="2"/><circle cx="14" cy="15" r="5"/><path d="M10 8h2"/></svg><h3>Laundry & parking</h3><p>Same-day laundry by weight. Twelve parking slots behind the building, free for guests.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="around" id="around">
+  <div class="wrap">
+    <div class="sh rise"><div><p class="k">Around the block</p><h2>Walk out the door<br><em>and you are in Bacolod</em></h2></div><p>Times are from the front door, on an ordinary afternoon.</p></div>
+    <div class="grid rise">
+      <div><span class="t num">4<small>min walk</small></span><h3>Piaya bakeries</h3><p>A row of family bakeries along Lacson, go before noon while the piaya is still warm.</p></div>
+      <div><span class="t num">10<small>min drive</small></span><h3>Chicken inasal row</h3><p>Open-air grills where dinner comes with garlic rice and calamansi.</p></div>
+      <div><span class="t num">12<small>min drive</small></span><h3>Capitol Park lagoon</h3><p>Early morning walks and joggers around the water and the old capitol building.</p></div>
+      <div><span class="t num">25<small>min drive</small></span><h3>The Ruins, Talisay</h3><p>The shell of an old sugar baron's mansion, lovely at sunset.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="visit" id="visit">
+  <div class="wrap">
+    <div class="sh rise"><div><p class="k">Getting here &amp; staying</p><h2>Arriving by plane<br><em>or by ferry</em></h2></div><p>Most guests fly into Bacolod–Silay or come over on the fast craft from Iloilo.</p></div>
+    <div class="grid">
+      <div class="rise">
+        <svg class="map" viewBox="0 0 600 420" role="img" aria-label="Map of Bacolod showing the airport, the ferry port and Hotel Asukar on Lacson Street">
+          <rect width="600" height="420" fill="#5d3e28"/>
+          <path d="M0 0 H150 Q130 120 160 220 Q180 320 140 420 H0Z" fill="#46596a"/>
+          <text x="20" y="180" font-family="Manrope, sans-serif" font-size="22" fill="#c9d3da">Guimaras</text><text x="20" y="208" font-family="Manrope, sans-serif" font-size="22" fill="#c9d3da">Strait</text>
+          <g stroke="#7d5c44" stroke-width="2" fill="none" opacity=".7"><path d="M200 0 V420 M300 0 V420 M400 0 V420 M500 0 V420 M150 100 H600 M150 200 H600 M150 300 H600"/></g>
+          <path d="M340 420 Q330 300 340 200 Q350 110 420 30" stroke="#f3e9d8" stroke-width="7" fill="none"/>
+          <path d="M420 30 Q500 0 560 20" stroke="#f3e9d8" stroke-width="4" fill="none" stroke-dasharray="8 6"/>
+          <path d="M170 250 Q250 250 338 240" stroke="#f3e9d8" stroke-width="3" fill="none" stroke-dasharray="6 6"/>
+          <circle cx="560" cy="22" r="8" fill="#f3e9d8"/>
+          <circle cx="170" cy="250" r="8" fill="#f3e9d8"/>
+          <circle cx="340" cy="250" r="13" fill="#a9c58a"/><circle cx="340" cy="250" r="5" fill="#4a2f1d"/>
+          <g font-family="Manrope, sans-serif" font-size="22" fill="#f3e9d8">
+            <text x="410" y="112">to Silay Airport</text>
+            <text x="178" y="282">BREDCO port</text>
+            <text x="362" y="254" font-family="Instrument Serif, serif" font-size="30">Hotel Asukar</text>
+            <text x="352" y="370" fill="#d4c3aa">Lacson St</text>
+          </g>
+        </svg>
+        <ul class="legs">
+          <li><b class="num">30 min</b><span>from Bacolod–Silay Airport by car. Transfer ₱600 one way.</span></li>
+          <li><b class="num">10 min</b><span>from BREDCO port, where the Iloilo fast craft docks.</span></li>
+          <li><b class="num">5 min</b><span>to the city malls and the public market, by taxi or jeepney.</span></li>
+        </ul>
+        <p class="addr">000 Lacson Street, Bacolod City (sample address) · 0900-000-0000</p>
+      </div>
+      <div class="policy rise">
+        <h3>Stay information</h3>
+        <div class="clock"><div><small>Check-in</small><b class="num">2:00 PM</b></div><div><small>Check-out</small><b class="num">12:00 NN</b></div></div>
+        <table class="refund">
+          <tr><td>Cancel 7 days or more before arrival</td><td>Full refund</td></tr>
+          <tr><td>Cancel 3–6 days before</td><td>50% refund</td></tr>
+          <tr><td>Cancel within 2 days, or no-show</td><td>No refund</td></tr>
+        </table>
+        <ul class="notes">
+          <li>Sample policy. Final terms are confirmed when we reply to your inquiry.</li>
+          <li>A valid ID is needed at check-in. Early check-in depends on the day.</li>
+          <li>Non-smoking rooms throughout. Smoking area on the ground floor.</li>
+          <li>Pets are not allowed, except service animals.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="inq" id="inquire">
+  <div class="wrap grid">
+    <div class="side rise">
+      <p class="k">Inquiry</p>
+      <h2>Tell us your dates</h2>
+      <p>This form sends an inquiry, not a booking. We reply with availability and the total, and the room is held once you confirm.</p>
+      <dl><dt>Mobile</dt><dd class="num">0900-000-0000</dd><dt>Email</dt><dd>stay@example.com</dd><dt>Replies</dt><dd>Daily, 8 AM – 9 PM</dd></dl>
+    </div>
+    <form class="rise" onsubmit="event.preventDefault();this.querySelector('.done').classList.add('show')">
+      <label>Check-in<input id="i-in" type="date" value="2027-01-22" required></label>
+      <label>Check-out<input id="i-out" type="date" value="2027-01-24" required></label>
+      <label>Guests<select id="i-g"><option>1 adult</option><option>2 adults</option><option>2 adults, 1 child</option><option>4 guests</option></select></label>
+      <label class="s2">Room<select id="i-r"><option>Cane Room</option><option>Mill Loft</option><option>Family Corner</option><option>Warehouse Suite</option></select></label>
+      <label>Rooms<select><option>1</option><option>2</option><option>3</option></select></label>
+      <label>Full name<input type="text" placeholder="Juan Dela Cruz" required></label>
+      <label>Mobile<input type="tel" placeholder="0900-000-0000" required></label>
+      <label>Email<input type="email" placeholder="you@example.com"></label>
+      <label class="full">Anything else?<textarea placeholder="Flight time, airport transfer, crib for a baby, a quiet room"></textarea></label>
+      <label class="agree full"><input type="checkbox" required> I agree to be contacted about this inquiry</label>
+      <button class="btn full" type="submit">Send inquiry</button>
+      <p class="done" role="status">Inquiry received (sample screen). Nothing was actually sent.</p>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div><b>Hotel Asukar</b><br>000 Lacson Street, Bacolod City · 0900-000-0000</div>
+    <div>Sample business name · Permit no. 0000-0000</div>
+  </div>
+</footer>
+
+<script>
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.1});
+document.querySelectorAll('.rise').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
