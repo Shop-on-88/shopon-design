@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# HADO 디자인 상담 신청 수신 -> 텔레그램 알림 (외부 라이브러리 없음)
+# HADO 상담 신청 수신 -> 텔레그램 알림 (외부 라이브러리 없음)
 import json, os, time, urllib.request, urllib.parse
 from http.server import BaseHTTPRequestHandler, HTTPServer
 
@@ -39,7 +39,7 @@ class H(BaseHTTPRequestHandler):
         if not f["name"] or not f["contact"]:
             return self._out(400, {"ok": False, "msg": "이름과 연락처를 적어 주세요."})
         last[ip] = now
-        text = ("🛎 HADO 디자인 상담 신청\n"
+        text = ("🛎 HADO 상담 신청\n"
                 f"이름: {f['name']}\n연락처: {f['contact']}\n업종/상호: {f['biz']}\n"
                 f"관심 분야: {f['category']}\n고른 샘플: {f['sample']}\n언어: {f['lang']}\n\n{f['message']}")
         with open(LOG, "a", encoding="utf-8") as fp:

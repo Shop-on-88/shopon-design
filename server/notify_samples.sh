@@ -11,6 +11,6 @@ LAST=$(cat $STATE 2>/dev/null)
 MSGS=$(git log --format=%s "$LAST..$HEAD" 2>/dev/null | grep '^샘플:' | sed 's/^샘플: */• /')
 echo "$HEAD" > $STATE
 [ -z "$MSGS" ] && exit 0
-TEXT=$(printf '🆕 HADO 디자인 새 샘플이 올라왔습니다\n%s\n\nhttps://design.shoponph.online/#templates' "$MSGS")
+TEXT=$(printf '🆕 HADO 새 샘플이 올라왔습니다\n%s\n\nhttps://design.shoponph.online/#templates' "$MSGS")
 curl -s -X POST "https://api.telegram.org/bot${BOT_TOKEN}/sendMessage" \
   --data-urlencode "chat_id=${CHAT_ID}" --data-urlencode "text=${TEXT}" >/dev/null
