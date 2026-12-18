@@ -1,5 +1,5 @@
-var V='sd-v4';
-var CORE=['/','/manifest.json','/app/hado-192.png','/app/hado-512.png','/offline.html'];
+var V='sd-v5';
+var CORE=['/','/manifest.json','/app/hado2-192.png','/app/hado2-512.png','/offline.html'];
 self.addEventListener('install',function(e){e.waitUntil(caches.open(V).then(function(c){return c.addAll(CORE)}).then(function(){return self.skipWaiting()}))});
 self.addEventListener('activate',function(e){e.waitUntil(caches.keys().then(function(k){return Promise.all(k.filter(function(x){return x!==V}).map(function(x){return caches.delete(x)}))}).then(function(){return self.clients.claim()}))});
 self.addEventListener('fetch',function(e){
