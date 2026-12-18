@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
-# Shop On Design - design.shoponph.online 설치
+# Shop On Design - hadodesign.online 설치
 set -e
 SRC=/root/shopon/design
 WEB=/var/www/shopon-design
-DOMAIN=design.shoponph.online
+DOMAIN=hadodesign.online
 
 mkdir -p "$WEB"
 rsync -a --delete --exclude '.git' --exclude 'setup.sh' --exclude 'update.sh' --exclude 'server' --exclude 'setup-inquiry.sh' "$SRC/" "$WEB/"

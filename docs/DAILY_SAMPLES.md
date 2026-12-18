@@ -1,6 +1,6 @@
 # 매일 샘플 추가 작업 절차
 
-이 저장소(Shop-on-88/shopon-design)는 design.shoponph.online 에 자동 반영된다(서버가 5분마다 pull).
+이 저장소(Shop-on-88/shopon-design)는 hadodesign.online 에 자동 반영된다(서버가 5분마다 pull).
 매일 실행되는 예약 작업은 아래 절차로 **호텔·숙박 홈페이지 4개**의 새 샘플을 만들어 올린다.
 
 ## 0. 준비
@@ -28,7 +28,7 @@
 slug 는 영문 소문자-하이픈, 기존과 겹치지 않게(예: menu-chicken-01).
 - homepage: index.html (반응형 단일 파일, 7~10구역, 예약·상담은 화면 안 동작만)
 - landing: index.html (한 장짜리 광고 착지 페이지, 신청 양식은 화면 안 동작만, 후기 섹션 없음)
-- menu: page1.png(+page2.png) A4 세로 2480×3508, index.html = 이미지를 보여 주는 보기 페이지(메뉴판 이미지 크게 + "이 디자인으로 상담하기" 버튼 → https://design.shoponph.online/#inquiry). 웹메뉴판 겸용이면 메뉴판 HTML 자체를 index.html 로 해도 된다.
+- menu: page1.png(+page2.png) A4 세로 2480×3508, index.html = 이미지를 보여 주는 보기 페이지(메뉴판 이미지 크게 + "이 디자인으로 상담하기" 버튼 → https://hadodesign.online/#inquiry). 웹메뉴판 겸용이면 메뉴판 HTML 자체를 index.html 로 해도 된다.
 - sns: feed.png 1080×1080, portrait.png 1080×1350, story.png 1080×1920, index.html = 세 장을 보여 주는 보기 페이지(같은 상담 버튼).
 - 공통: 썸네일은 samples/thumbs/<slug>.jpg 720×450(품질 78). homepage·landing 은 PC 1440×900 첫 화면을 찍어 줄인 것, menu·sns 는 대표 이미지를 16:10 으로 보기 좋게 배치한 것(배경 위에 이미지를 올린 썸네일).
 - 렌더링: python3 playwright, chromium.launch(executable_path='/usr/bin/google-chrome', args=['--no-sandbox']) (없으면 pip install playwright && playwright install chromium 후 기본 실행), document.fonts.ready 대기.
@@ -49,4 +49,4 @@ slug 는 영문 소문자-하이픈, 기존과 겹치지 않게(예: menu-chicke
 - git push. 실패하면 한 번만 재시도하고, 그래도 실패하면 이유를 보고한다.
 
 ## 5. 보고
-마지막 응답에 오늘 추가한 샘플 4개(이름·종류·업종·주소 https://design.shoponph.online/samples/<slug>/)와 제외된 것이 있으면 그 이유를 짧게.
+마지막 응답에 오늘 추가한 샘플 4개(이름·종류·업종·주소 https://hadodesign.online/samples/<slug>/)와 제외된 것이 있으면 그 이유를 짧게.
