@@ -4,7 +4,7 @@
 디자이너 검수도 BRIEF.md와 함께 이 문서를 기준으로 본다.
 
 참고한 공개 자료: unslop (Damir Sokolovsky, CC BY 4.0), UI/UX Pro Max (Next Level Builder, MIT), humanizer (Siqi Chen, MIT).
-아래 내용은 이 자료들을 Shop On 샘플 제작에 맞게 우리 말로 다시 정리한 것이다.
+아래 내용은 이 자료들을 HADO 디자인 샘플 제작에 맞게 우리 말로 다시 정리한 것이다.
 
 ## 0. 만들기 전에 방향 다섯 줄
 
